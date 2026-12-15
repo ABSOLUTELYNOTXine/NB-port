@@ -75,6 +75,7 @@ class FeatureConverter:
         self.converted_placed = 0
         self.structure_features_converted = 0
         self.search_features_converted = 0
+        self.fixed_grid_rules_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
 
     def load(self):
@@ -480,12 +481,97 @@ class FeatureConverter:
             }, None
         return None, "unsupported iteration value"
 
+    def bedrock_axis(self, value, coordinate):
+        if isinstance(value, int) and not isinstance(value, bool):
+            return {"distribution":"fixed","min":value,"max":value}, None
+        if isinstance(value, str):
+            random_integer = re.fullmatch(r"\s*math\.random_integer\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)\s*", value)
+            if random_integer:
+                minimum, maximum = map(int, random_integer.groups())
+                if minimum > maximum:
+                    return None, f"invalid {coordinate} random_integer bounds"
+                return {"distribution":"uniform_inclusive","min":minimum,"max":maximum}, None
+            if "heightmap" in value:
+                offset_match = re.search(r"heightmap\s*\([^)]*\)\s*([+-]\s*\d+)?\s*$", value)
+                offset = int(offset_match.group(1).replace(" ", "")) if offset_match and offset_match.group(1) else 0
+                return {"distribution":"heightmap","min":offset,"max":offset}, None
+            return None, f"unsupported {coordinate} Molang coordinate expression"
+        if isinstance(value, dict):
+            distribution = value.get("distribution")
+            extent = value.get("extent")
+            if distribution not in {"uniform","fixed_grid"}:
+                return None, f"unsupported {coordinate} distribution type: {distribution}"
+            if not isinstance(extent, list) or len(extent) != 2 or not all(isinstance(item, int) and not isinstance(item, bool) for item in extent):
+                return None, f"invalid {coordinate} distribution extent"
+            minimum, maximum = extent
+            if minimum > maximum:
+                return None, f"invalid {coordinate} distribution bounds"
+            result = {"distribution":distribution,"min":minimum,"max":maximum}
+            if distribution == "fixed_grid":
+                step = value.get("step_size", 1)
+                offset = value.get("grid_offset", 0)
+                if not isinstance(step, int) or step < 1 or not isinstance(offset, int):
+                    return None, f"invalid {coordinate} fixed_grid step_size or grid_offset"
+                result["step_size"] = step
+                result["grid_offset"] = offset
+            return result, None
+        return None, f"unsupported {coordinate} coordinate definition"
+
     def rule_modifiers(self, source):
         distribution = source.get("distribution", {})
-        modifiers = []
+        if not isinstance(distribution, dict):
+            return None, "feature-rule distribution must be an object"
+
         count, error = self.count_modifier(distribution.get("iterations", 1))
         if error:
             return None, error
+        iterations = count["count"] if count else 1
+
+        axes = {}
+        axis_errors = []
+        for coordinate in ("x","y","z"):
+            axis, axis_error = self.bedrock_axis(distribution.get(coordinate, 0), coordinate)
+            if axis_error:
+                axis_errors.append(axis_error)
+            else:
+                axes[coordinate] = axis
+
+        has_fixed_grid = any(axis.get("distribution") == "fixed_grid" for axis in axes.values())
+        if has_fixed_grid:
+            if axis_errors:
+                return None, axis_errors[0]
+            evaluation_order = distribution.get("coordinate_eval_order", "xzy")
+            if not isinstance(evaluation_order, str) or len(evaluation_order) != 3 or set(evaluation_order) != {"x","y","z"}:
+                return None, "invalid coordinate_eval_order"
+            modifiers = []
+            chance = distribution.get("scatter_chance")
+            if isinstance(chance, dict):
+                numerator = chance.get("numerator")
+                denominator = chance.get("denominator")
+                if not isinstance(numerator, int) or not isinstance(denominator, int) or denominator <= 0 or numerator < 0 or numerator > denominator:
+                    return None, "invalid scatter_chance fraction"
+                chance = numerator / denominator
+                chance /= 100.0 if chance > 1 else 1.0
+            elif isinstance(chance, (int,float)):
+                if not 0 <= chance <= 100:
+                    return None, "scatter_chance must be between 0 and 100 percent"
+                chance = float(chance) / 100.0 if chance > 1 else float(chance)
+            elif chance is not None:
+                return None, "unsupported Molang scatter_chance expression"
+            if isinstance(chance, (int,float)) and chance < 1:
+                modifiers.append({"type":"nbport:random_chance","chance":float(chance)})
+            modifiers.append({
+                "type":"nbport:bedrock_scatter",
+                "iterations":iterations,
+                "coordinate_eval_order":evaluation_order,
+                "x":axes["x"],
+                "y":axes["y"],
+                "z":axes["z"]
+            })
+            self.fixed_grid_rules_converted += 1
+            return modifiers, None
+
+        modifiers = []
         if count:
             modifiers.append(count)
         chance = distribution.get("scatter_chance")
@@ -592,9 +678,10 @@ class FeatureConverter:
                         for modifier in nested_modifiers if modifier.get("_after_rule")
                     ]
                     placement = before_rule + list(distribution)
-                    if not any(m.get("type")=="minecraft:in_square" for m in placement):
+                    bedrock_scatter = any(m.get("type")=="nbport:bedrock_scatter" for m in placement)
+                    if not bedrock_scatter and not any(m.get("type")=="minecraft:in_square" for m in placement):
                         placement.append({"type":"minecraft:in_square"})
-                    if not any(m.get("type")=="minecraft:heightmap" for m in placement):
+                    if not bedrock_scatter and not any(m.get("type")=="minecraft:heightmap" for m in placement):
                         placement.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
                     placement.extend(after_rule)
                     placement.append({"type":"minecraft:biome"})
@@ -633,6 +720,7 @@ class FeatureConverter:
             "skipped_feature_rule_reason_counts":dict(Counter(entry.get("reason", "unknown") for entry in self.skipped_rules)),
             "skipped_feature_definition_reason_counts":dict(Counter(self.skipped_features.values())),
             "structure_template_features_converted":self.structure_features_converted,
+            "fixed_grid_feature_rules_converted":self.fixed_grid_rules_converted,
             "search_features_converted":self.search_features_converted,
             "limitations":[
                 "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
