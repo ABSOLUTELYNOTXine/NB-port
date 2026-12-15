@@ -1,4 +1,6 @@
+import gzip
 import json
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +18,170 @@ def load(path):
 def check(condition, message, errors):
     if not condition:
         errors.append(message)
+
+
+
+
+class JavaNbtReader:
+    def __init__(self, data):
+        self.data = data
+        self.offset = 0
+
+    def read(self, size):
+        end = self.offset + size
+        if size < 0 or end > len(self.data):
+            raise ValueError(f"Unexpected end of Java NBT at byte {self.offset}")
+        result = self.data[self.offset:end]
+        self.offset = end
+        return result
+
+    def u8(self):
+        return self.read(1)[0]
+
+    def i32(self):
+        return struct.unpack(">i", self.read(4))[0]
+
+    def string(self):
+        length = struct.unpack(">H", self.read(2))[0]
+        return self.read(length).decode("utf-8")
+
+    def skip_payload(self, tag_type, depth=0):
+        if depth > 512:
+            raise ValueError("Java NBT nesting exceeds 512 levels")
+        if tag_type == 1:
+            self.read(1)
+        elif tag_type == 2:
+            self.read(2)
+        elif tag_type == 3 or tag_type == 5:
+            self.read(4)
+        elif tag_type == 4 or tag_type == 6:
+            self.read(8)
+        elif tag_type == 7:
+            length = self.i32()
+            if length < 0:
+                raise ValueError("Negative Java NBT byte-array length")
+            self.read(length)
+        elif tag_type == 8:
+            self.string()
+        elif tag_type == 9:
+            element_type = self.u8()
+            length = self.i32()
+            if length < 0:
+                raise ValueError("Negative Java NBT list length")
+            for _ in range(length):
+                self.skip_payload(element_type, depth + 1)
+        elif tag_type == 10:
+            while True:
+                child_type = self.u8()
+                if child_type == 0:
+                    break
+                self.string()
+                self.skip_payload(child_type, depth + 1)
+        elif tag_type == 11:
+            length = self.i32()
+            if length < 0:
+                raise ValueError("Negative Java NBT int-array length")
+            self.read(length * 4)
+        elif tag_type == 12:
+            length = self.i32()
+            if length < 0:
+                raise ValueError("Negative Java NBT long-array length")
+            self.read(length * 8)
+        else:
+            raise ValueError(f"Invalid Java NBT tag type {tag_type}")
+
+    def read_int_list(self):
+        element_type = self.u8()
+        length = self.i32()
+        if element_type != 3 or length < 0:
+            raise ValueError("Expected a list of Java NBT ints")
+        return [self.i32() for _ in range(length)]
+
+    def validate_compound_list(self, element_type, length, size, palette_size, kind):
+        if element_type != 10 or length < 0:
+            raise ValueError(f"Expected a compound list for Java structure {kind}")
+        block_count = 0
+        for _ in range(length):
+            if kind == "blocks":
+                position = None
+                state = None
+                while True:
+                    tag_type = self.u8()
+                    if tag_type == 0:
+                        break
+                    name = self.string()
+                    if name == "pos" and tag_type == 9:
+                        position = self.read_int_list()
+                    elif name == "state" and tag_type == 3:
+                        state = self.i32()
+                    else:
+                        self.skip_payload(tag_type, 1)
+                if position is None or len(position) != 3 or state is None:
+                    raise ValueError("A Java structure block is missing pos or state")
+                x, y, z = position
+                sx, sy, sz = size
+                if not (0 <= x < sx and 0 <= y < sy and 0 <= z < sz):
+                    raise ValueError(f"Structure block position {position} is outside size {size}")
+                if not (0 <= state < palette_size):
+                    raise ValueError(f"Structure block palette index {state} is outside palette size {palette_size}")
+                block_count += 1
+            else:
+                self.skip_payload(10, 1)
+        return block_count
+
+
+def validate_java_structure(path):
+    with gzip.open(path, "rb") as stream:
+        reader = JavaNbtReader(stream.read())
+    root_type = reader.u8()
+    if root_type != 10:
+        raise ValueError("Java structure root must be a compound")
+    reader.string()
+    data_version = None
+    size = None
+    palette_size = None
+    block_count = None
+    while True:
+        tag_type = reader.u8()
+        if tag_type == 0:
+            break
+        name = reader.string()
+        if name == "DataVersion" and tag_type == 3:
+            data_version = reader.i32()
+        elif name == "size" and tag_type == 9:
+            size = reader.read_int_list()
+        elif name == "palette" and tag_type == 9:
+            element_type = reader.u8()
+            palette_size = reader.i32()
+            if element_type != 10 or palette_size <= 0:
+                raise ValueError("Java structure palette must be a non-empty compound list")
+            for _ in range(palette_size):
+                reader.skip_payload(10, 1)
+        elif name == "blocks" and tag_type == 9:
+            element_type = reader.u8()
+            block_list_size = reader.i32()
+            if size is None or palette_size is None:
+                raise ValueError("Java structure blocks appear before size or palette")
+            block_count = reader.validate_compound_list(element_type, block_list_size, size, palette_size, "blocks")
+        elif name == "entities" and tag_type == 9:
+            element_type = reader.u8()
+            entity_count = reader.i32()
+            if element_type != 10 or entity_count < 0:
+                raise ValueError("Java structure entities must be a compound list")
+            for _ in range(entity_count):
+                reader.skip_payload(10, 1)
+        else:
+            reader.skip_payload(tag_type, 1)
+
+    if data_version != 3465:
+        raise ValueError(f"Unexpected Java structure DataVersion: {data_version}")
+    if not isinstance(size, list) or len(size) != 3 or min(size) <= 0:
+        raise ValueError(f"Invalid Java structure size: {size}")
+    if palette_size is None or block_count is None:
+        raise ValueError("Java structure is missing palette or blocks")
+    if reader.offset != len(reader.data):
+        raise ValueError("Unexpected trailing bytes in Java structure NBT")
+    return {"size": size, "palette_size": palette_size, "block_count": block_count}
 
 
 def main():
@@ -59,6 +225,18 @@ def main():
               f"Structure feature references unresolved: {len(missing_structure_references)}", errors)
         check(not duplicate_structure_ids,
               f"Duplicate structure identifiers: {len(duplicate_structure_ids)}", errors)
+        java_nbt_errors = []
+        java_nbt_blocks = 0
+        java_nbt_palette_entries = 0
+        for structure_path in generated_structures:
+            try:
+                structure_info = validate_java_structure(structure_path)
+                java_nbt_blocks += structure_info["block_count"]
+                java_nbt_palette_entries += structure_info["palette_size"]
+            except Exception as error:
+                java_nbt_errors.append(f"{structure_path.relative_to(RES)}: {error}")
+        check(not java_nbt_errors,
+              f"Invalid Java structure NBT files: {len(java_nbt_errors)}; first: {java_nbt_errors[0] if java_nbt_errors else ''}", errors)
     else:
         generated_structures = []
         errors.append("Missing structure conversion report: nbport_structure_conversion_report.json")
@@ -192,6 +370,9 @@ def main():
         "source_feature_rules":len(source_rules),
         "source_structure_files":len(source_structures),
         "converted_structures":len(generated_structures),
+        "validated_java_structure_files":len(generated_structures) - len(java_nbt_errors),
+        "validated_java_structure_blocks":java_nbt_blocks,
+        "validated_java_structure_palette_entries":java_nbt_palette_entries,
         "source_entity_behavior_files":len(source_entities),
         "converted_living_entities":len(converted_entities),
         "skipped_entity_behavior_files":entity_skipped_count,
