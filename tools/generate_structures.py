@@ -211,7 +211,7 @@ def be_payload(tag_type, value):
 
 
 def compound_tag(values):
-    return (10, [(name, tag_type, value) for name, tag_type, value in values])
+    return [(name, tag_type, value) for name, tag_type, value in values]
 
 
 def list_tag(element_type, values):
@@ -247,7 +247,7 @@ def java_structure_bytes(size, palette, blocks, entities):
         ("blocks", 9, list_tag(10, block_values)),
         ("entities", 9, list_tag(10, entity_values))
     ])
-    raw = bytes([10]) + be_string("") + be_payload(10, root[1])
+    raw = bytes([10]) + be_string("") + be_payload(10, root)
     return gzip.compress(raw, compresslevel=9, mtime=0)
 
 
@@ -266,6 +266,8 @@ def source_block_id(value):
 
 def scalar_to_property(value):
     if isinstance(value, NbtTag):
+        if value.type == 1:
+            return "true" if value.value != 0 else "false"
         value = value.value
     if isinstance(value, bool):
         return "true" if value else "false"
@@ -508,26 +510,38 @@ def convert_structure(path, state_allowlist, report):
     world_origin = [int(tag.value) for tag in list_values(root.get("structure_world_origin"))]
     if len(world_origin) != 3:
         world_origin = [0, 0, 0]
+
+    def encode_payload(tag):
+        if tag.type == 9:
+            element_type, values = tag.value
+            return (element_type, [encode_payload(value) for value in values])
+        if tag.type == 10:
+            return compound_tag([
+                (name, child.type, encode_payload(child))
+                for name, child in tag.value.items()
+            ])
+        return tag.value
+
     for raw_entity in raw_entities:
         if raw_entity.type != 10:
             continue
         entity = raw_entity.value
         identifier = unwrap(entity, "identifier")
-        source_pos = unwrap(entity, "Pos", [])
-        if not isinstance(identifier, str) or len(source_pos) < 3:
+        source_pos_values = list_values(entity.get("Pos"))
+        if not isinstance(identifier, str) or len(source_pos_values) < 3:
             local_report["unsupported_entities"] += 1
             continue
         entity_id = source_block_id(identifier)
         if not entity_id:
             local_report["unsupported_entities"] += 1
             continue
-        relative = [float(source_pos[i].value) - world_origin[i] for i in range(3)]
+        relative = [float(source_pos_values[i].value) - world_origin[i] for i in range(3)]
         block_pos = [int(value // 1) for value in relative]
         copied_fields = []
         for key, tag in entity.items():
             if key in {"UniqueID", "identifier", "Pos"}:
                 continue
-            copied_fields.append((key, tag.type, tag.value))
+            copied_fields.append((key, tag.type, encode_payload(tag)))
         copied_fields.extend([
             ("id", 8, entity_id),
             ("Pos", 9, (6, relative))
