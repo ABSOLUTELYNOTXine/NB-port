@@ -233,9 +233,14 @@ def generate():
             blocks_by_id.setdefault(entry["id"], entry)
 
     standalone_items = {}
+    block_item_options = {}
     for path in sorted((BP / "items").rglob("*.item.json")):
         entry = item_definition(path)
-        if entry and entry["id"] not in blocks_by_id:
+        if not entry:
+            continue
+        if entry["id"] in blocks_by_id:
+            block_item_options.setdefault(entry["id"], entry)
+        else:
             standalone_items.setdefault(entry["id"], entry)
 
     lines = [
@@ -265,7 +270,6 @@ def generate():
         "import net.minecraft.world.level.block.state.properties.IntegerProperty;",
         "import net.minecraft.world.level.block.state.properties.Property;",
         "import net.minecraft.world.level.material.PushReaction;",
-        "import net.minecraft.world.level.material.PushReaction;",
         "import net.minecraft.world.phys.shapes.Shapes;",
         "import net.minecraft.world.phys.shapes.VoxelShape;",
         "import net.minecraftforge.eventbus.api.IEventBus;",
@@ -274,7 +278,6 @@ def generate():
         "import net.minecraftforge.registries.RegistryObject;",
         "import dev.xine.nbport.NBPort;",
         "import dev.xine.nbport.block.PortShapeBlock;",
-        "import dev.xine.nbport.block.PortStatefulBlock;",
         "",
         "public final class GeneratedContent {",
         "    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NBPort.MOD_ID);",
@@ -336,16 +339,17 @@ def generate():
             lines.append(f"        {local}.isRedstoneConductor(state -> {str(entry['redstone_conductor']).lower()});")
         if entry["push_reaction"] is not None:
             lines.append(f"        {local}.pushReaction(PushReaction.{entry['push_reaction']});")
+        block_item_stack = block_item_options.get(entry["id"], {}).get("stack", 64)
         if entry["states"]:
             class_name = state_classes[index]
             lines.append(
                 f"        registerStatefulBlock(\"{entry['id']}\", () -> new {class_name}({local},"
-                f" {entry['collision']}, {entry['outline']}, {entry['flammability']}, {entry['fire_spread_speed']}));"
+                f" {entry['collision']}, {entry['outline']}, {entry['flammability']}, {entry['fire_spread_speed']}), {block_item_stack});"
             )
         else:
             lines.append(
                 f"        registerBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']},"
-                f" {entry['flammability']}, {entry['fire_spread_speed']});"
+                f" {entry['flammability']}, {entry['fire_spread_speed']}, {block_item_stack});"
             )
     for entry in standalone_items.values():
         properties = f"new Item.Properties().stacksTo({entry['stack']})"
@@ -357,16 +361,16 @@ def generate():
         "",
         "    private GeneratedContent() {}",
         "",
-        "    private static void registerBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed) {",
+        "    private static void registerBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, int itemStackSize) {",
         "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortShapeBlock(properties, collision, outline, flammability, fireSpreadSpeed));",
         "        BLOCKS_BY_ID.put(id, block);",
-        "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
+        "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties().stacksTo(itemStackSize)));",
         "    }",
         "",
-        "    private static void registerStatefulBlock(String id, Supplier<Block> blockFactory) {",
+        "    private static void registerStatefulBlock(String id, Supplier<Block> blockFactory, int itemStackSize) {",
         "        RegistryObject<Block> block = BLOCKS.register(id, blockFactory);",
         "        BLOCKS_BY_ID.put(id, block);",
-        "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
+        "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties().stacksTo(itemStackSize)));",
         "    }",
         "",
         "    public static Block getBlock(String sourceId) {",
