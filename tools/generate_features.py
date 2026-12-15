@@ -76,6 +76,7 @@ class FeatureConverter:
         self.structure_features_converted = 0
         self.search_features_converted = 0
         self.fixed_grid_rules_converted = 0
+        self.ore_features_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
 
     def load(self):
@@ -244,6 +245,52 @@ class FeatureConverter:
             self.structure_features_converted += 1
             result = [(feature_id, [])]
             self.resolution_cache[name] = result
+            return result, None
+        if kind == "minecraft:ore_feature":
+            size = source.get("count")
+            if not isinstance(size, int) or size < 1 or size > 64:
+                return [], "ore_feature size is outside the vanilla Java OreConfiguration range (1-64)"
+            targets = []
+            for rule in source.get("replace_rules", []):
+                if not isinstance(rule, dict):
+                    return [], "invalid ore_feature replace rule"
+                placed_state = block_state(rule.get("places_block"))
+                if not placed_state:
+                    return [], "unsupported ore_feature placed block state"
+                may_replace = rule.get("may_replace", [])
+                if not isinstance(may_replace, list) or not may_replace:
+                    return [], "ore_feature replace rule has no may_replace blocks"
+                for replace_block in may_replace:
+                    replace_state = block_state(replace_block)
+                    if not replace_state:
+                        return [], "unsupported ore_feature may_replace block"
+                    if replace_state.get("Properties"):
+                        return [], "ore_feature may_replace block-state predicates require a custom RuleTest"
+                    targets.append({
+                        "target": {
+                            "predicate_type":"minecraft:block_match",
+                            "block":replace_state["Name"]
+                        },
+                        "state":placed_state
+                    })
+            if not targets:
+                return [], "ore_feature has no valid replacement targets"
+            discard_chance = source.get("discard_chance_on_air_exposure", 0.0)
+            if not isinstance(discard_chance, (int,float)) or not 0.0 <= discard_chance <= 1.0:
+                return [], "invalid ore_feature discard_chance_on_air_exposure"
+            configured = {
+                "type":"minecraft:ore",
+                "config":{
+                    "size":size,
+                    "discard_chance_on_air_exposure":float(discard_chance),
+                    "targets":targets
+                }
+            }
+            feature_id = "nbport:" + name
+            self.configured[feature_id] = configured
+            result = [(feature_id, [])]
+            self.resolution_cache[name] = result
+            self.ore_features_converted += 1
             return result, None
         if kind == "minecraft:single_block_feature":
             provider = self.make_state_provider(source.get("places_block"))
@@ -721,6 +768,7 @@ class FeatureConverter:
             "skipped_feature_definition_reason_counts":dict(Counter(self.skipped_features.values())),
             "structure_template_features_converted":self.structure_features_converted,
             "fixed_grid_feature_rules_converted":self.fixed_grid_rules_converted,
+            "ore_features_converted":self.ore_features_converted,
             "search_features_converted":self.search_features_converted,
             "limitations":[
                 "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
