@@ -105,13 +105,19 @@ def main():
             rel = rel.removesuffix(".loot.json").removesuffix(".json")
             if "/blocks/" in rel:
                 rel = "blocks/" + rel.rsplit("/blocks/",1)[1]
+                table_type = "minecraft:block"
             elif "/entities/" in rel:
                 rel = "entities/" + rel.rsplit("/entities/",1)[1]
-            elif rel.startswith("blocks/") or rel.startswith("entities/"):
-                pass
+                table_type = "minecraft:entity"
+            elif rel.startswith("blocks/"):
+                table_type = "minecraft:block"
+            elif rel.startswith("entities/"):
+                table_type = "minecraft:entity"
+            else:
+                table_type = "minecraft:generic"
             out_path = OUT / (rel + ".json")
             out_path.parent.mkdir(parents=True,exist_ok=True)
-            out_path.write_text(json.dumps({"type":"minecraft:generic","pools":pools},indent=2)+"\n",encoding="utf-8")
+            out_path.write_text(json.dumps({"type":table_type,"pools":pools},indent=2)+"\n",encoding="utf-8")
             converted += 1
         except Exception as error:
             skipped.append({"source":path.relative_to(BP).as_posix(),"reason":str(error)})

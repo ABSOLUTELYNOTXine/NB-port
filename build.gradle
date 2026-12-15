@@ -72,6 +72,10 @@ sourceTools.each { taskName, inputs ->
     }
 }
 
+tasks.named("generateFeaturesPort").configure {
+    dependsOn "generateBiomePort"
+}
+
 tasks.named("compileJava").configure {
     dependsOn "generatePortRegistry", "generateBiomePort", "generateAssetsPort"
 }

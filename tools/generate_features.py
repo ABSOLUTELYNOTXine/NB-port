@@ -106,6 +106,8 @@ class FeatureConverter:
     def resolve(self, identifier, active=None):
         name = parse_id(identifier)
         if not name:
+            if isinstance(identifier, str) and identifier.startswith("minecraft:"):
+                return [(identifier, [])], None
             return [], "not a source-pack feature identifier"
         if name in self.resolution_cache:
             return self.resolution_cache[name], None
@@ -200,11 +202,7 @@ class FeatureConverter:
         y = distribution.get("y")
         if isinstance(y, str) and "heightmap" in y:
             modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
-        elif isinstance(y, dict) and y.get("extent"):
-            # A Java height range is used for bounded vertical placements where no Bedrock expression is required.
-            extent = y.get("extent")
-            if len(extent) == 2 and all(isinstance(v, int) for v in extent):
-                modifiers.append({"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"above_bottom":int(extent[0])},"max_inclusive":{"above_bottom":int(extent[1])}}})
+
         return modifiers, None
 
     def placement_step(self, placement_pass):
