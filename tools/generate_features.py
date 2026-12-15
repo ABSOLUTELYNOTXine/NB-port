@@ -251,10 +251,11 @@ class FeatureConverter:
                 if count:
                     modifiers.append(count)
                 chance = source.get("scatter_chance")
-                if isinstance(chance, (int, float)) and chance < 100:
-                    if chance <= 0 or int(chance) != chance or 100 % int(chance) != 0:
-                        return [], "scatter_chance cannot be represented exactly by Java rarity_filter"
-                    modifiers.append({"type":"minecraft:rarity_filter","chance":100 // int(chance)})
+                if isinstance(chance, (int, float)):
+                    if not 0 <= chance <= 100:
+                        return [], "scatter_chance must be between 0 and 100 percent"
+                    if chance < 100:
+                        modifiers.append({"type":"nbport:random_chance","chance":float(chance) / 100.0})
                 x = source.get("x", 0)
                 z = source.get("z", 0)
                 if isinstance(x, dict) or isinstance(z, dict):
@@ -313,8 +314,8 @@ class FeatureConverter:
                     max_steps = int(source.get("vertical_search_range", 1))
                 except (TypeError, ValueError):
                     return [], "invalid snap_to_surface vertical_search_range"
-                if not 1 <= max_steps <= 32:
-                    return [], "snap_to_surface vertical_search_range must be between 1 and 32"
+                if not 1 <= max_steps <= 256:
+                    return [], "snap_to_surface vertical_search_range must be between 1 and 256"
                 allowed_blocks = source.get("allowed_surface_blocks", [])
                 if not isinstance(allowed_blocks, list) or not allowed_blocks:
                     return [], "snap_to_surface has no allowed_surface_blocks"
@@ -331,6 +332,12 @@ class FeatureConverter:
                 vertical_offset = 1 if surface == "floor" else -1
                 modifiers.extend([
                     {
+                        "_after_rule": True,
+                        "type":"nbport:environment_scan" if max_steps > 32 else "minecraft:environment_scan",
+                        "direction_of_search":direction,
+                        "max_steps":max_steps,
+                        "target_blocks":normalized_blocks
+                    } if max_steps > 32 else {
                         "_after_rule": True,
                         "type":"minecraft:environment_scan",
                         "direction_of_search":direction,
@@ -422,10 +429,11 @@ class FeatureConverter:
         if count:
             modifiers.append(count)
         chance = distribution.get("scatter_chance")
-        if isinstance(chance, (int, float)) and 0 < chance < 100:
-            if int(chance) != chance or 100 % int(chance) != 0:
-                return None, "scatter_chance cannot be represented exactly by Java rarity_filter"
-            modifiers.append({"type":"minecraft:rarity_filter","chance":100 // int(chance)})
+        if isinstance(chance, (int, float)):
+            if not 0 <= chance <= 100:
+                return None, "scatter_chance must be between 0 and 100 percent"
+            if chance < 100:
+                modifiers.append({"type":"nbport:random_chance","chance":float(chance) / 100.0})
         x = distribution.get("x", 0)
         z = distribution.get("z", 0)
         if isinstance(x, dict) or isinstance(z, dict):
