@@ -8,6 +8,14 @@ JAVA_ROOT = ROOT / "build/generated/sources/port/java/dev/xine/nbport/worldgen"
 RESOURCE_ROOT = ROOT / "build/generated/resources/port"
 BIOME_ROOT = RESOURCE_ROOT / "data/nbport/worldgen/biome"
 CATEGORIES = ["ambient","axolotls","creature","misc","monster","underground_water_creature","water_ambient","water_creature"]
+BIOME_NAMES = {
+    "alpine_grottos","arid_grasslands","aspen_forest","bioluminescent_depths",
+    "enchanted_forest","flower_fields","frozen_forest","fungal_forests",
+    "hot_springs","icebergs","kelp_forest","maple_forest","oasis",
+    "rainbow_mountains","rainy_plains","redwood_forest","rolling_hills",
+    "salt_flats","seagrass_meadows","shortgrass_prairie","tallgrass_prairie",
+    "temperate_rainforest","tropical_rainforest","volcanoes","wetland","whirring_tundra"
+}
 OCEAN = {"bioluminescent_depths","icebergs","kelp_forest","seagrass_meadows"}
 
 
