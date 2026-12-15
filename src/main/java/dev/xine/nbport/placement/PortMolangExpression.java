@@ -300,7 +300,8 @@ public final class PortMolangExpression {
                 } catch (NumberFormatException ignored) {
                     number = 0.0;
                 }
-                return state -> number;
+                double parsedNumber = number;
+                return state -> parsedNumber;
             }
             if (isIdentifier(token)) {
                 if (!match("(")) {
