@@ -23,9 +23,11 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 - First-pass basic loot pools, item/empty entries and common loot functions.
 - First-pass source-driven entity metadata extraction for definitions that pass a minimum completeness check, including selected adult/baby geometry and source animation files. This produces an audit/report and asset copies only; it does not register playable Forge entities or provide their runtime rendering/AI.
 
-## Explicit structure exclusion
+## Structure preservation
 
-All Bedrock \`.mcstructure\` files, structure-template features, structure sets, structure definitions and template pools are excluded. Trees, flowers, ground cover, rocks and other non-structure natural decoration remain in scope.
+All 967 source \`.mcstructure\` files remain in scope. The structure converter reads Bedrock little-endian NBT, maps the primary and secondary block layers and palette states, and writes Java 1.20.1 compressed \`.nbt\` structure templates. Structure-template features are translated into a custom Forge configured feature with source-facing rotation, ground-level offset, adjustment-radius search and supported placement constraints.
+
+The conversion report records unresolved references, duplicate IDs, unmapped palette entries, block-entity payloads and unsupported co-located secondary layers. Passing conversion does not by itself establish exact in-world parity; actual generation and placement behavior still require verification.
 
 ## Not yet at source parity
 
