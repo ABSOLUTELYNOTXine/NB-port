@@ -120,12 +120,23 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
 
         List<BlockPos> positions = new ArrayList<>(Math.min(count, 4096));
         for (int iteration = 0; iteration < count; iteration++) {
-            int xOffset = coordinateValue(this.x, 'x', iteration, gridAxes, context, random, origin);
-            int zOffset = coordinateValue(this.z, 'z', iteration, gridAxes, context, random, origin);
-            int absoluteX = origin.getX() + xOffset;
-            int absoluteZ = origin.getZ() + zOffset;
-            int yOffset = coordinateValue(this.y, 'y', iteration, gridAxes, context, random, origin, absoluteX, absoluteZ);
-            positions.add(new BlockPos(absoluteX, origin.getY() + yOffset, absoluteZ));
+            int xOffset = 0;
+            int yOffset = 0;
+            int zOffset = 0;
+            for (int index = 0; index < this.coordinateEvalOrder.length(); index++) {
+                char coordinate = this.coordinateEvalOrder.charAt(index);
+                int worldX = origin.getX() + xOffset;
+                int worldZ = origin.getZ() + zOffset;
+                int value = coordinateValue(axis(coordinate), coordinate, iteration, gridAxes,
+                    context, random, origin, worldX, worldZ);
+                switch (coordinate) {
+                    case 'x' -> xOffset = value;
+                    case 'y' -> yOffset = value;
+                    case 'z' -> zOffset = value;
+                    default -> throw new IllegalArgumentException("Invalid coordinate evaluation order: " + this.coordinateEvalOrder);
+                }
+            }
+            positions.add(origin.offset(xOffset, yOffset, zOffset));
         }
         return positions.stream();
     }
