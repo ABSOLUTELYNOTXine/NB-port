@@ -221,6 +221,11 @@ def generate():
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
         "import net.minecraft.core.Direction;",
+        "import net.minecraft.core.registries.Registries;",
+        "import net.minecraft.network.chat.Component;",
+        "import net.minecraft.world.item.CreativeModeTab;",
+        "import net.minecraft.world.item.ItemStack;",
+        "import net.minecraft.world.item.Items;",
         "import net.minecraft.core.registries.BuiltInRegistries;",
         "import net.minecraft.resources.ResourceLocation;",
         "import net.minecraft.util.StringRepresentable;",
@@ -246,7 +251,13 @@ def generate():
         "public final class GeneratedContent {",
         "    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NBPort.MOD_ID);",
         "    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NBPort.MOD_ID);",
+        "    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NBPort.MOD_ID);",
         "    private static final Map<String, RegistryObject<Block>> BLOCKS_BY_ID = new LinkedHashMap<>();",
+        "    private static final RegistryObject<CreativeModeTab> CONTENT_TAB = TABS.register(\"content\", () -> CreativeModeTab.builder()",
+        "        .title(Component.translatable(\"itemGroup.nbport\"))",
+        "        .icon(() -> new ItemStack(Items.APPLE))",
+        "        .displayItems((parameters, output) -> ITEMS.getEntries().forEach(entry -> output.accept(entry.get())))",
+        "        .build());",
         ""
     ]
     for enum_name, values in enum_types.items():
@@ -320,7 +331,7 @@ def generate():
         "        return BuiltInRegistries.BLOCK.get(new ResourceLocation(namespace, id));",
         "    }",
         "",
-        "    public static void register(IEventBus modBus) { BLOCKS.register(modBus); ITEMS.register(modBus); }",
+        "    public static void register(IEventBus modBus) { BLOCKS.register(modBus); ITEMS.register(modBus); TABS.register(modBus); }",
         "    public static int blockCount() { return BLOCKS_BY_ID.size(); }",
         "}",
         ""

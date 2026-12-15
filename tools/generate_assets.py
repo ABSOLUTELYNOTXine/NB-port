@@ -388,6 +388,7 @@ def write_language():
                 key = "block.nbport." + key[len("block.sf_biomes:"):]
             if not key.startswith("itemGroup.name."):
                 result[key] = value.strip()
+    result["itemGroup.nbport"] = "Naturalist Biomes"
     write(OUT / "assets/nbport/lang/en_us.json", result)
     return len(result)
 
