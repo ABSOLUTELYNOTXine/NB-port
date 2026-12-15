@@ -47,6 +47,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/generate_tags.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/generate_entities.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/audit_bedrock_script.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/validate_port.py
