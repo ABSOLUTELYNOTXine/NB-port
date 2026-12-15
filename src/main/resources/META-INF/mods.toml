@@ -23,3 +23,10 @@ mandatory=true
 versionRange="[1.20.1,1.20.2)"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.nbport]]
+modId="terrablender"
+mandatory=true
+versionRange="[3.0.1.11,)"
+ordering="AFTER"
+side="BOTH"
