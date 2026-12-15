@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:blue_mahoe_chest"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "P P",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "sf_biomes:blue_mahoe_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:blue_mahoe_planks"
+      }
+    ],
+    "result": {
+      "item": "minecraft:chest",
+      "count": 1
+    }
+  }
+}

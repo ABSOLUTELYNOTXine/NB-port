@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:tumbleweed",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/tumbleweed"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.tumbleweed"
+      },
+      "animations": {
+        "roll": "animation.sf_biomes.tumbleweed.roll"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.bn = math.pow(math.sin(q.life_time * 300), 2);"
+        ],
+        "animate": ["roll"]
+      },
+      "render_controllers": ["controller.render.sf_biomes.tumbleweed"]
+    }
+  }
+}

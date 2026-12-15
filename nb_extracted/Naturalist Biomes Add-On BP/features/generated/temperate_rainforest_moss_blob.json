@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:temperate_rainforest_moss_blob"
+    },
+    "places_feature": "sf_biomes:temperate_rainforest_moss",
+    "iterations": "(math.abs(q.noise(v.originx / 5 + 1470, v.originz / 5 + 3280) * 0 + q.noise(v.originx / 18 + 4610, v.originz / 18 + 720) * 1) > 0.45 ? 1 : 0)",
+    "x": 0,
+    "y": -1,
+    "z": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_fern_cluster"
+    },
+    "places_feature": "sf_biomes:tropical_rainforest_fern_mix",
+    "iterations": "math.random_integer(3, 7)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    }
+  }
+}

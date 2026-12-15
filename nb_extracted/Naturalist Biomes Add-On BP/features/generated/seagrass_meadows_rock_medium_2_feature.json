@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:seagrass_meadows_rock_medium_2_feature"
+    },
+    "structure_name": "sf_biomes:seagrass_meadows/rock/medium/2",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:water",
+          "minecraft:seagrass",
+          "minecraft:kelp",
+          "minecraft:sand",
+          "minecraft:gravel",
+          "minecraft:dirt",
+          "minecraft:clay",
+          "sf_biomes:mossy_sand",
+          "sf_biomes:patchy_mossy_sand",
+          "sf_biomes:seagrass",
+          "sf_biomes:tall_seagrass"
+        ]
+      },
+      "grounded": {}
+    },
+    "adjustment_radius": 2
+  }
+}

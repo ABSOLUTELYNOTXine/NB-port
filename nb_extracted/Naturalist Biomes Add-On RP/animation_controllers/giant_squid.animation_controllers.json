@@ -1,0 +1,58 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.giant_squid": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "blend_transition": 2.0,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "swimming": "q.modified_distance_moved > 0.05"
+            }
+          ]
+        },
+        "swimming": {
+          "animations": ["swim"],
+          "blend_transition": 3.5,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "idle": "q.modified_distance_moved <= 0.05"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.giant_squid.ink": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "avoiding": "q.property('sf_biomes:inking')"
+            }
+          ]
+        },
+        "avoiding": {
+          "particle_effects": [
+            {
+              "effect": "ink",
+              "locator": "left_ink"
+            },
+            {
+              "effect": "ink",
+              "locator": "right_ink"
+            }
+          ],
+          "transitions": [
+            {
+              "avoiding": "!q.property('sf_biomes:inking')"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

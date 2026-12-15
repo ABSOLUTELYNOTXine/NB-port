@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "sf_biomes:whale_skeleton"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/underwater/whale_skeleton/1",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/underwater/whale_skeleton/2",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/underwater/whale_skeleton/3",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/underwater/whale_skeleton/4",
+          "projection": "rigid"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

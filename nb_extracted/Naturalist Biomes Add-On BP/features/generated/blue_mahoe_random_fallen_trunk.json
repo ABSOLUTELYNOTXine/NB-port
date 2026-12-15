@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:blue_mahoe_random_fallen_trunk"
+    },
+    "features": [
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_3_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_4_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_5_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_6_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_7_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_8_feature",
+        1
+      ],
+      [
+        "sf_biomes:blue_mahoe_fallen_trunk_9_feature",
+        1
+      ]
+    ]
+  }
+}

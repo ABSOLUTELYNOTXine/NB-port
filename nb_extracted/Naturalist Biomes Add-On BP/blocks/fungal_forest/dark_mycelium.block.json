@@ -1,0 +1,50 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:dark_mycelium",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.fungalForest"
+      }
+    },
+    "permutations": [],
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:dark_mycelium_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "sf_biomes:dark_mycelium_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "dirt",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.4,
+        "item_specific_speeds": [
+          {
+            "destroy_speed": 0.1201201201201201,
+            "item": {
+              "tags": "q.all_tags('minecraft:is_tool', 'minecraft:is_shovel')"
+            }
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.6
+      },
+      "tag:minecraft:is_shovel_item_destructible": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/dark_mycelium.loot.json",
+      "tag:dirt": {},
+      "tag:grass": {}
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:palm_trapdoor"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "sf_biomes:palm_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:palm_planks"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:palm_trapdoor",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:scatter_white_wisteria_petals"
+    },
+    "places_feature": "sf_biomes:aggregate_white_wisteria_petals",
+    "iterations": "math.random_integer(3, 8)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -4,
+        4
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -4,
+        4
+      ]
+    }
+  }
+}

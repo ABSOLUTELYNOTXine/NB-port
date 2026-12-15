@@ -1,0 +1,19 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:amethyst_spire",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.enchantedCave"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:amethyst_spire",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:amethyst_spire",
+        "replace_block_item": true
+      }
+    }
+  }
+}

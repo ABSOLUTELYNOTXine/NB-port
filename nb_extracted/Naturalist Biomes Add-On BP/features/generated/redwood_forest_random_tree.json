@@ -1,0 +1,82 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:redwood_forest_random_tree"
+    },
+    "features": [
+      [
+        "sf_biomes:redwood_forest_small_tree_1_centered",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_small_tree_2_centered",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_small_tree_3_centered",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_medium_tree_1_centered",
+        5
+      ],
+      [
+        "sf_biomes:redwood_forest_medium_tree_2_centered",
+        5
+      ],
+      [
+        "sf_biomes:redwood_forest_medium_tree_3_centered",
+        5
+      ],
+      [
+        "sf_biomes:redwood_forest_big_tree_1_centered",
+        5
+      ],
+      [
+        "sf_biomes:redwood_forest_big_tree_2_centered",
+        5
+      ],
+      [
+        "sf_biomes:redwood_forest_big_tree_3_centered",
+        5
+      ],
+      [
+        "sf_biomes:redwood_forest_sequoia_tree_1_centered",
+        2
+      ],
+      [
+        "sf_biomes:redwood_forest_sequoia_tree_2_centered",
+        2
+      ],
+      [
+        "sf_biomes:redwood_forest_sequoia_tree_3_centered",
+        2
+      ],
+      [
+        "sf_biomes:redwood_forest_huge_tree_1_centered",
+        8
+      ],
+      [
+        "sf_biomes:redwood_forest_huge_tree_2_centered",
+        8
+      ],
+      [
+        "sf_biomes:redwood_forest_huge_tree_3_centered",
+        8
+      ],
+      [
+        "sf_biomes:redwood_forest_huge_sequoia_tree_1_centered",
+        8
+      ],
+      [
+        "sf_biomes:redwood_forest_huge_sequoia_tree_2_centered",
+        8
+      ],
+      [
+        "sf_biomes:redwood_forest_huge_sequoia_tree_3_centered",
+        8
+      ]
+    ]
+  }
+}

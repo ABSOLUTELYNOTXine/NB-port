@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_cr_stalk_y4"
+    },
+    "places_feature": "sf_biomes:bioluminescent_depths_crinoid_stalk_block",
+    "iterations": 1,
+    "x": 0,
+    "y": 4,
+    "z": 0
+  }
+}

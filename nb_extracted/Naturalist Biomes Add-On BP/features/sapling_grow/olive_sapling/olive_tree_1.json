@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:sapling_grow/olive_sapling/olive_tree_1"
+    },
+    "structure_name": "sf_biomes:wetlands/olive_tree_1",
+    "facing_direction": "north",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:packed_mud",
+          "sf_biomes:olive_sapling"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_glow_worm_base_block"
+    },
+    "places_block": {
+      "name": "sf_biomes:glow_worm",
+      "states": {
+        "sf_biomes:worm_section": "base"
+      }
+    },
+    "may_replace": [
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

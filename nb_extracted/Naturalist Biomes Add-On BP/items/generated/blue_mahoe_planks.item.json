@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:blue_mahoe_planks",
+      "menu_category": {
+        "category": "construction",
+        "group": "sf_biomes:itemGroup.name.construction.blueMahoe"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "sf_biomes:blue_mahoe_planks",
+        "replace_block_item": true
+      },
+      "minecraft:fuel": {
+        "duration": 15
+      }
+    }
+  }
+}

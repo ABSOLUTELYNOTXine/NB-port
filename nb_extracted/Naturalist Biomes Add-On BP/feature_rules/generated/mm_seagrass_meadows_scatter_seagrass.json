@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:mm_seagrass_meadows_scatter_seagrass",
+      "places_feature": "sf_biomes:seagrass_meadows_mix"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:seagrass_meadows"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 2048,
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      },
+      "y": "q.heightmap(v.originx, v.originz)",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      }
+    }
+  }
+}

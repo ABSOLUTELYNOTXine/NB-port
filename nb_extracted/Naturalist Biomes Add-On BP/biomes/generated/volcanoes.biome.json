@@ -1,0 +1,111 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:biome": {
+    "description": {
+      "identifier": "sf_biomes:volcanoes"
+    },
+    "components": {
+      "minecraft:surface_builder": {
+        "builder": {
+          "type": "minecraft:overworld",
+          "foundation_material": "minecraft:stone",
+          "top_material": "minecraft:basalt",
+          "mid_material": "minecraft:blackstone",
+          "sea_floor_depth": 7,
+          "sea_floor_material": "minecraft:gravel",
+          "sea_material": "minecraft:water"
+        }
+      },
+      "minecraft:surface_material_adjustments": {
+        "adjustments": [
+          {
+            "materials": {
+              "top_material": "minecraft:blackstone"
+            },
+            "noise_range": [
+              -1,
+              -0.5
+            ],
+            "noise_frequency_scale": 0.25
+          },
+          {
+            "materials": {
+              "top_material": "sf_biomes:volcanic_stone",
+              "mid_material": "sf_biomes:volcanic_stone"
+            },
+            "noise_range": [
+              -0.5,
+              -0.25
+            ],
+            "noise_frequency_scale": 0.25
+          },
+          {
+            "materials": {
+              "top_material": "sf_biomes:ash_block"
+            },
+            "noise_range": [
+              0.25,
+              0.5
+            ],
+            "noise_frequency_scale": 0.25
+          },
+          {
+            "materials": {
+              "top_material": "minecraft:gravel"
+            },
+            "noise_range": [
+              0.5,
+              0.65
+            ],
+            "noise_frequency_scale": 0.25
+          },
+          {
+            "materials": {
+              "top_material": "sf_biomes:magma_volcanic_stone"
+            },
+            "noise_range": [
+              0.85,
+              1
+            ],
+            "noise_frequency_scale": 0.5
+          }
+        ]
+      },
+      "minecraft:overworld_height": {
+        "noise_type": "highlands"
+      },
+      "minecraft:climate": {
+        "temperature": 1,
+        "downfall": 0,
+        "snow_accumulation": [
+          0,
+          0
+        ]
+      },
+      "minecraft:replace_biomes": {
+        "replacements": [
+          {
+            "dimension": "minecraft:overworld",
+            "targets": [
+              "minecraft:stony_peaks"
+            ],
+            "amount": 0.3,
+            "noise_frequency_scale": 3
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "overworld",
+          "overworld_generation",
+          "animal",
+          "monster",
+          "mountain",
+          "sf_biomes:has_lava_snail",
+          "spawns_warm_variant_farm_animals",
+          "sf_biomes:volcanoes"
+        ]
+      }
+    }
+  }
+}

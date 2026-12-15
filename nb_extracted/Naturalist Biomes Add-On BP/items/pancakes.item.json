@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:pancakes",
+      "menu_category": {
+        "category": "equipment",
+        "group": "sf_biomes:itemGroup.name.equipment.food"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:pancakes",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:pancakes",
+        "replace_block_item": true
+      },
+      "minecraft:compostable": {
+        "composting_chance": 100
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:food": {
+        "nutrition": 4,
+        "saturation_modifier": 0.8
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    }
+  }
+}

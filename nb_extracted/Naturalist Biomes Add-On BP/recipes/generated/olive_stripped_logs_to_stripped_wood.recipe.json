@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:olive_stripped_logs_to_stripped_wood"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "LL",
+      "LL"
+    ],
+    "key": {
+      "L": {
+        "item": "sf_biomes:stripped_olive_log"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:stripped_olive_log"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:stripped_olive_wood",
+      "count": 3
+    }
+  }
+}

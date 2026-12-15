@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:cc_frozen_forest_snowy_logs",
+      "places_feature": "sf_biomes:frozen_forest_snow_on_log_chance"
+    },
+    "conditions": {
+      "placement_pass": "final_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:frozen_forest"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 256,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      },
+      "y": "q.heightmap(v.worldx, v.worldz) + 4",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      }
+    }
+  }
+}

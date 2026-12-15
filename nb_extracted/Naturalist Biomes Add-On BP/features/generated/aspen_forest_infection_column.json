@@ -1,0 +1,23 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:aspen_forest_infection_column"
+    },
+    "features": [
+      "sf_biomes:aspen_forest_infect_log_branch_y0",
+      "sf_biomes:aspen_forest_infect_log_branch_y1",
+      "sf_biomes:aspen_forest_infect_transition_branch_y1",
+      "sf_biomes:aspen_forest_infect_transition_branch_y2",
+      "sf_biomes:aspen_forest_infect_eye_log_y1",
+      "sf_biomes:aspen_forest_infect_eye_log_y2",
+      "sf_biomes:aspen_forest_infect_eye_log_y3",
+      "sf_biomes:aspen_forest_infect_eye_log_y4",
+      "sf_biomes:aspen_forest_infect_eye_log_y5",
+      "sf_biomes:aspen_forest_infect_eye_log_y6",
+      "sf_biomes:aspen_forest_infect_eye_log_y7",
+      "sf_biomes:aspen_forest_infect_eye_log_y8"
+    ],
+    "early_out": "none"
+  }
+}

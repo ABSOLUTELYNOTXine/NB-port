@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:baobab_random_fallen_trunk_small"
+    },
+    "features": [
+      [
+        "sf_biomes:baobab_fallen_trunk_small_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:baobab_fallen_trunk_small_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:baobab_fallen_trunk_small_3_feature",
+        1
+      ]
+    ]
+  }
+}

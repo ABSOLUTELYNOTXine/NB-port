@@ -1,0 +1,45 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:patchy_mossy_sand",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.seagrassMeadows"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "down": {
+          "texture": "sand"
+        },
+        "up": {
+          "texture": "patchy_mossy_sand_top"
+        },
+        "north": {
+          "texture": "sand"
+        },
+        "south": {
+          "texture": "sand"
+        },
+        "east": {
+          "texture": "sand"
+        },
+        "west": {
+          "texture": "sand"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.75
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.75
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/patchy_mossy_sand.loot.json",
+      "tag:dirt": {},
+      "tag:grass": {},
+      "tag:minecraft:is_shovel_item_destructible": {}
+    }
+  }
+}

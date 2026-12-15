@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:maple_forest_feather_grass_cluster"
+    },
+    "places_feature": "sf_biomes:maple_forest_feather_grass_mix",
+    "iterations": "(math.abs(q.noise(v.originx / 80 + 2200, v.originz / 80 + 1750) * 0.55 + q.noise(v.originx / 55 + 3100, v.originz / 55 + 2600) * 0.45) >= 0.18 && q.noise(v.originx / 8 + 4400, v.originz / 8 + 3300) >= 0.1 ? math.random_integer(3, 6) : 0)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    }
+  }
+}

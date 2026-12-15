@@ -1,0 +1,58 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "sf_biomes:salt_flats/ruins"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/salt_flats/ruins/1",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/salt_flats/ruins/2",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/salt_flats/ruins/3",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/salt_flats/ruins/4",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/salt_flats/ruins/5",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/salt_flats/ruins/6",
+          "projection": "rigid"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

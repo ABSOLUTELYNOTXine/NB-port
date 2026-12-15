@@ -1,0 +1,19 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_clear_vanilla_magma_scatter"
+    },
+    "places_feature": "sf_biomes:bioluminescent_depths_clear_vanilla_magma_block",
+    "iterations": 6,
+    "x": 0,
+    "y": {
+      "extent": [
+        -4,
+        1
+      ],
+      "distribution": "fixed_grid"
+    },
+    "z": 0
+  }
+}

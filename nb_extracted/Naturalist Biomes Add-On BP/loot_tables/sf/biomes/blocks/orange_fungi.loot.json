@@ -1,0 +1,32 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "weight": 7,
+          "type": "empty"
+        },
+        {
+          "weight": 1,
+          "type": "item",
+          "name": "sf_biomes:short_orange_fungi"
+        },
+        {
+          "weight": 1,
+          "type": "item",
+          "name": "sf_biomes:short_orange_fungi",
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 2,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

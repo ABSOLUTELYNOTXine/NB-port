@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:jigsaw": {
+    "description": {
+      "identifier": "sf_biomes:redwood_village"
+    },
+    "biome_filters": [
+      {
+        "test": "has_biome_tag",
+        "value": "sf_biomes:redwood_forest"
+      }
+    ],
+    "step": "surface_structures",
+    "start_pool": "sf_biomes:village/start",
+    "max_depth": 6,
+    "heightmap_projection": "world_surface",
+    "start_height": {
+      "type": "constant",
+      "value": {
+        "absolute": 0
+      }
+    },
+    "terrain_adaptation": "beard_thin",
+    "max_distance_from_center": {
+      "horizontal": 96
+    }
+  }
+}

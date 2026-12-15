@@ -1,0 +1,25 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:giant_pumpkin_block"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "###",
+      "###",
+      "###"
+    ],
+    "key": {
+      "#": {
+        "item": "sf_biomes:pumpkin_chunk"
+      }
+    },
+    "result": {
+      "item": "sf_biomes:giant_pumpkin_block",
+      "count": 1
+    }
+  }
+}

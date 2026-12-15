@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:coelacanth",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/coelacanth"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.coelacanth"
+      },
+      "animations": {
+        "controller": "controller.animation.sf_biomes.coelacanth",
+        "idle": "animation.sf_biomes.coelacanth.idle",
+        "swim": "animation.sf_biomes.coelacanth.swim",
+        "flop": "animation.sf_biomes.coelacanth.flop"
+      },
+      "scripts": {
+        "initialize": [
+          "v.is_moving = 0;",
+          "v.is_sprinting = 0;",
+          "v.smooth_speed = 0.0;"
+        ],
+        "pre_animation": [
+          "v.anim_speed_multiplier = 1.5;",
+          "v.anim_speed_movement_max = 0.3;",
+          "v.is_moving = q.modified_move_speed >= 0.1;",
+          "v.is_sprinting = v.is_sprinting ? (q.modified_move_speed >= 0.4) : (q.modified_move_speed >= 0.5);",
+          "v.smooth_speed = Math.lerp(v.smooth_speed, q.modified_move_speed, 0.2);"
+        ],
+        "animate": ["controller"]
+      },
+      "render_controllers": ["controller.render.sf_biomes.coelacanth"],
+      "spawn_egg": {
+        "texture": "sf_biomes:coelacanth_spawn_egg"
+      },
+      "sound_effects": {
+        "flop": "sf_biomes:mob.coelacanth.flop"
+      }
+    }
+  }
+}

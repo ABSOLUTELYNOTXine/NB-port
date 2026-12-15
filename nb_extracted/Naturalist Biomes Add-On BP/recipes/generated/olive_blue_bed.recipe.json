@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:olive_blue_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "WWW",
+      "PPP"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:blue_wool"
+      },
+      "P": {
+        "item": "sf_biomes:olive_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:olive_planks"
+      }
+    ],
+    "result": {
+      "item": "minecraft:bed",
+      "count": 1,
+      "data": 11
+    }
+  }
+}

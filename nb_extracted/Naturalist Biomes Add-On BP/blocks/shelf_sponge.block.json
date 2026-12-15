@@ -1,0 +1,135 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:shelf_sponge",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.bioluminescentDepths"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/shelf_sponge.loot.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.shelf_sponge"
+      },
+      "minecraft:light_emission": 5,
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "side"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('minecraft:is_axe_item_destructible', 'minecraft:is_hoe_item_destructible', 'minecraft:is_pickaxe_item_destructible', 'minecraft:is_shovel_item_destructible')"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:shelf_sponge",
+          "render_method": "alpha_test_single_sided",
+          "face_dimming": false,
+          "ambient_occlusion": true
+        }
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true
+          }
+        ]
+      },
+      "minecraft:random_offset": {
+        "y": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": 3
+          }
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          5,
+          -8
+        ],
+        "size": [
+          16,
+          6,
+          16
+        ]
+      },
+      "minecraft:collision_box": false,
+      "sf_biomes:shelf_sponge_block": {}
+    }
+  }
+}

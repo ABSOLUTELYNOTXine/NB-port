@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:aspen_forest_feather_grass_waving_band_8"
+    },
+    "places_feature": "sf_biomes:aspen_forest_feather_grass_waving_atlas_8",
+    "iterations": "(math.mod(math.abs(math.floor(v.originx) + math.floor(v.originz)), 10) == 8 ? 1 : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

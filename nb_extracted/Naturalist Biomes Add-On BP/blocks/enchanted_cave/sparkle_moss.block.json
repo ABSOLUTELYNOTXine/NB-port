@@ -1,0 +1,57 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:sparkle_moss",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.enchantedCave"
+      },
+      "states": {
+        "sf_biomes:variant": [
+          0,
+          1
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:sparkle_moss_active"
+            }
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:sparkle_moss"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.1
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.1
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/sparkle_moss.loot.json",
+      "tag:dirt": {},
+      "tag:minecraft:is_hoe_item_destructible": {},
+      "sf_biomes:random_variation": {
+        "state": "sf_biomes:variant",
+        "values": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "sf_biomes:sparkle_moss": {}
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "sf_biomes:hot_springs"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#78a7ff"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "sf_biomes:hot_springs_fog"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#1fd6c0",
+        "surface_opacity": 0.6
+      },
+      "minecraft:grass_appearance": {
+        "color": "#90814d"
+      },
+      "minecraft:foliage_appearance": {
+        "color": "#8f7e42"
+      }
+    }
+  }
+}

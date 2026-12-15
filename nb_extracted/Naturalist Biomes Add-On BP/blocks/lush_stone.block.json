@@ -1,0 +1,44 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:lush_stone",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.others"
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.lush_block"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:lush_stone",
+          "render_method": "alpha_test_to_opaque",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 5,
+        "item_specific_speeds": [
+          {
+            "destroy_speed": 1.501501501501502,
+            "item": {
+              "tags": "q.all_tags('minecraft:is_tool', 'minecraft:is_pickaxe')"
+            }
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/lush_stone.loot.json",
+      "minecraft:map_color": "#7d7d73",
+      "tag:dirt": {},
+      "tag:grass": {},
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    }
+  }
+}

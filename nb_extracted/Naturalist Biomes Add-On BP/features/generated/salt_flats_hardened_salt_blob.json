@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:salt_flats_hardened_salt_blob"
+    },
+    "places_feature": "sf_biomes:salt_flats_hardened_salt",
+    "iterations": "(q.noise(v.originx / 38 + 1200, v.originz / 38 + 1200) * 0.55 + q.noise(v.originx / 19 + 640, v.originz / 19 + 640) * 0.45 > 0.05 ? 1 : 0)",
+    "x": 0,
+    "y": -1,
+    "z": 0
+  }
+}

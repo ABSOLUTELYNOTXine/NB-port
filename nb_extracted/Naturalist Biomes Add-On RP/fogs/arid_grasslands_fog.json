@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:arid_grasslands_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#c8bba8",
+        "fog_start": 32,
+        "fog_end": 80,
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_color": "#c4ae74",
+        "fog_start": 0,
+        "fog_end": 32,
+        "render_distance_type": "fixed"
+      },
+      "water": {
+        "fog_color": "#3f76e4",
+        "fog_start": 5.0,
+        "fog_end": 30.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

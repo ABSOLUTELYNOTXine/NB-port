@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:volcanoes_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#4a3030",
+        "fog_start": 0.0,
+        "fog_end": 48.0,
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_color": "#3d2828",
+        "fog_start": 0.1,
+        "fog_end": 0.6,
+        "render_distance_type": "render"
+      },
+      "water": {
+        "fog_color": "#2a3040",
+        "fog_start": 3.0,
+        "fog_end": 20.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

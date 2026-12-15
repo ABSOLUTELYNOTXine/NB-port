@@ -1,0 +1,12 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:sequence_feature": {
+    "description": {
+      "identifier": "sf_biomes:salt_flats_salt_crystal_large"
+    },
+    "features": [
+      "sf_biomes:salt_flats_salt_crystal_large_scatter_bottom",
+      "sf_biomes:salt_flats_salt_crystal_large_scatter_top"
+    ]
+  }
+}

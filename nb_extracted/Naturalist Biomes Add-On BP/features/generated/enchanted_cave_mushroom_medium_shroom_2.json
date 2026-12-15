@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_mushroom_medium_shroom_2"
+    },
+    "structure_name": "sf_biomes:enchanted_cave/mushroom/medium_shroom_2",
+    "facing_direction": "north",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air"
+        ]
+      },
+      "grounded": {}
+    },
+    "adjustment_radius": 2
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:bone_meal_from_crinoid"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:crinoid_stalk"
+      }
+    ],
+    "result": {
+      "item": "minecraft:bone_meal",
+      "count": 2
+    }
+  }
+}

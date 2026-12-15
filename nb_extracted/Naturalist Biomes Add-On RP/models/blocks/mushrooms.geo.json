@@ -1,0 +1,153 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sf_biomes.mushrooms_0",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "M1",
+          "parent": "root",
+          "pivot": [-1, 2.5, -3],
+          "rotation": [0, 45, 0],
+          "cubes": [
+            { "origin": [-3, 0, -3], "size": [4, 3, 0], "uv": [1, 0] },
+            {
+              "origin": [-1, 0, -5],
+              "size": [4, 3, 0],
+              "pivot": [-1, 0, -5],
+              "rotation": [0, -90, 0],
+              "uv": [1, 0]
+            }
+          ]
+        },
+        {
+          "name": "M4",
+          "parent": "root",
+          "pivot": [4.70711, 1.5, 5.29289],
+          "rotation": [0, -45, 0],
+          "cubes": [
+            {
+              "origin": [2.70711, 0, 5.29289],
+              "size": [4, 3, 0],
+              "uv": [1, 0]
+            },
+            {
+              "origin": [1.70711, 0, 6.29289],
+              "size": [4, 3, 0],
+              "pivot": [4.70711, 0, 6.29289],
+              "rotation": [0, -90, 0],
+              "uv": [1, 0]
+            }
+          ]
+        },
+        {
+          "name": "M3",
+          "parent": "root",
+          "pivot": [-2, 4.5, 3],
+          "rotation": [0, -45, 0],
+          "cubes": [
+            { "origin": [-4, 0, 3], "size": [4, 5, 0], "uv": [8, 0] },
+            {
+              "origin": [-4, 0, 3],
+              "size": [4, 5, 0],
+              "pivot": [-2, 0, 3],
+              "rotation": [0, -90, 0],
+              "uv": [8, 0]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.sf_biomes.mushrooms_1",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 1.5,
+        "visible_bounds_offset": [0, 0.25, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "M1",
+          "parent": "root",
+          "pivot": [3, 1.5, -5],
+          "rotation": [0, -45, 0],
+          "cubes": [
+            { "origin": [1, 0, -5], "size": [4, 3, 0], "uv": [1, 0] },
+            {
+              "origin": [0, 0, -4],
+              "size": [4, 3, 0],
+              "pivot": [3, 0, -4],
+              "rotation": [0, -90, 0],
+              "uv": [1, 0]
+            }
+          ]
+        },
+        {
+          "name": "M2",
+          "parent": "root",
+          "pivot": [0, 4, -2],
+          "rotation": [0, -45, 0],
+          "cubes": [
+            { "origin": [-3, 0, -2], "size": [6, 8, 0], "uv": [0, 4] },
+            {
+              "origin": [-3, 0, -2],
+              "size": [6, 8, 0],
+              "pivot": [0, 0, -2],
+              "rotation": [0, -90, 0],
+              "uv": [0, 4]
+            }
+          ]
+        },
+        {
+          "name": "M3",
+          "parent": "root",
+          "pivot": [-3, 2.5, 3],
+          "rotation": [0, -45, 0],
+          "cubes": [
+            { "origin": [-5, 0, 3], "size": [4, 5, 0], "uv": [8, 0] },
+            {
+              "origin": [-6, 0, 4],
+              "size": [4, 5, 0],
+              "pivot": [-3, 0, 4],
+              "rotation": [0, -90, 0],
+              "uv": [8, 0]
+            }
+          ]
+        },
+        {
+          "name": "M4",
+          "parent": "root",
+          "pivot": [6, 1.5, 5],
+          "rotation": [0, -45, 0],
+          "cubes": [
+            { "origin": [4, 0, 5], "size": [4, 3, 0], "uv": [1, 0] },
+            {
+              "origin": [3, 0, 6],
+              "size": [4, 3, 0],
+              "pivot": [6, 0, 6],
+              "rotation": [0, -90, 0],
+              "uv": [1, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

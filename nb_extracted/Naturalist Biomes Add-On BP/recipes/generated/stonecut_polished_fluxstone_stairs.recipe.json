@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:stonecut_polished_fluxstone_stairs"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:polished_fluxstone"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:polished_fluxstone"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:polished_fluxstone_stairs",
+      "count": 1
+    }
+  }
+}

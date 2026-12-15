@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:oasis_date_on_log"
+    },
+    "places_block": "sf_biomes:date",
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "north": [
+        "sf_biomes:palm_log",
+        "sf_biomes:palm_wood"
+      ],
+      "south": [
+        "sf_biomes:palm_log",
+        "sf_biomes:palm_wood"
+      ],
+      "east": [
+        "sf_biomes:palm_log",
+        "sf_biomes:palm_wood"
+      ],
+      "west": [
+        "sf_biomes:palm_log",
+        "sf_biomes:palm_wood"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": false
+  }
+}

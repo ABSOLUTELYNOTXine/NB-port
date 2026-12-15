@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:temperate_rainforest_grass_house_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 86033592,
+      "spacing": 18,
+      "separation": 7,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:temperate_rainforest_grass_house",
+        "weight": 1
+      }
+    ]
+  }
+}

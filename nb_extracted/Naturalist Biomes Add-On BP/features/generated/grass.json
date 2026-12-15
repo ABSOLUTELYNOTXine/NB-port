@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:grass"
+    },
+    "places_feature": "sf_biomes:grass_mix",
+    "iterations": "math.random_integer(2, 5)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    }
+  }
+}

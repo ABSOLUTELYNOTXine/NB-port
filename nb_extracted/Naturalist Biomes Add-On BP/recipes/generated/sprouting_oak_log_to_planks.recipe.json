@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:sprouting_oak_log_to_planks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:sprouting_oak_log"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:sprouting_oak_log"
+      }
+    ],
+    "result": {
+      "item": "minecraft:oak_planks",
+      "count": 4
+    }
+  }
+}

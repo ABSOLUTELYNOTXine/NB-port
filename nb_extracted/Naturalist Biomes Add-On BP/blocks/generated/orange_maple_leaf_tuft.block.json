@@ -1,0 +1,274 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:orange_maple_leaf_tuft",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.autumnForest"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:force_upright": [
+          false,
+          true
+        ],
+        "sf_biomes:force_hang": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'up' && !q.block_state('sf_biomes:force_upright') && !q.block_state('sf_biomes:force_hang')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "up"
+                ],
+                "block_filter": [
+                  "sf_biomes:orange_maple_leaves"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'down' && !q.block_state('sf_biomes:force_upright') && !q.block_state('sf_biomes:force_hang')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              180,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'north' && !q.block_state('sf_biomes:force_upright') && !q.block_state('sf_biomes:force_hang')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              -90,
+              0,
+              0
+            ]
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "north"
+                ],
+                "block_filter": [
+                  "sf_biomes:orange_maple_leaves"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'south' && !q.block_state('sf_biomes:force_upright') && !q.block_state('sf_biomes:force_hang')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              0,
+              0
+            ]
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "south"
+                ],
+                "block_filter": [
+                  "sf_biomes:orange_maple_leaves"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'east' && !q.block_state('sf_biomes:force_upright') && !q.block_state('sf_biomes:force_hang')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              -90
+            ]
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "east"
+                ],
+                "block_filter": [
+                  "sf_biomes:orange_maple_leaves"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'west' && !q.block_state('sf_biomes:force_upright') && !q.block_state('sf_biomes:force_hang')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "west"
+                ],
+                "block_filter": [
+                  "sf_biomes:orange_maple_leaves"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:force_upright')",
+        "components": {
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "up"
+                ],
+                "block_filter": [
+                  "sf_biomes:orange_maple_leaves"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:force_hang')",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              180,
+              0,
+              0
+            ]
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "down"
+                ],
+                "block_filter": [
+                  "sf_biomes:orange_maple_leaves"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:orange_maple_leaves_tuft",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up",
+              "down",
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "block_filter": [
+              "sf_biomes:orange_maple_leaves"
+            ]
+          }
+        ]
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/orange_maple_leaf_tuft.loot.json",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2,
+        "item_specific_speeds": [
+          {
+            "item": "minecraft:shears",
+            "destroy_speed": 0
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "on_liquid_touches": "broken"
+          }
+        ]
+      },
+      "minecraft:collision_box": false,
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:selection_box": true,
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "snowlogging"
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:flammable": {
+        "catch_chance_modifier": 30,
+        "destroy_chance_modifier": 60
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "tag:minecraft:is_hoe_item_destructible": {},
+      "tag:minecraft:is_shears_item_destructible": {},
+      "tag:sf_biomes:leaves": {}
+    }
+  }
+}

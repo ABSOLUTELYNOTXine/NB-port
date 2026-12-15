@@ -1,0 +1,23 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:search_feature": {
+    "description": {
+      "identifier": "sf_biomes:search_up_orange_maple_leaves"
+    },
+    "places_feature": "sf_biomes:detect_orange_maple_leaves",
+    "search_volume": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        0,
+        15,
+        0
+      ]
+    },
+    "search_axis": "+y",
+    "required_successes": 1
+  }
+}

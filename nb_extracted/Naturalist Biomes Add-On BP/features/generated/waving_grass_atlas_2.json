@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:waving_grass_atlas_2"
+    },
+    "places_block": [
+      {
+        "block": {
+          "name": "sf_biomes:waving_grass",
+          "states": {
+            "sf_biomes:atlas": 2,
+            "sf_biomes:variant": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:waving_grass",
+          "states": {
+            "sf_biomes:atlas": 2,
+            "sf_biomes:variant": 1
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "sf_biomes:grassy_limestone",
+        "sf_biomes:mossy_limestone",
+        "sf_biomes:lush_grass_block"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:leaf_litter"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

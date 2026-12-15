@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:baobab_snap_surface"
+    },
+    "feature_to_snap": "sf_biomes:baobab",
+    "vertical_search_range": 3,
+    "surface": "floor",
+    "allowed_surface_blocks": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:coarse_dirt",
+      "minecraft:sand"
+    ]
+  }
+}

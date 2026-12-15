@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:aa_arid_grasslands_sand_gradient_1_sand",
+      "places_feature": "sf_biomes:arid_grasslands_sand_blob"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:arid_grasslands"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 3072,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      },
+      "y": "q.heightmap(v.worldx, v.worldz)",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      }
+    }
+  }
+}

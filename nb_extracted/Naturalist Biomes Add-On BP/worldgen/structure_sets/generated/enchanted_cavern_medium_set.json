@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cavern_medium_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 64829173,
+      "spacing": 4,
+      "separation": 1,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:enchanted_cavern_medium",
+        "weight": 1
+      }
+    ]
+  }
+}

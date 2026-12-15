@@ -1,0 +1,85 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "sf_biomes:dragonfly_start",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/sf/biomes/particle/dragonfly"
+      }
+    },
+    "events": {
+      "sf_biomes:expire": {
+        "randomize": [
+          {
+            "weight": 70,
+            "particle_effect": {
+              "effect": "sf_biomes:dragonfly_spawn",
+              "type": "emitter"
+            }
+          },
+          {
+            "weight": 30,
+            "particle_effect": {
+              "effect": "sf_biomes:dragonfly_stop",
+              "type": "emitter"
+            }
+          }
+        ]
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_looping": {
+        "active_time": 1
+      },
+      "minecraft:particle_lifetime_events": {
+        "expiration_event": "sf_biomes:expire"
+      },
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.dx = Math.random(-1, 1); v.dz = Math.random(-1, 1);"
+      },
+      "minecraft:emitter_shape_point": {
+        "direction": ["v.dx", 0.3, "v.dz"]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "Math.random(1, 2.5)"
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "Math.atan2(v.dx, v.dz) + 180"
+      },
+      "minecraft:particle_initial_speed": "Math.random(15, 25)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": "v.particle_age > 0.1 ? 40 : 0"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [0.5, 0.5],
+        "facing_camera_mode": "emitter_transform_xz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 48,
+          "flipbook": {
+            "base_UV": [0, 0],
+            "size_UV": [16, 16],
+            "step_UV": [0, 16],
+            "frames_per_second": 20,
+            "max_frame": 3,
+            "loop": true
+          }
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "v.particle_age / v.particle_lifetime",
+          "gradient": {
+            "0.0": "#00FFFFFF",
+            "0.1": "#FFFFFFFF",
+            "1.0": "#FFFFFFFF"
+          }
+        }
+      }
+    }
+  }
+}

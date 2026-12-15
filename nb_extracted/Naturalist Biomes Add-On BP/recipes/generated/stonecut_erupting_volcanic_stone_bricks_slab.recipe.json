@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:stonecut_erupting_volcanic_stone_bricks_slab"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:erupting_volcanic_stone"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:erupting_volcanic_stone"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:volcanic_stone_bricks_slab",
+      "count": 2
+    }
+  }
+}

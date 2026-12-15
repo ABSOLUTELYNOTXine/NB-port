@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:stonecut_salt_block_to_cobbled_salt_slab"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:salt_block"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:salt_block"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:cobbled_salt_slab",
+      "count": 2
+    }
+  }
+}

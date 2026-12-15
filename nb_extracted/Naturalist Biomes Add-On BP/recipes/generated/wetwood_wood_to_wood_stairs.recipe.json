@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:wetwood_wood_to_wood_stairs"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "L  ",
+      "LL ",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "sf_biomes:wetwood_wood"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:wetwood_wood"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:wetwood_wood_stairs",
+      "count": 4
+    }
+  }
+}

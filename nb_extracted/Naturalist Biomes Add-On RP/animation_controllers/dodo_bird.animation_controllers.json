@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.dodo_bird": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": ["idle"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "idle_event": "q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "idle_event": {
+          "animations": ["idle_event"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "default": "!q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "walk": {
+          "animations": ["walk"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "run": "v.is_sprinting" },
+            { "idle_event": "q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "run": {
+          "animations": ["run"],
+          "blend_transition": 0.25,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "walk": "!v.is_sprinting" }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "sf_biomes:wetland_village/roads"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/road_connection",
+          "projection": "rigid"
+        },
+        "weight": 3
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/road_connection_lot_w",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/road_connection_lot_e",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/road_corner",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/road_corner_lot_s",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/road_corner_lot_e",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/road_all_sides",
+          "projection": "rigid"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

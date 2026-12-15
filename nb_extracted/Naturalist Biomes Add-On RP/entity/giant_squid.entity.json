@@ -1,0 +1,68 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:giant_squid",
+      "materials": {
+        "default": "entity_alphatest",
+        "invisible": "giant_squid_invisible",
+        "eyes": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/giant_squid/giant_squid",
+        "eyes": "textures/sf/biomes/entity/giant_squid/giant_squid_eyes"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.giant_squid"
+      },
+      "animations": {
+        "ink": "controller.animation.sf_biomes.giant_squid.ink",
+        "controller": "controller.animation.sf_biomes.giant_squid",
+        "idle": "animation.sf_biomes.giant_squid.idle",
+        "swim": "animation.sf_biomes.giant_squid.swim",
+        "pitch": "animation.sf_biomes.giant_squid.pitch"
+      },
+      "scripts": {
+        "initialize": [
+          "v.swim_pitch = 0.0;",
+          "v.frame = 0;",
+          "v.prev_dist = 0.0;",
+          "v.smooth_speed = 0.0;",
+          "v.swim_intensity = 0.0;",
+          "v.head_pitch = 0.0;",
+          "v.limb_pitch = 0.0;",
+          "v.limb_pitch_slow = 0.0;"
+        ],
+        "pre_animation": [
+          "v.target_pitch = math.atan2(q.ground_speed, q.vertical_speed);",
+          "v.swim_pitch = math.lerp(v.swim_pitch, v.target_pitch, 0.01);",
+          "v.frame = v.frame + 1;",
+          "v.dt = math.max(q.delta_time, 0.001);",
+          "v.cur_dist = q.modified_distance_moved;",
+          "v.dist_delta = v.frame > 2 ? (v.cur_dist - v.prev_dist) / v.dt : 0;",
+          "v.prev_dist = v.cur_dist;",
+          "v.smooth_speed = math.lerp(v.smooth_speed, v.dist_delta, 0.12);",
+          "v.swim_intensity = math.lerp(v.swim_intensity, math.clamp(v.smooth_speed / 3.0, 0.0, 1.0), 0.1);",
+          "v.pitch_target = math.clamp(q.vertical_speed * -20, -45, 45);",
+          "v.head_pitch = math.lerp(v.head_pitch, v.pitch_target, 0.15);",
+          "v.limb_pitch = math.lerp(v.limb_pitch, v.head_pitch, 0.07);",
+          "v.limb_pitch_slow = math.lerp(v.limb_pitch_slow, v.limb_pitch, 0.05);"
+        ],
+        "animate": ["controller", "pitch", "ink"]
+      },
+      "particle_effects": {
+        "ink": "sf_biomes:squid_ink"
+      },
+      "render_controllers": [
+        "controller.render.sf_biomes.giant_squid",
+        "controller.render.sf_biomes.giant_squid_eyes"
+      ],
+      "spawn_egg": {
+        "texture": "sf_biomes:giant_squid_spawn_egg"
+      },
+      "sound_effects": {
+        "attack": "sf_biomes:mob.giant_squid.attack"
+      }
+    }
+  }
+}

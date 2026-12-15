@@ -1,0 +1,45 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:date",
+      "menu_category": {
+        "category": "equipment",
+        "group": "sf_biomes:itemGroup.name.equipment.food"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:date",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:date",
+        "replace_block_item": true,
+        "use_on": [
+          "sf_biomes:palm_log",
+          "sf_biomes:palm_wood",
+          "sf_biomes:stripped_palm_log",
+          "sf_biomes:stripped_palm_wood"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      },
+      "minecraft:display_name": {
+        "value": "item.sf_biomes:date"
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:food": {
+        "nutrition": 3,
+        "saturation_modifier": 0.6
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    }
+  }
+}

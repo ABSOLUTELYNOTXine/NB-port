@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:zz_rolling_hills_clear_vanilla_foliage",
+      "places_feature": "sf_biomes:rolling_hills_clear_vanilla_foliage_snap"
+    },
+    "conditions": {
+      "placement_pass": "final_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:rolling_hills"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 256,
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      },
+      "y": "q.heightmap(v.originx, v.originz)",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      }
+    }
+  }
+}

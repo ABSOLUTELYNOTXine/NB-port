@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:salt_flats_air_crack"
+    },
+    "places_block": "minecraft:air",
+    "may_replace": [
+      "minecraft:diorite"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

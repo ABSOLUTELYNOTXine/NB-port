@@ -1,0 +1,104 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:billy_goat",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "temperate_1": "textures/sf/biomes/entity/goat/temperate_1",
+        "temperate_2": "textures/sf/biomes/entity/goat/temperate_2",
+        "temperate_3": "textures/sf/biomes/entity/goat/temperate_3",
+        "warm": "textures/sf/biomes/entity/goat/warm",
+        "cold": "textures/sf/biomes/entity/goat/cold",
+        "baby_temperate_1": "textures/sf/biomes/entity/goat/baby_temperate_1",
+        "baby_temperate_2": "textures/sf/biomes/entity/goat/baby_temperate_2",
+        "baby_temperate_3": "textures/sf/biomes/entity/goat/baby_temperate_3",
+        "baby_warm": "textures/sf/biomes/entity/goat/baby_warm",
+        "baby_cold": "textures/sf/biomes/entity/goat/baby_cold"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.billy_goat",
+        "baby": "geometry.sf_biomes.billy_goat_baby"
+      },
+      "animations": {
+        "idle": "animation.sf_biomes.billy_goat.idle",
+        "walk": "animation.sf_biomes.billy_goat.walk",
+        "run": "animation.sf_biomes.billy_goat.run",
+        "grazing": "animation.sf_biomes.billy_goat.grazing",
+        "look_at_target": "animation.sf_biomes.billy_goat.look_at_target",
+        "dynamic": "animation.sf_biomes.billy_goat.dynamic",
+        "move": "controller.animation.sf_biomes.billy_goat.move",
+        "baby_idle": "animation.sf_biomes.billy_goat_baby.idle",
+        "baby_walk": "animation.sf_biomes.billy_goat_baby.walk",
+        "baby_run": "animation.sf_biomes.billy_goat_baby.run",
+        "faint": "animation.sf_biomes.billy_goat.faint",
+        "faint_loop": "animation.sf_biomes.billy_goat.faint_loop",
+        "baby_faint": "animation.sf_biomes.billy_goat_baby.faint",
+        "baby_move": "controller.animation.sf_biomes.billy_goat.baby_move",
+        "baby_dynamic": "animation.sf_biomes.billy_goat_baby.dynamic"
+      },
+      "scripts": {
+        "initialize": [
+          "v.anim_speed_multiplier = 0.0;",
+          "v.anim_speed_movement_max = 0.0;",
+          "v.is_moving = 0;",
+          "v.is_sprinting = 0;",
+          "v.smooth_speed = 0.0;",
+          "v.smooth_turn = 0.0;",
+          "v.body_tilt = 0.0;",
+          "v.prev_body_rot = 0.0;",
+          "v.idle_factor = 1.0;",
+          "v.dyn_init = 0;",
+          "v.is_fainted = 0;"
+        ],
+        "pre_animation": [
+          "v.anim_speed_multiplier = 1.5;",
+          "v.anim_speed_movement_max = 0.3;",
+          "v.is_moving = q.modified_move_speed >= 0.1;",
+          "v.is_sprinting = q.is_baby ? (v.is_sprinting ? (q.modified_move_speed >= 0.6) : (q.modified_move_speed >= 0.7)) : (v.is_sprinting ? (q.modified_move_speed >= 0.35) : (q.modified_move_speed >= 0.45));",
+
+          "v.smooth_speed = Math.lerp(v.smooth_speed, q.modified_move_speed, 0.2);",
+          "v.idle_factor = Math.clamp(1 - v.smooth_speed * 4, 0, 1);",
+
+          "v.turn_delta = Math.clamp(q.body_y_rotation - v.prev_body_rot, -30, 30) * v.dyn_init;",
+          "v.smooth_turn = Math.lerp(v.smooth_turn, v.turn_delta, 0.08);",
+          "v.prev_body_rot = q.body_y_rotation;",
+
+          "v.body_tilt_target = Math.clamp(query.vertical_speed * -7, -30, 25);",
+          "v.body_tilt = Math.lerp(v.body_tilt, v.body_tilt_target, 0.35);",
+
+          "v.dyn_init = 1;",
+
+          "t.climate = query.property('sf_biomes:climate_variant');",
+          "t.temp_var = query.property('sf_biomes:temperate_variant');",
+          "v.tex_index = (t.climate == 'warm') ? 3 : ((t.climate == 'cold') ? 4 : t.temp_var);",
+          "t.horn = query.property('sf_biomes:horn_variant');",
+          "v.has_straight_horns = (t.horn == 'straight') ? 1 : 0;",
+          "v.has_curly_horns = (t.horn == 'curly') ? 1 : 0;",
+          "v.has_big_horns = (t.horn == 'big') ? 1 : 0;",
+          "v.is_fainted = query.property('sf_biomes:is_fainted');"
+        ],
+        "animate": [
+          { "move": "!q.is_baby" },
+          { "baby_move": "q.is_baby" },
+          { "dynamic": "!q.is_baby && !v.is_fainted" },
+          { "baby_dynamic": "q.is_baby && !v.is_fainted" }
+        ]
+      },
+      "particle_effects": {
+        "grass": "sf_biomes:billy_goat_grass"
+      },
+      "spawn_egg": {
+        "texture": "sf_biomes:billy_goat_spawn_egg",
+        "texture_index": 0
+      },
+      "render_controllers": ["controller.render.sf_biomes.billy_goat"],
+      "sound_effects": {
+        "faint_baby": "sf_biomes:mob.baby_billy_goat.faint",
+        "faint": "mob.goat.ambient.screamer"
+      }
+    }
+  }
+}

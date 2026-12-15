@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.woodpecker.move": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "transitions": [
+            { "perch": "variable.perching == 1" },
+            {
+              "fly": "!query.is_on_ground && query.modified_move_speed > 0.05"
+            },
+            {
+              "hover": "!query.is_on_ground && query.modified_move_speed <= 0.05"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "fly": {
+          "animations": ["fly"],
+          "transitions": [
+            { "perch": "variable.perching == 1" },
+            { "idle": "query.is_on_ground && !query.is_moving" },
+            {
+              "hover": "!query.is_on_ground && query.modified_move_speed <= 0.05"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "hover": {
+          "animations": ["hover"],
+          "transitions": [
+            { "perch": "variable.perching == 1" },
+            { "idle": "query.is_on_ground && !query.is_moving" },
+            { "fly": "!query.is_on_ground && query.modified_move_speed > 0.05" }
+          ],
+          "blend_transition": 0.2
+        },
+        "perch": {
+          "animations": ["perch"],
+          "transitions": [
+            { "peck": "variable.pecking == 1" },
+            { "hover": "variable.perching != 1" },
+            { "fly": "variable.perching != 1" },
+            { "idle": "variable.perching != 1" }
+          ],
+          "blend_via_shortest_path": true,
+          "blend_transition": 0
+        },
+        "peck": {
+          "animations": ["peck"],
+          "particle_effects": [
+            {
+              "effect": "chips",
+              "locator": "chips"
+            }
+          ],
+          "transitions": [
+            { "perch": "variable.pecking != 1" },
+            { "hover": "variable.perching != 1" },
+            { "fly": "variable.perching != 1" },
+            { "idle": "variable.perching != 1" }
+          ],
+          "blend_via_shortest_path": true,
+          "blend_transition": 0
+        }
+      }
+    }
+  }
+}

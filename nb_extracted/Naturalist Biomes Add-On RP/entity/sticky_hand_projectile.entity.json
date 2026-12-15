@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:sticky_hand_projectile",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/sticky_hand",
+        "green": "textures/sf/biomes/entity/sticky_hand_green",
+        "orange": "textures/sf/biomes/entity/sticky_hand_orange",
+        "purple": "textures/sf/biomes/entity/sticky_hand_purple",
+        "red": "textures/sf/biomes/entity/sticky_hand_red"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.sticky_hand_projectile"
+      },
+      "animations": {
+        "wire": "animation.sf_biomes.sticky_hand_projectile.wire"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.raw_dist = q.property('sf_biomes:distance');",
+          "v.raw_pitch = q.property('sf_biomes:pitch');",
+          "v.raw_yaw = q.property('sf_biomes:yaw');",
+          "v.raw_retract = q.property('sf_biomes:retract');",
+          "v.retract = (v.init ?? 0) ? math.lerp(v.retract, v.raw_retract, 0.4) : v.raw_retract;",
+          "v.pitch = (v.init ?? 0) ? math.lerp(v.pitch, v.raw_pitch, 0.4) : v.raw_pitch;",
+          "v.yaw = (v.init ?? 0) ? math.lerprotate(v.yaw, v.raw_yaw, 0.4) : v.raw_yaw;",
+          "v.init = 1;",
+          "v.extend_lin = math.min(q.life_time * 4.0, 1.0);",
+          "v.extend_frac = v.extend_lin * v.extend_lin * (3.0 - 2.0 * v.extend_lin);",
+          "v.retract_ease = v.retract * v.retract * (3.0 - 2.0 * v.retract);",
+          "v.hand_pos = (v.retract > 0) ? v.raw_dist * v.retract_ease : v.raw_dist * (1.0 - v.extend_frac);",
+          "v.wire_len = v.raw_dist - v.hand_pos;"
+        ],
+        "animate": ["wire"]
+      },
+      "render_controllers": [
+        "controller.render.sf_biomes.sticky_hand_projectile"
+      ]
+    }
+  }
+}

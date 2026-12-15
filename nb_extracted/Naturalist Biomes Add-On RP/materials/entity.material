@@ -1,0 +1,19 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "sf_biomes.volcanic_rubble:entity": {
+      "-defines": ["FANCY"]
+    },
+    "sf_biomes.animated_uv:entity_alphatest": {
+      "+defines": ["USE_UV_ANIM"]
+    },
+    "sf_biomes.animated_uv_blend:entity_alphablend": {
+      "+defines": ["USE_UV_ANIM"]
+    },
+    "giant_squid_invisible:entity_alphatest": {
+      "+states": ["Blending"],
+      "blendSrc": "Zero",
+      "blendDst": "One"
+    }
+  }
+}

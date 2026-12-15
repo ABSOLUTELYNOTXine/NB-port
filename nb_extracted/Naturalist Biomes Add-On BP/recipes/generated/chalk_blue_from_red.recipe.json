@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:chalk_blue_from_red"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "BDB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "sf_biomes:red_chalk"
+      },
+      "D": {
+        "item": "minecraft:blue_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:red_chalk"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:blue_chalk",
+      "count": 8
+    }
+  }
+}

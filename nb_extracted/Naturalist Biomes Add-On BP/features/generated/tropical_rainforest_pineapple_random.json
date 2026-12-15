@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_pineapple_random"
+    },
+    "features": [
+      [
+        "sf_biomes:tropical_rainforest_pineapple_g0",
+        1
+      ],
+      [
+        "sf_biomes:tropical_rainforest_pineapple_g1",
+        1
+      ],
+      [
+        "sf_biomes:tropical_rainforest_pineapple_g2",
+        1
+      ],
+      [
+        "sf_biomes:tropical_rainforest_pineapple_g3",
+        1
+      ]
+    ]
+  }
+}

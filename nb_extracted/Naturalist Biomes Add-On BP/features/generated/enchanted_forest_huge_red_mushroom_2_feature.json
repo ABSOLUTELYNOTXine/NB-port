@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_forest_huge_red_mushroom_2_feature"
+    },
+    "structure_name": "sf_biomes:enchanted_forest/huge_mushroom/red2",
+    "facing_direction": "south",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:podzol",
+          "minecraft:dirt_with_roots",
+          "minecraft:short_grass",
+          "minecraft:tall_grass",
+          "minecraft:fern",
+          "sf_biomes:lush_grass",
+          "sf_biomes:broad_leaf_grass_short",
+          "sf_biomes:broad_leaf_grass_tall"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 2
+  }
+}

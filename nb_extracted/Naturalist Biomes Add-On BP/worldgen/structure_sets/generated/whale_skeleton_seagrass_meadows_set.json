@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:whale_skeleton_seagrass_meadows_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 33851499,
+      "spacing": 18,
+      "separation": 7,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:whale_skeleton_seagrass_meadows",
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:whirring_tundra_snow_blob_block"
+    },
+    "places_block": "minecraft:snow_layer",
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:grass_block"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:snow_layer"
+    ],
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": false
+  }
+}

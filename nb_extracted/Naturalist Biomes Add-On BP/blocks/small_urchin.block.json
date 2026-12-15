@@ -1,0 +1,77 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:small_urchin",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.bioluminescentDepths"
+      }
+    },
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "sf_biomes:urchin": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/small_urchin.loot.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.small_urchin"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:small_urchin",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true
+          }
+        ]
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "minecraft:light_emission": 5,
+      "minecraft:collision_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          6,
+          6
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          0,
+          -3
+        ],
+        "size": [
+          6,
+          6,
+          6
+        ]
+      },
+      "minecraft:tick": {
+        "interval_range": [
+          10,
+          10
+        ],
+        "looping": true
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:wetland_water_pool"
+    },
+    "features": [
+      "sf_biomes:scatter_wetland_pool_carve",
+      "sf_biomes:scatter_wetland_pool_water_0"
+    ]
+  }
+}

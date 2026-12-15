@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:rainbow_mountains_hoodoo_14_block"
+    },
+    "places_block": "sf_biomes:lime_chalk",
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:red_terracotta",
+      "minecraft:hardened_clay"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:sticky_piston_from_jelly"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "J",
+      "P"
+    ],
+    "key": {
+      "J": {
+        "item": "sf_biomes:jelly"
+      },
+      "P": {
+        "item": "minecraft:piston"
+      }
+    },
+    "result": {
+      "item": "minecraft:sticky_piston"
+    }
+  }
+}

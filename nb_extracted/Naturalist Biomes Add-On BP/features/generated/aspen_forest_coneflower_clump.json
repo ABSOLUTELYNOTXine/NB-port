@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:aspen_forest_coneflower_clump"
+    },
+    "places_feature": "sf_biomes:aspen_forest_coneflower_mix",
+    "iterations": "math.random_integer(2, 4)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    }
+  }
+}

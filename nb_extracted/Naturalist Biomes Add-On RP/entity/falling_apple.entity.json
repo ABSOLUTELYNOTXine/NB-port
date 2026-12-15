@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:falling_apple",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/blocks/apple"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.falling_apple"
+      },
+      "render_controllers": ["controller.render.sf_biomes.falling_apple"]
+    }
+  }
+}

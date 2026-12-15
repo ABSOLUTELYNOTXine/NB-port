@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_glowshroom_1"
+    },
+    "places_block": {
+      "name": "sf_biomes:glowshroom",
+      "states": {
+        "sf_biomes:variant": 1
+      }
+    },
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "sf_biomes:fluxstone",
+        "sf_biomes:charged_fluxstone",
+        "sf_biomes:sparkle_moss",
+        "minecraft:stone",
+        "minecraft:deepslate",
+        "minecraft:tuff"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

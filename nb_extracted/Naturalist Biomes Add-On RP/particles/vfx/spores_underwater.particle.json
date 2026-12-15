@@ -1,0 +1,66 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "sf_biomes:spores_underwater",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/sf/biomes/particle/enchanted_spores"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 15,
+        "max_particles": 300
+      },
+      "minecraft:emitter_lifetime_expression": {
+        "activation_expression": 1,
+        "expiration_expression": 0
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [0, 10, 0],
+        "half_dimensions": [15, 10, 15],
+        "direction": [
+          "math.random(-1, 1)",
+          "math.random(0, 1)",
+          "math.random(-1, 1)"
+        ]
+      },
+      "minecraft:particle_expire_if_not_in_blocks": ["minecraft:water"],
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(3, 6)"
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(-180, 180)",
+        "rotation_rate": 5
+      },
+      "minecraft:particle_initial_speed": 0.2,
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 1
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [0.5, 0.5],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            "Math.floor(v.particle_random_3 * 2) * 8",
+            "Math.floor(v.particle_random_4 * 2) * 8"
+          ],
+          "uv_size": [8, 8]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "v.particle_age / v.particle_lifetime",
+          "gradient": {
+            "0.0": "#0047FFAF",
+            "0.5": "#0F21FF9D",
+            "1.0": "#0047FFAF"
+          }
+        }
+      }
+    }
+  }
+}

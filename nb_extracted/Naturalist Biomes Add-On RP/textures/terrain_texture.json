@@ -1,0 +1,2576 @@
+{
+  "resource_pack_name": "Naturalist Biomes",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "sf_biomes:blank": {
+      "textures": "textures/sf/biomes/blank"
+    },
+    "sf_biomes:wayfountain": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wayfountain"
+        }
+      ]
+    },
+    "sf_biomes:wayfountain_still": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wayfountain_still"
+        }
+      ]
+    },
+    "sf_biomes:rift_portal_dormant": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/rift/rift_portal_dormant"
+        }
+      ]
+    },
+    "sf_biomes:rift_portal_charging": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/rift/rift_portal_charging"
+        }
+      ]
+    },
+    "sf_biomes:rift_portal_linked": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/rift/rift_portal_linked"
+        }
+      ]
+    },
+    "sf_biomes:sea_urchin": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/kelp_forest/sea_urchin"
+        }
+      ]
+    },
+    "sf_biomes:small_urchin": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/kelp_forest/small_urchin"
+        }
+      ]
+    },
+    "sf_biomes:trapped_urchin": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/kelp_forest/trapped_sea_urchin"
+        }
+      ]
+    },
+    "sf_biomes:rainy_grass_top": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/rainy_grass_top"
+        }
+      ]
+    },
+    "sf_biomes:apple": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/apple"
+        }
+      ]
+    },
+    "petunias_red": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/petunias_red"
+        }
+      ]
+    },
+    "petunias_orange": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/petunias_orange"
+        }
+      ]
+    },
+    "petunias_yellow": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/petunias_yellow"
+        }
+      ]
+    },
+    "petunias_white": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/petunias_white"
+        }
+      ]
+    },
+    "petunias_purple": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/petunias_purple"
+        }
+      ]
+    },
+    "petunias_blue": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/petunias_blue"
+        }
+      ]
+    },
+    "petunias_light_blue": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/petunias_light_blue"
+        }
+      ]
+    },
+    "sf_biomes:marsh_grass": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/sf/biomes/blocks/wetland/marsh_grass_0",
+            "weight": 50
+          },
+          {
+            "path": "textures/sf/biomes/blocks/wetland/marsh_grass_1",
+            "weight": 25
+          },
+          {
+            "path": "textures/sf/biomes/blocks/wetland/marsh_grass_2",
+            "weight": 25
+          }
+        ]
+      }
+    },
+    "sf_biomes:tall_marsh_grass_top": {
+      "textures": "textures/sf/biomes/blocks/wetland/tall_marsh_grass_top"
+    },
+    "sf_biomes:tall_marsh_grass_bottom": {
+      "textures": "textures/sf/biomes/blocks/wetland/tall_marsh_grass_bottom"
+    },
+    "cattails": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wetland/cattails"
+        }
+      ]
+    },
+    "water_lily": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wetland/water_lily"
+        }
+      ]
+    },
+    "peat": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wetland/peat"
+        }
+      ]
+    },
+    "rich_peat": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wetland/rich_peat"
+        }
+      ]
+    },
+    "patchy_peat_side": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wetland/patchy_peat_side"
+        }
+      ]
+    },
+    "patchy_peat_top": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wetland/patchy_peat_top"
+        }
+      ]
+    },
+    "mossy_peat_side": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/wetland/patchy_peat_side"
+        }
+      ]
+    },
+    "mossy_sand_side": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/seagrass_meadows/mossy_sand_side"
+        }
+      ]
+    },
+    "mossy_sand_top": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/seagrass_meadows/mossy_sand_top1"
+        },
+        {
+          "path": "textures/sf/biomes/blocks/seagrass_meadows/mossy_sand_top2"
+        }
+      ]
+    },
+    "patchy_mossy_sand_top": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/seagrass_meadows/patchy_mossy_sand"
+        }
+      ]
+    },
+    "warm_sand": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/arid_grassland/warm_sand"
+        }
+      ]
+    },
+    "sf_biomes:salt_block": {
+      "textures": "textures/sf/biomes/blocks/salt_flats/salt_block"
+    },
+    "sf_biomes:hardened_salt": {
+      "textures": "textures/sf/biomes/blocks/salt_flats/hardened_salt"
+    },
+    "sf_biomes:cobbled_salt": {
+      "textures": "textures/sf/biomes/blocks/salt_flats/cobbled_salt"
+    },
+    "sf_biomes:salt_crystal": {
+      "textures": "textures/sf/biomes/blocks/salt_flats/salt_crystal"
+    },
+    "sf_biomes:salt_crystal_large_top": {
+      "textures": "textures/sf/biomes/blocks/salt_flats/salt_crystal_large_top"
+    },
+    "sf_biomes:salt_crystal_large_bottom": {
+      "textures": "textures/sf/biomes/blocks/salt_flats/salt_crystal_large_bottom"
+    },
+    "pancakes": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/pancakes"
+        }
+      ]
+    },
+    "cooked_dodo": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/cooked_dodo"
+        }
+      ]
+    },
+    "pineapple": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/pineapple"
+        }
+      ]
+    },
+    "sf_biomes:olive_hanging_body": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/olive/olive_hanging_body"
+        }
+      ]
+    },
+    "sf_biomes:olive_hanging_head": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/olive/olive_hanging_head"
+        }
+      ]
+    },
+    "sf_biomes:olive_hanging_middle": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/olive/olive_hanging_body"
+        }
+      ]
+    },
+    "sf_biomes:rope_vine_head": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/rope_vine_tip"
+        }
+      ]
+    },
+    "sf_biomes:rope_vine_body": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/rope_vine"
+        }
+      ]
+    },
+    "sf_biomes:rope_vine_middle": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/rope_vine"
+        }
+      ]
+    },
+    "sf_biomes:olive_leaves": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/olive/olive_leaves"
+        }
+      ]
+    },
+    "sf_biomes:olive_log": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_log"
+    },
+    "sf_biomes:olive_log_top": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_log_top"
+    },
+    "sf_biomes:stripped_olive_log": {
+      "textures": "textures/sf/biomes/blocks/olive/stripped_olive_log"
+    },
+    "sf_biomes:stripped_olive_log_top": {
+      "textures": "textures/sf/biomes/blocks/olive/stripped_olive_log_top"
+    },
+    "sf_biomes:olive_planks": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_planks"
+    },
+    "sf_biomes:olive_grass_bottom": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/olive/olive_grass_bottom"
+        }
+      ]
+    },
+    "sf_biomes:olive_flower_yellow": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/olive/olive_flower_yellow"
+        }
+      ]
+    },
+    "sf_biomes:olive_flower_orange": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/olive/olive_flower_orange"
+        }
+      ]
+    },
+    "sf_biomes:maple_log": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/maple_log"
+    },
+    "sf_biomes:maple_log_top": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/maple_log_top"
+    },
+    "sf_biomes:stripped_maple_log": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/stripped_maple_log"
+    },
+    "sf_biomes:stripped_maple_log_top": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/stripped_maple_log_top"
+    },
+    "sf_biomes:sappy_maple_log": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/sappy_maple_log"
+    },
+    "sf_biomes:sappy_maple_log_top": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/sappy_maple_log_top"
+    },
+    "sf_biomes:maple_planks": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/maple_planks"
+    },
+    "sf_biomes:green_maple_leaves": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/green_maple_leaves"
+    },
+    "sf_biomes:orange_maple_leaves": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/orange_maple_leaves"
+    },
+    "sf_biomes:red_maple_leaves": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/red_maple_leaves"
+    },
+    "sf_biomes:green_autumn_piled_leaves": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/green_autumn_piled_leaves"
+    },
+    "sf_biomes:orange_autumn_piled_leaves": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/orange_autumn_piled_leaves"
+    },
+    "sf_biomes:red_autumn_piled_leaves": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/red_autumn_piled_leaves"
+    },
+    "sf_biomes:autumnal_bluebell": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/maple_forest/autumnal_bluebell"
+        }
+      ]
+    },
+    "sf_biomes:small_termite_mounds": {
+      "textures": "textures/sf/biomes/blocks/termite_mounds/small"
+    },
+    "sf_biomes:medium_termite_mounds": {
+      "textures": "textures/sf/biomes/blocks/termite_mounds/medium"
+    },
+    "sf_biomes:large_termite_mounds": {
+      "textures": "textures/sf/biomes/blocks/termite_mounds/large"
+    },
+    "sf_biomes:termite_mounds_particle": {
+      "textures": "textures/sf/biomes/blocks/termite_mounds/particle"
+    },
+    "sf_biomes:hot_spring_water": {
+      "textures": "textures/sf/biomes/blocks/hot_springs/hot_spring_water"
+    },
+    "sf_biomes:birch_log_branch": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/birch_log"
+    },
+    "sf_biomes:oak_log_branch": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/oak_log"
+    },
+    "sf_biomes:wisteria_leaves": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/wisteria_leaves"
+    },
+    "sf_biomes:purple_wisteria_log_branch": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_log"
+    },
+    "sf_biomes:white_wisteria_log_branch": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_log"
+    },
+    "sf_biomes:blue_wisteria_log_branch": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_log"
+    },
+    "sf_biomes:pink_wisteria_log_branch": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_log"
+    },
+    "sf_biomes:yellow_wisteria_log_branch": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_log"
+    },
+    "sf_biomes:maple_log_branch": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/maple_log"
+    },
+    "sf_biomes:sequoia_log_branch": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_log"
+    },
+    "sf_biomes:redwood_log_branch": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_log"
+    },
+    "sf_biomes:juniper_log_branch": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_log"
+    },
+    "sf_biomes:olive_log_branch": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_log"
+    },
+    "sf_biomes:pine_log_branch": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_log"
+    },
+    "sf_biomes:green_ash_log_branch": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_log"
+    },
+    "sf_biomes:baobab_log_branch": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_log"
+    },
+    "sf_biomes:aspen_log_branch": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_log"
+    },
+    "sf_biomes:bur_oak_log_branch": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_log"
+    },
+    "sf_biomes:burnt_oak_log_branch": {
+      "textures": "textures/sf/biomes/blocks/volcano/burnt_oak_log"
+    },
+    "sf_biomes:blue_mahoe_log_branch": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_log"
+    },
+    "sf_biomes:canopy_log_branch": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_log"
+    },
+    "sf_biomes:seagrass": {
+      "textures": [
+        {
+          "path": "textures/sf/biomes/blocks/seagrass"
+        }
+      ]
+    },
+    "sf_biomes:tall_seagrass_bottom": {
+      "textures": "textures/sf/biomes/blocks/tall_seagrass_bottom"
+    },
+    "sf_biomes:tall_seagrass_top": {
+      "textures": "textures/sf/biomes/blocks/tall_seagrass_top"
+    },
+    "sf_biomes:ivy": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/ivy"
+    },
+    "sf_biomes:red_wall_mushroom": {
+      "textures": "textures/sf/biomes/blocks/wall_mushrooms/red"
+    },
+    "sf_biomes:red_wall_mushroom_particle": {
+      "textures": "textures/sf/biomes/blocks/wall_mushrooms/red_particle"
+    },
+    "sf_biomes:brown_wall_mushroom": {
+      "textures": "textures/sf/biomes/blocks/wall_mushrooms/brown"
+    },
+    "sf_biomes:brown_wall_mushroom_particle": {
+      "textures": "textures/sf/biomes/blocks/wall_mushrooms/brown_particle"
+    },
+    "sf_biomes:sequoia_log": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_log"
+    },
+    "sf_biomes:sequoia_log_top": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_log_top"
+    },
+    "sf_biomes:stripped_sequoia_log": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/stripped_sequoia_log"
+    },
+    "sf_biomes:stripped_sequoia_log_top": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/stripped_sequoia_log_top"
+    },
+    "sf_biomes:sequoia_leaves": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_leaves"
+    },
+    "sf_biomes:sequoia_planks": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_planks"
+    },
+    "sf_biomes:redwood_log": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_log"
+    },
+    "sf_biomes:redwood_log_top": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_log_top"
+    },
+    "sf_biomes:lush_redwood_log": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/lush_redwood_log"
+    },
+    "sf_biomes:lush_canopy_log": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/lush_canopy_log"
+    },
+    "sf_biomes:canopy_mud": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_mud"
+    },
+    "sf_biomes:lush_canopy_mud": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/lush_canopy_mud"
+    },
+    "sf_biomes:lush_canopy_mud_side": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/lush_canopy_mud_side"
+    },
+    "sf_biomes:lush_oak_log": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/lush_oak_log"
+    },
+    "sf_biomes:sprouting_oak_log": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/sf/biomes/blocks/temperate_rainforest/oak_log_sprouting_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/sf/biomes/blocks/temperate_rainforest/oak_log_sprouting_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "sf_biomes:lush_stone": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/lush_stone"
+    },
+    "sf_biomes:lush_tuff": {
+      "textures": "textures/sf/biomes/blocks/lush_tuff"
+    },
+    "sf_biomes:stripped_redwood_log": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/stripped_redwood_log"
+    },
+    "sf_biomes:stripped_redwood_log_top": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/stripped_redwood_log_top"
+    },
+    "sf_biomes:redwood_leaves": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_leaves"
+    },
+    "sf_biomes:redwood_planks": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_planks"
+    },
+    "sf_biomes:huge_fern": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/huge_fern"
+    },
+    "sf_biomes:purple_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_log_top"
+    },
+    "sf_biomes:purple_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_log"
+    },
+    "sf_biomes:stripped_purple_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_purple_wisteria_log"
+    },
+    "sf_biomes:stripped_purple_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_purple_wisteria_log_top"
+    },
+    "sf_biomes:purple_wisteria_leaves_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_leaves_side"
+    },
+    "sf_biomes:flowering_purple_wisteria_leaves": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_purple_wisteria_leaves"
+    },
+    "sf_biomes:purple_wisteria_planks": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_planks"
+    },
+    "sf_biomes:yellow_wisteria_planks": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_planks"
+    },
+    "sf_biomes:pink_wisteria_planks": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_planks"
+    },
+    "sf_biomes:blue_wisteria_planks": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_planks"
+    },
+    "sf_biomes:purple_wisteria_vines_body": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_vines_body"
+    },
+    "sf_biomes:purple_wisteria_vines_head": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_vines_head"
+    },
+    "sf_biomes:purple_wisteria_vines_middle": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_vines_middle"
+    },
+    "sf_biomes:purple_wisteria_petals": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_petals"
+    },
+    "sf_biomes:white_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_log_top"
+    },
+    "sf_biomes:white_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_log"
+    },
+    "sf_biomes:stripped_white_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_white_wisteria_log"
+    },
+    "sf_biomes:stripped_white_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_white_wisteria_log_top"
+    },
+    "sf_biomes:stripped_yellow_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_yellow_wisteria_log"
+    },
+    "sf_biomes:stripped_yellow_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_yellow_wisteria_log_top"
+    },
+    "sf_biomes:stripped_pink_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_pink_wisteria_log"
+    },
+    "sf_biomes:stripped_pink_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_pink_wisteria_log_top"
+    },
+    "sf_biomes:stripped_blue_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_blue_wisteria_log"
+    },
+    "sf_biomes:stripped_blue_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/stripped_blue_wisteria_log_top"
+    },
+    "sf_biomes:blue_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_log_top"
+    },
+    "sf_biomes:blue_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_log"
+    },
+    "sf_biomes:pink_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_log_top"
+    },
+    "sf_biomes:pink_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_log"
+    },
+    "sf_biomes:yellow_wisteria_log_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_log_top"
+    },
+    "sf_biomes:yellow_wisteria_log": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_log"
+    },
+    "sf_biomes:white_wisteria_leaves_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_leaves_side"
+    },
+    "sf_biomes:flowering_white_wisteria_leaves": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_white_wisteria_leaves"
+    },
+    "sf_biomes:white_wisteria_planks": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_planks"
+    },
+    "sf_biomes:white_wisteria_vines_body": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_vines_body"
+    },
+    "sf_biomes:white_wisteria_vines_head": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_vines_head"
+    },
+    "sf_biomes:white_wisteria_vines_middle": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_vines_middle"
+    },
+    "sf_biomes:white_wisteria_petals": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_petals"
+    },
+    "sf_biomes:pink_wisteria_leaves_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_leaves_side"
+    },
+    "sf_biomes:flowering_pink_wisteria_leaves": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_pink_wisteria_leaves"
+    },
+    "sf_biomes:pink_wisteria_vines_body": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_vines_body"
+    },
+    "sf_biomes:pink_wisteria_vines_head": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_vines_head"
+    },
+    "sf_biomes:pink_wisteria_vines_middle": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_vines_middle"
+    },
+    "sf_biomes:pink_wisteria_petals": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_petals"
+    },
+    "sf_biomes:blue_wisteria_leaves_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_leaves_side"
+    },
+    "sf_biomes:flowering_blue_wisteria_leaves": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_blue_wisteria_leaves"
+    },
+    "sf_biomes:blue_wisteria_vines_body": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_vines_body"
+    },
+    "sf_biomes:blue_wisteria_vines_head": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_vines_head"
+    },
+    "sf_biomes:blue_wisteria_vines_middle": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_vines_middle"
+    },
+    "sf_biomes:blue_wisteria_petals": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_petals"
+    },
+    "sf_biomes:yellow_wisteria_leaves_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_leaves_side"
+    },
+    "sf_biomes:flowering_yellow_wisteria_leaves": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_yellow_wisteria_leaves"
+    },
+    "sf_biomes:yellow_wisteria_vines_body": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_vines_body"
+    },
+    "sf_biomes:yellow_wisteria_vines_head": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_vines_head"
+    },
+    "sf_biomes:yellow_wisteria_vines_middle": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_vines_middle"
+    },
+    "sf_biomes:yellow_wisteria_petals": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_petals"
+    },
+    "sf_biomes:glowshroom_0": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0"
+    },
+    "sf_biomes:glowshroom_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_1"
+    },
+    "sf_biomes:glowshroom_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2"
+    },
+    "sf_biomes:glowshroom_hiding_0": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_hiding_0"
+    },
+    "sf_biomes:glowshroom_hiding_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_hiding_1"
+    },
+    "sf_biomes:glowshroom_hiding_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_hiding_2"
+    },
+    "sf_biomes:glowshroom_0_anim_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0_anim_1"
+    },
+    "sf_biomes:glowshroom_0_anim_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0_anim_2"
+    },
+    "sf_biomes:glowshroom_0_anim_3": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0_anim_3"
+    },
+    "sf_biomes:glowshroom_0_anim_4": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0_anim_4"
+    },
+    "sf_biomes:glowshroom_0_anim_5": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0_anim_5"
+    },
+    "sf_biomes:glowshroom_0_anim_6": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0_anim_6"
+    },
+    "sf_biomes:glowshroom_0_anim_7": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_0_anim_7"
+    },
+    "sf_biomes:glowshroom_1_anim_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_1_anim_1"
+    },
+    "sf_biomes:glowshroom_1_anim_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_1_anim_2"
+    },
+    "sf_biomes:glowshroom_1_anim_3": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_1_anim_3"
+    },
+    "sf_biomes:glowshroom_1_anim_4": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_1_anim_4"
+    },
+    "sf_biomes:glowshroom_1_anim_5": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_1_anim_5"
+    },
+    "sf_biomes:glowshroom_1_anim_6": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_1_anim_6"
+    },
+    "sf_biomes:glowshroom_2_anim_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2_anim_1"
+    },
+    "sf_biomes:glowshroom_2_anim_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2_anim_2"
+    },
+    "sf_biomes:glowshroom_2_anim_3": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2_anim_3"
+    },
+    "sf_biomes:glowshroom_2_anim_4": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2_anim_4"
+    },
+    "sf_biomes:glowshroom_2_anim_5": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2_anim_5"
+    },
+    "sf_biomes:glowshroom_2_anim_6": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2_anim_6"
+    },
+    "sf_biomes:glowshroom_2_anim_7": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/glowshroom_2_anim_7"
+    },
+    "sf_biomes:wetwood_log": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/wetwood_log"
+    },
+    "sf_biomes:wetwood_log_top": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/wetwood_log_top"
+    },
+    "sf_biomes:stripped_wetwood_log": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/stripped_wetwood_log"
+    },
+    "sf_biomes:stripped_wetwood_log_top": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/stripped_wetwood_log_top"
+    },
+    "sf_biomes:wetwood_planks": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/wetwood_planks"
+    },
+    "sf_biomes:drywood_log": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/drywood_log"
+    },
+    "sf_biomes:drywood_log_top": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/drywood_log_top"
+    },
+    "sf_biomes:stripped_drywood_log": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/stripped_drywood_log"
+    },
+    "sf_biomes:stripped_drywood_log_top": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/stripped_drywood_log_top"
+    },
+    "sf_biomes:drywood_planks": {
+      "textures": "textures/sf/biomes/blocks/seagrass_meadows/drywood_planks"
+    },
+    "sf_biomes:tall_dead_bush_bottom": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/tall_dead_bush_bottom"
+    },
+    "sf_biomes:tall_dead_bush_top": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/tall_dead_bush_top"
+    },
+    "sf_biomes:pine_leaves": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_leaves"
+    },
+    "sf_biomes:frozen_pine_leaves": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/frozen_pine_leaves"
+    },
+    "sf_biomes:pine_log": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_log"
+    },
+    "sf_biomes:pine_log_top": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_log_top"
+    },
+    "sf_biomes:stripped_pine_log": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/stripped_pine_log"
+    },
+    "sf_biomes:stripped_pine_log_top": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/stripped_pine_log_top"
+    },
+    "sf_biomes:pine_planks": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_planks"
+    },
+    "sf_biomes:icicle": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/sf/biomes/blocks/frozen_forest/ice",
+            "weight": 1
+          },
+          {
+            "path": "textures/sf/biomes/blocks/frozen_forest/ice_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "sf_biomes:green_ash_leaves": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_leaves"
+    },
+    "sf_biomes:green_ash_log": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_log"
+    },
+    "sf_biomes:green_ash_log_top": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_log_top"
+    },
+    "sf_biomes:stripped_green_ash_log": {
+      "textures": "textures/sf/biomes/blocks/green_ash/stripped_green_ash_log"
+    },
+    "sf_biomes:stripped_green_ash_log_top": {
+      "textures": "textures/sf/biomes/blocks/green_ash/stripped_green_ash_log_top"
+    },
+    "sf_biomes:green_ash_planks": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_planks"
+    },
+    "sf_biomes:juniper_leaves": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_leaves"
+    },
+    "sf_biomes:juniper_fluff": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_leaves_bush"
+    },
+    "sf_biomes:juniper_log": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_log"
+    },
+    "sf_biomes:juniper_log_top": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_log_top"
+    },
+    "sf_biomes:stripped_juniper_log": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/stripped_juniper_log"
+    },
+    "sf_biomes:stripped_juniper_log_top": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/stripped_juniper_log_top"
+    },
+    "sf_biomes:juniper_planks": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_planks"
+    },
+    "sf_biomes:baobab_leaves": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_leaves"
+    },
+    "sf_biomes:baobab_log": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_log"
+    },
+    "sf_biomes:baobab_log_top": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_log_top"
+    },
+    "sf_biomes:stripped_baobab_log": {
+      "textures": "textures/sf/biomes/blocks/baobab/stripped_baobab_log"
+    },
+    "sf_biomes:stripped_baobab_log_top": {
+      "textures": "textures/sf/biomes/blocks/baobab/stripped_baobab_log_top"
+    },
+    "sf_biomes:baobab_planks": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_planks"
+    },
+    "sf_biomes:tall_feather_grass_bottom": {
+      "textures": "textures/sf/biomes/blocks/tall_feather_grass_bottom"
+    },
+    "sf_biomes:tall_feather_grass_top": {
+      "textures": "textures/sf/biomes/blocks/tall_feather_grass_top"
+    },
+    "sf_biomes:feather_grass_static_1": {
+      "textures": "textures/sf/biomes/blocks/feather_grass_1"
+    },
+    "sf_biomes:feather_grass_static_2": {
+      "textures": "textures/sf/biomes/blocks/feather_grass_2"
+    },
+    "sf_biomes:feather_grass_static_3": {
+      "textures": "textures/sf/biomes/blocks/feather_grass_3"
+    },
+    "sf_biomes:feather_grass_static_4": {
+      "textures": "textures/sf/biomes/blocks/feather_grass_4"
+    },
+    "sf_biomes:feather_grass_static_4_overlay": {
+      "textures": "textures/sf/biomes/blocks/feather_grass_4_overlay"
+    },
+    "sf_biomes:milkweed_bottom": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/milkweed_bottom"
+    },
+    "sf_biomes:milkweed_top": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/milkweed_top"
+    },
+    "sf_biomes:thistle_bottom": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/thistle_bottom"
+    },
+    "sf_biomes:thistle_top": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/thistle_top"
+    },
+    "sf_biomes:coneflower_1": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/coneflower_1"
+    },
+    "sf_biomes:coneflower_2": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/coneflower_2"
+    },
+    "sf_biomes:blazing_star_bottom": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/blazing_star_bottom"
+    },
+    "sf_biomes:blazing_star_top": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/blazing_star_top"
+    },
+    "sf_biomes:blazing_star_bottom_2": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/blazing_star_bottom_2"
+    },
+    "sf_biomes:blazing_star_top_2": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/blazing_star_top_2"
+    },
+    "sf_biomes:clover_1": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_1"
+    },
+    "sf_biomes:clover_2": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_2"
+    },
+    "sf_biomes:clover_3": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_3"
+    },
+    "sf_biomes:clover_4": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_4"
+    },
+    "sf_biomes:clover_5": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_5"
+    },
+    "sf_biomes:clover_6": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_6"
+    },
+    "sf_biomes:clover_7": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_7"
+    },
+    "sf_biomes:clover_8": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/clover_8"
+    },
+    "sf_biomes:wild_wheat_1": {
+      "textures": "textures/sf/biomes/blocks/wild_wheat_1"
+    },
+    "sf_biomes:wild_wheat_2": {
+      "textures": "textures/sf/biomes/blocks/wild_wheat_2"
+    },
+    "sf_biomes:primrose_1": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/primrose_1"
+    },
+    "sf_biomes:primrose_2": {
+      "textures": "textures/sf/biomes/blocks/tallgrass_prairie/primrose_2"
+    },
+    "sf_biomes:broad_leaf_grass_short": {
+      "textures": "textures/sf/biomes/blocks/broad_leaf_grass_short"
+    },
+    "sf_biomes:broad_leaf_grass_tall": {
+      "textures": "textures/sf/biomes/blocks/broad_leaf_grass_tall"
+    },
+    "sf_biomes:lush_grass": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/lush_grass"
+    },
+    "sf_biomes:lush_grass_block_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/lush_grass_block_side"
+    },
+    "sf_biomes:barrel_cactus": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/sf/biomes/blocks/arid_grassland/barrel_cactus_small",
+            "weight": 1
+          },
+          {
+            "path": "textures/sf/biomes/blocks/arid_grassland/barrel_cactus_small_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "sf_biomes:dead_bush": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/sf/biomes/blocks/arid_grassland/dead_bush",
+            "weight": 1
+          },
+          {
+            "path": "textures/sf/biomes/blocks/arid_grassland/dead_bush_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "sf_biomes:ice_spike_down_tip": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_down_tip"
+    },
+    "sf_biomes:ice_spike_down_tip_merge": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_down_tip_merge"
+    },
+    "sf_biomes:ice_spike_down_frustum": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_down_frustum"
+    },
+    "sf_biomes:ice_spike_down_middle": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_down_middle"
+    },
+    "sf_biomes:ice_spike_down_base": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_down_base"
+    },
+    "sf_biomes:ice_spike_up_tip": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_up_tip"
+    },
+    "sf_biomes:ice_spike_up_tip_merge": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_up_tip_merge"
+    },
+    "sf_biomes:ice_spike_up_frustum": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_up_frustum"
+    },
+    "sf_biomes:ice_spike_up_middle": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_up_middle"
+    },
+    "sf_biomes:ice_spike_up_base": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/ice_spike_up_base"
+    },
+    "sf_biomes:packed_snow": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/packed_snow"
+    },
+    "sf_biomes:chiseled_snow": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/chiseled_snow"
+    },
+    "sf_biomes:snow_bricks": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/snow_bricks"
+    },
+    "sf_biomes:snowy_dirt": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/snowy_dirt"
+    },
+    "sf_biomes:snowy_dirt_top": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/snow"
+    },
+    "sf_biomes:frozen_fern": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/frozen_fern"
+    },
+    "sf_biomes:frozen_flower": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/frozen_flower"
+    },
+    "sf_biomes:frozen_grass": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/frozen_grass"
+    },
+    "sf_biomes:white_wisteria_sapling": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_sapling"
+    },
+    "sf_biomes:purple_wisteria_sapling": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_sapling"
+    },
+    "sf_biomes:yellow_wisteria_sapling": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_sapling"
+    },
+    "sf_biomes:pink_wisteria_sapling": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_sapling"
+    },
+    "sf_biomes:blue_wisteria_sapling": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_sapling"
+    },
+    "sf_biomes:juniper_sapling": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_sapling"
+    },
+    "sf_biomes:baobab_sapling": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_sapling"
+    },
+    "sf_biomes:redwood_sapling": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_sapling"
+    },
+    "sf_biomes:pine_sapling": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_sapling"
+    },
+    "sf_biomes:olive_sapling": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_sapling"
+    },
+    "sf_biomes:aspen_sapling": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/aspen_sapling"
+    },
+    "sf_biomes:green_maple_sapling": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/green_maple_sapling"
+    },
+    "sf_biomes:orange_maple_sapling": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/orange_maple_sapling"
+    },
+    "sf_biomes:red_maple_sapling": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/red_maple_sapling"
+    },
+    "sf_biomes:green_ash_sapling": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_sapling"
+    },
+    "sf_biomes:limestone": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/limestone"
+    },
+    "sf_biomes:mossy_limestone": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/mossy_limestone"
+    },
+    "sf_biomes:grassy_limestone": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/grassy_limestone"
+    },
+    "sf_biomes:grassy_limestone_top": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/grassy_limestone_top"
+    },
+    "sf_biomes:polished_limestone": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/polished_limestone"
+    },
+    "sf_biomes:mossy_polished_limestone": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/mossy_polished_limestone"
+    },
+    "sf_biomes:limestone_bricks": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/limestone_bricks"
+    },
+    "sf_biomes:mossy_limestone_bricks": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/mossy_limestone_bricks"
+    },
+    "sf_biomes:limestone_pillar": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/limestone_pillar"
+    },
+    "sf_biomes:limestone_pillar_top": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/limestone_pillar_top"
+    },
+    "sf_biomes:babys_breath": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/babys_breath"
+    },
+    "sf_biomes:babys_breath_static_1": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/babys_breath_static"
+    },
+    "sf_biomes:tall_babys_breath_bottom": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/tall_babys_breath"
+    },
+    "sf_biomes:tall_babys_breath_top": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/tall_babys_breath_top"
+    },
+    "sf_biomes:blueberry_bush_0": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/blueberry_bush_0"
+    },
+    "sf_biomes:blueberry_bush_1": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/blueberry_bush_1"
+    },
+    "sf_biomes:blueberry_bush_2": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/blueberry_bush_2"
+    },
+    "sf_biomes:blueberry_bush_3": {
+      "textures": "textures/sf/biomes/blocks/alpine_grove/blueberry_bush_3"
+    },
+    "sf_biomes:aspen_piled_leaves": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_piled_leaves"
+    },
+    "sf_biomes:aspen_leaves": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_leaves"
+    },
+    "sf_biomes:aspen_log": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_log"
+    },
+    "sf_biomes:aspen_log_top": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_log_top"
+    },
+    "sf_biomes:aspen_log_eye": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_log_eye"
+    },
+    "sf_biomes:infected_aspen_log": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/infected_aspen_log"
+    },
+    "sf_biomes:infected_aspen_log_top": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/infected_aspen_log_top"
+    },
+    "sf_biomes:infected_aspen_transition_log": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/infected_aspen_transition_log"
+    },
+    "sf_biomes:stripped_aspen_log": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/stripped_aspen_log"
+    },
+    "sf_biomes:stripped_aspen_log_top": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/stripped_aspen_log_top"
+    },
+    "sf_biomes:aspen_planks": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_planks"
+    },
+    "sf_biomes:blue_mahoe_leaves": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_leaves"
+    },
+    "sf_biomes:blue_mahoe_log_top": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_log_top"
+    },
+    "sf_biomes:blue_mahoe_log": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_log"
+    },
+    "sf_biomes:blue_mahoe_sapling": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_sapling"
+    },
+    "sf_biomes:stripped_blue_mahoe_log_top": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/stripped_blue_mahoe_log_top"
+    },
+    "sf_biomes:stripped_blue_mahoe_log": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/stripped_blue_mahoe_log"
+    },
+    "sf_biomes:blue_mahoe_planks": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_planks"
+    },
+    "sf_biomes:canopy_leaves": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_leaves"
+    },
+    "sf_biomes:canopy_log_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_log_top"
+    },
+    "sf_biomes:canopy_log": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_log"
+    },
+    "sf_biomes:canopy_sapling": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_sapling"
+    },
+    "sf_biomes:stripped_canopy_log_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/stripped_canopy_log_top"
+    },
+    "sf_biomes:stripped_canopy_log": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/stripped_canopy_log"
+    },
+    "sf_biomes:canopy_planks": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_planks"
+    },
+    "sf_biomes:yellow_rainforest_flower_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/yellow_rainforest_flower_top"
+    },
+    "sf_biomes:yellow_rainforest_flower_bottom": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/yellow_rainforest_flower_bot"
+    },
+    "sf_biomes:red_rainforest_flower_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/red_rainforest_flower_top"
+    },
+    "sf_biomes:red_rainforest_flower_bottom": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/red_rainforest_flower_bottom"
+    },
+    "sf_biomes:pink_rainforest_flower_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/pink_rainforest_flower_top"
+    },
+    "sf_biomes:pink_rainforest_flower_bottom": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/pink_rainforest_flower_bottom"
+    },
+    "sf_biomes:carpet_grass": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/carpet_grass"
+    },
+    "sf_biomes:rainforest_bush": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/rainforest_bush"
+    },
+    "sf_biomes:rainforest_tall_grass_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/rainforest_tall_grass_top"
+    },
+    "sf_biomes:rainforest_tall_grass_bottom": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/rainforest_tall_grass_bottom"
+    },
+    "sf_biomes:faultrock": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/faultrock"
+    },
+    "sf_biomes:faultrock_iron_node": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/faultrock_iron_node"
+    },
+    "sf_biomes:faultrock_copper_node": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/faultrock_copper_node"
+    },
+    "sf_biomes:faultrock_gold_node": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/faultrock_gold_node"
+    },
+    "sf_biomes:light_blue_anemone_collar": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_collar"
+    },
+    "sf_biomes:light_blue_anemone_collar_top": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_collar_top"
+    },
+    "sf_biomes:light_blue_anemone_foot": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_foot"
+    },
+    "sf_biomes:light_blue_anemone_foot_bottom": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_foot_bottom"
+    },
+    "sf_biomes:blue_anemone_tall_collar": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anemone_collar"
+    },
+    "sf_biomes:blue_anemone_tall_collar_top": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anem_tall_collar_top"
+    },
+    "sf_biomes:blue_anemone_foot": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anemone_foot"
+    },
+    "sf_biomes:blue_anemone_foot_bottom": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anemone_foot_bottom"
+    },
+    "sf_biomes:blue_anemone_tentacle_top": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_top"
+    },
+    "sf_biomes:blue_anemone_tentacle_bottom": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_bottom"
+    },
+    "sf_biomes:blue_anemone_tentacle_interior_top": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_interior_top"
+    },
+    "sf_biomes:blue_anemone_tentacle_interior_bottom": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_interior_bottom"
+    },
+    "sf_biomes:crinoid_stalk_0": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/crinoid_stalk_0"
+    },
+    "sf_biomes:crinoid_stalk_1": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/crinoid_stalk_1"
+    },
+    "sf_biomes:crinoid_crown": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/crinoid_crown"
+    },
+    "sf_biomes:shelf_sponge": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/shelf_sponge"
+    },
+    "sf_biomes:bubble_sponge": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/bubble_sponge"
+    },
+    "sf_biomes:carpet_anemone": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/carpent_anemone"
+    },
+    "sf_biomes:golden_kelp": {
+      "textures": "textures/sf/biomes/blocks/kelp_forest/golden_kelp"
+    },
+    "sf_biomes:golden_kelp_plant": {
+      "textures": "textures/sf/biomes/blocks/kelp_forest/golden_kelp_plant"
+    },
+    "sf_biomes:red_kelp": {
+      "textures": "textures/sf/biomes/blocks/kelp_forest/red_kelp"
+    },
+    "sf_biomes:red_kelp_bulb": {
+      "textures": "textures/sf/biomes/blocks/kelp_forest/red_kelp_bulb"
+    },
+    "sf_biomes:red_kelp_plant": {
+      "textures": "textures/sf/biomes/blocks/kelp_forest/red_kelp_plant"
+    },
+    "sf_biomes:floating_kelp": {
+      "textures": "textures/sf/biomes/blocks/kelp_forest/floating_kelp"
+    },
+    "sf_biomes:light_blue_anemone_tentacle_top": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_tentacle_top"
+    },
+    "sf_biomes:light_blue_anemone_tentacle_bottom": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_tentacle_bottom"
+    },
+    "sf_biomes:light_blue_anemone_tentacle_interior_top": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anem_tent_int_top"
+    },
+    "sf_biomes:light_blue_anemone_tentacle_interior_bottom": {
+      "textures": "textures/sf/biomes/blocks/bio_depths/light_blue_anem_tent_int_bottom"
+    },
+    "sf_biomes:rafflesia": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/rafflesia"
+    },
+    "sf_biomes:rafflesia_particle": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/rafflesia_particle"
+    },
+    "sf_biomes:arctic_grass": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/arctic_grass"
+    },
+    "sf_biomes:arctic_moss": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/arctic_moss"
+    },
+    "sf_biomes:frosty_rock": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/frosty_rock"
+    },
+    "sf_biomes:frozen_peat_moss": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/frozen_peat_moss_"
+    },
+    "sf_biomes:frozen_peat_moss_top": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/frozen_peat_moss_top"
+    },
+    "sf_biomes:permafrost": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/permafrost"
+    },
+    "sf_biomes:permafrost_top": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/permafrost_top"
+    },
+    "sf_biomes:purple_saxifrage": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/purple_saxifrage"
+    },
+    "sf_biomes:tall_arctic_grass": {
+      "textures": "textures/sf/biomes/blocks/whirring_tundra/tall_arctic_grass"
+    },
+    "sf_biomes:pink_jungle_flower": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/pink_jungle_flower"
+    },
+    "sf_biomes:red_jungle_flower": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/red_jungle_flower"
+    },
+    "sf_biomes:yellow_jungle_flower": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/yellow_jungle_flower"
+    },
+    "sf_biomes:red_mushrooms": {
+      "textures": "textures/sf/biomes/blocks/mushroom/red"
+    },
+    "sf_biomes:brown_mushrooms": {
+      "textures": "textures/sf/biomes/blocks/mushroom/brown"
+    },
+    "sf_biomes:red_mushroom_block_top": {
+      "textures": "textures/blocks/mushroom_block_skin_red"
+    },
+    "sf_biomes:red_mushroom_block_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/red_mushroom_block_bottom_side"
+    },
+    "sf_biomes:red_mushroom_block_inside": {
+      "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "sf_biomes:red_mushroom_stem": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/red_mushroom_stem"
+    },
+    "sf_biomes:red_mushroom_stem_bottom": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/red_mushroom_stem_bottom"
+    },
+    "sf_biomes:red_mushroom_stem_frilly": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/red_mushroom_stem_frilly"
+    },
+    "sf_biomes:brown_mushroom_block_top": {
+      "textures": "textures/blocks/mushroom_block_skin_brown"
+    },
+    "sf_biomes:brown_mushroom_block_side": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/brown_mushroom_side_bottom"
+    },
+    "sf_biomes:brown_mushroom_block_inside": {
+      "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "sf_biomes:brown_mushroom_stem": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/brown_mushroom_stem"
+    },
+    "sf_biomes:brown_mushroom_stem_bottom": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/brown_mushroom_stem"
+    },
+    "sf_biomes:brown_mushroom_stem_frilly": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/brown_mushroom_stem_frilly"
+    },
+    "sf_biomes:clay_soil": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/clay_soil"
+    },
+    "sf_biomes:snowflower_1": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/snowflower_1"
+    },
+    "sf_biomes:snowflower_2": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/snowflower_2"
+    },
+    "sf_biomes:sorrel_1": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sorrel_1"
+    },
+    "sf_biomes:sorrel_2": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sorrel_2"
+    },
+    "sf_biomes:sorrel_3": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sorrel_3"
+    },
+    "sf_biomes:sorrel_4": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sorrel_4"
+    },
+    "sf_biomes:juniper_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_trapdoor"
+    },
+    "sf_biomes:aspen_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_trapdoor"
+    },
+    "sf_biomes:maple_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/maple_trapdoor"
+    },
+    "sf_biomes:baobab_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_trapdoor"
+    },
+    "sf_biomes:white_wisteria_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_trapdoor"
+    },
+    "sf_biomes:purple_wisteria_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_trapdoor"
+    },
+    "sf_biomes:yellow_wisteria_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_trapdoor"
+    },
+    "sf_biomes:pink_wisteria_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_trapdoor"
+    },
+    "sf_biomes:blue_wisteria_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_trapdoor"
+    },
+    "sf_biomes:palm_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_trapdoor"
+    },
+    "sf_biomes:pine_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_trapdoor"
+    },
+    "sf_biomes:green_ash_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_trapdoor"
+    },
+    "sf_biomes:olive_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_trapdoor"
+    },
+    "sf_biomes:sequoia_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_trapdoor"
+    },
+    "sf_biomes:redwood_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_trapdoor"
+    },
+    "sf_biomes:canopy_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_trapdoor"
+    },
+    "sf_biomes:juniper_door_top": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_door_top"
+    },
+    "sf_biomes:juniper_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_door_bottom"
+    },
+    "sf_biomes:aspen_door_top": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_door_top"
+    },
+    "sf_biomes:aspen_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_door_bottom"
+    },
+    "sf_biomes:maple_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/maple_door_bottom"
+    },
+    "sf_biomes:maple_door_top": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/maple_door_top"
+    },
+    "sf_biomes:giant_pumpkin_top": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_top"
+    },
+    "sf_biomes:giant_pumpkin_side_top_left": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_top_left"
+    },
+    "sf_biomes:giant_pumpkin_side_top_right": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_top_right"
+    },
+    "sf_biomes:giant_pumpkin_side_bottom_left": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_bottom_left"
+    },
+    "sf_biomes:giant_pumpkin_side_bottom_right": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_bottom_right"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_top_left": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_top_left"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_top_left_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_top_left_seedless"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_top_right": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_top_right"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_top_right_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_top_right_seedless"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_bottom_left": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_bottom_left"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_bottom_left_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_bottom_left_seedless"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_bottom_right": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_bottom_right"
+    },
+    "sf_biomes:giant_pumpkin_side_inner_bottom_right_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_side_inner_bottom_right_seedless"
+    },
+    "sf_biomes:giant_pumpkin_inner_nw": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_nw"
+    },
+    "sf_biomes:giant_pumpkin_inner_nw_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_seedless_nw"
+    },
+    "sf_biomes:giant_pumpkin_inner_ne": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_ne"
+    },
+    "sf_biomes:giant_pumpkin_inner_ne_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_seedless_ne"
+    },
+    "sf_biomes:giant_pumpkin_inner_sw": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_sw"
+    },
+    "sf_biomes:giant_pumpkin_inner_sw_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_seedless_sw"
+    },
+    "sf_biomes:giant_pumpkin_inner_se": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_se"
+    },
+    "sf_biomes:giant_pumpkin_inner_se_seedless": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_inner_seedless_se"
+    },
+    "sf_biomes:giant_pumpkin_top_back_left": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_top_back_left"
+    },
+    "sf_biomes:giant_pumpkin_top_back_right": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_top_back_right"
+    },
+    "sf_biomes:giant_pumpkin_top_front_left": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_top_front_left"
+    },
+    "sf_biomes:giant_pumpkin_top_front_right": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_top_front_right"
+    },
+    "sf_biomes:giant_pumpkin_bottom_nw": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_bottom_nw"
+    },
+    "sf_biomes:giant_pumpkin_bottom_ne": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_bottom_ne"
+    },
+    "sf_biomes:giant_pumpkin_bottom_sw": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_bottom_sw"
+    },
+    "sf_biomes:giant_pumpkin_bottom_se": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/giant_pumpkin_bottom_se"
+    },
+    "sf_biomes:baobab_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_door_bottom"
+    },
+    "sf_biomes:baobab_door_top": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_door_top"
+    },
+    "sf_biomes:white_wisteria_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_door_bottom"
+    },
+    "sf_biomes:white_wisteria_door_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/white_wisteria_door_top"
+    },
+    "sf_biomes:purple_wisteria_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_door_bottom"
+    },
+    "sf_biomes:purple_wisteria_door_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/purple_wisteria_door_top"
+    },
+    "sf_biomes:yellow_wisteria_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_door_bottom"
+    },
+    "sf_biomes:yellow_wisteria_door_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/yellow_wisteria_door_top"
+    },
+    "sf_biomes:pink_wisteria_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_door_bottom"
+    },
+    "sf_biomes:pink_wisteria_door_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/pink_wisteria_door_top"
+    },
+    "sf_biomes:blue_wisteria_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_door_bottom"
+    },
+    "sf_biomes:blue_wisteria_door_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/blue_wisteria_door_top"
+    },
+    "sf_biomes:pine_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_door_bottom"
+    },
+    "sf_biomes:pine_door_top": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_door_top"
+    },
+    "sf_biomes:green_ash_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_door_bottom"
+    },
+    "sf_biomes:green_ash_door_top": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_door_top"
+    },
+    "sf_biomes:olive_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_door_bottom"
+    },
+    "sf_biomes:olive_door_top": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_door_top"
+    },
+    "sf_biomes:redwood_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_door_bottom"
+    },
+    "sf_biomes:redwood_door_top": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_door_top"
+    },
+    "sf_biomes:sequoia_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_door_bottom"
+    },
+    "sf_biomes:sequoia_door_top": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_door_top"
+    },
+    "sf_biomes:canopy_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_door_bottom"
+    },
+    "sf_biomes:canopy_door_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_door_top"
+    },
+    "sf_biomes:blue_mahoe_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_trapdoor"
+    },
+    "sf_biomes:blue_mahoe_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_door_bottom"
+    },
+    "sf_biomes:blue_mahoe_door_top": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_door_top"
+    },
+    "sf_biomes:palm_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_door_bottom"
+    },
+    "sf_biomes:palm_door_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_door_top"
+    },
+    "sf_biomes:green_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/green_fungi"
+    },
+    "sf_biomes:orange_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/orange_fungi"
+    },
+    "sf_biomes:pink_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/pink_fungi"
+    },
+    "sf_biomes:fungi_stem": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/fungi_stem"
+    },
+    "sf_biomes:green_wall_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/green_wall_fungi"
+    },
+    "sf_biomes:orange_wall_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/orange_wall_fungi"
+    },
+    "sf_biomes:pink_wall_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/pink_wall_fungi"
+    },
+    "sf_biomes:green_wall_fungi_particle": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/green_wall_fungi_particle"
+    },
+    "sf_biomes:orange_wall_fungi_particle": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/orange_wall_fungi_particle"
+    },
+    "sf_biomes:pink_wall_fungi_particle": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/pink_wall_fungi_particle"
+    },
+    "sf_biomes:short_green_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_green_fungi"
+    },
+    "sf_biomes:short_orange_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_orange_fungi"
+    },
+    "sf_biomes:short_pink_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_pink_fungi"
+    },
+    "sf_biomes:short_blue_fungi": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_blue_fungi"
+    },
+    "sf_biomes:tall_green_fungi_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_green_fungi_top"
+    },
+    "sf_biomes:tall_green_fungi_bottom": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_green_fungi_bottom"
+    },
+    "sf_biomes:tall_orange_fungi_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_orange_fungi_top"
+    },
+    "sf_biomes:tall_orange_fungi_bottom": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_orange_fungi_bottom"
+    },
+    "sf_biomes:tall_pink_fungi_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_pink_fungi_top"
+    },
+    "sf_biomes:tall_pink_fungi_bottom": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_pink_fungi_bottom"
+    },
+    "sf_biomes:tall_purple_fungi_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_purple_fungi_top"
+    },
+    "sf_biomes:tall_purple_fungi_bottom": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_purple_fungi_bottom"
+    },
+    "sf_biomes:carved_mycelium": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/carved_mycelium"
+    },
+    "sf_biomes:dark_mycelium_side": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/dark_mycelium_side"
+    },
+    "sf_biomes:dark_mycelium_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/dark_mycelium_top"
+    },
+    "sf_biomes:light_mycelium_side": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/light_mycelium_side"
+    },
+    "sf_biomes:light_mycelium_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/light_mycelium_top"
+    },
+    "sf_biomes:tall_green_fungi_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_green_fungi_edge"
+    },
+    "sf_biomes:short_green_fungi_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_green_fungi_edge"
+    },
+    "sf_biomes:tall_orange_fungi_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_orange_fungi_edge"
+    },
+    "sf_biomes:short_orange_fungi_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_orange_fungi_edge"
+    },
+    "sf_biomes:tall_pink_fungi_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_pink_fungi_edge"
+    },
+    "sf_biomes:short_pink_fungi_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_pink_fungi_edge"
+    },
+    "sf_biomes:green_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/green_fungi_glowing"
+    },
+    "sf_biomes:orange_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/orange_fungi_glowing"
+    },
+    "sf_biomes:pink_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/pink_fungi_glowing"
+    },
+    "sf_biomes:green_wall_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/green_wall_fungi_glowing"
+    },
+    "sf_biomes:orange_wall_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/orange_wall_fungi_glowing"
+    },
+    "sf_biomes:pink_wall_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/pink_wall_fungi_glowing"
+    },
+    "sf_biomes:green_wall_fungi_glowing_particle": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/green_wall_fungi_glowing_particle"
+    },
+    "sf_biomes:orange_wall_fungi_glowing_particle": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/orange_wall_fungi_glowing_particle"
+    },
+    "sf_biomes:pink_wall_fungi_glowing_particle": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/pink_wall_fungi_glowing_particle"
+    },
+    "sf_biomes:short_green_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_green_fungi_glowing"
+    },
+    "sf_biomes:short_orange_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_orange_fungi_glowing"
+    },
+    "sf_biomes:short_pink_fungi_glowing": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_pink_fungi_glowing"
+    },
+    "sf_biomes:short_green_fungi_glowing_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_green_fungi_glowing_edge"
+    },
+    "sf_biomes:short_orange_fungi_glowing_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_orange_fungi_glowing_edge"
+    },
+    "sf_biomes:short_pink_fungi_glowing_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/short_pink_fungi_glowing_edge"
+    },
+    "sf_biomes:tall_green_fungi_glowing_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_green_fungi_glowing_top"
+    },
+    "sf_biomes:tall_green_fungi_glowing_bottom": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_green_fungi_glowing_bottom"
+    },
+    "sf_biomes:tall_orange_fungi_glowing_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_orange_fungi_glowing_top"
+    },
+    "sf_biomes:tall_orange_fungi_glowing_bottom": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_orange_fungi_glowing_bottom"
+    },
+    "sf_biomes:tall_pink_fungi_glowing_top": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_pink_fungi_glowing_top"
+    },
+    "sf_biomes:tall_pink_fungi_glowing_bottom": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_pink_fungi_glowing_bottom"
+    },
+    "sf_biomes:tall_green_fungi_glowing_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_green_fungi_glowing_edge"
+    },
+    "sf_biomes:tall_orange_fungi_glowing_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_orange_fungi_glowing_edge"
+    },
+    "sf_biomes:tall_pink_fungi_glowing_edge": {
+      "textures": "textures/sf/biomes/blocks/fungal_forest/tall_pink_fungi_glowing_edge"
+    },
+    "sf_biomes:grass_atlas_0": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_0"
+    },
+    "sf_biomes:grass_atlas_1": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_1"
+    },
+    "sf_biomes:grass_atlas_2": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_2"
+    },
+    "sf_biomes:grass_atlas_3": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_3"
+    },
+    "sf_biomes:grass_atlas_4": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_4"
+    },
+    "sf_biomes:grass_atlas_5": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_5"
+    },
+    "sf_biomes:grass_atlas_6": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_6"
+    },
+    "sf_biomes:grass_atlas_7": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_7"
+    },
+    "sf_biomes:grass_atlas_8": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_8"
+    },
+    "sf_biomes:grass_atlas_9": {
+      "textures": "textures/sf/biomes/blocks/__tests__/grass_atlas_9"
+    },
+    "flowery_grass_side": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/grass_block_side_long"
+    },
+    "flowery_grass_top_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/grass_block_top_flowers_1"
+    },
+    "flowery_grass_top_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/grass_block_top_flowers_2"
+    },
+    "flowery_grass_top_3": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/grass_block_top_flowers_3"
+    },
+    "flowery_grass_top_4": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/grass_block_top_flowers_4"
+    },
+    "sf_biomes:palm_leaves": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_leaves"
+    },
+    "sf_biomes:palm_log_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_log_top"
+    },
+    "sf_biomes:palm_log": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_log"
+    },
+    "sf_biomes:palm_sapling": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_sapling"
+    },
+    "sf_biomes:stripped_palm_log_top": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/stripped_palm_log_top"
+    },
+    "sf_biomes:stripped_palm_log": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/stripped_palm_log"
+    },
+    "sf_biomes:palm_planks": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_planks"
+    },
+    "sf_biomes:carpet_oasis_grass": {
+      "textures": "textures/sf/biomes/blocks/oasis/carpet_oasis_grass"
+    },
+    "sf_biomes:short_oasis_grass": {
+      "textures": "textures/sf/biomes/blocks/oasis/short_oasis_grass"
+    },
+    "sf_biomes:tall_oasis_grass": {
+      "textures": "textures/sf/biomes/blocks/oasis/tall_oasis_grass"
+    },
+    "sf_biomes:carpet_oasis_fern": {
+      "textures": "textures/sf/biomes/blocks/oasis/carpet_oasis_fern"
+    },
+    "sf_biomes:oasis_fern": {
+      "textures": "textures/sf/biomes/blocks/oasis/oasis_fern"
+    },
+    "sf_biomes:large_oasis_fern": {
+      "textures": "textures/sf/biomes/blocks/oasis/large_oasis_fern"
+    },
+    "sf_biomes:bur_oak_leaves": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_leaves"
+    },
+    "sf_biomes:bur_oak_leaves_static": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_leaves_static"
+    },
+    "sf_biomes:bur_oak_log_top": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_log_top"
+    },
+    "sf_biomes:bur_oak_log": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_log"
+    },
+    "sf_biomes:bur_oak_planks": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_planks"
+    },
+    "sf_biomes:bur_oak_sapling": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_sapling"
+    },
+    "sf_biomes:stripped_bur_oak_log_top": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/stripped_bur_oak_log_top"
+    },
+    "sf_biomes:stripped_bur_oak_log": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/stripped_bur_oak_log"
+    },
+    "sf_biomes:bur_oak_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_trapdoor"
+    },
+    "sf_biomes:bur_oak_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_door_bottom"
+    },
+    "sf_biomes:bur_oak_door_top": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_door_top"
+    },
+    "sf_biomes:salmon_berry_bush_0": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/salmon_berry_bush_stage0"
+    },
+    "sf_biomes:salmon_berry_bush_1": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/salmon_berry_bush_stage1"
+    },
+    "sf_biomes:salmon_berry_bush_2": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/salmon_berry_bush_stage2"
+    },
+    "sf_biomes:date_stem": {
+      "textures": "textures/sf/biomes/blocks/oasis/date_stem"
+    },
+    "sf_biomes:date_stage0": {
+      "textures": "textures/sf/biomes/blocks/oasis/date_stage0"
+    },
+    "sf_biomes:date_stage1": {
+      "textures": "textures/sf/biomes/blocks/oasis/date_stage1"
+    },
+    "sf_biomes:date_stage2": {
+      "textures": "textures/sf/biomes/blocks/oasis/date_stage2"
+    },
+    "sf_biomes:date_stage3": {
+      "textures": "textures/sf/biomes/blocks/oasis/date_stage3"
+    },
+    "sf_biomes:volcanic_stone": {
+      "textures": "textures/sf/biomes/blocks/volcano/volcanic_stone"
+    },
+    "sf_biomes:magma_volcanic_stone": {
+      "textures": "textures/sf/biomes/blocks/volcano/magma_volcanic_stone"
+    },
+    "sf_biomes:erupting_volcanic_stone": {
+      "textures": "textures/sf/biomes/blocks/volcano/erupting_volcanic_stone"
+    },
+    "sf_biomes:volcanic_stone_bricks": {
+      "textures": "textures/sf/biomes/blocks/volcano/volcanic_stone_bricks"
+    },
+    "sf_biomes:volcanic_stone_pillar": {
+      "textures": "textures/sf/biomes/blocks/volcano/volcanic_stone_pillar"
+    },
+    "sf_biomes:volcanic_stone_pillar_top": {
+      "textures": "textures/sf/biomes/blocks/volcano/volcanic_stone_pillar_top"
+    },
+    "sf_biomes:molten_bricks": {
+      "textures": "textures/sf/biomes/blocks/volcano/molten_bricks"
+    },
+    "sf_biomes:molten_pillar": {
+      "textures": "textures/sf/biomes/blocks/volcano/molten_pillar"
+    },
+    "sf_biomes:molten_pillar_top": {
+      "textures": "textures/sf/biomes/blocks/volcano/molten_pillar_top"
+    },
+    "sf_biomes:burnt_oak_log": {
+      "textures": "textures/sf/biomes/blocks/volcano/burnt_oak_log"
+    },
+    "sf_biomes:burnt_oak_log_top": {
+      "textures": "textures/sf/biomes/blocks/volcano/burnt_oak_log_top"
+    },
+    "sf_biomes:stripped_burnt_oak_log": {
+      "textures": "textures/sf/biomes/blocks/volcano/stripped_burnt_oak_log"
+    },
+    "sf_biomes:stripped_burnt_oak_log_top": {
+      "textures": "textures/sf/biomes/blocks/volcano/stripped_burnt_oak_log_top"
+    },
+    "sf_biomes:burnt_oak_planks": {
+      "textures": "textures/sf/biomes/blocks/volcano/burnt_oak_planks"
+    },
+    "sf_biomes:burnt_oak_trapdoor": {
+      "textures": "textures/sf/biomes/blocks/volcano/burnt_oak_trapdoor"
+    },
+    "sf_biomes:burnt_oak_door_top": {
+      "textures": "textures/sf/biomes/blocks/volcano/burnt_oak_door_top"
+    },
+    "sf_biomes:burnt_oak_door_bottom": {
+      "textures": "textures/sf/biomes/blocks/volcano/burnt_oak_door_bottom"
+    },
+    "sf_biomes:ash_block": {
+      "textures": "textures/sf/biomes/blocks/volcano/ash_block"
+    },
+    "sf_biomes:white_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/white_chalk"
+    },
+    "sf_biomes:orange_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/orange_chalk"
+    },
+    "sf_biomes:magenta_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/magenta_chalk"
+    },
+    "sf_biomes:light_blue_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/light_blue_chalk"
+    },
+    "sf_biomes:yellow_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/yellow_chalk"
+    },
+    "sf_biomes:lime_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/lime_chalk"
+    },
+    "sf_biomes:pink_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/pink_chalk"
+    },
+    "sf_biomes:gray_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/gray_chalk"
+    },
+    "sf_biomes:light_gray_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/light_gray_chalk"
+    },
+    "sf_biomes:cyan_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/cyan_chalk"
+    },
+    "sf_biomes:purple_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/purple_chalk"
+    },
+    "sf_biomes:blue_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/blue_chalk"
+    },
+    "sf_biomes:brown_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/brown_chalk"
+    },
+    "sf_biomes:green_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/green_chalk"
+    },
+    "sf_biomes:red_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/red_chalk"
+    },
+    "sf_biomes:black_chalk": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/black_chalk"
+    },
+    "sf_biomes:white_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/white_sand_wavy"
+    },
+    "sf_biomes:orange_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/orange_sand_wavy"
+    },
+    "sf_biomes:magenta_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/magenta_sand_wavy"
+    },
+    "sf_biomes:light_blue_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/light_blue_sand_wavy"
+    },
+    "sf_biomes:yellow_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/yellow_sand_wavy"
+    },
+    "sf_biomes:lime_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/lime_sand_wavy"
+    },
+    "sf_biomes:pink_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/pink_sand_wavy"
+    },
+    "sf_biomes:gray_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/gray_sand_wavy"
+    },
+    "sf_biomes:light_gray_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/light_gray_sand_wavy"
+    },
+    "sf_biomes:cyan_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/cyan_sand_wavy"
+    },
+    "sf_biomes:purple_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/purple_sand_wavy"
+    },
+    "sf_biomes:blue_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/blue_sand_wavy"
+    },
+    "sf_biomes:brown_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/brown_sand_wavy"
+    },
+    "sf_biomes:green_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/green_sand_wavy"
+    },
+    "sf_biomes:red_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/red_sand_wavy"
+    },
+    "sf_biomes:black_sand_wavy": {
+      "textures": "textures/sf/biomes/blocks/rainbow_mountains/black_sand_wavy"
+    },
+    "sf_biomes:fluxstone": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone"
+    },
+    "sf_biomes:charged_fluxstone": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/charged_fluxstone"
+    },
+    "sf_biomes:polished_fluxstone": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/polished_fluxstone"
+    },
+    "sf_biomes:fluxstone_tiles": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_tiles"
+    },
+    "sf_biomes:chiseled_fluxstone": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/chiseled_fluxstone"
+    },
+    "sf_biomes:fluxstone_pillar": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_pillar"
+    },
+    "sf_biomes:fluxstone_pillar_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_pillar_top"
+    },
+    "sf_biomes:polished_fluxstone_charged": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/polished_fluxstone_charged"
+    },
+    "sf_biomes:fluxstone_tiles_charged": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_tiles_charged"
+    },
+    "sf_biomes:fluxstone_pillar_charged": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_pillar_charged"
+    },
+    "sf_biomes:fluxstone_pillar_top_charged": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_pillar_top_charged"
+    },
+    "sf_biomes:fluxstone_chiseled_0": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_chiseled_0"
+    },
+    "sf_biomes:fluxstone_chiseled_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_chiseled_1"
+    },
+    "sf_biomes:fluxstone_chiseled_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_chiseled_2"
+    },
+    "sf_biomes:fluxstone_chiseled_3": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_chiseled_3"
+    },
+    "sf_biomes:fluxstone_chiseled_4": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/fluxstone_chiseled_4"
+    },
+    "sf_biomes:sparkle_moss": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/sparkle_moss"
+    },
+    "sf_biomes:sparkle_moss_active": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/sparkle_moss_active"
+    },
+    "sf_biomes:amethyst_spire": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/amethyst_spire"
+    },
+    "sf_biomes:amethyst_spire_top": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/amethyst_spire_top"
+    },
+    "sf_biomes:glow_worm_0": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glow_worm_0"
+    },
+    "sf_biomes:glow_worm_1": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glow_worm_1"
+    },
+    "sf_biomes:glow_worm_2": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glow_worm_2"
+    },
+    "sf_biomes:glowshroom_block": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glowshroom"
+    },
+    "sf_biomes:glowshroom_side_bottom": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glowshroom_side_bottom"
+    },
+    "sf_biomes:glowshroom_inside": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glowshroom_inside"
+    },
+    "sf_biomes:glowshroom_gills": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glowshroom_gills"
+    },
+    "sf_biomes:glowshroom_stem": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glowshroom_stem"
+    },
+    "sf_biomes:glowshroom_drip": {
+      "textures": "textures/sf/biomes/blocks/enchanted_cave/glowshroom_drip"
+    },
+    "sf_biomes:olive_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/olive/olive_leaves_tuft"
+    },
+    "sf_biomes:red_maple_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/red_maple_leaves_tuft"
+    },
+    "sf_biomes:orange_maple_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/orange_maple_leaves_tuft"
+    },
+    "sf_biomes:green_maple_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/maple_forest/green_maple_leaves_tuft"
+    },
+    "sf_biomes:sequoia_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_leaves_tuft"
+    },
+    "sf_biomes:redwood_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/redwood_leaves_tuft"
+    },
+    "sf_biomes:flowering_purple_wisteria_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_purple_wisteria_leaves_tuft"
+    },
+    "sf_biomes:flowering_white_wisteria_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_white_wisteria_leaves_tuft"
+    },
+    "sf_biomes:flowering_pink_wisteria_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_pink_wisteria_leaves_tuft"
+    },
+    "sf_biomes:flowering_blue_wisteria_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_blue_wisteria_leaves_tuft"
+    },
+    "sf_biomes:flowering_yellow_wisteria_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/enchanted_forest/flowering_yellow_wisteria_leaves_tuft"
+    },
+    "sf_biomes:pine_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/frozen_forest/pine_leaves_tuft"
+    },
+    "sf_biomes:bur_oak_leaves_static_tuft": {
+      "textures": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_leaves_static_tuft"
+    },
+    "sf_biomes:green_ash_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/green_ash/green_ash_leaves_tuft"
+    },
+    "sf_biomes:juniper_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/arid_grassland/juniper_leaves_tuft"
+    },
+    "sf_biomes:aspen_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/aspen_forest/aspen_leaves_tuft"
+    },
+    "sf_biomes:baobab_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/baobab/baobab_leaves_tuft"
+    },
+    "sf_biomes:canopy_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/canopy_leaves_tuft"
+    },
+    "sf_biomes:blue_mahoe_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/blue_mahoe/blue_mahoe_leaves_tuft"
+    },
+    "sf_biomes:palm_leaves_tuft": {
+      "textures": "textures/sf/biomes/blocks/tropical_rainforest/palm_leaves_tuft"
+    },
+    "sf_biomes:sequoia_sapling": {
+      "textures": "textures/sf/biomes/blocks/redwood_forest/sequoia_sapling"
+    },
+    "sf_biomes:feather_grass_0": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_0"
+    },
+    "sf_biomes:feather_grass_1": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_1"
+    },
+    "sf_biomes:feather_grass_2": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_2"
+    },
+    "sf_biomes:feather_grass_3": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_3"
+    },
+    "sf_biomes:feather_grass_4": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_4"
+    },
+    "sf_biomes:feather_grass_5": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_5"
+    },
+    "sf_biomes:feather_grass_6": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_6"
+    },
+    "sf_biomes:feather_grass_7": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_7"
+    },
+    "sf_biomes:feather_grass_8": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_8"
+    },
+    "sf_biomes:feather_grass_9": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_9"
+    },
+    "sf_biomes:feather_grass_b_0": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_0"
+    },
+    "sf_biomes:feather_grass_b_1": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_1"
+    },
+    "sf_biomes:feather_grass_b_2": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_2"
+    },
+    "sf_biomes:feather_grass_b_3": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_3"
+    },
+    "sf_biomes:feather_grass_b_4": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_4"
+    },
+    "sf_biomes:feather_grass_b_5": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_5"
+    },
+    "sf_biomes:feather_grass_b_6": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_6"
+    },
+    "sf_biomes:feather_grass_b_7": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_7"
+    },
+    "sf_biomes:feather_grass_b_8": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_8"
+    },
+    "sf_biomes:feather_grass_b_9": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_9"
+    },
+    "sf_biomes:feather_grass_c_0": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_0"
+    },
+    "sf_biomes:feather_grass_c_1": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_1"
+    },
+    "sf_biomes:feather_grass_c_2": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_2"
+    },
+    "sf_biomes:feather_grass_c_3": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_3"
+    },
+    "sf_biomes:feather_grass_c_4": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_4"
+    },
+    "sf_biomes:feather_grass_c_5": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_5"
+    },
+    "sf_biomes:feather_grass_c_6": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_6"
+    },
+    "sf_biomes:feather_grass_c_7": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_7"
+    },
+    "sf_biomes:feather_grass_c_8": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_8"
+    },
+    "sf_biomes:feather_grass_c_9": {
+      "textures": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_9"
+    },
+    "sf_biomes:babys_breath_0": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_0"
+    },
+    "sf_biomes:babys_breath_1": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_1"
+    },
+    "sf_biomes:babys_breath_2": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_2"
+    },
+    "sf_biomes:babys_breath_3": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_3"
+    },
+    "sf_biomes:babys_breath_4": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_4"
+    },
+    "sf_biomes:babys_breath_5": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_5"
+    },
+    "sf_biomes:babys_breath_6": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_6"
+    },
+    "sf_biomes:babys_breath_7": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_7"
+    },
+    "sf_biomes:babys_breath_8": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_8"
+    },
+    "sf_biomes:babys_breath_9": {
+      "textures": "textures/sf/biomes/blocks/babys_breath/babys_breath_9"
+    },
+    "sf_biomes:waving_grass_0": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_0"
+    },
+    "sf_biomes:waving_grass_1": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_1"
+    },
+    "sf_biomes:waving_grass_2": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_2"
+    },
+    "sf_biomes:waving_grass_3": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_3"
+    },
+    "sf_biomes:waving_grass_4": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_4"
+    },
+    "sf_biomes:waving_grass_5": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_5"
+    },
+    "sf_biomes:waving_grass_6": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_6"
+    },
+    "sf_biomes:waving_grass_7": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_7"
+    },
+    "sf_biomes:waving_grass_8": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_8"
+    },
+    "sf_biomes:waving_grass_9": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_9"
+    },
+    "sf_biomes:waving_grass_b_0": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_0"
+    },
+    "sf_biomes:waving_grass_b_1": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_1"
+    },
+    "sf_biomes:waving_grass_b_2": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_2"
+    },
+    "sf_biomes:waving_grass_b_3": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_3"
+    },
+    "sf_biomes:waving_grass_b_4": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_4"
+    },
+    "sf_biomes:waving_grass_b_5": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_5"
+    },
+    "sf_biomes:waving_grass_b_6": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_6"
+    },
+    "sf_biomes:waving_grass_b_7": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_7"
+    },
+    "sf_biomes:waving_grass_b_8": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_8"
+    },
+    "sf_biomes:waving_grass_b_9": {
+      "textures": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_9"
+    }
+  }
+}

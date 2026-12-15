@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:babys_breath_waving_atlas_4"
+    },
+    "places_block": [
+      {
+        "block": {
+          "name": "sf_biomes:babys_breath",
+          "states": {
+            "sf_biomes:waving": true,
+            "sf_biomes:atlas": 4
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:grass_block",
+        "sf_biomes:grassy_limestone",
+        "sf_biomes:mossy_limestone"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "sf_biomes:waving_grass",
+      "minecraft:leaf_litter"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

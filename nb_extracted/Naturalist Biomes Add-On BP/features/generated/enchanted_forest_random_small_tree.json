@@ -1,0 +1,82 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_forest_random_small_tree"
+    },
+    "features": [
+      [
+        "sf_biomes:enchanted_forest_small_tree_green1_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_green2_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_green3_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_purple1_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_purple2_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_purple3_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_white1_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_white2_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_white3_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_pink1_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_pink2_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_pink3_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_blue1_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_blue2_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_blue3_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_yellow1_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_yellow2_centered",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_small_tree_yellow3_centered",
+        1
+      ]
+    ]
+  }
+}

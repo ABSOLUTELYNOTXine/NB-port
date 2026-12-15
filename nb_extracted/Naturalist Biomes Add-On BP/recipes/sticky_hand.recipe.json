@@ -1,0 +1,27 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:sticky_hand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " #~",
+      " ~#",
+      "~  "
+    ],
+    "key": {
+      "#": {
+        "item": "sf_biomes:jelly"
+      },
+      "~": {
+        "item": "sf_biomes:sticky_tendril"
+      }
+    },
+    "result": {
+      "item": "sf_biomes:sticky_hand"
+    }
+  }
+}

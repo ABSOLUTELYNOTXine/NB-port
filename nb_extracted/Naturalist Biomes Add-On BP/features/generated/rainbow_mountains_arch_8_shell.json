@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:rainbow_mountains_arch_8_shell"
+    },
+    "places_feature": "sf_biomes:rainbow_mountains_arch_8_block",
+    "iterations": "t.s = 40;t.gx = math.floor(v.originx / t.s);t.gz = math.floor(v.originz / t.s);t.cx = (t.gx + 0.5) * t.s;t.cz = (t.gz + 0.5) * t.s;t.lx = v.originx - t.cx;t.lz = v.originz - t.cz;t.p = math.mod(t.gx + t.gz, 2);t.u = (t.p > 0.5 ? t.lz : t.lx);t.w = (t.p > 0.5 ? t.lx : t.lz);t.curve = 13 * (1 - (t.u * t.u) / 121);t.dh = 8 - t.curve;t.has = math.sin(t.gx * 157.3 + t.gz * 113.7 + 9.1) * 43758.5453;t.has = t.has - math.floor(t.has);return (t.has < 0.15 && q.heightmap(v.originx, v.originz) > 63 && t.u * t.u <= 121 && t.curve > -4 && t.dh * t.dh + t.w * t.w < 16 ? 1 : 0);",
+    "x": 0,
+    "y": 8,
+    "z": 0
+  }
+}

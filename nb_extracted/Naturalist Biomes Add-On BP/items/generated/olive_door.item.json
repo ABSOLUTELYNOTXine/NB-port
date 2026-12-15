@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:olive_door",
+      "menu_category": {
+        "category": "construction",
+        "group": "sf_biomes:itemGroup.name.construction.olive"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:olive_door",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:olive_door",
+        "replace_block_item": true
+      },
+      "minecraft:fuel": {
+        "duration": 10
+      }
+    }
+  }
+}

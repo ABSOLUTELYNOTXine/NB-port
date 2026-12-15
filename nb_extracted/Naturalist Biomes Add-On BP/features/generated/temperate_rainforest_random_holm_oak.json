@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:temperate_rainforest_random_holm_oak"
+    },
+    "features": [
+      [
+        "sf_biomes:temperate_rainforest_holm_oak_small_1_centered",
+        1
+      ],
+      [
+        "sf_biomes:temperate_rainforest_holm_oak_small_2_centered",
+        1
+      ],
+      [
+        "sf_biomes:temperate_rainforest_holm_oak_small_3_centered",
+        1
+      ],
+      [
+        "sf_biomes:temperate_rainforest_holm_oak_small_4_centered",
+        1
+      ],
+      [
+        "sf_biomes:temperate_rainforest_holm_oak_small_5_centered",
+        1
+      ]
+    ]
+  }
+}

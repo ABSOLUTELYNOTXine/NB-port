@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:kelp_forest_rock_bundle_3_feature"
+    },
+    "structure_name": "sf_biomes:temperate_rainforest/rock_bundle/3",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:water",
+          "minecraft:flowing_water",
+          "minecraft:gravel",
+          "minecraft:sand",
+          "minecraft:dirt",
+          "minecraft:clay",
+          "minecraft:stone",
+          "minecraft:deepslate"
+        ]
+      },
+      "grounded": {}
+    },
+    "adjustment_radius": 2
+  }
+}

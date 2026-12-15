@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:wetland_olive_tree_2_feature"
+    },
+    "structure_name": "sf_biomes:wetlands/olive_tree_2",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:packed_mud",
+          "minecraft:short_grass",
+          "minecraft:tall_grass",
+          "minecraft:mud",
+          "minecraft:muddy_mangrove_roots",
+          "sf_biomes:peat",
+          "sf_biomes:patchy_peat",
+          "sf_biomes:mossy_peat",
+          "sf_biomes:rich_peat",
+          "sf_biomes:marsh_grass",
+          "sf_biomes:tall_marsh_grass"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 0
+  }
+}

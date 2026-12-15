@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:stonecut_fluxstone_tiles_charged"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:charged_fluxstone"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:charged_fluxstone"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:fluxstone_tiles_charged",
+      "count": 1
+    }
+  }
+}

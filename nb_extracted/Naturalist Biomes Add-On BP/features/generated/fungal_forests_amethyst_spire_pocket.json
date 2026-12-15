@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:fungal_forests_amethyst_spire_pocket"
+    },
+    "places_feature": "sf_biomes:fungal_forests_amethyst_spire_snap",
+    "iterations": "math.random_integer(2, 3)",
+    "x": {
+      "distribution": "uniform",
+      "extent": [
+        -1,
+        1
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "uniform",
+      "extent": [
+        -1,
+        1
+      ]
+    }
+  }
+}

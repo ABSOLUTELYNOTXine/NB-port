@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:frozen_pine_leaves",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.frozenForest"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "sf_biomes:frozen_pine_leaves",
+        "replace_block_item": true
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      }
+    }
+  }
+}

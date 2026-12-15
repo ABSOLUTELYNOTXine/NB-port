@@ -1,0 +1,21 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:fluxstone_tiles_charged"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:polished_fluxstone_charged",
+        "count": 4
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:fluxstone_tiles_charged",
+      "count": 4
+    }
+  }
+}

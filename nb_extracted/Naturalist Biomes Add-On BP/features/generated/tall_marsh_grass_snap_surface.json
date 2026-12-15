@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:tall_marsh_grass_snap_surface"
+    },
+    "feature_to_snap": "sf_biomes:tall_marsh_grass",
+    "vertical_search_range": 32,
+    "surface": "floor",
+    "allow_underwater_placement": false
+  }
+}

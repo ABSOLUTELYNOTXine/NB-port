@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:aa_rainy_plains_water_puddles",
+      "places_feature": "sf_biomes:rainy_plains_puddle"
+    },
+    "conditions": {
+      "placement_pass": "before_surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:rainy_plains"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 256,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      },
+      "y": "math.min(math.min(math.min(math.min(q.heightmap(v.worldx, v.worldz), q.heightmap(v.worldx + 1, v.worldz)), q.heightmap(v.worldx - 1, v.worldz)), q.heightmap(v.worldx, v.worldz + 1)), q.heightmap(v.worldx, v.worldz - 1)) - 1",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "fixed_grid"
+      }
+    }
+  }
+}

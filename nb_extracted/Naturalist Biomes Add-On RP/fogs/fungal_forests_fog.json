@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:fungal_forests_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#7a8fba",
+        "fog_start": 0.05,
+        "fog_end": 0.55,
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_color": "#6a7a9e",
+        "fog_start": 0.0,
+        "fog_end": 0.35,
+        "render_distance_type": "render"
+      },
+      "water": {
+        "fog_color": "#4a6048",
+        "fog_start": 5.0,
+        "fog_end": 25.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

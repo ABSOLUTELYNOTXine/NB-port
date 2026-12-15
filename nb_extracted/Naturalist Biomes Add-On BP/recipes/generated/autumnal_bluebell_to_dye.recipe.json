@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:autumnal_bluebell_to_dye"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:autumnal_bluebell"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:autumnal_bluebell"
+      }
+    ],
+    "result": {
+      "item": "minecraft:blue_dye",
+      "count": 1
+    }
+  }
+}

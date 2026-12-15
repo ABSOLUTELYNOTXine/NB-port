@@ -1,0 +1,12 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:sequence_feature": {
+    "description": {
+      "identifier": "sf_biomes:fungal_forests_tall_green_fungi"
+    },
+    "features": [
+      "sf_biomes:fungal_forests_tall_green_fungi_scatter_bottom",
+      "sf_biomes:fungal_forests_tall_green_fungi_scatter_top"
+    ]
+  }
+}

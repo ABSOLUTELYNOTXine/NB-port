@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:kelp_forest_golden_kelp_col_15"
+    },
+    "features": [
+      "sf_biomes:kelp_forest_gk_crown_y14",
+      "sf_biomes:kelp_forest_gk_upper_y13",
+      "sf_biomes:kelp_forest_gk_stalk_y12",
+      "sf_biomes:kelp_forest_gk_stalk_y11",
+      "sf_biomes:kelp_forest_gk_stalk_y10",
+      "sf_biomes:kelp_forest_gk_stalk_y9",
+      "sf_biomes:kelp_forest_gk_stalk_y8",
+      "sf_biomes:kelp_forest_gk_stalk_y7",
+      "sf_biomes:kelp_forest_gk_stalk_y6",
+      "sf_biomes:kelp_forest_gk_stalk_y5",
+      "sf_biomes:kelp_forest_gk_stalk_y4",
+      "sf_biomes:kelp_forest_gk_stalk_y3",
+      "sf_biomes:kelp_forest_gk_stalk_y2",
+      "sf_biomes:kelp_forest_gk_stalk_y1",
+      "sf_biomes:kelp_forest_golden_kelp_stalk_block"
+    ],
+    "early_out": "first_failure"
+  }
+}

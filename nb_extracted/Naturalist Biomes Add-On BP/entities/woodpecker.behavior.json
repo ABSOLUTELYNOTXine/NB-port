@@ -1,0 +1,221 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sf_biomes:woodpecker",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "sf_biomes:perching": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        },
+        "sf_biomes:pecking": {
+          "type": "int",
+          "range": [0, 1],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:type_family": {
+        "family": ["sf_biomes:woodpecker", "mob", "bird"]
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 0.6
+      },
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 6,
+        "max": 6
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/sf/biomes/entities/woodpecker.loot.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.22
+      },
+      "minecraft:flying_speed": {
+        "value": 0.18
+      },
+      "minecraft:navigation.hover": {
+        "can_path_over_water": true,
+        "can_sink": false,
+        "can_pass_doors": true,
+        "can_path_from_air": true,
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "avoid_sun": false
+      },
+      "minecraft:movement.hover": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_fly": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:game_event_movement_tracking": {
+        "emit_flap": true
+      }
+    },
+    "component_groups": {
+      "sf_biomes:natural_despawn": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {},
+          "remove_child_entities": true
+        }
+      },
+      "sf_biomes:persistent": {
+        "minecraft:persistent": {}
+      },
+      "sf_biomes:flying_ai": {
+        "minecraft:behavior.random_hover": {
+          "priority": 4,
+          "xz_dist": 12,
+          "y_dist": 6,
+          "y_offset": -2,
+          "interval": 8,
+          "hover_height": [2, 8]
+        },
+        "minecraft:behavior.float": {
+          "priority": 5
+        },
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 20,
+          "start_chance": 1.0,
+          "search_range": 8,
+          "search_height": 6,
+          "goal_radius": 2.0,
+          "stay_duration": 2,
+          "target_selection_method": "nearest",
+          "target_offset": [0.5, 0.5, 0.5],
+          "target_blocks": [
+            "minecraft:log",
+            "minecraft:log2",
+            "minecraft:oak_log",
+            "minecraft:spruce_log",
+            "minecraft:birch_log",
+            "minecraft:jungle_log",
+            "minecraft:acacia_log",
+            "minecraft:dark_oak_log",
+            "minecraft:mangrove_log",
+            "minecraft:cherry_log",
+            "minecraft:pale_oak_log",
+            "sf_biomes:aspen_log",
+            "sf_biomes:baobab_log",
+            "sf_biomes:blue_mahoe_log",
+            "sf_biomes:blue_wisteria_log",
+            "sf_biomes:bur_oak_log",
+            "sf_biomes:burnt_oak_log",
+            "sf_biomes:canopy_log",
+            "sf_biomes:drywood_log",
+            "sf_biomes:green_ash_log",
+            "sf_biomes:infected_aspen_log",
+            "sf_biomes:infected_aspen_transition_log",
+            "sf_biomes:juniper_log",
+            "sf_biomes:lush_canopy_log",
+            "sf_biomes:lush_oak_log",
+            "sf_biomes:lush_redwood_log",
+            "sf_biomes:maple_log",
+            "sf_biomes:olive_log",
+            "sf_biomes:palm_log",
+            "sf_biomes:pine_log",
+            "sf_biomes:pink_wisteria_log",
+            "sf_biomes:purple_wisteria_log",
+            "sf_biomes:redwood_log",
+            "sf_biomes:sappy_maple_log",
+            "sf_biomes:sequoia_log",
+            "sf_biomes:sprouting_oak_log",
+            "sf_biomes:wetwood_log",
+            "sf_biomes:white_wisteria_log",
+            "sf_biomes:yellow_wisteria_log"
+          ],
+          "on_reach": [
+            {
+              "event": "sf_biomes:reached_log",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "sf_biomes:perching": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "sf_biomes:natural_despawn",
+            "sf_biomes:flying_ai"
+          ]
+        }
+      },
+      "sf_biomes:reached_log": {
+        "remove": {
+          "component_groups": ["sf_biomes:flying_ai"]
+        },
+        "add": {
+          "component_groups": ["sf_biomes:perching"]
+        },
+        "set_property": {
+          "sf_biomes:perching": 1,
+          "sf_biomes:pecking": 0
+        }
+      },
+      "sf_biomes:perch_started": {
+        "remove": {
+          "component_groups": ["sf_biomes:flying_ai"]
+        },
+        "add": {
+          "component_groups": ["sf_biomes:perching"]
+        },
+        "set_property": {
+          "sf_biomes:perching": 1,
+          "sf_biomes:pecking": 0
+        }
+      },
+      "sf_biomes:perch_ended": {
+        "remove": {
+          "component_groups": ["sf_biomes:perching"]
+        },
+        "add": {
+          "component_groups": ["sf_biomes:flying_ai"]
+        }
+      }
+    }
+  }
+}

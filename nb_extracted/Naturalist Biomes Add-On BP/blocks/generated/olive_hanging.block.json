@@ -1,0 +1,150 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:olive_hanging",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.wetlands"
+      },
+      "states": {
+        "sf_biomes:plant_part": [
+          "head",
+          "body",
+          "middle"
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:plant_part') == 'body'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:olive_hanging_body",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -6,
+              0,
+              -6
+            ],
+            "size": [
+              12,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:plant_part') == 'middle'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:olive_hanging_middle",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -6,
+              0,
+              -6
+            ],
+            "size": [
+              12,
+              16,
+              12
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "sf_biomes:growing_plant": {
+        "growing_direction": "down",
+        "growing_chance": 0.1
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/olive_hanging.loot.json",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.cross"
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "on_liquid_touches": "broken"
+          }
+        ]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "down"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('sf_biomes:leaves')"
+              },
+              "sf_biomes:olive_hanging",
+              "minecraft:acacia_leaves",
+              "minecraft:azalea_leaves",
+              "minecraft:azalea_leaves_flowered",
+              "minecraft:birch_leaves",
+              "minecraft:cherry_leaves",
+              "minecraft:dark_oak_leaves",
+              "minecraft:jungle_leaves",
+              "minecraft:mangrove_leaves",
+              "minecraft:oak_leaves",
+              "minecraft:pale_oak_leaves",
+              "minecraft:spruce_leaves"
+            ]
+          }
+        ]
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:olive_hanging_head",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:collision_box": false,
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          2,
+          -6
+        ],
+        "size": [
+          12,
+          14,
+          12
+        ]
+      }
+    }
+  }
+}

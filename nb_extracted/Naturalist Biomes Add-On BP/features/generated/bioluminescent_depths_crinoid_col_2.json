@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_crinoid_col_2"
+    },
+    "features": [
+      "sf_biomes:bioluminescent_depths_crinoid_stalk_block",
+      "sf_biomes:bioluminescent_depths_cr_crown_y1"
+    ],
+    "early_out": "first_failure"
+  }
+}

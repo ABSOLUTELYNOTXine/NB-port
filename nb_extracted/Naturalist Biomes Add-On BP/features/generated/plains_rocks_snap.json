@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:plains_rocks_snap"
+    },
+    "feature_to_snap": "sf_biomes:plains_rocks",
+    "vertical_search_range": 6,
+    "surface": "floor",
+    "allowed_surface_blocks": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:coarse_dirt",
+      "minecraft:stone",
+      "minecraft:gravel"
+    ]
+  }
+}

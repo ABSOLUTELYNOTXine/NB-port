@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:redwood_village_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 48217603,
+      "spacing": 32,
+      "separation": 12,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:redwood_village",
+        "weight": 1
+      }
+    ]
+  }
+}

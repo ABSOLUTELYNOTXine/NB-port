@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:juniper_pressure_plate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PP"
+    ],
+    "key": {
+      "P": {
+        "item": "sf_biomes:juniper_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:juniper_planks"
+      }
+    ],
+    "result": {
+      "item": "minecraft:wooden_pressure_plate",
+      "count": 1
+    }
+  }
+}

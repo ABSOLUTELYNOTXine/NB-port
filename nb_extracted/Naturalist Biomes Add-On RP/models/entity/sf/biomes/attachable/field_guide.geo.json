@@ -1,0 +1,129 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sf_biomes.field_guide",
+        "texture_width": 64,
+        "texture_height": 32,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 5, -0.075]
+        },
+        {
+          "name": "book",
+          "parent": "root",
+          "pivot": [0, 5, -0.075],
+          "cubes": [
+            {
+              "origin": [-1, 10, 0],
+              "size": [2, 10, 0],
+              "inflate": 0.02,
+              "pivot": [0, 10, 0],
+              "rotation": [180, 0, 0],
+              "uv": [12, 0]
+            }
+          ]
+        },
+        {
+          "name": "leftCover",
+          "parent": "book",
+          "pivot": [-7, 5, 0],
+          "cubes": [
+            {
+              "origin": [-15, 10, 0],
+              "size": [6, 10, 0],
+              "inflate": 0.02,
+              "pivot": [-8, 10, 0],
+              "rotation": [0, 0, -180],
+              "uv": [16, 0]
+            }
+          ]
+        },
+        {
+          "name": "rightCover",
+          "parent": "book",
+          "pivot": [7, 5, 0],
+          "cubes": [
+            {
+              "origin": [9, 10, 0],
+              "size": [6, 10, 0],
+              "inflate": 0.02,
+              "pivot": [8, 10, 0],
+              "rotation": [0, 0, -180],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "parent": "book",
+          "pivot": [0, 5, -1.1]
+        },
+        {
+          "name": "leftPageBase",
+          "parent": "pages",
+          "pivot": [0, 5, -1.1],
+          "cubes": [
+            {
+              "origin": [-10, 11, -1.1],
+              "size": [5, 8, 1],
+              "pivot": [-5, 10, 0],
+              "rotation": [0, 0, -180],
+              "uv": [12, 10]
+            }
+          ]
+        },
+        {
+          "name": "leftPage",
+          "parent": "leftPageBase",
+          "pivot": [0, 5, -1.175],
+          "cubes": [
+            {
+              "origin": [-10, 11, -1.2],
+              "size": [5, 8, 0],
+              "inflate": 0.02,
+              "pivot": [-5, 10, 0.9],
+              "rotation": [0, 0, -180],
+              "uv": [24, 10]
+            }
+          ]
+        },
+        {
+          "name": "rightPageBase",
+          "parent": "pages",
+          "pivot": [0, 5, -1.1],
+          "cubes": [
+            {
+              "origin": [0, 11, -2.3],
+              "size": [5, 8, 1],
+              "pivot": [0, 10, -1.2],
+              "rotation": [-180, 0, 0],
+              "uv": [0, 10]
+            }
+          ]
+        },
+        {
+          "name": "rightPage",
+          "parent": "rightPageBase",
+          "pivot": [0, 5, -1.225],
+          "cubes": [
+            {
+              "origin": [0, 11, -5.4],
+              "size": [5, 8, 0],
+              "inflate": 0.02,
+              "pivot": [0, 10, -3.3],
+              "rotation": [-180, 0, 0],
+              "uv": [24, 10]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

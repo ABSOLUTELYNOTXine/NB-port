@@ -1,0 +1,118 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:rainforest_bush",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.rainforest"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "blocks_to_corner_with": [
+            {
+              "tags": "q.any_tag('minecraft:cornerable_stairs')"
+            }
+          ],
+          "enabled_states": [
+            "minecraft:cardinal_direction",
+            "minecraft:corner_and_cardinal_direction"
+          ]
+        },
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:vertical_half"
+          ]
+        }
+      }
+    },
+    "permutations": [],
+    "components": {
+      "minecraft:replaceable": {},
+      "minecraft:support": {
+        "shape": "stair"
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/rainforest_bush.loot.json",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.cross"
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('dirt')"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:rainforest_bush",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false,
+          "tint_method": "grass"
+        }
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:collision_box": false,
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "snowlogging"
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "on_liquid_touches": "broken"
+          }
+        ]
+      },
+      "minecraft:random_offset": {
+        "x": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": 3
+          }
+        },
+        "z": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": 3
+          }
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          12,
+          12
+        ]
+      }
+    }
+  }
+}

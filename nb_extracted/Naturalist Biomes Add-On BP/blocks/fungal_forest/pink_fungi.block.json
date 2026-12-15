@@ -1,0 +1,55 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:pink_fungi",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.fungalForest"
+      },
+      "states": {
+        "sf_biomes:glowing": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:glowing')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:pink_fungi_glowing",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:light_emission": 14
+        }
+      }
+    ],
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:pink_fungi",
+          "render_method": "opaque"
+        }
+      },
+      "tag:sf_biomes:fungi_block": {},
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.2
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/pink_fungi.loot.json"
+    }
+  }
+}

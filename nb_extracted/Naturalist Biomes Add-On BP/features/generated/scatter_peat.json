@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:scatter_peat"
+    },
+    "places_feature": "sf_biomes:peat_block",
+    "iterations": "(q.noise(v.originx / 10 + 200, v.originz / 10) > 0.15 ? 1 : 0)",
+    "x": 0,
+    "y": -1,
+    "z": 0
+  }
+}

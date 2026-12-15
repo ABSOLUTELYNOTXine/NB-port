@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:redwood_forest_snowflower_mix"
+    },
+    "features": [
+      [
+        "sf_biomes:redwood_forest_snowflower_0_block",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_snowflower_1_block",
+        1
+      ]
+    ]
+  }
+}

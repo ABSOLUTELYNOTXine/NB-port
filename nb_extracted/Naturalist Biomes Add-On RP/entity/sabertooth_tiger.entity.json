@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:sabertooth_tiger",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/sabertooth_tiger"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.sabertooth_tiger"
+      },
+      "animations": {
+        "controller": "controller.animation.sf_biomes.sabertooth_tiger",
+        "idle": "animation.sf_biomes.sabertooth_tiger.idle",
+        "walk": "animation.sf_biomes.sabertooth_tiger.walk",
+        "run": "animation.sf_biomes.sabertooth_tiger.run",
+        "idle_event": "animation.sf_biomes.sabertooth_tiger.idle_event",
+        "eyes": "animation.sf_biomes.sabertooth_tiger.eyes",
+        "sleep": "animation.sf_biomes.sabertooth_tiger.sleep"
+      },
+      "scripts": {
+        "initialize": [
+          "v.is_moving = 0;",
+          "v.is_sprinting = 0;",
+          "v.smooth_speed = 0.0;"
+        ],
+        "pre_animation": [
+          "v.anim_speed_multiplier = 1.5;",
+          "v.anim_speed_movement_max = 0.3;",
+          "v.smooth_speed = Math.lerp(v.smooth_speed, q.modified_move_speed, 0.2);",
+          "v.is_moving = v.smooth_speed >= 0.08;",
+          "v.is_sprinting = q.property('sf_biomes:sprinting');"
+        ],
+        "animate": ["controller", "eyes"]
+      },
+      "render_controllers": ["controller.render.sf_biomes.sabertooth_tiger"],
+      "spawn_egg": {
+        "texture": "sf_biomes:sabertooth_tiger_spawn_egg"
+      }
+    }
+  }
+}

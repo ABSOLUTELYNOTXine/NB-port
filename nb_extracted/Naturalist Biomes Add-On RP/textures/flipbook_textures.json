@@ -1,0 +1,542 @@
+[
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/wayfountain",
+    "atlas_tile": "sf_biomes:wayfountain",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/seagrass",
+    "atlas_tile": "sf_biomes:seagrass",
+    "ticks_per_frame": 1,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/tall_seagrass_bottom",
+    "atlas_tile": "sf_biomes:tall_seagrass_bottom",
+    "ticks_per_frame": 1,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/tall_seagrass_top",
+    "atlas_tile": "sf_biomes:tall_seagrass_top",
+    "ticks_per_frame": 1,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/faultrock",
+    "atlas_tile": "sf_biomes:faultrock",
+    "ticks_per_frame": 3,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/crinoid_stalk_0",
+    "atlas_tile": "sf_biomes:crinoid_stalk_0",
+    "ticks_per_frame": 1,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/crinoid_stalk_1",
+    "atlas_tile": "sf_biomes:crinoid_stalk_1",
+    "ticks_per_frame": 1,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/crinoid_crown",
+    "atlas_tile": "sf_biomes:crinoid_crown",
+    "ticks_per_frame": 1,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/kelp_forest/golden_kelp",
+    "atlas_tile": "sf_biomes:golden_kelp",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/kelp_forest/golden_kelp_plant",
+    "atlas_tile": "sf_biomes:golden_kelp_plant",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/kelp_forest/red_kelp",
+    "atlas_tile": "sf_biomes:red_kelp",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/kelp_forest/red_kelp_bulb",
+    "atlas_tile": "sf_biomes:red_kelp_bulb",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/kelp_forest/red_kelp_plant",
+    "atlas_tile": "sf_biomes:red_kelp_plant",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/kelp_forest/floating_kelp",
+    "atlas_tile": "sf_biomes:floating_kelp",
+    "ticks_per_frame": 4,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_tentacle_top",
+    "atlas_tile": "sf_biomes:light_blue_anemone_tentacle_top",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_tentacle_bottom",
+    "atlas_tile": "sf_biomes:light_blue_anemone_tentacle_bottom",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/light_blue_anem_tent_int_top",
+    "atlas_tile": "sf_biomes:light_blue_anemone_tentacle_interior_top",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/light_blue_anem_tent_int_bottom",
+    "atlas_tile": "sf_biomes:light_blue_anemone_tentacle_interior_bottom",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/light_blue_anemone_collar",
+    "atlas_tile": "sf_biomes:light_blue_anemone_collar",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_top",
+    "atlas_tile": "sf_biomes:blue_anemone_tentacle_top",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_bottom",
+    "atlas_tile": "sf_biomes:blue_anemone_tentacle_bottom",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_interior_top",
+    "atlas_tile": "sf_biomes:blue_anemone_tentacle_interior_top",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/bio_depths/blue_anemone_tentacle_interior_bottom",
+    "atlas_tile": "sf_biomes:blue_anemone_tentacle_interior_bottom",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/volcano/magma_volcanic_stone",
+    "atlas_tile": "sf_biomes:magma_volcanic_stone",
+    "ticks_per_frame": 10,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/enchanted_cave/charged_fluxstone",
+    "atlas_tile": "sf_biomes:charged_fluxstone",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/enchanted_cave/sparkle_moss_active",
+    "atlas_tile": "sf_biomes:sparkle_moss_active",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/temperate_rainforest/bur_oak_leaves",
+    "atlas_tile": "sf_biomes:bur_oak_leaves",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/alpine_grove/babys_breath",
+    "atlas_tile": "sf_biomes:babys_breath",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/alpine_grove/tall_babys_breath",
+    "atlas_tile": "sf_biomes:tall_babys_breath_bottom",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/alpine_grove/tall_babys_breath_top",
+    "atlas_tile": "sf_biomes:tall_babys_breath_top",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_0",
+    "atlas_tile": "sf_biomes:feather_grass_0",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_1",
+    "atlas_tile": "sf_biomes:feather_grass_1",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_2",
+    "atlas_tile": "sf_biomes:feather_grass_2",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_3",
+    "atlas_tile": "sf_biomes:feather_grass_3",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_4",
+    "atlas_tile": "sf_biomes:feather_grass_4",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_5",
+    "atlas_tile": "sf_biomes:feather_grass_5",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_6",
+    "atlas_tile": "sf_biomes:feather_grass_6",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_7",
+    "atlas_tile": "sf_biomes:feather_grass_7",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_8",
+    "atlas_tile": "sf_biomes:feather_grass_8",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_9",
+    "atlas_tile": "sf_biomes:feather_grass_9",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_0",
+    "atlas_tile": "sf_biomes:feather_grass_b_0",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_1",
+    "atlas_tile": "sf_biomes:feather_grass_b_1",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_2",
+    "atlas_tile": "sf_biomes:feather_grass_b_2",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_3",
+    "atlas_tile": "sf_biomes:feather_grass_b_3",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_4",
+    "atlas_tile": "sf_biomes:feather_grass_b_4",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_5",
+    "atlas_tile": "sf_biomes:feather_grass_b_5",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_6",
+    "atlas_tile": "sf_biomes:feather_grass_b_6",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_7",
+    "atlas_tile": "sf_biomes:feather_grass_b_7",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_8",
+    "atlas_tile": "sf_biomes:feather_grass_b_8",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_b_9",
+    "atlas_tile": "sf_biomes:feather_grass_b_9",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_0",
+    "atlas_tile": "sf_biomes:feather_grass_c_0",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_1",
+    "atlas_tile": "sf_biomes:feather_grass_c_1",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_2",
+    "atlas_tile": "sf_biomes:feather_grass_c_2",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_3",
+    "atlas_tile": "sf_biomes:feather_grass_c_3",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_4",
+    "atlas_tile": "sf_biomes:feather_grass_c_4",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_5",
+    "atlas_tile": "sf_biomes:feather_grass_c_5",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_6",
+    "atlas_tile": "sf_biomes:feather_grass_c_6",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_7",
+    "atlas_tile": "sf_biomes:feather_grass_c_7",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_8",
+    "atlas_tile": "sf_biomes:feather_grass_c_8",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/feather_grass/feather_grass_c_9",
+    "atlas_tile": "sf_biomes:feather_grass_c_9",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_0",
+    "atlas_tile": "sf_biomes:babys_breath_0",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_1",
+    "atlas_tile": "sf_biomes:babys_breath_1",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_2",
+    "atlas_tile": "sf_biomes:babys_breath_2",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_3",
+    "atlas_tile": "sf_biomes:babys_breath_3",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_4",
+    "atlas_tile": "sf_biomes:babys_breath_4",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_5",
+    "atlas_tile": "sf_biomes:babys_breath_5",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_6",
+    "atlas_tile": "sf_biomes:babys_breath_6",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_7",
+    "atlas_tile": "sf_biomes:babys_breath_7",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_8",
+    "atlas_tile": "sf_biomes:babys_breath_8",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/babys_breath/babys_breath_9",
+    "atlas_tile": "sf_biomes:babys_breath_9",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_0",
+    "atlas_tile": "sf_biomes:waving_grass_0",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_1",
+    "atlas_tile": "sf_biomes:waving_grass_1",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_2",
+    "atlas_tile": "sf_biomes:waving_grass_2",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_3",
+    "atlas_tile": "sf_biomes:waving_grass_3",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_4",
+    "atlas_tile": "sf_biomes:waving_grass_4",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_5",
+    "atlas_tile": "sf_biomes:waving_grass_5",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_6",
+    "atlas_tile": "sf_biomes:waving_grass_6",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_7",
+    "atlas_tile": "sf_biomes:waving_grass_7",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_8",
+    "atlas_tile": "sf_biomes:waving_grass_8",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_9",
+    "atlas_tile": "sf_biomes:waving_grass_9",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_0",
+    "atlas_tile": "sf_biomes:waving_grass_b_0",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_1",
+    "atlas_tile": "sf_biomes:waving_grass_b_1",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_2",
+    "atlas_tile": "sf_biomes:waving_grass_b_2",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_3",
+    "atlas_tile": "sf_biomes:waving_grass_b_3",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_4",
+    "atlas_tile": "sf_biomes:waving_grass_b_4",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_5",
+    "atlas_tile": "sf_biomes:waving_grass_b_5",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_6",
+    "atlas_tile": "sf_biomes:waving_grass_b_6",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_7",
+    "atlas_tile": "sf_biomes:waving_grass_b_7",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_8",
+    "atlas_tile": "sf_biomes:waving_grass_b_8",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/sf/biomes/blocks/waving_grass/waving_grass_b_9",
+    "atlas_tile": "sf_biomes:waving_grass_b_9",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  }
+]

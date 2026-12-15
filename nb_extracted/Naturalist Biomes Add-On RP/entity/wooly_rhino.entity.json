@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:wooly_rhino",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/wooly_rhino"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.wooly_rhino"
+      },
+      "animations": {
+        "idle": "animation.sf_biomes.wooly_rhino.idle",
+        "walk": "animation.sf_biomes.wooly_rhino.walk",
+        "run": "animation.sf_biomes.wooly_rhino.run",
+        "attack": "animation.sf_biomes.wooly_rhino.attack",
+        "foot": "animation.sf_biomes.wooly_rhino.foot",
+        "stunned": "animation.sf_biomes.wooly_rhino.stunned",
+        "look_at_target": "animation.sf_biomes.wooly_rhino.look_at_target",
+        "baby_transform": "animation.sf_biomes.wooly_rhino.baby_transform",
+        "move": "controller.animation.sf_biomes.wooly_rhino.move",
+        "charge": "controller.animation.sf_biomes.wooly_rhino.charge"
+      },
+      "scripts": {
+        "initialize": ["v.is_moving = 0;"],
+        "pre_animation": [
+          "v.anim_speed_multiplier = 2.4;",
+          "v.anim_speed_movement_max = 0.5;",
+          "v.is_moving = q.modified_move_speed >= 0.1;"
+        ],
+        "animate": [
+          { "baby_transform": "q.is_baby" },
+          "look_at_target",
+          "move",
+          "charge"
+        ]
+      },
+      "sound_effects": {
+        "scrape": "sf_biomes:mob.wooly_rhino.scrape",
+        "attack": "sf_biomes:mob.wooly_rhino.attack",
+        "charge": "sf_biomes:mob.wooly_rhino.charge",
+        "stun": "sf_biomes:mob.wooly_rhino.stun",
+        "step": "sf_biomes:step.largehoof",
+        "step_-6dB": "sf_biomes:step.largehoof_-6dB",
+        "step_-12dB": "sf_biomes:step.largehoof_-12dB"
+      },
+      "render_controllers": ["controller.render.sf_biomes.wooly_rhino"],
+      "spawn_egg": {
+        "texture": "sf_biomes:wooly_rhino_spawn_egg"
+      }
+    }
+  }
+}

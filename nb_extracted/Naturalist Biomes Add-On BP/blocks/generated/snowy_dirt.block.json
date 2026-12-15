@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:snowy_dirt",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.whirringTundra"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:snowy_dirt"
+        },
+        "up": {
+          "texture": "sf_biomes:snowy_dirt_top"
+        },
+        "down": {
+          "texture": "dirt"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/snowy_dirt.loot.json",
+      "tag:minecraft:is_shovel_item_destructible": {},
+      "tag:minecraft:is_dirt": {},
+      "tag:minecraft:dirt": {},
+      "tag:dirt": {}
+    }
+  }
+}

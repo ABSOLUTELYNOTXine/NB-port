@@ -1,0 +1,76 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sf_biomes:flaming_rubble_projectile",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+
+    "component_groups": {
+      "sf_biomes:blow_up": {
+        "minecraft:explode": {
+          "fuse_length": 0,
+          "fuse_lit": true,
+          "power": 4,
+          "causes_fire": true,
+          "destroy_affected_by_griefing": true,
+          "allow_underwater": true
+        }
+      }
+    },
+
+    "components": {
+      "minecraft:type_family": {
+        "family": ["inanimate"]
+      },
+      "minecraft:collision_box": {
+        "width": 0.2,
+        "height": 0.2
+      },
+      "minecraft:environment_sensor": {
+        "triggers": {
+          "filters": {
+            "test": "in_water_or_rain",
+            "subject": "self",
+            "value": true
+          },
+          "event": "sf_biomes:event_despawn"
+        }
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1,
+            "knockback": false,
+            "catch_fire": true,
+            "semi_random_diff_damage": false
+          },
+          "definition_event": {
+            "affect_projectile": true,
+            "event_trigger": {
+              "event": "sf_biomes:event_blow_up",
+              "target": "self"
+            }
+          }
+        },
+        "hit_sound": "fizz",
+        "power": 1.75,
+        "gravity": 0.05,
+        "inertia": 1,
+        "anchor": 2,
+        "offset": [0, 0, 0],
+        "semi_random_diff_damage": false,
+        "reflect_on_hurt": false,
+        "fire_affected_by_griefing": true
+      },
+      "minecraft:physics": {}
+    },
+
+    "events": {
+      "sf_biomes:event_blow_up": {
+        "add": { "component_groups": ["sf_biomes:blow_up"] }
+      }
+    }
+  }
+}

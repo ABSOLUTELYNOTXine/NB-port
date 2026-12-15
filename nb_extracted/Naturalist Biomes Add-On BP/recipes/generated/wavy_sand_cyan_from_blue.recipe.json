@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:wavy_sand_cyan_from_blue"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "BDB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "sf_biomes:blue_sand_wavy"
+      },
+      "D": {
+        "item": "minecraft:cyan_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:blue_sand_wavy"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:cyan_sand_wavy",
+      "count": 8
+    }
+  }
+}

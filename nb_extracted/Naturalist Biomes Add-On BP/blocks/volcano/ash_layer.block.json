@@ -1,0 +1,276 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:ash_layer",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.volcano"
+      },
+      "states": {
+        "sf_biomes:layers": {
+          "values": {
+            "min": 1,
+            "max": 8
+          }
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 1",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              1,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              2,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 2",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              4,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 3",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              5,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              6,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 4",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              8,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 5",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              9,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 6",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 7",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              13,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:layers') == 8",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": true
+        }
+      }
+    ],
+    "components": {
+      "sf_biomes:ash_block": {},
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.layered_block",
+        "bone_visibility": {
+          "layer_1": "q.block_state('sf_biomes:layers') >= 1",
+          "layer_2": "q.block_state('sf_biomes:layers') >= 2",
+          "layer_3": "q.block_state('sf_biomes:layers') >= 3",
+          "layer_4": "q.block_state('sf_biomes:layers') >= 4",
+          "layer_5": "q.block_state('sf_biomes:layers') >= 5",
+          "layer_6": "q.block_state('sf_biomes:layers') >= 6",
+          "layer_7": "q.block_state('sf_biomes:layers') >= 7",
+          "layer_8": "q.block_state('sf_biomes:layers') == 8"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:ash_block",
+          "render_method": "opaque",
+          "isotropic": false,
+          "ambient_occlusion": true
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/ash_layer.loot.json",
+      "tag:sf_biomes:ash_block": {},
+      "tag:minecraft:is_shovel_item_destructible": {}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:search_feature": {
+    "description": {
+      "identifier": "sf_biomes:seagrass_meadows_smooth_sandstone_search"
+    },
+    "places_feature": "sf_biomes:seagrass_meadows_smooth_sandstone_block",
+    "search_volume": {
+      "min": [
+        0,
+        -32,
+        0
+      ],
+      "max": [
+        0,
+        0,
+        0
+      ]
+    },
+    "search_axis": "-y",
+    "required_successes": 1
+  }
+}

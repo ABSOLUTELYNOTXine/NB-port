@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:tallgrass_prairie_random_medium_bur_oak"
+    },
+    "features": [
+      [
+        "sf_biomes:tallgrass_prairie_bur_oak_medium_tree_1_centered",
+        1
+      ],
+      [
+        "sf_biomes:tallgrass_prairie_bur_oak_medium_tree_2_centered",
+        1
+      ],
+      [
+        "sf_biomes:tallgrass_prairie_bur_oak_medium_tree_3_centered",
+        1
+      ]
+    ]
+  }
+}

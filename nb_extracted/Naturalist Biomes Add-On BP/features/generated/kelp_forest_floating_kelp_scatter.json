@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:kelp_forest_floating_kelp_scatter"
+    },
+    "places_feature": "sf_biomes:kelp_forest_floating_kelp_snap",
+    "iterations": "(q.noise(v.worldx * 0.07 + 720, v.worldz * 0.07 + 310) > 0.15 ? 1 : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

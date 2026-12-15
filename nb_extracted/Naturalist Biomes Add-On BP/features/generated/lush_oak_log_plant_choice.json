@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:lush_oak_log_plant_choice"
+    },
+    "features": [
+      [
+        "sf_biomes:temperate_rainforest_log_fern_feature",
+        1
+      ],
+      [
+        "sf_biomes:temperate_rainforest_log_short_grass_feature",
+        1
+      ],
+      [
+        "sf_biomes:temperate_rainforest_log_no_op_feature",
+        4
+      ]
+    ]
+  }
+}

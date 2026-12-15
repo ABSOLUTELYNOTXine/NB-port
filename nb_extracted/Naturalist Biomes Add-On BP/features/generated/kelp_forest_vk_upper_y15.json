@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:kelp_forest_vk_upper_y15"
+    },
+    "places_feature": "sf_biomes:kelp_forest_vanilla_kelp_upper_block",
+    "iterations": 1,
+    "x": 0,
+    "y": 15,
+    "z": 0
+  }
+}

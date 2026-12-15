@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_rf_tall_grass_blob"
+    },
+    "places_feature": "sf_biomes:tropical_rainforest_rf_tall_grass",
+    "iterations": "(q.noise(v.originx / 20 + 850, v.originz / 20) - math.abs(q.noise(v.originx / 40, v.originz / 40) - 0.1) * 1.5) > 0.3 ? 1 : ((q.noise(v.originx / 20 + 850, v.originz / 20) - math.abs(q.noise(v.originx / 40, v.originz / 40) - 0.1) * 1.5) > 0.15 ? q.noise(v.originx * 3, v.originz * 3) > 0 : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

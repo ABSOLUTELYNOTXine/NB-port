@@ -1,0 +1,226 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "sf_biomes:wetland_village/buildings"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_small_1",
+          "projection": "rigid"
+        },
+        "weight": 3
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_small_2",
+          "projection": "rigid"
+        },
+        "weight": 3
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_small_3",
+          "projection": "rigid"
+        },
+        "weight": 3
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_small_4",
+          "projection": "rigid"
+        },
+        "weight": 3
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_small_5",
+          "projection": "rigid"
+        },
+        "weight": 3
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_small_6",
+          "projection": "rigid"
+        },
+        "weight": 3
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_medium_1",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_medium_2",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_medium_3",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_medium_4",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_medium_5",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_medium_6",
+          "projection": "rigid"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_big_1",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_big_2",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/house_big_3",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_armorer",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_butcher_shop",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_cartographer",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_clerig",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_fletcher",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_library",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_mason",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_sheperd",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_stable",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_tannery",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_toolsmith",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/wetlands/village/jigsaw/professions_weaponsmith",
+          "projection": "rigid"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

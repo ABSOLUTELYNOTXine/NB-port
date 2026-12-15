@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:mm_frozen_forest_packed_ice_big_veins",
+      "places_feature": "sf_biomes:frozen_forest_packed_ice_big_vein"
+    },
+    "conditions": {
+      "placement_pass": "underground_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:frozen_forest"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 6,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "uniform"
+      },
+      "y": {
+        "extent": [
+          -60,
+          60
+        ],
+        "distribution": "uniform"
+      },
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "uniform"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_forest_random_huge_red_mushroom"
+    },
+    "features": [
+      [
+        "sf_biomes:enchanted_forest_huge_red_mushroom_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_huge_red_mushroom_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_huge_red_mushroom_3_feature",
+        1
+      ]
+    ]
+  }
+}

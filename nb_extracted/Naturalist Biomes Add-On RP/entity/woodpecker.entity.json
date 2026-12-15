@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:woodpecker",
+      "sound_effects": {
+        "peck": "sf_biomes:mob.woodpecker.peck"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/woodpecker"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.woodpecker"
+      },
+      "animations": {
+        "idle": "animation.sf_biomes.woodpecker.idle",
+        "fly": "animation.sf_biomes.woodpecker.fly",
+        "hover": "animation.sf_biomes.woodpecker.hover",
+        "perch": "animation.sf_biomes.woodpecker.perch",
+        "peck": "animation.sf_biomes.woodpecker.peck",
+        "tilt": "animation.sf_biomes.woodpecker.tilt",
+        "move": "controller.animation.sf_biomes.woodpecker.move"
+      },
+      "scripts": {
+        "scale": "query.life_time > 0.05 ? 1 : 0.0",
+        "pre_animation": [
+          "variable.perching = query.property('sf_biomes:perching');",
+          "variable.pecking = query.property('sf_biomes:pecking');",
+          "v.perching = variable.perching;",
+          "v.speed = v.perching == 1 ? 0 : query.vertical_speed;",
+          "v.dead_zone = math.abs(v.speed) < 0.5 ? 0 : v.speed;",
+          "v.pitch_target = v.perching == 1 ? 0 : math.clamp(v.dead_zone * -18, -45, 45);",
+          "v.body_pitch_tilt = math.lerp(v.body_pitch_tilt ?? 0, v.pitch_target, 0.05);",
+          "v.body_yaw_tilt = 0;"
+        ],
+        "animate": ["move", "tilt"]
+      },
+      "particle_effects": {
+        "chips": "sf_biomes:woodpecker_chips"
+      },
+      "render_controllers": ["controller.render.sf_biomes.woodpecker"],
+      "spawn_egg": {
+        "texture": "sf_biomes:woodpecker_spawn_egg"
+      }
+    }
+  }
+}

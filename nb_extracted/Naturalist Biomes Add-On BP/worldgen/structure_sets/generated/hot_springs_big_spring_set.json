@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:hot_springs_big_spring_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 23841360,
+      "spacing": 8,
+      "separation": 3,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:hot_springs_big_spring",
+        "weight": 1
+      }
+    ]
+  }
+}

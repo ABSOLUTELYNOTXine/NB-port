@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:flowering_yellow_wisteria_leaves",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.enchantedForest"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "sf_biomes:flowering_yellow_wisteria_leaves",
+        "replace_block_item": true
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      }
+    }
+  }
+}

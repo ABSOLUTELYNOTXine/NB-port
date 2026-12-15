@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:pumpkin_chunk",
+      "menu_category": {
+        "category": "equipment",
+        "group": "sf_biomes:itemGroup.name.equipment.food"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:pumpkin_chunk",
+      "minecraft:compostable": {
+        "composting_chance": 50
+      }
+    }
+  }
+}

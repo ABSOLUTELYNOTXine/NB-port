@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:tallgrass_prairie_feather_grass_block_windy_high"
+    },
+    "places_feature": "sf_biomes:tallgrass_prairie_feather_grass_waving_bands",
+    "iterations": "(q.heightmap(v.originx, v.originz) >= 160 ? 1 : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

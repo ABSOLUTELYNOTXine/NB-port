@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:tallgrass_prairie_wild_wheat_patch"
+    },
+    "places_feature": "sf_biomes:tallgrass_prairie_wild_wheat_mix",
+    "iterations": "math.random_integer(4, 8)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    }
+  }
+}

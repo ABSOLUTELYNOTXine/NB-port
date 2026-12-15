@@ -1,0 +1,12 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:sequence_feature": {
+    "description": {
+      "identifier": "sf_biomes:frozen_forest_ice_spike_2"
+    },
+    "features": [
+      "sf_biomes:frozen_forest_ice_spike_frustum_at_0",
+      "sf_biomes:frozen_forest_ice_spike_tip_at_1"
+    ]
+  }
+}

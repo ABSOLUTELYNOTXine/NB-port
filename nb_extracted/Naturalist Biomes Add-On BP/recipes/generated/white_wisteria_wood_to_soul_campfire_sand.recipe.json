@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:white_wisteria_wood_to_soul_campfire_sand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " S ",
+      "SUS",
+      "LLL"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "U": {
+        "item": "minecraft:soul_sand"
+      },
+      "L": {
+        "item": "sf_biomes:white_wisteria_wood"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:white_wisteria_wood"
+      }
+    ],
+    "result": {
+      "item": "minecraft:soul_campfire",
+      "count": 1
+    }
+  }
+}

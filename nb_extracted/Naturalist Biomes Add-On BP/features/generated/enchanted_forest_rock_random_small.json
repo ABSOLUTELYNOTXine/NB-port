@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_forest_rock_random_small"
+    },
+    "features": [
+      [
+        "sf_biomes:enchanted_forest_rock_small_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_forest_rock_small_2_feature",
+        1
+      ]
+    ]
+  }
+}

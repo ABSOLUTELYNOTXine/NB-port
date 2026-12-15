@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:snow_bricks_to_chiseled_snow"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "S",
+      "S"
+    ],
+    "key": {
+      "S": {
+        "item": "sf_biomes:snow_bricks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:snow_bricks"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:chiseled_snow",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sf_biomes.jelly_outer",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 0.5, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 5, 0]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [0, 4, 0]
+        },
+        {
+          "name": "skull",
+          "parent": "body",
+          "pivot": [0, 8.75, 0],
+          "cubes": [
+            {
+              "origin": [-8, 3, -8],
+              "size": [16, 11, 16],
+              "uv": {
+                "north": { "uv": [16, 16], "uv_size": [16, 11] },
+                "east": { "uv": [16, 16], "uv_size": [16, 11] },
+                "south": { "uv": [16, 16], "uv_size": [16, 11] },
+                "west": { "uv": [16, 16], "uv_size": [16, 11] },
+                "up": { "uv": [16, 0], "uv_size": [16, 16] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

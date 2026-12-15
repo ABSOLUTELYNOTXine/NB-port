@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:chalk_cyan_from_gray"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "BDB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "sf_biomes:gray_chalk"
+      },
+      "D": {
+        "item": "minecraft:cyan_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:gray_chalk"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:cyan_chalk",
+      "count": 8
+    }
+  }
+}

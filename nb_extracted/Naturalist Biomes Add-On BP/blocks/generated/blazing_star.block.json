@@ -1,0 +1,245 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:blazing_star",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.tallgrassPrairie"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "blocks_to_corner_with": [
+            {
+              "tags": "q.any_tag('minecraft:cornerable_stairs')"
+            }
+          ],
+          "enabled_states": [
+            "minecraft:cardinal_direction",
+            "minecraft:corner_and_cardinal_direction"
+          ]
+        },
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:vertical_half"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:upper_block_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:variant": [
+          0,
+          1
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 1 && !q.block_state('sf_biomes:upper_block_bit')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:blazing_star_bottom_2",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:upper_block_bit')",
+        "components": {
+          "minecraft:loot": "loot_tables/empty.json",
+          "minecraft:selection_box": {
+            "origin": [
+              -3.25,
+              3,
+              -3.25
+            ],
+            "size": [
+              6.5,
+              13,
+              6.5
+            ]
+          },
+          "minecraft:transformation": {
+            "scale": [
+              1,
+              -2,
+              1
+            ],
+            "scale_pivot": [
+              0,
+              -0.1675,
+              0
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:blazing_star_top",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "up"
+                ],
+                "block_filter": [
+                  {
+                    "name": "sf_biomes:blazing_star",
+                    "states": {
+                      "sf_biomes:upper_block_bit": false
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:upper_block_bit')",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:blazing_star_top_2",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      }
+    ],
+    "components": {
+      "sf_biomes:double_block": {},
+      "sf_biomes:random_variation": {
+        "state": "sf_biomes:variant",
+        "values": [
+          0,
+          1
+        ]
+      },
+      "minecraft:replaceable": {},
+      "minecraft:support": {
+        "shape": "stair"
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/blazing_star.loot.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.tall_cross",
+        "bone_visibility": {
+          "top": "q.block_state('sf_biomes:upper_block_bit')",
+          "bottom": "!q.block_state('sf_biomes:upper_block_bit')"
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('dirt')"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:blazing_star_bottom",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:collision_box": false,
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "none"
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "on_liquid_touches": "broken"
+          }
+        ]
+      },
+      "minecraft:random_offset": {
+        "x": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": 3
+          }
+        },
+        "z": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": 3
+          }
+        },
+        "y": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": -1
+          }
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -3.25,
+          0,
+          -3.25
+        ],
+        "size": [
+          6.5,
+          13,
+          6.5
+        ]
+      },
+      "minecraft:transformation": {
+        "scale": [
+          1,
+          2,
+          1
+        ],
+        "scale_pivot": [
+          0,
+          -0.5,
+          0
+        ]
+      }
+    }
+  }
+}

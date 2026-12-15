@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:sequoia_big_door",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/blocks/sequoia/sequoia_door"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.big_door"
+      },
+      "animations": {
+        "open": "animation.sf_biomes.big_door.open",
+        "close": "animation.sf_biomes.big_door.close",
+        "main": "controller.animation.sf_biomes.big_door.main"
+      },
+      "scripts": {
+        "animate": ["main"]
+      },
+      "render_controllers": ["controller.render.sf_biomes.big_door.sequoia"],
+      "sound_effects": {
+        "open": "sf_biomes:big_door.open",
+        "close": "sf_biomes:big_door.close"
+      }
+    }
+  }
+}

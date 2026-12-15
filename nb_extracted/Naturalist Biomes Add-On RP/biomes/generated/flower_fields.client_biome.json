@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "sf_biomes:flower_fields"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#63dbf1"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "sf_biomes:flower_fields_fog"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#21c0b5"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#94ca56"
+      }
+    }
+  }
+}

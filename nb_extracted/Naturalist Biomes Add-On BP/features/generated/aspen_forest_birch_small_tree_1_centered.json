@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:aspen_forest_birch_small_tree_1_centered"
+    },
+    "places_feature": "sf_biomes:aspen_forest_birch_small_tree_1_feature",
+    "iterations": 1,
+    "x": -4,
+    "y": 0,
+    "z": -4
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:aspen_bowl"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "P P",
+      " P "
+    ],
+    "key": {
+      "P": {
+        "item": "sf_biomes:aspen_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:aspen_planks"
+      }
+    ],
+    "result": {
+      "item": "minecraft:bowl",
+      "count": 4
+    }
+  }
+}

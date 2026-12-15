@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:temperate_rainforest_lush_stone_foliage_mix"
+    },
+    "features": [
+      [
+        "sf_biomes:temperate_rainforest_lush_stone_grass_block",
+        3
+      ],
+      [
+        "sf_biomes:temperate_rainforest_lush_stone_fern_block",
+        2
+      ]
+    ]
+  }
+}

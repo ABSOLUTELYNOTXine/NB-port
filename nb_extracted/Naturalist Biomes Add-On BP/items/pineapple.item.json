@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:pineapple",
+      "menu_category": {
+        "category": "equipment",
+        "group": "sf_biomes:itemGroup.name.equipment.food"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:pineapple",
+      "minecraft:max_stack_size": 64,
+      "minecraft:block_placer": {
+        "block": "sf_biomes:pineapple",
+        "replace_block_item": true,
+        "use_on": [
+          "minecraft:dirt",
+          "minecraft:grass_block",
+          "minecraft:farmland",
+          "minecraft:podzol",
+          "minecraft:coarse_dirt",
+          "minecraft:moss_block"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:food": {
+        "nutrition": 4,
+        "saturation_modifier": 0.6
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    }
+  }
+}

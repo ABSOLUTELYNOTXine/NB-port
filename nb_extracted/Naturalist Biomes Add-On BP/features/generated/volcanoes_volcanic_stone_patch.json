@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:volcanoes_volcanic_stone_patch"
+    },
+    "places_feature": "sf_biomes:volcanoes_volcanic_stone_block",
+    "iterations": "math.random_integer(6, 14)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -4,
+        4
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -4,
+        4
+      ]
+    }
+  }
+}

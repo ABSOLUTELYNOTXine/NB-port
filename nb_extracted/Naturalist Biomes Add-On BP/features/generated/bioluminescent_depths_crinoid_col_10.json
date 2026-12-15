@@ -1,0 +1,21 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_crinoid_col_10"
+    },
+    "features": [
+      "sf_biomes:bioluminescent_depths_crinoid_stalk_block",
+      "sf_biomes:bioluminescent_depths_cr_stalk_y1",
+      "sf_biomes:bioluminescent_depths_cr_stalk_y2",
+      "sf_biomes:bioluminescent_depths_cr_stalk_y3",
+      "sf_biomes:bioluminescent_depths_cr_stalk_y4",
+      "sf_biomes:bioluminescent_depths_cr_stalk_y5",
+      "sf_biomes:bioluminescent_depths_cr_stalk_y6",
+      "sf_biomes:bioluminescent_depths_cr_stalk_y7",
+      "sf_biomes:bioluminescent_depths_cr_upper_y8",
+      "sf_biomes:bioluminescent_depths_cr_crown_y9"
+    ],
+    "early_out": "first_failure"
+  }
+}

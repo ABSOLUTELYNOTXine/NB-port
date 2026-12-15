@@ -1,0 +1,44 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:salmon_berry_bush",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.rainforest"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:salmon_berries",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:salmon_berry_bush",
+        "replace_block_item": true,
+        "use_on": [
+          {
+            "tags": "q.any_tag('dirt')"
+          }
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      },
+      "minecraft:display_name": {
+        "value": "item.sf_biomes:salmon_berries"
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation_modifier": 0.4
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    }
+  }
+}

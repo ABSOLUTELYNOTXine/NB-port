@@ -1,0 +1,237 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:flowery_grass",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.flowerFields"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:variant": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "down": {
+          "texture": "dirt"
+        },
+        "up": {
+          "texture": "flowery_grass_top_1",
+          "tint_method": "grass",
+          "alpha_masked_tint": true
+        },
+        "north": {
+          "texture": "flowery_grass_side",
+          "tint_method": "grass",
+          "alpha_masked_tint": true
+        },
+        "south": {
+          "texture": "flowery_grass_side",
+          "tint_method": "grass",
+          "alpha_masked_tint": true
+        },
+        "east": {
+          "texture": "flowery_grass_side",
+          "tint_method": "grass",
+          "alpha_masked_tint": true
+        },
+        "west": {
+          "texture": "flowery_grass_side",
+          "tint_method": "grass",
+          "alpha_masked_tint": true
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.6
+      },
+      "minecraft:loot": "loot_tables/blocks/flowery_grass.json",
+      "tag:dirt": {},
+      "tag:grass": {},
+      "tag:minecraft:is_shovel_item_destructible": {},
+      "sf_biomes:random_variation": {
+        "state": "sf_biomes:variant",
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "down": {
+              "texture": "dirt"
+            },
+            "up": {
+              "texture": "flowery_grass_top_2",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "north": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "south": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "east": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "west": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "down": {
+              "texture": "dirt"
+            },
+            "up": {
+              "texture": "flowery_grass_top_3",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "north": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "south": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "east": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "west": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "down": {
+              "texture": "dirt"
+            },
+            "up": {
+              "texture": "flowery_grass_top_4",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "north": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "south": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "east": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            },
+            "west": {
+              "texture": "flowery_grass_side",
+              "tint_method": "grass",
+              "alpha_masked_tint": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ],
+            "rotation_pivot": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ],
+            "rotation_pivot": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ],
+            "rotation_pivot": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

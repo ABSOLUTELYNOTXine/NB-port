@@ -1,0 +1,19 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:arid_grasslands_juniper_fluff_scatter"
+    },
+    "places_feature": "sf_biomes:arid_grasslands_juniper_fluff_block",
+    "iterations": 18,
+    "x": 0,
+    "y": {
+      "distribution": "uniform",
+      "extent": [
+        2,
+        25
+      ]
+    },
+    "z": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_pink_rf_flower_scatter_bottom"
+    },
+    "places_feature": "sf_biomes:tropical_rainforest_pink_rf_flower_bottom",
+    "iterations": 1,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:burnt_oak_planks",
+      "menu_category": {
+        "category": "construction",
+        "group": "sf_biomes:itemGroup.name.construction.burntOak"
+      }
+    },
+    "components": {
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "tag:minecraft:planks": {},
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:burnt_oak_planks",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

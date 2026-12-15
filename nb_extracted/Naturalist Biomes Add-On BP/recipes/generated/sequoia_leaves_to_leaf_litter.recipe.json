@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "sf_biomes:sequoia_leaves_to_leaf_litter"
+    },
+    "tags": [
+      "furnace"
+    ],
+    "input": "sf_biomes:sequoia_leaves",
+    "output": "minecraft:leaf_litter",
+    "unlock": [
+      {
+        "item": "sf_biomes:sequoia_leaves"
+      }
+    ]
+  }
+}

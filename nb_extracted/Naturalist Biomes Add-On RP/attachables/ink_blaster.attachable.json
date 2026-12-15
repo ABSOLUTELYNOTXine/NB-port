@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "sf_biomes:ink_blaster",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/ink_blaster"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.ink_blaster"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "third_person_hold": "animation.sf_biomes.ink_blaster.third_person_hold",
+        "first_person_hold": "animation.sf_biomes.ink_blaster.first_person_hold",
+        "third_person_use": "animation.sf_biomes.ink_blaster.third_person_use",
+        "first_person_use": "animation.sf_biomes.ink_blaster.first_person_use",
+        "pose": "controller.animation.sf_biomes.ink_blaster.pose"
+      },
+      "scripts": {
+        "animate": ["pose"]
+      }
+    }
+  }
+}

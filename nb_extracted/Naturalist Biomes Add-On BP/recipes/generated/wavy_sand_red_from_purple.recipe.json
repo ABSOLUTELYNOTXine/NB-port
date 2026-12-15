@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:wavy_sand_red_from_purple"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "BDB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "sf_biomes:purple_sand_wavy"
+      },
+      "D": {
+        "item": "minecraft:red_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:purple_sand_wavy"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:red_sand_wavy",
+      "count": 8
+    }
+  }
+}

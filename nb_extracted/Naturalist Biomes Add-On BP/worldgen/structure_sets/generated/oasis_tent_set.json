@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:oasis_tent_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 45306890,
+      "spacing": 18,
+      "separation": 7,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:oasis_tent",
+        "weight": 1
+      }
+    ]
+  }
+}

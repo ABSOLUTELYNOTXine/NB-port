@@ -1,0 +1,49 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:cc_blue_mahoe_trunks_forest_rule",
+      "places_feature": "sf_biomes:blue_mahoe_trunk_snap_surface"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "forest"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "taiga"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mega_taiga"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mega_taiga_hills"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "sf_biomes:aspen_forest"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": 1,
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": "q.heightmap(v.worldx, v.worldz)",
+      "z": 0
+    }
+  }
+}

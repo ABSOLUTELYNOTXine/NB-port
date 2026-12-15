@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:scatter_seagrass_wetland"
+    },
+    "places_feature": "sf_biomes:seagrass_snap_surface",
+    "iterations": "(q.noise(v.originx / 24 + 900, v.originz / 24 + 450) > 0.15 ? (q.noise(v.originx * 3 + 1300, v.originz * 3 + 700) > 0.5 ? 1 : 0) : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:redwood_forest_small_tree_1_centered"
+    },
+    "places_feature": "sf_biomes:redwood_forest_small_tree_1_feature",
+    "iterations": 1,
+    "x": -2,
+    "y": 0,
+    "z": -2
+  }
+}

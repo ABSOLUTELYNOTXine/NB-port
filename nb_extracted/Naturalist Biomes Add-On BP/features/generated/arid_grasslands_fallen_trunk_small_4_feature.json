@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:arid_grasslands_fallen_trunk_small_4_feature"
+    },
+    "structure_name": "sf_biomes:arid_grasslands/fallen_trunk/small/4",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:sand",
+          "minecraft:red_sand",
+          "sf_biomes:warm_sand",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:packed_mud",
+          "minecraft:short_grass",
+          "minecraft:tall_grass",
+          "minecraft:short_dry_grass",
+          "minecraft:tall_dry_grass",
+          "sf_biomes:feather_grass",
+          "sf_biomes:dead_bush",
+          "sf_biomes:tall_dead_bush",
+          "sf_biomes:barrel_cactus"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 4
+  }
+}

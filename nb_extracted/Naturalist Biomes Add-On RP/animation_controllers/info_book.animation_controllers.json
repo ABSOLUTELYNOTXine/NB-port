@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.info_book.general": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            { "close": "q.property('sf_biomes:closing')" },
+            { "spawn": "q.property('sf_biomes:opening')" },
+            { "turn_page": "v.page < q.property('sf_biomes:page_index')" },
+            { "previous_page": "v.page > q.property('sf_biomes:page_index')" }
+          ]
+        },
+        "spawn": {
+          "animations": ["spawn"],
+          "transitions": [
+            { "close": "q.property('sf_biomes:closing')" },
+            {
+              "default": "!q.property('sf_biomes:opening') && q.all_animations_finished"
+            }
+          ]
+        },
+        "turn_page": {
+          "animations": ["turn_pages"],
+          "transitions": [
+            { "close": "q.property('sf_biomes:closing')" },
+            { "default": "q.any_animation_finished" }
+          ]
+        },
+        "previous_page": {
+          "animations": ["previous_page_pages"],
+          "transitions": [
+            { "close": "q.property('sf_biomes:closing')" },
+            { "default": "q.any_animation_finished" }
+          ]
+        },
+        "close": {
+          "animations": ["close"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.sf_biomes.silverside": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        },
+        {
+          "leftFin": "material.blend"
+        },
+        {
+          "rightFin": "material.blend"
+        },
+        {
+          "tail": "material.blend"
+        },
+        {
+          "butt": "material.blend"
+        }
+      ],
+      "textures": ["texture.default"],
+      "uv_anim": {
+        "scale": [1, "1.0 / 30"],
+        "offset": [
+          0,
+          "Math.mod(Math.floor(q.life_time * 15), 30) / 30"
+        ]
+      }
+    }
+  }
+}

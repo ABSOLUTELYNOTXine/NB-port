@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:rainbow_mountains_hoodoo_14_level"
+    },
+    "places_feature": "sf_biomes:rainbow_mountains_hoodoo_14_block",
+    "iterations": "t.s = 16;t.gx = math.floor(v.originx / t.s);t.gz = math.floor(v.originz / t.s);t.has = math.sin(t.gx * 127.1 + t.gz * 311.7 + 7.3) * 43758.5453;t.has = t.has - math.floor(t.has);t.jx = math.sin(t.gx * 269.5 + t.gz * 183.3 + 19.1) * 43758.5453;t.jx = t.jx - math.floor(t.jx);t.jz = math.sin(t.gx * 419.2 + t.gz * 371.9 + 53.7) * 43758.5453;t.jz = t.jz - math.floor(t.jz);t.hh = math.sin(t.gx * 73.7 + t.gz * 521.3 + 91.2) * 43758.5453;t.hh = t.hh - math.floor(t.hh);t.ph = math.sin(t.gx * 211.1 + t.gz * 97.7 + 5.9) * 43758.5453;t.ph = t.ph - math.floor(t.ph);t.ax = (t.gx + 0.5) * t.s + (t.jx - 0.5) * 3;t.az = (t.gz + 0.5) * t.s + (t.jz - 0.5) * 3;t.height = 10 + t.hh * 10;t.dx = v.originx - t.ax;t.dz = v.originz - t.az;t.frac = 14 / t.height;t.rad = 5 * (1 - t.frac * 0.6) + 0.8 * math.sin(14 * 40.10704565915762 + t.ph * 360);return (t.has < 0.4 && q.heightmap(v.originx, v.originz) > 63 && 14 <= t.height && t.dx * t.dx + t.dz * t.dz < t.rad * t.rad ? 1 : 0);",
+    "x": 0,
+    "y": 14,
+    "z": 0
+  }
+}

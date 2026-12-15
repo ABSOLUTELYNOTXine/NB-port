@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:maple_forest_trunk_snap_surface"
+    },
+    "feature_to_snap": "sf_biomes:maple_forest_random_trunks",
+    "vertical_search_range": 3,
+    "surface": "floor",
+    "allowed_surface_blocks": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:coarse_dirt",
+      "minecraft:podzol",
+      "minecraft:mud",
+      "minecraft:packed_mud",
+      "minecraft:moss_block"
+    ]
+  }
+}

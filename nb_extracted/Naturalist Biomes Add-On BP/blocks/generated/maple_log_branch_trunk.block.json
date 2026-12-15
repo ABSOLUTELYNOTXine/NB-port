@@ -1,0 +1,81 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:maple_log_branch_trunk",
+      "menu_category": {
+        "category": "none"
+      },
+      "traits": {},
+      "states": {
+        "sf_biomes:connection_up": [
+          false,
+          true
+        ],
+        "sf_biomes:connection_down": [
+          false,
+          true
+        ],
+        "sf_biomes:persistent_bit": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [],
+    "components": {
+      "sf_biomes:tree_branch": {},
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.tree_branch",
+        "bone_visibility": {
+          "center": "0",
+          "axis_y": "1",
+          "up": "0",
+          "down": "0",
+          "north": "0",
+          "south": "0",
+          "east": "0",
+          "west": "0"
+        }
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:maple_log_branch",
+          "render_method": "opaque",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:destruction_particles": {
+        "texture": "sf_biomes:maple_log_top"
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true
+          }
+        ]
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 60
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "tag:sf_biomes:tree_branch": {},
+      "tag:ulkd_ess:tree_log_red_maple": {},
+      "tag:ulkd_ess:tree_log_orange_maple": {},
+      "tag:ulkd_ess:tree_log_green_maple": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/maple_log_branch.loot.json"
+    }
+  }
+}

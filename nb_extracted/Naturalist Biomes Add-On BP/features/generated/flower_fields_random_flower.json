@@ -1,0 +1,50 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:flower_fields_random_flower"
+    },
+    "features": [
+      [
+        "sf_biomes:flower_fields_poppy",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_oxeye_daisy",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_cornflower",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_lily_of_the_valley",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_allium",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_azure_bluet",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_red_tulip",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_orange_tulip",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_white_tulip",
+        1
+      ],
+      [
+        "sf_biomes:flower_fields_pink_tulip",
+        1
+      ]
+    ]
+  }
+}

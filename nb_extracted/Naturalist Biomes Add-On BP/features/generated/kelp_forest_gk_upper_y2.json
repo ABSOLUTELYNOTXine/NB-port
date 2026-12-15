@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:kelp_forest_gk_upper_y2"
+    },
+    "places_feature": "sf_biomes:kelp_forest_golden_kelp_upper_block",
+    "iterations": 1,
+    "x": 0,
+    "y": 2,
+    "z": 0
+  }
+}

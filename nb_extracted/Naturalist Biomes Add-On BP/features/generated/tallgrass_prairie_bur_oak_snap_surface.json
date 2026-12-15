@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:tallgrass_prairie_bur_oak_snap_surface"
+    },
+    "feature_to_snap": "sf_biomes:tallgrass_prairie_random_bur_oak",
+    "vertical_search_range": 3,
+    "surface": "floor",
+    "allowed_surface_blocks": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:coarse_dirt"
+    ]
+  }
+}

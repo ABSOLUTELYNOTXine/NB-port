@@ -1,0 +1,16 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "sf_biomes:cooked_giant_squid_tentacle"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "sf_biomes:giant_squid_tentacle",
+    "output": "sf_biomes:cooked_giant_squid_tentacle"
+  }
+}

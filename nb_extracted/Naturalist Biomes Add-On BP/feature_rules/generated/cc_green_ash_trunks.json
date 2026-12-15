@@ -1,0 +1,44 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:cc_green_ash_trunks",
+      "places_feature": "sf_biomes:green_ash_trunk_snap_surface"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mega_taiga"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mega_taiga_hills"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "taiga"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": 1,
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": "q.heightmap(v.worldx, v.worldz)",
+      "z": 0
+    }
+  }
+}

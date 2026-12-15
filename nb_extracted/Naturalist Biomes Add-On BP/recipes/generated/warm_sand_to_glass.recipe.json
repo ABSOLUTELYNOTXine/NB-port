@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "sf_biomes:warm_sand_to_glass"
+    },
+    "tags": [
+      "furnace"
+    ],
+    "input": "sf_biomes:warm_sand",
+    "output": "minecraft:glass",
+    "unlock": [
+      {
+        "item": "sf_biomes:warm_sand"
+      }
+    ]
+  }
+}

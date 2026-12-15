@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:random_white_wisteria_petals"
+    },
+    "features": [
+      [
+        "sf_biomes:white_wisteria_petals_segment_1",
+        4
+      ],
+      [
+        "sf_biomes:white_wisteria_petals_segment_2",
+        3
+      ],
+      [
+        "sf_biomes:white_wisteria_petals_segment_3",
+        2
+      ],
+      [
+        "sf_biomes:white_wisteria_petals_segment_4",
+        1
+      ]
+    ]
+  }
+}

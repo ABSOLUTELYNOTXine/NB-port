@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:seagrass_meadows_smooth_sandstone_block"
+    },
+    "places_block": "minecraft:smooth_sandstone",
+    "may_replace": [
+      "minecraft:sand",
+      "sf_biomes:mossy_sand",
+      "sf_biomes:patchy_mossy_sand"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:jelly",
+      "materials": {
+        "default": "slime",
+        "outer": "slime_outer"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/jelly",
+        "small": "textures/sf/biomes/entity/jelly_small",
+        "large": "textures/sf/biomes/entity/jelly_large"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.jelly",
+        "small": "geometry.sf_biomes.jelly_small",
+        "large": "geometry.sf_biomes.jelly_large",
+        "default_outer": "geometry.sf_biomes.jelly_outer",
+        "small_outer": "geometry.sf_biomes.jelly_small_outer",
+        "large_outer": "geometry.sf_biomes.jelly_large_outer"
+      },
+      "particle_effects": {
+        "land_particles": "sf_biomes:jelly_land"
+      },
+      "sound_effects": {
+        "jump_small": "sf_biomes:mob.jelly.jump_small",
+        "jump": "sf_biomes:mob.jelly.jump",
+        "jump_large": "sf_biomes:mob.jelly.jump_large",
+        "land_small": "sf_biomes:mob.jelly.land_small",
+        "land": "sf_biomes:mob.jelly.land",
+        "land_large": "sf_biomes:mob.jelly.land_large"
+      },
+      "animations": {
+        "idle_water": "animation.sf_biomes.jelly.idle_water",
+        "idle_ground": "animation.sf_biomes.jelly.idle_ground",
+        "squid_swim": "animation.sf_biomes.jelly.squid_swim",
+        "bounce": "animation.sf_biomes.jelly.bounce",
+        "jump_loop": "animation.sf_biomes.jelly.jump_loop",
+        "fall": "animation.sf_biomes.jelly.fall",
+        "land": "animation.sf_biomes.jelly.land",
+        "tilt": "animation.sf_biomes.jelly.tilt",
+        "move": "controller.animation.sf_biomes.jelly.move",
+        "tilt_ctrl": "controller.animation.sf_biomes.jelly.tilt",
+        "sound": "controller.animation.sf_biomes.jelly.sound",
+        "hit_jiggle_ctrl": "controller.animation.sf_biomes.jelly.hit_jiggle",
+        "hit_jiggle": "animation.sf_biomes.jelly.hit_jiggle",
+        "jump_sound_small": "animation.sf_biomes.jelly.jump_sound_small",
+        "jump_sound": "animation.sf_biomes.jelly.jump_sound",
+        "jump_sound_large": "animation.sf_biomes.jelly.jump_sound_large",
+        "land_sound_small": "animation.sf_biomes.jelly.land_sound_small",
+        "land_sound": "animation.sf_biomes.jelly.land_sound",
+        "land_sound_large": "animation.sf_biomes.jelly.land_sound_large"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.body_scale_x = 0.7;",
+          "variable.body_scale_y = 1.8;",
+          "variable.tentacle_scale_x = 1;",
+          "variable.tentacle_scale_y = 1;",
+          "variable.fall_tentacle_x = 1;",
+          "variable.land_impact = 1;",
+          "v.body_pitch_tilt = 0;",
+          "v.tentacle_pitch_tilt = 0;",
+          "v.tent_pitch_fast = 0;",
+          "v.tent_pitch_slow = 0;",
+          "v.body_roll_tilt = 0;",
+          "v.tent_roll_fast = 0;",
+          "v.tent_roll_slow = 0;",
+          "v.smooth_yaw_rate = 0;",
+          "v.prev_yaw = 0;",
+          "v.smooth_speed = 0;",
+          "v.swim_intensity = 0;",
+          "v.smooth_vy = 0;",
+          "v.prev_dist = 0;",
+          "v.prev_y = 0;",
+          "v.frame = 0;",
+          "v.size_stretch = 1.0;",
+          "v.health = q.health;",
+          "v.jiggle_start = 0;",
+          "v.ht = 0;"
+        ],
+        "pre_animation": [
+          "v.health = q.health > v.health ? q.health : v.health;",
+          "v.ht = v.jiggle_start > 0 ? 10 * math.sqrt(math.max(0, 1 - (q.life_time - v.jiggle_start) * 2.0)) : 0;",
+
+          "v.size_stretch = q.property('sf_biomes:size') == 'small' ? 0.7 : (q.property('sf_biomes:size') == 'large' ? 1.4 : 1.0);",
+          "variable.body_scale_x = v.ht > 0 || q.is_in_water ? variable.body_scale_x : math.lerp(variable.body_scale_x, query.is_on_ground ? 1 : 0.7 + math.clamp(query.vertical_speed * -0.15 * v.size_stretch, -0.2, 0.3), 0.05);",
+          "variable.body_scale_y = v.ht > 0 || q.is_in_water ? variable.body_scale_y : math.lerp(variable.body_scale_y, query.is_on_ground ? 1 : 1.8 + math.clamp(query.vertical_speed * 0.3 * v.size_stretch, -0.6, 0.4), 0.05);",
+          "variable.tentacle_scale_x = q.is_in_water ? variable.tentacle_scale_x : math.lerp(variable.tentacle_scale_x, 1 + math.clamp(query.vertical_speed * -0.15 * v.size_stretch, -0.2, 0.3), 0.05);",
+          "variable.tentacle_scale_y = q.is_in_water ? variable.tentacle_scale_y : math.lerp(variable.tentacle_scale_y, 1 + math.clamp(query.vertical_speed * 0.15 * v.size_stretch, -0.3, 0.2), 0.05);",
+          "variable.fall_tentacle_x = q.is_in_water ? variable.fall_tentacle_x : math.lerp(variable.fall_tentacle_x, math.clamp(query.vertical_speed * -0.3 * v.size_stretch, 0.5, 1.5), 0.04);",
+
+          "v.frame = v.frame + 1;",
+          "v.dt = math.max(q.delta_time, 0.001);",
+
+          "v.cur_dist = q.modified_distance_moved;",
+          "v.dist_delta = v.frame > 2 ? (v.cur_dist - v.prev_dist) / v.dt : 0;",
+          "v.prev_dist = v.cur_dist;",
+          "v.smooth_speed = math.lerp(v.smooth_speed, v.dist_delta, 0.12);",
+
+          "v.cur_y = query.position(1);",
+          "v.raw_vy = v.frame > 2 ? (v.cur_y - v.prev_y) / v.dt : 0;",
+          "v.smooth_vy = math.lerp(v.smooth_vy, v.raw_vy, 0.08);",
+          "v.prev_y = v.cur_y;",
+
+          "v.vy_dead_zone = math.abs(v.smooth_vy) < 0.15 ? 0 : v.smooth_vy;",
+          "v.pitch_target = q.is_in_water ? math.clamp(v.vy_dead_zone * -35, -70, 70) : 0;",
+          "v.body_pitch_tilt = math.lerp(v.body_pitch_tilt, v.pitch_target, 0.04);",
+
+          "v.tentacle_pitch_tilt = math.lerp(v.tentacle_pitch_tilt, v.body_pitch_tilt, 0.012);",
+          "v.tent_pitch_fast = math.lerp(v.tent_pitch_fast, v.body_pitch_tilt, 0.018);",
+          "v.tent_pitch_slow = math.lerp(v.tent_pitch_slow, v.body_pitch_tilt, 0.006);",
+
+          "v.cur_yaw = query.body_y_rotation;",
+          "v.yaw_delta = v.cur_yaw - v.prev_yaw;",
+          "v.yaw_delta = v.yaw_delta > 180 ? v.yaw_delta - 360 : (v.yaw_delta < -180 ? v.yaw_delta + 360 : v.yaw_delta);",
+          "v.raw_yaw_rate = v.frame > 2 ? v.yaw_delta / v.dt : 0;",
+          "v.prev_yaw = v.cur_yaw;",
+          "v.smooth_yaw_rate = math.lerp(v.smooth_yaw_rate, v.raw_yaw_rate, 0.06);",
+
+          "v.roll_target = q.is_in_water ? math.clamp(v.smooth_yaw_rate * 0.3, -25, 25) : 0;",
+          "v.body_roll_tilt = math.lerp(v.body_roll_tilt, v.roll_target, 0.04);",
+          "v.tent_roll_fast = math.lerp(v.tent_roll_fast, v.body_roll_tilt, 0.008);",
+          "v.tent_roll_slow = math.lerp(v.tent_roll_slow, v.body_roll_tilt, 0.003);",
+
+          "v.swim_intensity_target = math.clamp(v.smooth_speed / 4.0, 0.0, 1.0);",
+          "v.swim_intensity = math.lerp(v.swim_intensity, v.swim_intensity_target, 0.12);"
+        ],
+        "scale": "query.life_time > 0.05 ? 1 : 0.0",
+        "animate": [
+          "move",
+          "tilt_ctrl",
+          "sound",
+          { "hit_jiggle_ctrl": "q.property('sf_biomes:size') == 'large'" }
+        ]
+      },
+      "spawn_egg": {
+        "texture": "sf_biomes:jelly_spawn_egg",
+        "texture_index": 0
+      },
+      "render_controllers": [
+        "controller.render.sf_biomes.jelly",
+        "controller.render.sf_biomes.jelly.outer"
+      ]
+    }
+  }
+}

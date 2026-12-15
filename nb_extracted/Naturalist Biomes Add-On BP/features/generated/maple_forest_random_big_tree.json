@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:maple_forest_random_big_tree"
+    },
+    "features": [
+      [
+        "sf_biomes:maple_forest_big_tree_green1_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_green2_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_green3_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_orange1_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_orange2_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_orange3_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_red1_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_red2_centered",
+        1
+      ],
+      [
+        "sf_biomes:maple_forest_big_tree_red3_centered",
+        1
+      ]
+    ]
+  }
+}

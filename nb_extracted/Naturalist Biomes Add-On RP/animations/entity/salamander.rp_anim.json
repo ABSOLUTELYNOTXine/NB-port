@@ -1,0 +1,351 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sf_biomes.salamander.idle": {
+      "loop": true,
+      "animation_length": 4,
+      "bones": {
+        "body": {
+          "rotation": ["-Math.cos((q.anim_time - 0.0) * 90) * 1", 0, 0],
+          "position": [0, 1.5, 0]
+        },
+        "tail": {
+          "rotation": [
+            "-Math.cos((q.anim_time - 0.0) * 90) * -1",
+            "-Math.sin((q.anim_time - 0.0) * 90) * 12.5",
+            "Math.cos((q.anim_time - 0.2) * 90) * -6"
+          ]
+        },
+        "leftArm": {
+          "rotation": [60, 215, 0],
+          "position": [-0.5, 1.5, 0.5]
+        },
+        "leftLeg": {
+          "rotation": [-57.5, 0, -2.5],
+          "position": [0, 1.5, 0]
+        },
+        "rightArm": {
+          "rotation": [60, 145, 0],
+          "position": [0.5, 1.5, 0.5]
+        },
+        "rightLeg": {
+          "rotation": [-57.5, 0, 2.5],
+          "position": [0, 1.5, 0]
+        },
+        "skull": {
+          "rotation": ["-Math.sin((q.anim_time - 0.4) * 90) * 2", 0, 0]
+        }
+      }
+    },
+    "animation.sf_biomes.salamander.walk": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": {
+        "body": {
+          "rotation": [
+            "-Math.cos((variable.walk_phase - 0.1) * 720) * 2",
+            "-Math.cos((variable.walk_phase - 0.0) * 360) * -6",
+            "Math.sin((variable.walk_phase - 0.0) * 360) * 6"
+          ],
+          "position": [0, 1.5, 0]
+        },
+        "tail": {
+          "rotation": [
+            "-Math.cos((variable.walk_phase - 0.1) * 720) * -4",
+            "-Math.sin((variable.walk_phase - 0.2) * 360) * -6",
+            "Math.sin((variable.walk_phase - 0.0) * 360) * -6"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "82.5 - Math.sin((variable.walk_phase - 0.3) * 360) * -22.5",
+            "215 - Math.cos((variable.walk_phase - 0.2) * 360) * 35",
+            0
+          ],
+          "position": [
+            -0.5,
+            1.5,
+            "-0.5 + Math.sin((variable.walk_phase - 0.0) * 360) * 1"
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-90 + Math.cos((variable.walk_phase - 0.4) * 360) * 25",
+            "-Math.sin((variable.walk_phase - 0.4) * 360) * 35",
+            -2.5
+          ],
+          "position": [
+            0,
+            1.5,
+            "Math.sin((variable.walk_phase - 0.0) * 360) * -1"
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "82.5 - Math.sin((variable.walk_phase - 0.3) * 360) * 22.5",
+            "-215 + Math.cos((variable.walk_phase - 0.2) * 360) * -35",
+            0
+          ],
+          "position": [
+            0.5,
+            1.5,
+            "-0.5 + Math.sin((variable.walk_phase - 0.0) * 360) * -1"
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "-90 + Math.cos((variable.walk_phase - 0.4) * 360) * -25",
+            "Math.sin((variable.walk_phase - 0.4) * 360) * -35",
+            2.5
+          ],
+          "position": [
+            0,
+            1.5,
+            "Math.sin((variable.walk_phase - 0.0) * 360) * 1"
+          ]
+        },
+        "skull": {
+          "rotation": [
+            "-Math.cos((variable.walk_phase - 0.1) * 720) * -2",
+            "-Math.cos((variable.walk_phase - 0.0) * 360) * 6",
+            "Math.sin((variable.walk_phase - 0.0) * 360) * -6"
+          ]
+        }
+      }
+    },
+    "animation.sf_biomes.salamander.sit_idle": {
+      "loop": true,
+      "animation_length": 4,
+      "bones": {
+        "body": {
+          "rotation": ["-45-Math.cos((q.anim_time - 0.0) * 90) * 1", 0, 0],
+          "position": [0, 2.75, 0]
+        },
+        "tail": {
+          "rotation": [
+            "45.5 - Math.cos((q.anim_time - 0.0) * 90) * -1",
+            "-Math.sin((q.anim_time - 0.0) * 90) * 12.5",
+            "Math.cos((q.anim_time - 0.2) * 90) * -6"
+          ],
+          "position": [0, 1.25, 0]
+        },
+        "leftArm": {
+          "rotation": [-159.6322, 106.87178, -168.33304],
+          "position": [-0.5, 3.75, 0.25]
+        },
+        "leftLeg": {
+          "rotation": [-112.5, 45, 30],
+          "position": [0.5, -0.5, -2]
+        },
+        "rightArm": {
+          "rotation": [-159.6322, -106.87178, 168.33304],
+          "position": [0.5, 3.75, 0.25]
+        },
+        "rightLeg": {
+          "rotation": [-112.5, -45, -30],
+          "position": [-0.5, -0.5, -2]
+        },
+        "skull": {
+          "rotation": ["45-Math.sin((q.anim_time - 0.4) * 90) * 2", 0, 0],
+          "position": [0, 0.5, 1]
+        }
+      }
+    },
+    "animation.sf_biomes.salamander.tilt": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": ["v.body_tilt ?? 0", 0, 0]
+        },
+        "tail": {
+          "rotation": ["v.tail_tilt ?? 0", 0, 0]
+        },
+        "leftArm": {
+          "rotation": ["v.tail_tilt ?? 0", 0, 0]
+        },
+        "leftLeg": {
+          "rotation": ["-v.tail_tilt ?? 0", 0, 0]
+        },
+        "rightArm": {
+          "rotation": ["v.tail_tilt ?? 0", 0, 0]
+        },
+        "rightLeg": {
+          "rotation": ["-v.tail_tilt ?? 0", 0, 0]
+        },
+        "skull": {
+          "rotation": ["-v.body_tilt ?? 0", 0, 0]
+        }
+      }
+    },
+    "animation.sf_biomes.salamander.look_at": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "skull": {
+          "rotation": ["query.target_x_rotation", "query.target_y_rotation", 0]
+        }
+      }
+    },
+    "animation.sf_biomes.salamander.bite": {
+      "animation_length": 0.5,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0417": {
+              "pre": [0, 0, 0],
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.125": {
+              "post": [-7.5, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [5, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "skull": {
+          "rotation": {
+            "0.0": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.0833": {
+              "post": [20, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.1667": {
+              "post": [-67.5, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [12.5, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0.0": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.1667": {
+              "post": [0, 1, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "scale": {
+            "0.1667": {
+              "pre": [1, 1, 1],
+              "post": [1, 1, 1],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [1.3, 1, 1.1],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "post": [1, 1, 1],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "tail": {
+          "rotation": {
+            "0.0417": {
+              "pre": [0, 0, 0],
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.125": {
+              "post": [10, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [-7.5, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3333": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "jaw": {
+          "rotation": {
+            "0.0": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.0833": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.1667": {
+              "post": [87.5, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.sf_biomes.salamander.chew": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "skull": {
+          "rotation": [
+            "-Math.cos((q.anim_time - 0.3) * 360) * -4",
+            0,
+            "Math.sin((q.anim_time - 0.3) * 360) * 4"
+          ]
+        },
+        "jaw": {
+          "rotation": [
+            "4 - Math.cos((q.anim_time - 0.3) * 360) * -4",
+            "-Math.sin((q.anim_time - 0.3) * 360) * -4",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sf_biomes.salamander.smoke": {
+      "loop": true,
+      "sound_effects": {
+        "0.0": {
+          "effect": "sizzle"
+        }
+      },
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "salamander_smoke"
+          },
+          {
+            "effect": "salamander_smoke"
+          },
+          {
+            "effect": "salamander_smoke"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_forest_lilac"
+    },
+    "features": [
+      "sf_biomes:enchanted_forest_lilac_bottom",
+      "sf_biomes:enchanted_forest_lilac_top"
+    ],
+    "early_out": "first_failure"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:rolling_hills_clear_vanilla_foliage_scatter"
+    },
+    "places_feature": "sf_biomes:rolling_hills_clear_vanilla_foliage_block",
+    "iterations": 2,
+    "x": 0,
+    "y": {
+      "extent": [
+        0,
+        1
+      ],
+      "distribution": "fixed_grid"
+    },
+    "z": 0
+  }
+}

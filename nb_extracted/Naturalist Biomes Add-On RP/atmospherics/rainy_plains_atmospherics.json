@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:atmosphere_settings": {
+    "description": {
+      "identifier": "sf_biomes:rainy_plains_atmospherics"
+    },
+    "rayleigh_strength": 0.4,
+    "sun_mie_strength": 0.0,
+    "moon_mie_strength": 0.0,
+    "sun_glare_shape": 0.0,
+    "sky_zenith_color": "#b2b7be",
+    "sky_horizon_color": "#c2c6cc"
+  }
+}

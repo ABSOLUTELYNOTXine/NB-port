@@ -1,0 +1,34 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cavern/medium"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/enchanted_cave/cavern/medium/1",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/enchanted_cave/cavern/medium/2",
+          "projection": "rigid"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/enchanted_cave/cavern/medium/3",
+          "projection": "rigid"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

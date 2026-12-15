@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_random_glowshroom"
+    },
+    "features": [
+      [
+        "sf_biomes:enchanted_cave_glowshroom_0",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_cave_glowshroom_1",
+        1
+      ],
+      [
+        "sf_biomes:enchanted_cave_glowshroom_2",
+        1
+      ]
+    ]
+  }
+}

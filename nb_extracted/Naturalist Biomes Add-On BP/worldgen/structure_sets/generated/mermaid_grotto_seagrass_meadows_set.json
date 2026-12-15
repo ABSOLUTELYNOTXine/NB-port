@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:mermaid_grotto_seagrass_meadows_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 36367077,
+      "spacing": 26,
+      "separation": 10,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:mermaid_grotto_seagrass_meadows",
+        "weight": 1
+      }
+    ]
+  }
+}

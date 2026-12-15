@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_glow_worm_strand_snap"
+    },
+    "feature_to_snap": "sf_biomes:enchanted_cave_random_glow_worm_strand",
+    "vertical_search_range": 8,
+    "surface": "ceiling",
+    "allowed_surface_blocks": [
+      "sf_biomes:fluxstone",
+      "sf_biomes:charged_fluxstone",
+      "minecraft:stone",
+      "minecraft:deepslate",
+      "minecraft:tuff"
+    ]
+  }
+}

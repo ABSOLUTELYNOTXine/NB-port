@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.sf_biomes.salamander": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "query.mark_variant == 1 ? material.fueled : material.default"
+        }
+      ],
+      "textures": ["query.mark_variant == 1 ? texture.fueled : texture.default"]
+    }
+  }
+}

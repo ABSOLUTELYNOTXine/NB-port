@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:aspen_forest_feather_grass_cluster"
+    },
+    "places_feature": "sf_biomes:aspen_forest_feather_grass_block_static_or_windy",
+    "iterations": "(q.noise(v.originx / 48 + 5300, v.originz / 48 + 4750) >= 0.28 ? math.random_integer(2, 5) : 0)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    }
+  }
+}

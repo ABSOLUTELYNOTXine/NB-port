@@ -1,0 +1,28 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sf_biomes.sticky_hand_projectile.wire": {
+      "loop": true,
+      "bones": {
+        "yaw": {
+          "rotation": [0, "v.yaw", 0]
+        },
+        "pitch": {
+          "rotation": ["v.pitch", 0, 0]
+        },
+        "wire": {
+          "position": [0, 0, "-16 * v.raw_dist"],
+          "scale": [
+            "1.0 - 0.8 * v.retract",
+            "1.0 - 0.8 * v.retract",
+            "3.2 * v.wire_len"
+          ]
+        },
+        "hand": {
+          "position": [0, 0, "-16 * v.hand_pos + 16 * v.retract"],
+          "scale": "1.0 - 0.8 * v.retract"
+        }
+      }
+    }
+  }
+}

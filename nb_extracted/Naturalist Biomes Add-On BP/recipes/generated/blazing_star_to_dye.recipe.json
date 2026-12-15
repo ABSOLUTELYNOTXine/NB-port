@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:blazing_star_to_dye"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:blazing_star"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:blazing_star"
+      }
+    ],
+    "result": {
+      "item": "minecraft:magenta_dye",
+      "count": 1
+    }
+  }
+}

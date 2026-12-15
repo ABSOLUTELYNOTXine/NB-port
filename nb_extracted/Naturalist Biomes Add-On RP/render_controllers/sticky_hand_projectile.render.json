@@ -1,0 +1,16 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.sf_biomes.sticky_hand_projectile": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "textures": [
+        "q.property('sf_biomes:color') == 'green' ? Texture.green : (q.property('sf_biomes:color') == 'orange' ? Texture.orange : (q.property('sf_biomes:color') == 'purple' ? Texture.purple : (q.property('sf_biomes:color') == 'red' ? Texture.red : Texture.default)))"
+      ]
+    }
+  }
+}

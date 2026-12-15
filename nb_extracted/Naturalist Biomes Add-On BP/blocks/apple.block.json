@@ -1,0 +1,51 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:apple",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": false
+      }
+    },
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "sf_biomes:apple": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/apple.loot.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.apple"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:apple",
+          "render_method": "alpha_test",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [-3, 8, -3],
+        "size": [6, 6, 6]
+      },
+      "minecraft:tick": {
+        "interval_range": [10, 10],
+        "looping": true
+      }
+    }
+  }
+}

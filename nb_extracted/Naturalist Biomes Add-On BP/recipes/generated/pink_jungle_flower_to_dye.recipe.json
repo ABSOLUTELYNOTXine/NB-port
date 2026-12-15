@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:pink_jungle_flower_to_dye"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:pink_jungle_flower"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:pink_jungle_flower"
+      }
+    ],
+    "result": {
+      "item": "minecraft:pink_dye",
+      "count": 1
+    }
+  }
+}

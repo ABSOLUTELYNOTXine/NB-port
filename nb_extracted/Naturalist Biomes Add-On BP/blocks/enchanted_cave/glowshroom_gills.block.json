@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:glowshroom_gills",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.enchantedCave"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:glowshroom_gills"
+        },
+        "up": {
+          "texture": "sf_biomes:glowshroom_inside"
+        },
+        "down": {
+          "texture": "sf_biomes:glowshroom_inside"
+        }
+      },
+      "minecraft:light_emission": 5,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.2
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/glowshroom_gills.loot.json",
+      "tag:minecraft:is_axe_item_destructible": {}
+    }
+  }
+}

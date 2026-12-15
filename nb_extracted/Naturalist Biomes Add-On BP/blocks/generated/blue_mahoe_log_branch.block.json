@@ -1,0 +1,88 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:blue_mahoe_log_branch",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.blueMahoe"
+      },
+      "traits": {
+        "minecraft:connection": {
+          "enabled_states": [
+            "minecraft:cardinal_connections"
+          ]
+        },
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:connection_up": [
+          false,
+          true
+        ],
+        "sf_biomes:connection_down": [
+          false,
+          true
+        ],
+        "sf_biomes:persistent_bit": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [],
+    "components": {
+      "sf_biomes:tree_branch": {},
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.tree_branch",
+        "bone_visibility": {
+          "center": "!q.block_state('sf_biomes:persistent_bit') && (q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'down') || (q.block_state('minecraft:connection_north') || q.block_state('minecraft:connection_south') || q.block_state('minecraft:connection_east') || q.block_state('minecraft:connection_west'))",
+          "axis_y": "q.block_state('sf_biomes:persistent_bit') || (q.block_state('minecraft:block_face') == 'up' || q.block_state('minecraft:block_face') == 'down') && (!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_west'))",
+          "up": "(q.block_state('sf_biomes:connection_up') && (q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'down')) || q.block_state('sf_biomes:connection_up') && (q.block_state('minecraft:connection_north') || q.block_state('minecraft:connection_south') || q.block_state('minecraft:connection_east') || q.block_state('minecraft:connection_west'))",
+          "down": "(q.block_state('sf_biomes:connection_down') && (q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'down')) || q.block_state('sf_biomes:connection_down') && (q.block_state('minecraft:connection_north') || q.block_state('minecraft:connection_south') || q.block_state('minecraft:connection_east') || q.block_state('minecraft:connection_west'))",
+          "north": "!q.block_state('sf_biomes:persistent_bit') && q.block_state('minecraft:connection_north') || (q.block_state('minecraft:block_face') == 'north' && !q.block_state('minecraft:connection_north') && !q.block_state('sf_biomes:connection_up') && !q.block_state('sf_biomes:connection_down'))",
+          "south": "!q.block_state('sf_biomes:persistent_bit') && q.block_state('minecraft:connection_south') || (q.block_state('minecraft:block_face') == 'south' && !q.block_state('minecraft:connection_south') && !q.block_state('sf_biomes:connection_up') && !q.block_state('sf_biomes:connection_down'))",
+          "east": "!q.block_state('sf_biomes:persistent_bit') && q.block_state('minecraft:connection_east') || (q.block_state('minecraft:block_face') == 'east' && !q.block_state('minecraft:connection_east') && !q.block_state('sf_biomes:connection_up') && !q.block_state('sf_biomes:connection_down'))",
+          "west": "!q.block_state('sf_biomes:persistent_bit') && q.block_state('minecraft:connection_west') || (q.block_state('minecraft:block_face') == 'west' && !q.block_state('minecraft:connection_west') && !q.block_state('sf_biomes:connection_up') && !q.block_state('sf_biomes:connection_down'))"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:blue_mahoe_log_branch",
+          "render_method": "opaque",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:destruction_particles": {
+        "texture": "sf_biomes:blue_mahoe_log_top"
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true
+          }
+        ]
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 60
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "tag:sf_biomes:tree_branch": {},
+      "tag:ulkd_ess:tree_log_blue_mahoe": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/blue_mahoe_log_branch.loot.json"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:yellow_wisteria_fence_gate",
+      "menu_category": {
+        "category": "construction",
+        "group": "sf_biomes:itemGroup.name.construction.yellowWisteria"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:in_wall_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:open_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:powered_bit": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:open_bit')",
+        "components": {
+          "minecraft:collision_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "minecraft:connection_rule": {
+            "enabled_directions": [
+              "north",
+              "south"
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          },
+          "minecraft:connection_rule": {
+            "enabled_directions": [
+              "north",
+              "south"
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          },
+          "minecraft:connection_rule": {
+            "enabled_directions": [
+              "east",
+              "west"
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/yellow_wisteria_fence_gate.json",
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "minecraft:redstone_consumer": {
+        "min_power": 0,
+        "propagates_power": false
+      },
+      "minecraft:support": {
+        "shape": "fence"
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.fence_gate",
+        "uv_lock": true,
+        "bone_visibility": {
+          "post": "!q.block_state('sf_biomes:in_wall_bit')",
+          "closed": "!q.block_state('sf_biomes:in_wall_bit') && !q.block_state('sf_biomes:open_bit')",
+          "open": "!q.block_state('sf_biomes:in_wall_bit') && q.block_state('sf_biomes:open_bit')"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:yellow_wisteria_planks"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2
+      },
+      "minecraft:connection_rule": {
+        "enabled_directions": [
+          "east",
+          "west"
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -2
+        ],
+        "size": [
+          16,
+          16,
+          4
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -2
+        ],
+        "size": [
+          16,
+          24,
+          4
+        ]
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true
+          }
+        ]
+      },
+      "sf_biomes:fence_gate": {},
+      "tag:minecraft:has_fence_connections": {},
+      "tag:minecraft:is_axe_item_destructible": {}
+    }
+  }
+}

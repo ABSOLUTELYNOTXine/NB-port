@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:icebergs_snow_deep_scatter"
+    },
+    "places_feature": "sf_biomes:icebergs_snow_deep_search",
+    "iterations": "(q.noise(v.originx / 13 + 6100, v.originz / 13 + 6700) > 0.45 ? 1 : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

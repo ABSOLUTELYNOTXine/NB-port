@@ -1,0 +1,43 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sf_biomes.petunias_2",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-9, 0, 0],
+              "size": [18, 16, 0],
+              "pivot": [0, 8, 0],
+              "rotation": [0, 45, 0],
+              "uv": {
+                "north": { "uv": [16, 0], "uv_size": [16, 16] },
+                "south": { "uv": [16, 0], "uv_size": [16, 16] }
+              }
+            },
+            {
+              "origin": [-9, 0, 0],
+              "size": [18, 16, 0],
+              "pivot": [0, 8, 0],
+              "rotation": [0, -45, 0],
+              "uv": {
+                "north": { "uv": [16, 0], "uv_size": [16, 16] },
+                "south": { "uv": [16, 0], "uv_size": [16, 16] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

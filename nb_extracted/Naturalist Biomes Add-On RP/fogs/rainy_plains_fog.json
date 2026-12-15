@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:rainy_plains_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#bcc0c6",
+        "fog_start": 40.0,
+        "fog_end": 180.0,
+        "render_distance_type": "fixed"
+      },
+      "water": {
+        "fog_color": "#3d8e8c",
+        "fog_start": 0.0,
+        "fog_end": 40.0,
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_color": "#bcc0c6",
+        "fog_start": 35.0,
+        "fog_end": 150.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

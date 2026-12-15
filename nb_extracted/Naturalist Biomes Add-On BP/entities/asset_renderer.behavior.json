@@ -1,0 +1,128 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sf_biomes:asset_renderer",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "sf_biomes:is_visible": {
+          "type": "bool",
+          "default": true,
+          "client_sync": true
+        },
+        "sf_biomes:state": {
+          "type": "enum",
+          "client_sync": true,
+          "values": [
+            "none",
+            "geo_1",
+            "geo_2"
+          ],
+          "default": "none"
+        },
+        "sf_biomes:biome": {
+          "type": "int",
+          "range": [
+            0,
+            26
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "sf_biomes:weather": {
+          "type": "enum",
+          "values": [
+            "clear",
+            "rain",
+            "thunder"
+          ],
+          "default": "clear",
+          "client_sync": true
+        },
+        "sf_biomes:underwater": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "sf_biomes:underground": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "sf_biomes:custom_weather": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "sf_biomes:despawn": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "inanimate",
+          "asset_renderer"
+        ]
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:fire_immune": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:renders_when_invisible": {},
+      "minecraft:health": {
+        "value": 1,
+        "max": 1,
+        "min": 1
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:timer": {
+        "looping": true,
+        "randomInterval": true,
+        "time": [
+          60.0,
+          120.0
+        ],
+        "time_down_event": {
+          "event": "sf_biomes:event_toggle_custom_weather"
+        }
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    },
+    "events": {
+      "sf_biomes:despawn": {
+        "add": {
+          "component_groups": "sf_biomes:despawn"
+        }
+      },
+      "sf_biomes:event_toggle_custom_weather": {
+        "set_property": {
+          "sf_biomes:custom_weather": "!q.property('sf_biomes:custom_weather')"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:olive_door",
+      "menu_category": {
+        "category": "construction",
+        "group": "sf_biomes:itemGroup.name.construction.olive"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:open_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:upper_block_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:door_hinge_bit": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "!q.block_state('sf_biomes:door_hinge_bit') && q.block_state('sf_biomes:open_bit')",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:door_hinge_bit') && q.block_state('sf_biomes:open_bit')",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:upper_block_bit')",
+        "components": {
+          "minecraft:loot": "loot_tables/empty.json",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:olive_door_top",
+              "render_method": "alpha_test_single_sided"
+            }
+          },
+          "minecraft:placement_filter": {
+            "conditions": [
+              {
+                "allowed_faces": [
+                  "up"
+                ],
+                "block_filter": [
+                  {
+                    "name": "sf_biomes:olive_door",
+                    "states": {
+                      "sf_biomes:upper_block_bit": false
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/olive_door.loot.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.door",
+        "bone_visibility": {
+          "left_closed_down": "!q.block_state('sf_biomes:open_bit') && !q.block_state('sf_biomes:door_hinge_bit') && !q.block_state('sf_biomes:upper_block_bit')",
+          "left_closed_up": "!q.block_state('sf_biomes:open_bit') && !q.block_state('sf_biomes:door_hinge_bit') && q.block_state('sf_biomes:upper_block_bit')",
+          "left_open_down": "q.block_state('sf_biomes:open_bit') && !q.block_state('sf_biomes:door_hinge_bit') && !q.block_state('sf_biomes:upper_block_bit')",
+          "left_open_up": "q.block_state('sf_biomes:open_bit') && !q.block_state('sf_biomes:door_hinge_bit') && q.block_state('sf_biomes:upper_block_bit')",
+          "right_closed_down": "!q.block_state('sf_biomes:open_bit') && q.block_state('sf_biomes:door_hinge_bit') && !q.block_state('sf_biomes:upper_block_bit')",
+          "right_closed_up": "!q.block_state('sf_biomes:open_bit') && q.block_state('sf_biomes:door_hinge_bit') && q.block_state('sf_biomes:upper_block_bit')",
+          "right_open_down": "q.block_state('sf_biomes:open_bit') && q.block_state('sf_biomes:door_hinge_bit') && !q.block_state('sf_biomes:upper_block_bit')",
+          "right_open_up": "q.block_state('sf_biomes:open_bit') && q.block_state('sf_biomes:door_hinge_bit') && q.block_state('sf_biomes:upper_block_bit')"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:olive_door_bottom",
+          "render_method": "alpha_test_single_sided"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true
+          }
+        ]
+      },
+      "minecraft:connection_rule": {
+        "enabled_directions": []
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('minecraft:is_axe_item_destructible', 'minecraft:is_hoe_item_destructible', 'minecraft:is_pickaxe_item_destructible', 'minecraft:is_shovel_item_destructible')"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:redstone_consumer": {
+        "min_power": 0,
+        "propagates_power": false
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          3
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          3
+        ]
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "sf_biomes:door": {},
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 20
+      },
+      "tag:minecraft:is_axe_item_destructible": {}
+    }
+  }
+}

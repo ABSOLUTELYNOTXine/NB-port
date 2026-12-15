@@ -1,0 +1,174 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sf_biomes.sabertooth_tiger",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [0, 16.6, -1.5],
+          "cubes": [
+            { "origin": [-5, 10.6, -12.5], "size": [10, 12, 24], "uv": [0, 0] }
+          ],
+          "locators": {
+            "lead": [0, 18, -11]
+          }
+        },
+        {
+          "name": "skullRot",
+          "parent": "body",
+          "pivot": [0, 20.5, -14.375]
+        },
+        {
+          "name": "skull",
+          "parent": "skullRot",
+          "pivot": [0, 20.5, -14.375],
+          "cubes": [
+            { "origin": [2, 14, -16.5], "size": [5, 9, 0], "uv": [24, 51] },
+            {
+              "origin": [-7, 14, -16.5],
+              "size": [5, 9, 0],
+              "uv": [24, 51],
+              "mirror": true
+            },
+            {
+              "origin": [-5, 16, -19.5],
+              "size": [10, 8, 7],
+              "inflate": 0.02,
+              "uv": [0, 36]
+            },
+            { "origin": [-2.5, 15, -23.5], "size": [5, 7, 7], "uv": [54, 36] },
+            {
+              "origin": [-2.5, 10, -23.5],
+              "size": [5, 8, 7],
+              "inflate": 0.25,
+              "uv": [0, 51]
+            }
+          ]
+        },
+        {
+          "name": "sleep",
+          "parent": "skull",
+          "pivot": [0, 0, 1.975],
+          "cubes": [
+            {
+              "origin": [1.95, 19.95, -19.55],
+              "size": [3.1, 1.1, 1],
+              "uv": [8, 67]
+            },
+            {
+              "origin": [-5.05, 19.95, -19.55],
+              "size": [3.1, 1.1, 1],
+              "uv": [8, 67],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "right_ears",
+          "parent": "skull",
+          "pivot": [-4.5, 23.5, -19],
+          "cubes": [
+            {
+              "origin": [-6, 23, -17.5],
+              "size": [3, 3, 1],
+              "uv": [0, 66],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "left_ears",
+          "parent": "skull",
+          "pivot": [4.5, 23.5, -19],
+          "cubes": [
+            { "origin": [3, 23, -17.5], "size": [3, 3, 1], "uv": [0, 66] }
+          ]
+        },
+        {
+          "name": "tail1",
+          "parent": "body",
+          "pivot": [0, 21, 10],
+          "rotation": [90, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, 13, 7],
+              "size": [4, 8, 4],
+              "inflate": 0.02,
+              "uv": [24, 60]
+            }
+          ]
+        },
+        {
+          "name": "legs",
+          "parent": "root",
+          "pivot": [0, 22, -15]
+        },
+        {
+          "name": "front_legs",
+          "parent": "legs",
+          "pivot": [0, 21.9, -14]
+        },
+        {
+          "name": "right_arm",
+          "parent": "front_legs",
+          "pivot": [-3.75, 14, -8.5],
+          "cubes": [
+            {
+              "origin": [-5.75, -0.1, -11],
+              "size": [4, 18, 6],
+              "uv": [34, 36],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "left_arm",
+          "parent": "front_legs",
+          "pivot": [3.75, 14, -8.5],
+          "cubes": [
+            { "origin": [1.75, -0.1, -11], "size": [4, 18, 6], "uv": [34, 36] }
+          ]
+        },
+        {
+          "name": "back_legs",
+          "parent": "legs",
+          "pivot": [0, 22, -10]
+        },
+        {
+          "name": "right_leg",
+          "parent": "back_legs",
+          "pivot": [-3.1, 12.5, 8.5],
+          "cubes": [
+            {
+              "origin": [-5.1, 0, 7],
+              "size": [4, 14, 5],
+              "uv": [54, 50],
+              "mirror": true
+            }
+          ]
+        },
+        {
+          "name": "left_leg",
+          "parent": "back_legs",
+          "pivot": [3.1, 12.5, 8.5],
+          "cubes": [
+            { "origin": [1.1, 0, 7], "size": [4, 14, 5], "uv": [54, 50] }
+          ]
+        }
+      ]
+    }
+  ]
+}

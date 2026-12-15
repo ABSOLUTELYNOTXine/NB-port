@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:aggregate_pink_wisteria_petals"
+    },
+    "features": [
+      "sf_biomes:search_up_pink_wisteria_flowering",
+      "sf_biomes:random_pink_wisteria_petals"
+    ],
+    "early_out": "first_failure"
+  }
+}

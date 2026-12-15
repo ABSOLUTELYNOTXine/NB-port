@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:stonecut_fluxstone_tiles_slab"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:fluxstone_tiles"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:fluxstone_tiles"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:fluxstone_tiles_slab",
+      "count": 2
+    }
+  }
+}

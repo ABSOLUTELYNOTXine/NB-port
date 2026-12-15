@@ -1,0 +1,156 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:pink_fungi_edge",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.fungalForest"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:variant": [
+          0,
+          1
+        ],
+        "sf_biomes:upper_block_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:door_hinge_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:glowing": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:short_pink_fungi_edge",
+              "render_method": "alpha_test"
+            },
+            "up": {
+              "texture": "sf_biomes:pink_fungi",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:glowing') && q.block_state('sf_biomes:variant') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:tall_pink_fungi_glowing_edge",
+              "render_method": "alpha_test"
+            },
+            "up": {
+              "texture": "sf_biomes:pink_fungi_glowing",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:light_emission": 14
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:glowing') && q.block_state('sf_biomes:variant') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:short_pink_fungi_glowing_edge",
+              "render_method": "alpha_test"
+            },
+            "up": {
+              "texture": "sf_biomes:pink_fungi_glowing",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:light_emission": 14
+        }
+      }
+    ],
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.fungi_edge",
+        "culling": "sf_biomes:fungi_edge",
+        "culling_layer": "sf_biomes:culling_layer.fungi_edge"
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "down"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.all_tags('sf_biomes:fungi_block')"
+              }
+            ]
+          },
+          {
+            "allowed_faces": [
+              "side"
+            ],
+            "block_filter": [
+              {
+                "name": "sf_biomes:fungi_stem"
+              },
+              {
+                "name": "sf_biomes:pink_fungi_edge"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:tall_pink_fungi_edge",
+          "render_method": "alpha_test"
+        },
+        "up": {
+          "texture": "sf_biomes:pink_fungi",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.25
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.25
+      },
+      "minecraft:connection_rule": {
+        "enabled_directions": []
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:collision_box": false,
+      "sf_biomes:random_variation": {
+        "state": "sf_biomes:variant",
+        "values": [
+          0,
+          1
+        ]
+      },
+      "tag:sf_biomes:fungi_edge": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/pink_fungi_edge.loot.json",
+      "tag:minecraft:is_axe_item_destructible": {}
+    }
+  }
+}

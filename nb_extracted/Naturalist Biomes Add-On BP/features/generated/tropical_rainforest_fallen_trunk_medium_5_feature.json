@@ -1,0 +1,34 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_fallen_trunk_medium_5_feature"
+    },
+    "structure_name": "sf_biomes:tropical_rainforest/fallen_trunk/medium/5",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:packed_mud",
+          "minecraft:moss_block",
+          "minecraft:short_grass",
+          "minecraft:tall_grass",
+          "minecraft:fern",
+          "minecraft:large_fern",
+          "sf_biomes:huge_fern",
+          "sf_biomes:carpet_grass",
+          "sf_biomes:rainforest_bush",
+          "sf_biomes:rainforest_tall_grass"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 4
+  }
+}

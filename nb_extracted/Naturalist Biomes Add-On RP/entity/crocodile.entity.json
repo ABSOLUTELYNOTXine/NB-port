@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:crocodile",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/crocodile/crocodile"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.crocodile"
+      },
+      "animations": {
+        "main_controller": "controller.animation.sf_biomes.crocodile.main",
+        "attack_controller": "controller.animation.sf_biomes.crocodile.attack",
+        "look_at_target": "animation.sf_biomes.crocodile.look_at_target",
+        "idle": "animation.sf_biomes.crocodile.idle",
+        "idle_event": "animation.sf_biomes.crocodile.idle_event",
+        "walk": "animation.sf_biomes.crocodile.walk",
+        "swim": "animation.sf_biomes.crocodile.swim",
+        "bite": "animation.sf_biomes.crocodile.bite"
+      },
+      "scripts": {
+        "initialize": [
+          "v.smooth_speed = 0.0;"
+        ],
+        "pre_animation": [
+          "v.anim_speed_multiplier = 2.0;",
+          "v.anim_speed_movement_max = 0.2;",
+          "v.smooth_speed = Math.lerp(v.smooth_speed, q.modified_move_speed, 0.2);"
+        ],
+        "animate": [
+          "main_controller",
+          "attack_controller",
+          "look_at_target"
+        ]
+      },
+      "render_controllers": ["controller.render.sf_biomes.crocodile"],
+      "spawn_egg": {
+        "texture": "sf_biomes:crocodile_spawn_egg"
+      },
+      "sound_effects": {
+        "bite": "sf_biomes:mob.crocodile.bite"
+      }
+    }
+  }
+}

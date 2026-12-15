@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:chalk_light_gray_from_pink"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "BDB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "sf_biomes:pink_chalk"
+      },
+      "D": {
+        "item": "minecraft:light_gray_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:pink_chalk"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:light_gray_chalk",
+      "count": 8
+    }
+  }
+}

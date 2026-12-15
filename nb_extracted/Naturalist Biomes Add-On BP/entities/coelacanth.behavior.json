@@ -1,0 +1,153 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sf_biomes:coelacanth",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "sf_biomes:natural_despawn": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {},
+          "remove_child_entities": true
+        }
+      },
+      "sf_biomes:persistent": {
+        "minecraft:persistent": {}
+      },
+      "sf_biomes:bucketed": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:type_family": {
+        "family": ["sf_biomes:coelacanth", "fish", "mob"]
+      },
+      "minecraft:collision_box": {
+        "width": 0.8,
+        "height": 0.5
+      },
+      "minecraft:health": {
+        "value": 8,
+        "max": 8
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0"
+      },
+      "minecraft:nameable": {},
+      "minecraft:loot": {
+        "table": "loot_tables/sf/biomes/entities/coelacanth.loot.json"
+      },
+      "minecraft:breathable": {
+        "total_supply": 10,
+        "suffocate_time": 0,
+        "breathes_water": true,
+        "breathes_air": false
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.08
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.08
+      },
+      "minecraft:movement.sway": {
+        "sway_amplitude": 0
+      },
+      "minecraft:navigation.generic": {
+        "is_amphibious": false,
+        "can_path_over_water": false,
+        "can_swim": true,
+        "can_walk": false,
+        "can_breach": false,
+        "can_sink": false
+      },
+      "minecraft:physics": {
+        "has_gravity": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 6,
+        "speed_multiplier": 1.0,
+        "xz_dist": 16,
+        "y_dist": 8,
+        "interval": 0,
+        "avoid_surface": true
+      },
+      "minecraft:behavior.swim_idle": {
+        "priority": 7,
+        "idle_time": 3,
+        "success_rate": 0.05
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "subject": "other",
+                    "test": "is_family",
+                    "value": "player"
+                  },
+                  {
+                    "subject": "other",
+                    "test": "has_equipment",
+                    "domain": "hand",
+                    "value": "minecraft:water_bucket"
+                  }
+                ]
+              },
+              "event": "sf_biomes:on_bucket",
+              "target": "self"
+            },
+            "use_item": true,
+            "swing": true,
+            "play_sounds": "bucket.fill_fish",
+            "transform_to_item": "sf_biomes:coelacanth_bucket",
+            "interact_text": "action.interact.bucket"
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": ["sf_biomes:natural_despawn"]
+        }
+      },
+      "sf_biomes:on_bucket": {
+        "add": {
+          "component_groups": ["sf_biomes:bucketed"]
+        }
+      },
+      "sf_biomes:become_persistent": {
+        "add": {
+          "component_groups": ["sf_biomes:persistent"]
+        },
+        "remove": {
+          "component_groups": ["sf_biomes:natural_despawn"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1086 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "nature",
+        "groups": [
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.autumnForest",
+              "icon": "sf_biomes:maple_log"
+            },
+            "items": [
+              "sf_biomes:maple_log",
+              "sf_biomes:maple_wood",
+              "sf_biomes:stripped_maple_log",
+              "sf_biomes:stripped_maple_wood",
+              "sf_biomes:sappy_maple_log",
+              "sf_biomes:red_maple_leaves",
+              "sf_biomes:red_maple_leaf_tuft",
+              "sf_biomes:orange_maple_leaf_tuft",
+              "sf_biomes:green_maple_leaf_tuft",
+              "sf_biomes:red_autumn_piled_leaves",
+              "sf_biomes:red_maple_sapling",
+              "sf_biomes:green_maple_leaves",
+              "sf_biomes:green_autumn_piled_leaves",
+              "sf_biomes:green_maple_sapling",
+              "sf_biomes:orange_maple_leaves",
+              "sf_biomes:orange_autumn_piled_leaves",
+              "sf_biomes:orange_maple_sapling",
+              "sf_biomes:maple_log_branch",
+              "sf_biomes:giant_pumpkin_block",
+              "sf_biomes:autumnal_bluebell",
+              "sf_biomes:feather_grass",
+              "sf_biomes:tall_feather_grass",
+              "sf_biomes:waving_grass"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.aspenForest",
+              "icon": "sf_biomes:aspen_log"
+            },
+            "items": [
+              "sf_biomes:aspen_log",
+              "sf_biomes:aspen_wood",
+              "sf_biomes:stripped_aspen_log",
+              "sf_biomes:stripped_aspen_wood",
+              "sf_biomes:aspen_leaves",
+              "sf_biomes:aspen_leaf_tuft",
+              "sf_biomes:aspen_piled_leaves",
+              "sf_biomes:aspen_sapling",
+              "sf_biomes:aspen_log_branch",
+              "sf_biomes:infected_aspen_log",
+              "sf_biomes:infected_aspen_transition_log",
+              "sf_biomes:infected_aspen_log_branch",
+              "sf_biomes:aspen_log_eye"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.wetlands",
+              "icon": "sf_biomes:patchy_peat"
+            },
+            "items": [
+              "sf_biomes:patchy_peat",
+              "sf_biomes:mossy_peat",
+              "sf_biomes:peat",
+              "sf_biomes:rich_peat",
+              "sf_biomes:olive_log",
+              "sf_biomes:olive_wood",
+              "sf_biomes:stripped_olive_log",
+              "sf_biomes:stripped_olive_wood",
+              "sf_biomes:olive_leaves",
+              "sf_biomes:olive_leaf_tuft",
+              "sf_biomes:olive_sapling",
+              "sf_biomes:olive_log_branch",
+              "sf_biomes:marsh_grass",
+              "sf_biomes:tall_marsh_grass",
+              "sf_biomes:cattail",
+              "sf_biomes:olive_hanging",
+              "sf_biomes:olive_flower_yellow",
+              "sf_biomes:olive_flower_orange",
+              "sf_biomes:water_lily",
+              "sf_biomes:white_waterlily",
+              "sf_biomes:yellow_waterlily",
+              "sf_biomes:pink_waterlily"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.redwoodForest",
+              "icon": "sf_biomes:clay_soil"
+            },
+            "items": [
+              "sf_biomes:clay_soil",
+              "sf_biomes:sequoia_log",
+              "sf_biomes:sequoia_wood",
+              "sf_biomes:stripped_sequoia_log",
+              "sf_biomes:stripped_sequoia_wood",
+              "sf_biomes:sequoia_leaves",
+              "sf_biomes:sequoia_leaf_tuft",
+              "sf_biomes:redwood_leaf_tuft",
+              "sf_biomes:sequoia_log_branch",
+              "sf_biomes:redwood_log",
+              "sf_biomes:redwood_wood",
+              "sf_biomes:stripped_redwood_log",
+              "sf_biomes:stripped_redwood_wood",
+              "sf_biomes:redwood_leaves",
+              "sf_biomes:redwood_sapling",
+              "sf_biomes:sequoia_sapling",
+              "sf_biomes:redwood_log_branch",
+              "sf_biomes:snowflower",
+              "sf_biomes:sorrel"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.enchantedForest",
+              "icon": "sf_biomes:white_wisteria_log"
+            },
+            "items": [
+              "sf_biomes:white_wisteria_log",
+              "sf_biomes:white_wisteria_wood",
+              "sf_biomes:stripped_white_wisteria_log",
+              "sf_biomes:stripped_white_wisteria_wood",
+              "sf_biomes:flowering_white_wisteria_leaves",
+              "sf_biomes:white_wisteria_vines",
+              "sf_biomes:white_wisteria_petals",
+              "sf_biomes:white_wisteria_sapling",
+              "sf_biomes:white_wisteria_log_branch",
+              "sf_biomes:pink_wisteria_log",
+              "sf_biomes:pink_wisteria_wood",
+              "sf_biomes:stripped_pink_wisteria_log",
+              "sf_biomes:stripped_pink_wisteria_wood",
+              "sf_biomes:flowering_pink_wisteria_leaves",
+              "sf_biomes:pink_wisteria_vines",
+              "sf_biomes:pink_wisteria_petals",
+              "sf_biomes:pink_wisteria_sapling",
+              "sf_biomes:pink_wisteria_log_branch",
+              "sf_biomes:yellow_wisteria_log",
+              "sf_biomes:yellow_wisteria_wood",
+              "sf_biomes:stripped_yellow_wisteria_log",
+              "sf_biomes:stripped_yellow_wisteria_wood",
+              "sf_biomes:flowering_yellow_wisteria_leaves",
+              "sf_biomes:yellow_wisteria_vines",
+              "sf_biomes:yellow_wisteria_petals",
+              "sf_biomes:yellow_wisteria_sapling",
+              "sf_biomes:yellow_wisteria_log_branch",
+              "sf_biomes:blue_wisteria_log",
+              "sf_biomes:blue_wisteria_wood",
+              "sf_biomes:stripped_blue_wisteria_log",
+              "sf_biomes:stripped_blue_wisteria_wood",
+              "sf_biomes:flowering_blue_wisteria_leaves",
+              "sf_biomes:blue_wisteria_vines",
+              "sf_biomes:blue_wisteria_petals",
+              "sf_biomes:blue_wisteria_sapling",
+              "sf_biomes:blue_wisteria_log_branch",
+              "sf_biomes:purple_wisteria_log",
+              "sf_biomes:purple_wisteria_wood",
+              "sf_biomes:stripped_purple_wisteria_log",
+              "sf_biomes:stripped_purple_wisteria_wood",
+              "sf_biomes:flowering_purple_wisteria_leaves",
+              "sf_biomes:purple_wisteria_vines",
+              "sf_biomes:purple_wisteria_petals",
+              "sf_biomes:purple_wisteria_sapling",
+              "sf_biomes:purple_wisteria_log_branch",
+              "sf_biomes:wisteria_leaves",
+              "sf_biomes:purple_wisteria_leaf_tuft",
+              "sf_biomes:white_wisteria_leaf_tuft",
+              "sf_biomes:pink_wisteria_leaf_tuft",
+              "sf_biomes:blue_wisteria_leaf_tuft",
+              "sf_biomes:yellow_wisteria_leaf_tuft",
+              "sf_biomes:glowshroom"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.frozenForest",
+              "icon": "sf_biomes:pine_log"
+            },
+            "items": [
+              "sf_biomes:pine_log",
+              "sf_biomes:pine_wood",
+              "sf_biomes:stripped_pine_log",
+              "sf_biomes:stripped_pine_wood",
+              "sf_biomes:pine_leaves",
+              "sf_biomes:pine_leaf_tuft",
+              "sf_biomes:frozen_pine_leaves",
+              "sf_biomes:pine_sapling",
+              "sf_biomes:pine_log_branch",
+              "sf_biomes:frozen_grass",
+              "sf_biomes:frozen_fern",
+              "sf_biomes:frozen_flower",
+              "sf_biomes:packed_snow",
+              "sf_biomes:icicle",
+              "sf_biomes:ice_spike"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.whirringTundra",
+              "icon": "sf_biomes:snowy_dirt"
+            },
+            "items": [
+              "sf_biomes:snowy_dirt",
+              "sf_biomes:frozen_peat_moss",
+              "sf_biomes:permafrost",
+              "sf_biomes:frosty_rock",
+              "sf_biomes:arctic_grass",
+              "sf_biomes:tall_arctic_grass",
+              "sf_biomes:arctic_moss",
+              "sf_biomes:purple_saxifrage"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.aridGrassland",
+              "icon": "sf_biomes:juniper_log"
+            },
+            "items": [
+              "sf_biomes:juniper_log",
+              "sf_biomes:juniper_wood",
+              "sf_biomes:stripped_juniper_log",
+              "sf_biomes:stripped_juniper_wood",
+              "sf_biomes:juniper_leaves",
+              "sf_biomes:juniper_leaf_tuft",
+              "sf_biomes:juniper_fluff",
+              "sf_biomes:juniper_sapling",
+              "sf_biomes:juniper_log_branch",
+              "sf_biomes:barrel_cactus",
+              "sf_biomes:dead_bush",
+              "sf_biomes:tall_dead_bush",
+              "sf_biomes:warm_sand"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.tallgrassPrairie",
+              "icon": "sf_biomes:milkweed"
+            },
+            "items": [
+              "sf_biomes:milkweed",
+              "sf_biomes:thistle",
+              "sf_biomes:coneflower",
+              "sf_biomes:blazing_star",
+              "sf_biomes:primrose",
+              "sf_biomes:clover",
+              "sf_biomes:wild_wheat"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.flowerFields",
+              "icon": "sf_biomes:purple_petunia"
+            },
+            "items": [
+              "sf_biomes:red_petunia",
+              "sf_biomes:orange_petunia",
+              "sf_biomes:yellow_petunia",
+              "sf_biomes:white_petunia",
+              "sf_biomes:purple_petunia",
+              "sf_biomes:blue_petunia",
+              "sf_biomes:light_blue_petunia",
+              "sf_biomes:flowery_grass"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.seagrassMeadows",
+              "icon": "sf_biomes:wetwood_log"
+            },
+            "items": [
+              "sf_biomes:wetwood_log",
+              "sf_biomes:wetwood_wood",
+              "sf_biomes:stripped_wetwood_log",
+              "sf_biomes:stripped_wetwood_wood",
+              "sf_biomes:drywood_log",
+              "sf_biomes:drywood_wood",
+              "sf_biomes:stripped_drywood_log",
+              "sf_biomes:stripped_drywood_wood",
+              "sf_biomes:mossy_sand",
+              "sf_biomes:patchy_mossy_sand"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.oasis",
+              "icon": "sf_biomes:palm_log"
+            },
+            "items": [
+              "sf_biomes:palm_log",
+              "sf_biomes:palm_wood",
+              "sf_biomes:stripped_palm_log",
+              "sf_biomes:stripped_palm_wood",
+              "sf_biomes:palm_leaves",
+              "sf_biomes:palm_leaf_tuft",
+              "sf_biomes:palm_sapling",
+              "sf_biomes:carpet_oasis_grass",
+              "sf_biomes:short_oasis_grass",
+              "sf_biomes:tall_oasis_grass",
+              "sf_biomes:carpet_oasis_fern",
+              "sf_biomes:oasis_fern",
+              "sf_biomes:large_oasis_fern"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.greenAsh",
+              "icon": "sf_biomes:green_ash_log"
+            },
+            "items": [
+              "sf_biomes:green_ash_log",
+              "sf_biomes:green_ash_wood",
+              "sf_biomes:stripped_green_ash_log",
+              "sf_biomes:stripped_green_ash_wood",
+              "sf_biomes:green_ash_leaves",
+              "sf_biomes:green_ash_leaf_tuft",
+              "sf_biomes:green_ash_sapling",
+              "sf_biomes:green_ash_log_branch"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.volcano",
+              "icon": "sf_biomes:magma_volcanic_stone"
+            },
+            "items": [
+              "sf_biomes:magma_volcanic_stone",
+              "sf_biomes:volcanic_stone",
+              "sf_biomes:erupting_volcanic_stone",
+              "sf_biomes:ash_block",
+              "sf_biomes:ash_layer",
+              "sf_biomes:burnt_oak_log",
+              "sf_biomes:burnt_oak_wood",
+              "sf_biomes:stripped_burnt_oak_log",
+              "sf_biomes:stripped_burnt_oak_wood",
+              "sf_biomes:burnt_oak_log_branch"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.savanna",
+              "icon": "sf_biomes:baobab_log"
+            },
+            "items": [
+              "sf_biomes:baobab_log",
+              "sf_biomes:baobab_wood",
+              "sf_biomes:stripped_baobab_log",
+              "sf_biomes:stripped_baobab_wood",
+              "sf_biomes:baobab_leaves",
+              "sf_biomes:baobab_leaf_tuft",
+              "sf_biomes:baobab_sapling",
+              "sf_biomes:baobab_log_branch"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.rainforest",
+              "icon": "sf_biomes:canopy_mud"
+            },
+            "items": [
+              "sf_biomes:canopy_mud",
+              "sf_biomes:lush_canopy_mud",
+              "sf_biomes:canopy_log",
+              "sf_biomes:canopy_wood",
+              "sf_biomes:stripped_canopy_log",
+              "sf_biomes:stripped_canopy_wood",
+              "sf_biomes:canopy_leaves",
+              "sf_biomes:canopy_leaf_tuft",
+              "sf_biomes:canopy_sapling",
+              "sf_biomes:canopy_log_branch",
+              "sf_biomes:rope_vine",
+              "sf_biomes:ivy",
+              "sf_biomes:huge_fern",
+              "sf_biomes:rainforest_bush",
+              "sf_biomes:rainforest_tall_grass",
+              "sf_biomes:rafflesia",
+              "sf_biomes:yellow_rainforest_flower",
+              "sf_biomes:yellow_jungle_flower",
+              "sf_biomes:pink_rainforest_flower",
+              "sf_biomes:pink_jungle_flower",
+              "sf_biomes:red_rainforest_flower",
+              "sf_biomes:red_jungle_flower",
+              "sf_biomes:salmon_berry_bush"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.temperateRainforest",
+              "icon": "sf_biomes:bur_oak_log"
+            },
+            "items": [
+              "sf_biomes:bur_oak_log",
+              "sf_biomes:bur_oak_wood",
+              "sf_biomes:stripped_bur_oak_log",
+              "sf_biomes:stripped_bur_oak_wood",
+              "sf_biomes:bur_oak_leaves",
+              "sf_biomes:bur_oak_leaf_tuft",
+              "sf_biomes:bur_oak_sapling",
+              "sf_biomes:bur_oak_log_branch",
+              "sf_biomes:oak_log_branch",
+              "sf_biomes:birch_log_branch",
+              "sf_biomes:sprouting_oak_log"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.rainbowMountains",
+              "icon": "sf_biomes:white_chalk"
+            },
+            "items": [
+              "sf_biomes:white_chalk",
+              "sf_biomes:orange_chalk",
+              "sf_biomes:magenta_chalk",
+              "sf_biomes:light_blue_chalk",
+              "sf_biomes:yellow_chalk",
+              "sf_biomes:lime_chalk",
+              "sf_biomes:pink_chalk",
+              "sf_biomes:gray_chalk",
+              "sf_biomes:light_gray_chalk",
+              "sf_biomes:cyan_chalk",
+              "sf_biomes:purple_chalk",
+              "sf_biomes:blue_chalk",
+              "sf_biomes:brown_chalk",
+              "sf_biomes:green_chalk",
+              "sf_biomes:red_chalk",
+              "sf_biomes:black_chalk",
+              "sf_biomes:white_sand_wavy",
+              "sf_biomes:orange_sand_wavy",
+              "sf_biomes:magenta_sand_wavy",
+              "sf_biomes:light_blue_sand_wavy",
+              "sf_biomes:yellow_sand_wavy",
+              "sf_biomes:lime_sand_wavy",
+              "sf_biomes:pink_sand_wavy",
+              "sf_biomes:gray_sand_wavy",
+              "sf_biomes:light_gray_sand_wavy",
+              "sf_biomes:cyan_sand_wavy",
+              "sf_biomes:purple_sand_wavy",
+              "sf_biomes:blue_sand_wavy",
+              "sf_biomes:brown_sand_wavy",
+              "sf_biomes:green_sand_wavy",
+              "sf_biomes:red_sand_wavy",
+              "sf_biomes:black_sand_wavy"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.blueMahoe",
+              "icon": "sf_biomes:blue_mahoe_log"
+            },
+            "items": [
+              "sf_biomes:blue_mahoe_log",
+              "sf_biomes:blue_mahoe_wood",
+              "sf_biomes:stripped_blue_mahoe_log",
+              "sf_biomes:stripped_blue_mahoe_wood",
+              "sf_biomes:blue_mahoe_leaves",
+              "sf_biomes:blue_mahoe_leaf_tuft",
+              "sf_biomes:blue_mahoe_sapling",
+              "sf_biomes:blue_mahoe_log_branch"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.fungalForest",
+              "icon": "sf_biomes:light_mycelium"
+            },
+            "items": [
+              "sf_biomes:light_mycelium",
+              "sf_biomes:dark_mycelium",
+              "sf_biomes:carved_mycelium",
+              "sf_biomes:red_mushroom_block",
+              "sf_biomes:brown_mushroom_block",
+              "sf_biomes:orange_fungi",
+              "sf_biomes:orange_fungi_edge",
+              "sf_biomes:green_fungi",
+              "sf_biomes:green_fungi_edge",
+              "sf_biomes:pink_fungi",
+              "sf_biomes:pink_fungi_edge",
+              "sf_biomes:brown_mushroom_stem",
+              "sf_biomes:red_mushroom_stem",
+              "sf_biomes:fungi_stem",
+              "sf_biomes:brown_mushrooms",
+              "sf_biomes:brown_wall_mushroom",
+              "sf_biomes:red_mushrooms",
+              "sf_biomes:red_wall_mushroom",
+              "sf_biomes:short_orange_fungi",
+              "sf_biomes:tall_orange_fungi",
+              "sf_biomes:orange_wall_fungi",
+              "sf_biomes:short_green_fungi",
+              "sf_biomes:tall_green_fungi",
+              "sf_biomes:green_wall_fungi",
+              "sf_biomes:short_pink_fungi",
+              "sf_biomes:tall_pink_fungi",
+              "sf_biomes:pink_wall_fungi",
+              "sf_biomes:short_blue_fungi",
+              "sf_biomes:tall_purple_fungi"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.bioluminescentDepths",
+              "icon": "sf_biomes:light_blue_anemone_collar"
+            },
+            "items": [
+              "sf_biomes:light_blue_anemone_collar",
+              "sf_biomes:light_blue_anemone_foot",
+              "sf_biomes:faultrock",
+              "sf_biomes:faultrock_iron_node",
+              "sf_biomes:faultrock_copper_node",
+              "sf_biomes:faultrock_gold_node",
+              "sf_biomes:light_blue_anemone_tentacle",
+              "sf_biomes:light_blue_anemone_tall_tentacle",
+              "sf_biomes:blue_anemone_tall_collar",
+              "sf_biomes:blue_anemone_foot",
+              "sf_biomes:blue_anemone_tentacle",
+              "sf_biomes:blue_anemone_tall_tentacle",
+              "sf_biomes:seagrass",
+              "sf_biomes:tall_seagrass",
+              "sf_biomes:crinoid_stalk",
+              "sf_biomes:shelf_sponge",
+              "sf_biomes:bubble_sponge",
+              "sf_biomes:carpet_anemone",
+              "sf_biomes:golden_kelp",
+              "sf_biomes:red_kelp",
+              "sf_biomes:floating_kelp",
+              "sf_biomes:sea_urchin",
+              "sf_biomes:small_urchin",
+              "sf_biomes:trapped_urchin"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.enchantedCave",
+              "icon": "sf_biomes:fluxstone"
+            },
+            "items": [
+              "sf_biomes:fluxstone",
+              "sf_biomes:charged_fluxstone",
+              "sf_biomes:sparkle_moss",
+              "sf_biomes:amethyst_spire",
+              "sf_biomes:glow_worm",
+              "sf_biomes:glowshroom_block",
+              "sf_biomes:glowshroom_base",
+              "sf_biomes:glowshroom_gills",
+              "sf_biomes:glowshroom_stem",
+              "sf_biomes:glowshroom_drip"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.saltFlats",
+              "icon": "sf_biomes:salt_block"
+            },
+            "items": [
+              "sf_biomes:salt_block",
+              "sf_biomes:hardened_salt",
+              "sf_biomes:cobbled_salt",
+              "sf_biomes:salt_crystal",
+              "sf_biomes:salt_crystal_large"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.alpineGrove",
+              "icon": "sf_biomes:grassy_limestone"
+            },
+            "items": [
+              "sf_biomes:grassy_limestone",
+              "sf_biomes:limestone",
+              "sf_biomes:mossy_limestone",
+              "sf_biomes:babys_breath",
+              "sf_biomes:tall_babys_breath"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.others",
+              "icon": "sf_biomes:lush_stone"
+            },
+            "items": [
+              "sf_biomes:lush_stone",
+              "sf_biomes:lush_tuff",
+              "sf_biomes:broad_leaf_grass_short",
+              "sf_biomes:broad_leaf_grass_tall",
+              "sf_biomes:carpet_grass",
+              "sf_biomes:lush_grass",
+              "sf_biomes:lush_grass_block",
+              "sf_biomes:rainy_grass",
+              "sf_biomes:rift_portal"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.nature.resources",
+              "icon": "sf_biomes:saber_tooth"
+            },
+            "items": [
+              "sf_biomes:jelly",
+              "sf_biomes:saber_tooth",
+              "sf_biomes:salt",
+              "sf_biomes:sticky_tendril",
+              "sf_biomes:syrup_drop",
+              "sf_biomes:ice_shards"
+            ]
+          }
+        ]
+      },
+      {
+        "category_name": "construction",
+        "groups": [
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.maple",
+              "icon": "sf_biomes:maple_planks"
+            },
+            "items": [
+              "sf_biomes:maple_planks",
+              "sf_biomes:maple_stairs",
+              "sf_biomes:maple_slab",
+              "sf_biomes:maple_fence",
+              "sf_biomes:maple_fence_gate",
+              "sf_biomes:maple_door",
+              "sf_biomes:maple_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.aspen",
+              "icon": "sf_biomes:aspen_planks"
+            },
+            "items": [
+              "sf_biomes:aspen_planks",
+              "sf_biomes:aspen_stairs",
+              "sf_biomes:aspen_slab",
+              "sf_biomes:aspen_fence",
+              "sf_biomes:aspen_fence_gate",
+              "sf_biomes:aspen_door",
+              "sf_biomes:aspen_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.olive",
+              "icon": "sf_biomes:olive_planks"
+            },
+            "items": [
+              "sf_biomes:olive_planks",
+              "sf_biomes:olive_stairs",
+              "sf_biomes:olive_slab",
+              "sf_biomes:olive_fence",
+              "sf_biomes:olive_fence_gate",
+              "sf_biomes:olive_door",
+              "sf_biomes:olive_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.sequoia",
+              "icon": "sf_biomes:sequoia_planks"
+            },
+            "items": [
+              "sf_biomes:sequoia_planks",
+              "sf_biomes:sequoia_stairs",
+              "sf_biomes:sequoia_slab",
+              "sf_biomes:sequoia_fence",
+              "sf_biomes:sequoia_fence_gate",
+              "sf_biomes:sequoia_door",
+              "sf_biomes:sequoia_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.redwood",
+              "icon": "sf_biomes:redwood_planks"
+            },
+            "items": [
+              "sf_biomes:redwood_planks",
+              "sf_biomes:redwood_stairs",
+              "sf_biomes:redwood_slab",
+              "sf_biomes:redwood_fence",
+              "sf_biomes:redwood_fence_gate",
+              "sf_biomes:redwood_door",
+              "sf_biomes:redwood_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.whiteWisteria",
+              "icon": "sf_biomes:white_wisteria_planks"
+            },
+            "items": [
+              "sf_biomes:white_wisteria_planks",
+              "sf_biomes:white_wisteria_stairs",
+              "sf_biomes:white_wisteria_slab",
+              "sf_biomes:white_wisteria_fence",
+              "sf_biomes:white_wisteria_fence_gate",
+              "sf_biomes:white_wisteria_door",
+              "sf_biomes:white_wisteria_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.pinkWisteria",
+              "icon": "sf_biomes:pink_wisteria_planks"
+            },
+            "items": [
+              "sf_biomes:pink_wisteria_planks",
+              "sf_biomes:pink_wisteria_stairs",
+              "sf_biomes:pink_wisteria_slab",
+              "sf_biomes:pink_wisteria_fence",
+              "sf_biomes:pink_wisteria_fence_gate",
+              "sf_biomes:pink_wisteria_door",
+              "sf_biomes:pink_wisteria_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.yellowWisteria",
+              "icon": "sf_biomes:yellow_wisteria_planks"
+            },
+            "items": [
+              "sf_biomes:yellow_wisteria_planks",
+              "sf_biomes:yellow_wisteria_stairs",
+              "sf_biomes:yellow_wisteria_slab",
+              "sf_biomes:yellow_wisteria_fence",
+              "sf_biomes:yellow_wisteria_fence_gate",
+              "sf_biomes:yellow_wisteria_door",
+              "sf_biomes:yellow_wisteria_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.blueWisteria",
+              "icon": "sf_biomes:blue_wisteria_planks"
+            },
+            "items": [
+              "sf_biomes:blue_wisteria_planks",
+              "sf_biomes:blue_wisteria_stairs",
+              "sf_biomes:blue_wisteria_slab",
+              "sf_biomes:blue_wisteria_fence",
+              "sf_biomes:blue_wisteria_fence_gate",
+              "sf_biomes:blue_wisteria_door",
+              "sf_biomes:blue_wisteria_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.purpleWisteria",
+              "icon": "sf_biomes:purple_wisteria_planks"
+            },
+            "items": [
+              "sf_biomes:purple_wisteria_planks",
+              "sf_biomes:purple_wisteria_stairs",
+              "sf_biomes:purple_wisteria_slab",
+              "sf_biomes:purple_wisteria_fence",
+              "sf_biomes:purple_wisteria_fence_gate",
+              "sf_biomes:purple_wisteria_door",
+              "sf_biomes:purple_wisteria_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.pine",
+              "icon": "sf_biomes:pine_planks"
+            },
+            "items": [
+              "sf_biomes:pine_planks",
+              "sf_biomes:pine_stairs",
+              "sf_biomes:pine_slab",
+              "sf_biomes:pine_fence",
+              "sf_biomes:pine_fence_gate",
+              "sf_biomes:pine_door",
+              "sf_biomes:pine_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.juniper",
+              "icon": "sf_biomes:juniper_planks"
+            },
+            "items": [
+              "sf_biomes:juniper_planks",
+              "sf_biomes:juniper_stairs",
+              "sf_biomes:juniper_slab",
+              "sf_biomes:juniper_fence",
+              "sf_biomes:juniper_fence_gate",
+              "sf_biomes:juniper_door",
+              "sf_biomes:juniper_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.wetwood",
+              "icon": "sf_biomes:wetwood_planks"
+            },
+            "items": [
+              "sf_biomes:wetwood_planks",
+              "sf_biomes:wetwood_stairs",
+              "sf_biomes:wetwood_slab",
+              "sf_biomes:wetwood_wood_stairs",
+              "sf_biomes:wetwood_wood_slab",
+              "sf_biomes:wetwood_fence",
+              "sf_biomes:wetwood_fence_gate"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.drywood",
+              "icon": "sf_biomes:drywood_planks"
+            },
+            "items": [
+              "sf_biomes:drywood_planks",
+              "sf_biomes:drywood_stairs",
+              "sf_biomes:drywood_slab",
+              "sf_biomes:drywood_wood_stairs",
+              "sf_biomes:drywood_wood_slab",
+              "sf_biomes:drywood_fence",
+              "sf_biomes:drywood_fence_gate"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.palm",
+              "icon": "sf_biomes:palm_planks"
+            },
+            "items": [
+              "sf_biomes:palm_planks",
+              "sf_biomes:palm_stairs",
+              "sf_biomes:palm_slab",
+              "sf_biomes:palm_fence",
+              "sf_biomes:palm_fence_gate",
+              "sf_biomes:palm_door",
+              "sf_biomes:palm_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.greenAsh",
+              "icon": "sf_biomes:green_ash_planks"
+            },
+            "items": [
+              "sf_biomes:green_ash_planks",
+              "sf_biomes:green_ash_stairs",
+              "sf_biomes:green_ash_slab",
+              "sf_biomes:green_ash_fence",
+              "sf_biomes:green_ash_fence_gate",
+              "sf_biomes:green_ash_door",
+              "sf_biomes:green_ash_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.burntOak",
+              "icon": "sf_biomes:burnt_oak_planks"
+            },
+            "items": [
+              "sf_biomes:burnt_oak_planks",
+              "sf_biomes:burnt_oak_stairs",
+              "sf_biomes:burnt_oak_slab",
+              "sf_biomes:burnt_oak_fence",
+              "sf_biomes:burnt_oak_fence_gate",
+              "sf_biomes:burnt_oak_door",
+              "sf_biomes:burnt_oak_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.baobab",
+              "icon": "sf_biomes:baobab_planks"
+            },
+            "items": [
+              "sf_biomes:baobab_planks",
+              "sf_biomes:baobab_stairs",
+              "sf_biomes:baobab_slab",
+              "sf_biomes:baobab_fence",
+              "sf_biomes:baobab_fence_gate",
+              "sf_biomes:baobab_door",
+              "sf_biomes:baobab_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.canopy",
+              "icon": "sf_biomes:canopy_planks"
+            },
+            "items": [
+              "sf_biomes:canopy_planks",
+              "sf_biomes:canopy_stairs",
+              "sf_biomes:canopy_slab",
+              "sf_biomes:canopy_fence",
+              "sf_biomes:canopy_fence_gate",
+              "sf_biomes:canopy_door",
+              "sf_biomes:canopy_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.burOak",
+              "icon": "sf_biomes:bur_oak_planks"
+            },
+            "items": [
+              "sf_biomes:bur_oak_planks",
+              "sf_biomes:bur_oak_stairs",
+              "sf_biomes:bur_oak_slab",
+              "sf_biomes:bur_oak_fence",
+              "sf_biomes:bur_oak_fence_gate",
+              "sf_biomes:bur_oak_door",
+              "sf_biomes:bur_oak_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.blueMahoe",
+              "icon": "sf_biomes:blue_mahoe_planks"
+            },
+            "items": [
+              "sf_biomes:blue_mahoe_planks",
+              "sf_biomes:blue_mahoe_stairs",
+              "sf_biomes:blue_mahoe_slab",
+              "sf_biomes:blue_mahoe_fence",
+              "sf_biomes:blue_mahoe_fence_gate",
+              "sf_biomes:blue_mahoe_door",
+              "sf_biomes:blue_mahoe_trapdoor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.fluxstone",
+              "icon": "sf_biomes:fluxstone_slab"
+            },
+            "items": [
+              "sf_biomes:fluxstone_slab",
+              "sf_biomes:fluxstone_stairs",
+              "sf_biomes:polished_fluxstone",
+              "sf_biomes:polished_fluxstone_slab",
+              "sf_biomes:polished_fluxstone_stairs",
+              "sf_biomes:fluxstone_tiles",
+              "sf_biomes:fluxstone_tiles_slab",
+              "sf_biomes:fluxstone_tiles_stairs",
+              "sf_biomes:chiseled_fluxstone",
+              "sf_biomes:chiseled_fluxstone_slab",
+              "sf_biomes:chiseled_fluxstone_stairs",
+              "sf_biomes:fluxstone_pillar",
+              "sf_biomes:polished_fluxstone_charged",
+              "sf_biomes:fluxstone_tiles_charged",
+              "sf_biomes:chiseled_fluxstone_charged",
+              "sf_biomes:fluxstone_pillar_charged"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.limestone",
+              "icon": "sf_biomes:limestone_slab"
+            },
+            "items": [
+              "sf_biomes:limestone_slab",
+              "sf_biomes:limestone_stairs",
+              "sf_biomes:polished_limestone",
+              "sf_biomes:polished_limestone_slab",
+              "sf_biomes:polished_limestone_stairs",
+              "sf_biomes:limestone_bricks",
+              "sf_biomes:limestone_bricks_slab",
+              "sf_biomes:limestone_bricks_stairs",
+              "sf_biomes:limestone_pillar",
+              "sf_biomes:mossy_limestone_slab",
+              "sf_biomes:mossy_limestone_stairs",
+              "sf_biomes:mossy_polished_limestone",
+              "sf_biomes:mossy_polished_limestone_slab",
+              "sf_biomes:mossy_polished_limestone_stairs",
+              "sf_biomes:mossy_limestone_bricks",
+              "sf_biomes:mossy_limestone_bricks_slab",
+              "sf_biomes:mossy_limestone_bricks_stairs"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.construction.volcanicStone",
+              "icon": "sf_biomes:volcanic_stone_bricks"
+            },
+            "items": [
+              "sf_biomes:volcanic_stone_bricks",
+              "sf_biomes:volcanic_stone_bricks_slab",
+              "sf_biomes:volcanic_stone_bricks_stairs",
+              "sf_biomes:volcanic_stone_pillar",
+              "sf_biomes:molten_bricks",
+              "sf_biomes:molten_bricks_slab",
+              "sf_biomes:molten_bricks_stairs",
+              "sf_biomes:molten_pillar"
+            ]
+          },
+          {
+            "items": [
+              "sf_biomes:snow_bricks",
+              "sf_biomes:snow_bricks_slab",
+              "sf_biomes:snow_bricks_stairs",
+              "sf_biomes:chiseled_snow",
+              "sf_biomes:salt_stairs",
+              "sf_biomes:salt_slab",
+              "sf_biomes:cobbled_salt_slab",
+              "sf_biomes:cobbled_salt_stairs",
+              "sf_biomes:hardened_salt_slab",
+              "sf_biomes:hardened_salt_stairs",
+              "sf_biomes:baobab_big_door",
+              "sf_biomes:sequoia_big_door"
+            ]
+          }
+        ]
+      },
+      {
+        "category_name": "items",
+        "groups": [
+          {
+            "items": [
+              "sf_biomes:guide_book",
+              "sf_biomes:copper_tap"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.items.buckets",
+              "icon": "sf_biomes:coelacanth_bucket"
+            },
+            "items": [
+              "sf_biomes:coelacanth_bucket",
+              "sf_biomes:silverside_bucket",
+              "sf_biomes:bucket_jelly_small",
+              "sf_biomes:bucket_jelly",
+              "sf_biomes:bucket_jelly_large"
+            ]
+          }
+        ]
+      },
+      {
+        "category_name": "equipment",
+        "groups": [
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.equipment.food",
+              "icon": "sf_biomes:jelly_sandwich"
+            },
+            "items": [
+              "sf_biomes:prime_beef",
+              "sf_biomes:cooked_prime_beef",
+              "sf_biomes:coelacanth",
+              "sf_biomes:coelacanth_cooked",
+              "sf_biomes:silverside",
+              "sf_biomes:giant_squid_tentacle",
+              "sf_biomes:cooked_giant_squid_tentacle",
+              "sf_biomes:pumpkin_chunk",
+              "sf_biomes:cooked_pumpkin_chunk",
+              "sf_biomes:blueberry",
+              "sf_biomes:pineapple",
+              "sf_biomes:date",
+              "sf_biomes:red_kelp_bulbs",
+              "sf_biomes:jerky",
+              "sf_biomes:pancakes",
+              "sf_biomes:raw_dodo",
+              "sf_biomes:cooked_dodo",
+              "sf_biomes:jelly_sandwich"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "sf_biomes:itemGroup.name.equipment.utilities",
+              "icon": "sf_biomes:machete"
+            },
+            "items": [
+              "sf_biomes:machete",
+              "sf_biomes:saber_tooth_dagger",
+              "sf_biomes:flaming_rubble",
+              "sf_biomes:ink_blaster",
+              "sf_biomes:binoculars",
+              "sf_biomes:sticky_hand",
+              "sf_biomes:sticky_hand_green",
+              "sf_biomes:sticky_hand_orange",
+              "sf_biomes:sticky_hand_purple",
+              "sf_biomes:sticky_hand_red",
+              "sf_biomes:settings_item"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

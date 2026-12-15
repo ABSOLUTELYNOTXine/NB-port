@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:kelp_forest_tall_seagrass_bottom_block"
+    },
+    "places_block": {
+      "name": "sf_biomes:tall_seagrass",
+      "states": {
+        "sf_biomes:upper_block_bit": false
+      }
+    },
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:gravel",
+        "minecraft:sand",
+        "minecraft:dirt",
+        "minecraft:clay",
+        "minecraft:stone",
+        "minecraft:deepslate"
+      ]
+    },
+    "may_replace": [
+      "minecraft:water",
+      "minecraft:seagrass"
+    ],
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": false
+  }
+}

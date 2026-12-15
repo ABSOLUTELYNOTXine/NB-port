@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:yellow_petunia_to_dye"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:yellow_petunia"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:yellow_petunia"
+      }
+    ],
+    "result": {
+      "item": "minecraft:yellow_dye",
+      "count": 1
+    }
+  }
+}

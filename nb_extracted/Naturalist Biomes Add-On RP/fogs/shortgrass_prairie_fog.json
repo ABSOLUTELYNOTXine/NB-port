@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:shortgrass_prairie_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#7bd0e6",
+        "fog_start": 0.9,
+        "fog_end": 1.0,
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_color": "#6bb3c7",
+        "fog_start": 0.2,
+        "fog_end": 0.75,
+        "render_distance_type": "render"
+      },
+      "water": {
+        "fog_color": "#3eb0c4",
+        "fog_start": 5.0,
+        "fog_end": 30.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

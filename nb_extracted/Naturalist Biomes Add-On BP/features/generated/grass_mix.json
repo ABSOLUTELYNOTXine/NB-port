@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:grass_mix"
+    },
+    "features": [
+      [
+        "sf_biomes:broad_leaf_grass_short_block",
+        1
+      ],
+      [
+        "sf_biomes:broad_leaf_grass_tall_block",
+        1
+      ],
+      [
+        "sf_biomes:lush_grass_block",
+        3
+      ],
+      [
+        "sf_biomes:short_grass_block",
+        3
+      ]
+    ]
+  }
+}

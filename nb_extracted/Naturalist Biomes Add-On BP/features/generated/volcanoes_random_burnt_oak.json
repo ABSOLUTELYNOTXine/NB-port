@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:volcanoes_random_burnt_oak"
+    },
+    "features": [
+      [
+        "sf_biomes:volcanoes_random_small_tree",
+        3
+      ],
+      [
+        "sf_biomes:volcanoes_random_medium_tree",
+        2
+      ],
+      [
+        "sf_biomes:volcanoes_random_big_tree",
+        1
+      ]
+    ]
+  }
+}

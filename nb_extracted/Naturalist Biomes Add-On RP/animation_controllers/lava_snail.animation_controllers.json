@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.lava_snail.move": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "transitions": [
+            { "walk": "query.modified_move_speed >= 0.02" },
+            { "hide": "q.property('sf_biomes:hiding')" }
+          ],
+          "blend_transition": 0.5
+        },
+        "walk": {
+          "animations": ["move"],
+          "transitions": [
+            { "idle": "query.modified_move_speed < 0.02" },
+            { "hide": "q.property('sf_biomes:hiding')" }
+          ],
+          "blend_transition": 0.5
+        },
+        "hide": {
+          "animations": ["hide"],
+          "transitions": [
+            { "unhide": "!q.property('sf_biomes:hiding')" },
+            { "hide_idle": "q.all_animations_finished" }
+          ],
+          "blend_transition": 0.2
+        },
+        "hide_idle": {
+          "animations": ["hide_idle"],
+          "transitions": [
+            { "unhide": "!q.property('sf_biomes:hiding')" }
+          ],
+          "blend_transition": 0.2
+        },
+        "unhide": {
+          "animations": ["unhide"],
+          "transitions": [
+            { "hide": "q.property('sf_biomes:hiding')" },
+            { "idle": "q.all_animations_finished" }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    }
+  }
+}

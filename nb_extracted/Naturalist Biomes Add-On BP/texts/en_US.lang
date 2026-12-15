@@ -1,0 +1,13 @@
+item.sf_biomes:blueberry=Blueberries
+item.sf_biomes:jelly=Jelly
+item.sf_biomes:sticky_hand=Sticky Hand
+item.sf_biomes:sticky_hand_green=Green Sticky Hand
+item.sf_biomes:sticky_hand_orange=Orange Sticky Hand
+item.sf_biomes:sticky_hand_purple=Purple Sticky Hand
+item.sf_biomes:sticky_hand_red=Red Sticky Hand
+item.sf_biomes:sticky_tendril=Sticky Tendril
+item.sf_biomes:jelly_sandwich=Jelly Sandwich
+
+pack.name=§6Naturalist Biomes§r
+pack.description=Naturalist Biomes 26.1 Behavior Pack
+contentKey=elMwZjVrSUozMk5jVTEydnQxWWdncVJHdkcxcDd3S1A=

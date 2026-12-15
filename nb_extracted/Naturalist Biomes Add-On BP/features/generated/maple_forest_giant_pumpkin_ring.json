@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:maple_forest_giant_pumpkin_ring"
+    },
+    "places_feature": "sf_biomes:maple_forest_pumpkin",
+    "iterations": "math.random_integer(2, 4)",
+    "coordinate_eval_order": "xzy",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        4
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        4
+      ]
+    }
+  }
+}

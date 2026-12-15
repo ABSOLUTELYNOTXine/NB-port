@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:tall_seagrass_snap_surface"
+    },
+    "feature_to_snap": "sf_biomes:tall_seagrass_block",
+    "vertical_search_range": 64,
+    "surface": "floor",
+    "allow_underwater_placement": true,
+    "allowed_surface_blocks": [
+      "sf_biomes:mossy_sand"
+    ]
+  }
+}

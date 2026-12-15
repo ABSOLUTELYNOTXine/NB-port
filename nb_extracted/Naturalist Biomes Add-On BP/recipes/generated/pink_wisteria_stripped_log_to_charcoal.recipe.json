@@ -1,0 +1,18 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "sf_biomes:pink_wisteria_stripped_log_to_charcoal"
+    },
+    "tags": [
+      "furnace"
+    ],
+    "input": "sf_biomes:stripped_pink_wisteria_log",
+    "output": "minecraft:charcoal",
+    "unlock": [
+      {
+        "item": "sf_biomes:stripped_pink_wisteria_log"
+      }
+    ]
+  }
+}

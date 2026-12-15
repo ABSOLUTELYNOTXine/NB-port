@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_random_mushroom"
+    },
+    "features": [
+      [
+        "sf_biomes:enchanted_cave_mushroom_small_shroom",
+        3
+      ],
+      [
+        "sf_biomes:enchanted_cave_mushroom_medium_shroom",
+        2
+      ],
+      [
+        "sf_biomes:enchanted_cave_mushroom_medium_shroom_2",
+        2
+      ],
+      [
+        "sf_biomes:enchanted_cave_mushroom_medium_shroom_3",
+        2
+      ]
+    ]
+  }
+}

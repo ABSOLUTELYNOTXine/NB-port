@@ -1,0 +1,578 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:feather_grass",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.autumnForest"
+      },
+      "states": {
+        "sf_biomes:atlas": {
+          "values": {
+            "min": 0,
+            "max": 9
+          }
+        },
+        "sf_biomes:variant": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "sf_biomes:waving": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_0",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_1",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_2",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_3",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_4",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_5",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_6",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_7",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 8",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_8",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0 && q.block_state('sf_biomes:atlas') == 9",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_9",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_0",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_1",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_2",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_3",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_4",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_5",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_6",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_7",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 8",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_8",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1 && q.block_state('sf_biomes:atlas') == 9",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_b_9",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_0",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_1",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_2",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_3",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_4",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_5",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_6",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_7",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 8",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_8",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2 && q.block_state('sf_biomes:atlas') == 9",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_c_9",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_static_1",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_static_2",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_static_3",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "!q.block_state('sf_biomes:waving') && q.block_state('sf_biomes:variant') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.sf_biomes.cross_overlay",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:feather_grass_static_4",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false,
+              "tint_method": "grass"
+            },
+            "overlay": {
+              "texture": "sf_biomes:feather_grass_static_4_overlay",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      }
+    ],
+    "components": {
+      "sf_biomes:waving_plant": {
+        "variants": 3,
+        "staticVariants": 4,
+        "waving": true,
+        "windy": true
+      },
+      "minecraft:replaceable": {},
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/feather_grass.loot.json",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.cross"
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('dirt')"
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:feather_grass_static_1",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:collision_box": false,
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "snowlogging"
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "on_liquid_touches": "broken"
+          }
+        ]
+      },
+      "minecraft:random_offset": {
+        "x": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": 3
+          }
+        },
+        "z": {
+          "steps": 0,
+          "range": {
+            "min": -3,
+            "max": 3
+          }
+        },
+        "y": {
+          "steps": 0,
+          "range": {
+            "min": 0,
+            "max": 0.25
+          }
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          12,
+          12
+        ]
+      }
+    }
+  }
+}

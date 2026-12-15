@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "sf_biomes:salt_devil_emitter",
+      "basic_render_parameters": {
+        "material": "particles_opaque",
+        "texture": "textures/sf/biomes/particle/transparent"
+      }
+    },
+    "events": {
+      "sf_biomes:spawn": {
+        "sequence": [
+          {
+            "weight": 1,
+            "particle_effect": {
+              "effect": "sf_biomes:salt_devil",
+              "type": "emitter"
+            }
+          }
+        ]
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 5,
+        "max_particles": 2
+      },
+      "minecraft:emitter_lifetime_expression": {
+        "activation_expression": 1,
+        "expiration_expression": 0
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [0, 10, 0],
+        "half_dimensions": [35, 10, 35],
+        "direction": "outwards"
+      },
+      "minecraft:particle_expire_if_not_in_blocks": [
+        "sf_biomes:salt_block",
+        "sf_biomes:hardened_salt"
+      ],
+      "minecraft:particle_lifetime_expression": { "max_lifetime": 1 },
+      "minecraft:particle_lifetime_events": {
+        "timeline": { "0.5": "sf_biomes:spawn" }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_collar_blob_random"
+    },
+    "features": [
+      [
+        "sf_biomes:bioluminescent_depths_light_blue_collar_blob",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:hot_spring_water",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": false
+      }
+    },
+
+    "components": {
+      "sf_biomes:hot_spring_water": {},
+
+      "minecraft:replaceable": {},
+
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:blank",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+
+      "minecraft:item_visual": {
+        "geometry": {
+          "identifier": "geometry.sf_biomes.block_item_visual"
+        },
+        "material_instances": {
+          "*": {
+            "texture": "sf_biomes:hot_spring_water",
+            "render_method": "alpha_test",
+            "ambient_occlusion": false,
+            "face_dimming": false
+          }
+        }
+      },
+
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": false,
+
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "can_contain_liquid": true,
+            "liquid_type": "water",
+            "use_liquid_clipping": false,
+            "on_liquid_touches": "no_reaction",
+            "stops_liquid_flowing_from_direction": []
+          }
+        ]
+      }
+    }
+  }
+}

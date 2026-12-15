@@ -1,0 +1,99 @@
+{
+  "pools": [
+    {
+      "conditions": [{ "condition": "has_variant", "value": 0 }],
+      "rolls": 1,
+      "entries": [
+        { "type": "item", "name": "sf_biomes:aspen_piled_leaves", "weight": 1 }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 1 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:green_autumn_piled_leaves",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 2 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:orange_autumn_piled_leaves",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 3 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:red_autumn_piled_leaves",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 4 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:yellow_wisteria_petals",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 5 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:purple_wisteria_petals",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 6 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:blue_wisteria_petals",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 7 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:pink_wisteria_petals",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "conditions": [{ "condition": "has_variant", "value": 8 }],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:white_wisteria_petals",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:sappy_maple_log",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.autumnForest"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:block_face"
+          ]
+        }
+      },
+      "states": {
+        "sf_biomes:tapped": [
+          0,
+          1
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'north' || q.block_state('minecraft:block_face') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              90,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:tapped') == 1",
+        "components": {
+          "sf_biomes:spawn_particles": {
+            "list": []
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:maple_log",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "sf_biomes:maple_log_top",
+              "render_method": "opaque"
+            },
+            "down": {
+              "texture": "sf_biomes:maple_log_top",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ],
+    "components": {
+      "sf_biomes:sappy_maple_log": {},
+      "sf_biomes:spawn_particles": {
+        "list": [
+          "sf_biomes:maple_sap_drip",
+          "sf_biomes:maple_sap_drip_sides"
+        ]
+      },
+      "minecraft:tick": {
+        "interval_range": [
+          40,
+          100
+        ],
+        "looping": true
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 5,
+        "destroy_chance_modifier": 5
+      },
+      "tag:minecraft:is_axe_item_destructible": {},
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:sappy_maple_log",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "sf_biomes:sappy_maple_log_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "sf_biomes:sappy_maple_log_top",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/sappy_maple_log.loot.json",
+      "tag:minecraft:log": {},
+      "tag:ulkd_ess:tree_log_red_maple": {},
+      "tag:ulkd_ess:tree_log_orange_maple": {},
+      "tag:ulkd_ess:tree_log_green_maple": {}
+    }
+  }
+}

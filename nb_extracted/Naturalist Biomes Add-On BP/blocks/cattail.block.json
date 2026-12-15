@@ -1,0 +1,143 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:cattail",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.wetlands"
+      },
+      "states": {
+        "sf_biomes:upper_block_bit": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "sf_biomes:double_block": {},
+      "sf_biomes:cattail_behavior": {},
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:tick": {
+        "interval_range": [
+          8,
+          12
+        ],
+        "looping": true
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('dirt', 'sand')"
+              },
+              "minecraft:gravel",
+              "minecraft:clay",
+              "sf_biomes:cattail"
+            ]
+          }
+        ]
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          16,
+          10
+        ]
+      },
+      "minecraft:random_offset": {
+        "x": {
+          "range": {
+            "min": -0.5,
+            "max": 0.5
+          },
+          "steps": 4
+        },
+        "y": {
+          "range": {
+            "min": 0,
+            "max": 0.25
+          },
+          "steps": 4
+        },
+        "z": {
+          "range": {
+            "min": -0.5,
+            "max": 0.5
+          },
+          "steps": 4
+        }
+      },
+      "minecraft:geometry": "geometry.sf_biomes.cattails_bottom",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "cattails",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
+        },
+        "up": {
+          "texture": "cattails",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
+        }
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true,
+            "on_liquid_touches": "no_reaction"
+          }
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:loot": "loot_tables/blocks/cattail.json",
+      "tag:plant": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:upper_block_bit')",
+        "components": {
+          "minecraft:loot": "loot_tables/empty.json",
+          "minecraft:geometry": "geometry.sf_biomes.cattails_top",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "cattails",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
+            },
+            "up": {
+              "texture": "cattails",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

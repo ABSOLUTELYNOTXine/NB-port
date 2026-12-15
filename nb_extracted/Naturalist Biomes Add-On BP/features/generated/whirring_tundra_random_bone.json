@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:whirring_tundra_random_bone"
+    },
+    "features": [
+      [
+        "sf_biomes:whirring_tundra_bone_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:whirring_tundra_bone_2_feature",
+        1
+      ]
+    ]
+  }
+}

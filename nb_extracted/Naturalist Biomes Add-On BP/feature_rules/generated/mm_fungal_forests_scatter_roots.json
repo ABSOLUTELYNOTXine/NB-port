@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:mm_fungal_forests_scatter_roots",
+      "places_feature": "sf_biomes:fungal_forests_root_snap_surface"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:fungal_forests"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 6,
+      "scatter_chance": 60,
+      "coordinate_eval_order": "zxy",
+      "x": 0,
+      "y": "q.heightmap(v.originx, v.originz)",
+      "z": 0
+    }
+  }
+}

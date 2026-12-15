@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cavern_fog",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/sf/biomes/particle/enchanted_cavern_fog"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 100,
+        "max_particles": 1000
+      },
+      "minecraft:emitter_lifetime_expression": {
+        "activation_expression": 1,
+        "expiration_expression": 0
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [0, 10, 0],
+        "half_dimensions": [15, 10, 15],
+        "direction": [
+          "math.random(-1, 1)",
+          "math.random(0, 0.5)",
+          "math.random(-1, 1)"
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(3, 5.5)"
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(-180, 180)",
+        "rotation_rate": 2
+      },
+      "minecraft:particle_initial_speed": 0.3,
+      "minecraft:particle_motion_dynamic": {
+        "linear_drag_coefficient": 1
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [1, 1],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            "Math.floor(v.particle_random_3 * 2) * 8",
+            "Math.floor(v.particle_random_4 * 2) * 8"
+          ],
+          "uv_size": [8, 8]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "v.particle_age / v.particle_lifetime",
+          "gradient": {
+            "0.0": "#0047FFAF",
+            "0.5": "#17BA21FF",
+            "1.0": "#0047FFAF"
+          }
+        }
+      }
+    }
+  }
+}

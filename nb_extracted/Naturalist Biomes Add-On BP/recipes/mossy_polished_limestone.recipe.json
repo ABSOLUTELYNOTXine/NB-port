@@ -1,0 +1,22 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:mossy_polished_limestone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:polished_limestone"
+      },
+      {
+        "item": "minecraft:moss_block"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:mossy_polished_limestone"
+    }
+  }
+}

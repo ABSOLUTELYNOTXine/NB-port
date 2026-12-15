@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:syrup_drop",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.resources"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:syrup_drop",
+      "minecraft:compostable": {
+        "composting_chance": 65
+      }
+    }
+  }
+}

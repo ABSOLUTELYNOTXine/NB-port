@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:seagrass_meadows_smooth_sandstone_scatter"
+    },
+    "places_feature": "sf_biomes:seagrass_meadows_smooth_sandstone_search",
+    "iterations": "(q.noise(v.originx * 0.05 + 137, v.originz * 0.05 + 137) > -0.1 ? 1 : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

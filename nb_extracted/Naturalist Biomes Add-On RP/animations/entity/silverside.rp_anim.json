@@ -1,0 +1,93 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sf_biomes.silverside.tilt": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": ["v.body_pitch_tilt", 0, "v.body_roll_tilt"]
+        }
+      }
+    },
+    "animation.sf_biomes.silverside.swim": {
+      "loop": true,
+      "animation_length": 2,
+      "anim_time_update": "q.anim_time + q.delta_time * Math.max( 0.4, q.modified_move_speed / Math.max( 0.001, v.anim_speed_movement_max ) )",
+      "bones": {
+        "tail": {
+          "rotation": [0, "-Math.sin((q.anim_time - 0.0) * 720) * -45", 0]
+        },
+        "butt": {
+          "rotation": [0, "-Math.cos((q.anim_time - 0.0) * 720) * -22.5", 0]
+        },
+        "skull": {
+          "rotation": [0, "-Math.cos((q.anim_time - 0.4) * 720) * -5", 0]
+        }
+      }
+    },
+    "animation.sf_biomes.silverside.flop": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": {
+        "root": {
+          "rotation": [0, 0, -90],
+          "position": [
+            1,
+            "math.clamp(math.sin(q.anim_time * 540) * v.flop_height, 0, v.flop_height) + math.clamp(math.sin(q.anim_time * 1080) * 1.5, 0, 1.5) * (1 - math.clamp(math.sin(q.anim_time * 540) * 5, 0, 1))",
+            0
+          ],
+          "scale": [
+            "math.clamp(1 - math.cos(q.anim_time * 1080) * math.clamp(1 - (math.clamp(math.sin(q.anim_time * 540) * v.flop_height, 0, v.flop_height) + math.clamp(math.sin(q.anim_time * 1080) * 1.5, 0, 1.5) * (1 - math.clamp(math.sin(q.anim_time * 540) * 5, 0, 1))) / v.flop_height, 0, 1) * 0.5, 1, 1.5)",
+            "math.clamp(1 + math.cos(q.anim_time * 1080) * math.clamp(1 - (math.clamp(math.sin(q.anim_time * 540) * v.flop_height, 0, v.flop_height) + math.clamp(math.sin(q.anim_time * 1080) * 1.5, 0, 1.5) * (1 - math.clamp(math.sin(q.anim_time * 540) * 5, 0, 1))) / v.flop_height, 0, 1) * 0.55, 1, 1.55)",
+            "math.clamp(1 + math.cos(q.anim_time * 1080) * math.clamp(1 - (math.clamp(math.sin(q.anim_time * 540) * v.flop_height, 0, v.flop_height) + math.clamp(math.sin(q.anim_time * 1080) * 1.5, 0, 1.5) * (1 - math.clamp(math.sin(q.anim_time * 540) * 5, 0, 1))) / v.flop_height, 0, 1) * 0.4, 1, 1.4)"
+          ]
+        },
+        "body": {
+          "rotation": [
+            "math.clamp(math.sin(q.anim_time * 540) * 15, 0, 15)",
+            0,
+            0
+          ],
+          "position": [0.5, 0, 0],
+          "scale": [
+            "math.clamp(1 - math.cos((q.anim_time - 0.08) * 1080) * math.clamp(1 - (math.clamp(math.sin((q.anim_time - 0.08) * 540) * v.flop_height, 0, v.flop_height) + math.clamp(math.sin((q.anim_time - 0.08) * 1080) * 1.5, 0, 1.5) * (1 - math.clamp(math.sin((q.anim_time - 0.08) * 540) * 5, 0, 1))) / v.flop_height, 0, 1) * 0.3, 1, 1.3)",
+            "math.clamp(1 + math.cos((q.anim_time - 0.08) * 1080) * math.clamp(1 - (math.clamp(math.sin((q.anim_time - 0.08) * 540) * v.flop_height, 0, v.flop_height) + math.clamp(math.sin((q.anim_time - 0.08) * 1080) * 1.5, 0, 1.5) * (1 - math.clamp(math.sin((q.anim_time - 0.08) * 540) * 5, 0, 1))) / v.flop_height, 0, 1) * 0.35, 1, 1.35)",
+            "math.clamp(1 + math.cos((q.anim_time - 0.08) * 1080) * math.clamp(1 - (math.clamp(math.sin((q.anim_time - 0.08) * 540) * v.flop_height, 0, v.flop_height) + math.clamp(math.sin((q.anim_time - 0.08) * 1080) * 1.5, 0, 1.5) * (1 - math.clamp(math.sin((q.anim_time - 0.08) * 540) * 5, 0, 1))) / v.flop_height, 0, 1) * 0.25, 1, 1.25)"
+          ]
+        },
+        "skull": {
+          "rotation": [
+            "math.clamp(-math.sin((q.anim_time - 0.1) * 540) * 10, -10, 0)",
+            "math.clamp(math.cos((q.anim_time - 0.17) * 540) * 10, -10, 10)",
+            0
+          ]
+        },
+        "butt": {
+          "rotation": [
+            "math.clamp(-math.sin((q.anim_time - 0.05) * 540) * 20, -20, 0)",
+            "math.clamp(-math.cos((q.anim_time - 0.17) * 540) * 35, -35, 35)",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "-math.clamp(-math.sin((q.anim_time - 0.2) * 540) * 30, -30, 0)",
+            "math.clamp(-math.sin((q.anim_time - 0.0) * 540) * 22, -22, 22)",
+            0
+          ]
+        }
+      },
+      "sound_effects": {
+        "0.0417": {
+          "effect": "flop"
+        },
+        "0.7083": {
+          "effect": "flop"
+        },
+        "1.375": {
+          "effect": "flop"
+        }
+      }
+    }
+  }
+}

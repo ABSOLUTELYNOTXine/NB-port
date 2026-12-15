@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:volcanic_stone_bricks",
+      "menu_category": {
+        "category": "construction",
+        "group": "sf_biomes:itemGroup.name.construction.volcanicStone"
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:volcanic_stone_bricks",
+          "render_method": "opaque",
+          "isotropic": false,
+          "ambient_occlusion": true
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/volcanic_stone_bricks.loot.json",
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "tag:minecraft:stone_tier_destructible": {},
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "tag:sf_biomes:volcanic_stone": {}
+    }
+  }
+}

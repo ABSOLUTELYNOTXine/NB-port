@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:oasis_palm_fallen_trunk_small_4_feature"
+    },
+    "structure_name": "sf_biomes:oasis/palm/fallen_trunk/small_4",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:sand",
+          "minecraft:red_sand",
+          "minecraft:sandstone",
+          "minecraft:short_dry_grass",
+          "minecraft:tall_dry_grass",
+          "minecraft:deadbush"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 4
+  }
+}

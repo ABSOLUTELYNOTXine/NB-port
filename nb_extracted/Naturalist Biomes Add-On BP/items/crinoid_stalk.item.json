@@ -1,0 +1,19 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:crinoid_stalk",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.bioluminescentDepths"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:crinoid_stalk",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:crinoid_stalk",
+        "replace_block_item": true
+      }
+    }
+  }
+}

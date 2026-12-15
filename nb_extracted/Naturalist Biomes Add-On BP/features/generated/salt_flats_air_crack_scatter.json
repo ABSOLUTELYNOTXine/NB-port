@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:salt_flats_air_crack_scatter"
+    },
+    "places_feature": "sf_biomes:salt_flats_air_crack",
+    "iterations": "(math.abs(q.noise(v.originx / 50 + 500, v.originz / 50 + 500) * 0.85 + q.noise(v.originx / 24 + 300, v.originz / 24 + 300) * 0.15) < 0.04 ? 1 : 0)",
+    "x": 0,
+    "y": -1,
+    "z": 0
+  }
+}

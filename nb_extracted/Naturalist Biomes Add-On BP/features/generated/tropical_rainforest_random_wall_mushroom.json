@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_random_wall_mushroom"
+    },
+    "features": [
+      [
+        "sf_biomes:tropical_rainforest_brown_wall_mushroom_block",
+        3
+      ],
+      [
+        "sf_biomes:tropical_rainforest_red_wall_mushroom_block",
+        1
+      ]
+    ]
+  }
+}

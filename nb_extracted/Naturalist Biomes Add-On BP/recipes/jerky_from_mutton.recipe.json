@@ -1,0 +1,23 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:jerky_from_mutton"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:mutton"
+      },
+      {
+        "item": "sf_biomes:salt"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:jerky",
+      "count": 1
+    }
+  }
+}

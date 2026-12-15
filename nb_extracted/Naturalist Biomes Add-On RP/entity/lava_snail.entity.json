@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:lava_snail",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/lava_snail"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.lava_snail"
+      },
+      "animations": {
+        "idle": "animation.sf_biomes.lava_snail.idle",
+        "move": "animation.sf_biomes.lava_snail.move",
+        "hide": "animation.sf_biomes.lava_snail.hide",
+        "hide_idle": "animation.sf_biomes.lava_snail.hide_idle",
+        "unhide": "animation.sf_biomes.lava_snail.unhide",
+        "move_controller": "controller.animation.sf_biomes.lava_snail.move"
+      },
+      "scripts": {
+        "scale": "query.life_time > 0.05 ? 1 : 0.0",
+        "animate": ["move_controller"]
+      },
+      "render_controllers": ["controller.render.sf_biomes.lava_snail"],
+      "particle_effects": {
+        "smoke_left": "sf_biomes:lava_snail_smoke",
+        "smoke_right": "sf_biomes:lava_snail_smoke"
+      },
+      "spawn_egg": {
+        "texture": "sf_biomes:lava_snail_spawn_egg"
+      },
+      "sound_effects": {
+        "slither_up": "sf_biomes:mob.lava_snail.slither_up",
+        "slither_down": "sf_biomes:mob.lava_snail.slither_down",
+        "hide": "sf_biomes:mob.lava_snail.hide",
+        "hide_end": "sf_biomes:mob.lava_snail.hide_end"
+      }
+    }
+  }
+}

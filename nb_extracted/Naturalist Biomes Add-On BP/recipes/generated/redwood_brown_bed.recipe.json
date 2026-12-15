@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:redwood_brown_bed"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "WWW",
+      "PPP"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:brown_wool"
+      },
+      "P": {
+        "item": "sf_biomes:redwood_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:redwood_planks"
+      }
+    ],
+    "result": {
+      "item": "minecraft:bed",
+      "count": 1,
+      "data": 12
+    }
+  }
+}

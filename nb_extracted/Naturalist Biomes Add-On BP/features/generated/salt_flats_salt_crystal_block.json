@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:salt_flats_salt_crystal_block"
+    },
+    "places_block": "sf_biomes:salt_crystal",
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "sf_biomes:salt_block",
+        "sf_biomes:hardened_salt"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": false
+  }
+}

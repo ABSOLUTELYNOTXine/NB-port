@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sf_biomes.binoculars.third_person_hold": {
+      "loop": true,
+      "bones": {
+        "binoculars": {
+          "rotation": [0, 0, 0],
+          "position": [0, 18.5, -2]
+        }
+      }
+    },
+    "animation.sf_biomes.binoculars.third_person_use": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.2083,
+      "bones": {
+        "binoculars": {
+          "rotation": [0, 0, 0],
+          "position": {
+            "0.0": [0, 18.5, -2],
+            "0.2083": [0, 27, -3]
+          }
+        }
+      }
+    },
+    "animation.sf_biomes.binoculars.first_person_hold": {
+      "loop": true,
+      "bones": {
+        "binoculars": {
+          "rotation": [344.529, 15.5901, -434.2587],
+          "position": [-0.13259, 19.57122, 1.09987]
+        }
+      }
+    },
+    "animation.sf_biomes.binoculars.first_person_use": {
+      "loop": true,
+      "bones": {
+        "binoculars": {
+          "rotation": [344.529, 15.5901, -434.2587],
+          "position": [78.69274, 93.56607, 59.75419]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:temperate_rainforest_sorrel_2_block"
+    },
+    "places_block": {
+      "name": "sf_biomes:sorrel",
+      "states": {
+        "sf_biomes:variant": 2
+      }
+    },
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:coarse_dirt",
+        "minecraft:moss_block",
+        "sf_biomes:lush_stone"
+      ]
+    },
+    "may_replace": [
+      "minecraft:short_grass",
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

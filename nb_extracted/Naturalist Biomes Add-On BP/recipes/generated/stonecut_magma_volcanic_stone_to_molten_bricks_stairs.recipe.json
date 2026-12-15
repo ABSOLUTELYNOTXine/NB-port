@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sf_biomes:stonecut_magma_volcanic_stone_to_molten_bricks_stairs"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "sf_biomes:magma_volcanic_stone"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "sf_biomes:magma_volcanic_stone"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:molten_bricks_stairs",
+      "count": 1
+    }
+  }
+}

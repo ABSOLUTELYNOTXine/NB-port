@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:volcanoes_burnt_oak_snap_surface"
+    },
+    "feature_to_snap": "sf_biomes:volcanoes_random_burnt_oak",
+    "vertical_search_range": 3,
+    "surface": "floor",
+    "allowed_surface_blocks": [
+      "minecraft:basalt",
+      "minecraft:blackstone",
+      "minecraft:stone",
+      "minecraft:gravel",
+      "sf_biomes:volcanic_stone",
+      "sf_biomes:magma_volcanic_stone",
+      "sf_biomes:ash_block"
+    ]
+  }
+}

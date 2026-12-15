@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_lush_canopy_mud_blob"
+    },
+    "places_feature": "sf_biomes:tropical_rainforest_lush_canopy_mud",
+    "iterations": "(math.abs(q.noise(v.originx / 18 + 3150, v.originz / 18 + 940)) > 0.4 ? (math.abs(q.noise(v.originx / 18 + 3150, v.originz / 18 + 940)) > 0.5 ? 0 : 1) : 0)",
+    "x": 0,
+    "y": -1,
+    "z": 0
+  }
+}

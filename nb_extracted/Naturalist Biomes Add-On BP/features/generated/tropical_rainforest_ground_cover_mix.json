@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_ground_cover_mix"
+    },
+    "features": [
+      [
+        "sf_biomes:tropical_rainforest_carpet_grass",
+        5
+      ],
+      [
+        "sf_biomes:tropical_rainforest_rainforest_bush",
+        3
+      ],
+      [
+        "sf_biomes:tropical_rainforest_fern_block",
+        2
+      ],
+      [
+        "sf_biomes:tropical_rainforest_foliage_air",
+        24
+      ]
+    ]
+  }
+}

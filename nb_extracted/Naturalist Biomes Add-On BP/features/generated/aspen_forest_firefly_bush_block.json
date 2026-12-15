@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:aspen_forest_firefly_bush_block"
+    },
+    "places_block": "minecraft:firefly_bush",
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:podzol"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:tall_grass",
+      "sf_biomes:lush_grass",
+      "sf_biomes:broad_leaf_grass_short",
+      "sf_biomes:broad_leaf_grass_tall"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

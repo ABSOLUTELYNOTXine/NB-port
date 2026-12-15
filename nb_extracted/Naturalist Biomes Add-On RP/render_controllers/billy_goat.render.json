@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.sf_biomes.billy_goat": {
+      "arrays": {
+        "textures": {
+          "Array.textures": [
+            "Texture.temperate_1",
+            "Texture.temperate_2",
+            "Texture.temperate_3",
+            "Texture.warm",
+            "Texture.cold"
+          ],
+          "Array.baby_textures": [
+            "Texture.baby_temperate_1",
+            "Texture.baby_temperate_2",
+            "Texture.baby_temperate_3",
+            "Texture.baby_warm",
+            "Texture.baby_cold"
+          ]
+        }
+      },
+      "geometry": "q.is_baby ? Geometry.baby : Geometry.default",
+      "part_visibility": [
+        { "straightHorns": "!q.is_baby && v.has_straight_horns" },
+        { "curlyHorns": "!q.is_baby && v.has_curly_horns" },
+        { "bigHorns": "!q.is_baby && v.has_big_horns" },
+        {
+          "horns": "!q.is_baby || v.has_straight_horns || v.has_curly_horns || v.has_big_horns"
+        }
+      ],
+      "materials": [{ "*": "Material.default" }],
+      "textures": [
+        "q.is_baby ? Array.baby_textures[v.tex_index] : Array.textures[v.tex_index]"
+      ]
+    }
+  }
+}

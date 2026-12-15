@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:frozen_forest_ice_spike_frustum_at_1"
+    },
+    "places_feature": "sf_biomes:frozen_forest_ice_spike_frustum_block",
+    "iterations": 1,
+    "x": 0,
+    "y": -1,
+    "z": 0
+  }
+}

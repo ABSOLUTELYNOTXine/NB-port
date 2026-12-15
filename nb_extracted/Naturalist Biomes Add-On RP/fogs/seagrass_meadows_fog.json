@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:seagrass_meadows_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#80b8dc",
+        "fog_start": 0.88,
+        "fog_end": 1.0,
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_color": "#739eba",
+        "fog_start": 0.18,
+        "fog_end": 0.7,
+        "render_distance_type": "render"
+      },
+      "water": {
+        "fog_color": "#18d7cc",
+        "fog_start": 12.0,
+        "fog_end": 64.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

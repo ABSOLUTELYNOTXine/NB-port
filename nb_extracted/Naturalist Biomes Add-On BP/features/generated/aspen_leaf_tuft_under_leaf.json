@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:aspen_leaf_tuft_under_leaf"
+    },
+    "places_block": {
+      "name": "sf_biomes:aspen_leaf_tuft",
+      "states": {
+        "sf_biomes:force_hang": true
+      }
+    },
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "top": [
+        "sf_biomes:aspen_leaves"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

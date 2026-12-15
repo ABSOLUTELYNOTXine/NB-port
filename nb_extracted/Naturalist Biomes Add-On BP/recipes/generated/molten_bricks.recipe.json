@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:molten_bricks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MM",
+      "MM"
+    ],
+    "key": {
+      "M": {
+        "item": "sf_biomes:magma_volcanic_stone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:magma_volcanic_stone"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:molten_bricks",
+      "count": 4
+    }
+  }
+}

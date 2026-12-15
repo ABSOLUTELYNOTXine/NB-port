@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:cc_temperate_rainforest_rocks",
+      "places_feature": "sf_biomes:temperate_rainforest_random_rock"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:temperate_rainforest"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 1,
+      "coordinate_eval_order": "xzy",
+      "x": 0,
+      "y": "q.heightmap(v.worldx, v.worldz)",
+      "z": 0
+    }
+  }
+}

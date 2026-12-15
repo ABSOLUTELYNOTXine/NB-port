@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_random_anemone"
+    },
+    "features": [
+      [
+        "sf_biomes:bioluminescent_depths_light_blue_anemone_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:bioluminescent_depths_light_blue_anemone_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:bioluminescent_depths_light_blue_anemone_3_feature",
+        1
+      ],
+      [
+        "sf_biomes:bioluminescent_depths_light_blue_anemone_4_feature",
+        1
+      ],
+      [
+        "sf_biomes:bioluminescent_depths_blue_anemone_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:bioluminescent_depths_blue_anemone_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:bioluminescent_depths_blue_anemone_3_feature",
+        1
+      ],
+      [
+        "sf_biomes:bioluminescent_depths_blue_anemone_4_feature",
+        1
+      ]
+    ]
+  }
+}

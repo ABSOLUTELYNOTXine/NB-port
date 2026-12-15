@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "sf_biomes:volcano_medium_set"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 73591246,
+      "spacing": 10,
+      "separation": 4,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "sf_biomes:volcano_medium",
+        "weight": 1
+      }
+    ]
+  }
+}

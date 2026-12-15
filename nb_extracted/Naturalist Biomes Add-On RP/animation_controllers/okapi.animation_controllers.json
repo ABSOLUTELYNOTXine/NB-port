@@ -1,0 +1,53 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.okapi": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": ["idle"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" }
+          ]
+        },
+        "walk": {
+          "animations": ["walk"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "run": "v.is_sprinting" }
+          ]
+        },
+        "run": {
+          "animations": ["run"],
+          "blend_transition": 0.25,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "walk": "!v.is_sprinting" }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.okapi.panic": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "panic": "q.property('sf_biomes:panic_event') == true && q.is_moving > 0.0"
+            }
+          ]
+        },
+        "panic": {
+          "animations": ["panic"],
+          "transitions": [
+            {
+              "default": "q.property('sf_biomes:panic_event') == false || q.is_moving <= 0.0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

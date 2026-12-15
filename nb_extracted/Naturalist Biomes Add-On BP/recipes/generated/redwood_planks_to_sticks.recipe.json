@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:redwood_planks_to_sticks"
+    },
+    "tags": [
+      "crafting_table",
+      "crafting"
+    ],
+    "pattern": [
+      "P",
+      "P"
+    ],
+    "key": {
+      "P": {
+        "item": "sf_biomes:redwood_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:redwood_planks"
+      }
+    ],
+    "result": {
+      "item": "minecraft:stick",
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:sapling_grow/baobab_sapling/large_2"
+    },
+    "structure_name": "sf_biomes:baobab/big_tree/2",
+    "facing_direction": "north",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:packed_mud",
+          "sf_biomes:baobab_sapling"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 0
+  }
+}

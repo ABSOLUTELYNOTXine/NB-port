@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:redwood_forest_random_fallen_trunk_big"
+    },
+    "features": [
+      [
+        "sf_biomes:redwood_forest_fallen_trunk_big_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_fallen_trunk_big_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_fallen_trunk_big_sequoia_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_fallen_trunk_big_sequoia_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:redwood_forest_fallen_trunk_big_sequoia_3_feature",
+        1
+      ]
+    ]
+  }
+}

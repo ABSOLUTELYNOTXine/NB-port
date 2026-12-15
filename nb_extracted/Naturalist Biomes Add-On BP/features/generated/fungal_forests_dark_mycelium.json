@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:fungal_forests_dark_mycelium"
+    },
+    "places_block": "sf_biomes:dark_mycelium",
+    "may_replace": [
+      "minecraft:mycelium",
+      "minecraft:grass_block",
+      "minecraft:dirt"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

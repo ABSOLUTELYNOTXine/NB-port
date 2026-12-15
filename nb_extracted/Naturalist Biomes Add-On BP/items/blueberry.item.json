@@ -1,0 +1,47 @@
+{
+  "format_version": "1.21.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:blueberry",
+      "menu_category": {
+        "category": "equipment",
+        "group": "sf_biomes:itemGroup.name.equipment.food"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:blueberry",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:blueberry_bush",
+        "replace_block_item": false,
+        "use_on": [
+          "minecraft:dirt",
+          "minecraft:grass_block",
+          "minecraft:podzol",
+          "minecraft:coarse_dirt",
+          "minecraft:moss_block",
+          "minecraft:farmland",
+          "minecraft:snow",
+          "sf_biomes:snowy_dirt"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      },
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation_modifier": 0.4,
+        "can_always_eat": true
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food"
+        ]
+      }
+    }
+  }
+}

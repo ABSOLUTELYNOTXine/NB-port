@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sf_biomes:silverside_bucket",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

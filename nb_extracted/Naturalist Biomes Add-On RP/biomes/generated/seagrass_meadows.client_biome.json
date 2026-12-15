@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "sf_biomes:seagrass_meadows"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#80b8dc"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "sf_biomes:seagrass_meadows_fog"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#18d7cc",
+        "surface_opacity": 0.4
+      },
+      "minecraft:grass_appearance": {
+        "color": "#80a85f"
+      }
+    }
+  }
+}

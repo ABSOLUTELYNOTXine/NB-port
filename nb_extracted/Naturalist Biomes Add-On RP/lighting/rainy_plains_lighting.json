@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:lighting_settings": {
+    "description": {
+      "identifier": "sf_biomes:rainy_plains_lighting"
+    },
+    "directional_lights": {
+      "orbital": {
+        "sun": {
+          "illuminance": {
+            "0.0": 22000.0,
+            "0.25": 8000.0,
+            "0.5": 1.0,
+            "0.75": 8000.0,
+            "1.0": 22000.0
+          },
+          "color": "#bcc3cc"
+        },
+        "moon": {
+          "illuminance": 0.2,
+          "color": "#b7bec8"
+        },
+        "orbital_offset_degrees": 3.0
+      }
+    },
+    "emissive": {
+      "desaturation": 0.1
+    },
+    "ambient": {
+      "illuminance": 0.15,
+      "color": "#aeb4bd"
+    },
+    "sky": {
+      "intensity": 1.0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:scatter_maple_leaf_bush"
+    },
+    "places_feature": "sf_biomes:maple_leaf_bush",
+    "iterations": "(q.noise(v.originx / 34 + 1800, v.originz / 34 + 950) - math.abs(q.noise(v.originx / 70 + 200, v.originz / 70 + 130) + 0.1) * 1.35 > -0.42 ? (q.noise(v.originx * 4 + 2100, v.originz * 4 + 430) > 0.72 ? math.random_integer(1, 3) : 0) : 0)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    }
+  }
+}

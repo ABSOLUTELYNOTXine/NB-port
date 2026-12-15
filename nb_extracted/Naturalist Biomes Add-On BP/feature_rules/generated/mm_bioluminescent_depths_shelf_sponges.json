@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:mm_bioluminescent_depths_shelf_sponges",
+      "places_feature": "sf_biomes:bioluminescent_depths_shelf_sponge_search"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:bioluminescent_depths"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 128,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "uniform"
+      },
+      "y": "q.heightmap(v.worldx, v.worldz) + math.random_integer(0, 12)",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "uniform"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sf_biomes.tree_branch.hold_first_person": {
+      "loop": true,
+      "bones": {
+        "axis_y": {
+          "rotation": [-32, 24, 38],
+          "position": [0, 6, 4]
+        },
+        "up": {
+          "scale": 0
+        },
+        "center": {
+          "scale": 0
+        },
+        "down": {
+          "scale": 0
+        },
+        "east": {
+          "scale": 0
+        },
+        "west": {
+          "scale": 0
+        },
+        "north": {
+          "scale": 0
+        },
+        "south": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.sf_biomes.tree_branch.hold_third_person": {
+      "loop": true,
+      "bones": {
+        "axis_y": {
+          "rotation": [40.8298, -34.73537, -26.21307],
+          "position": [-7, 16, -2],
+          "scale": 0.35
+        },
+        "up": {
+          "scale": 0
+        },
+        "center": {
+          "scale": 0
+        },
+        "down": {
+          "scale": 0
+        },
+        "east": {
+          "scale": 0
+        },
+        "west": {
+          "scale": 0
+        },
+        "north": {
+          "scale": 0
+        },
+        "south": {
+          "scale": 0
+        }
+      }
+    }
+  }
+}

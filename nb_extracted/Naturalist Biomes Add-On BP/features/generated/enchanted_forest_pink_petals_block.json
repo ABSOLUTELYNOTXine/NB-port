@@ -1,0 +1,188 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_forest_pink_petals_block"
+    },
+    "places_block": [
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 0,
+            "minecraft:cardinal_direction": "north"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 0,
+            "minecraft:cardinal_direction": "south"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 0,
+            "minecraft:cardinal_direction": "east"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 0,
+            "minecraft:cardinal_direction": "west"
+          }
+        },
+        "weight": 4
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 1,
+            "minecraft:cardinal_direction": "north"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 1,
+            "minecraft:cardinal_direction": "south"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 1,
+            "minecraft:cardinal_direction": "east"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 1,
+            "minecraft:cardinal_direction": "west"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 2,
+            "minecraft:cardinal_direction": "north"
+          }
+        },
+        "weight": 2
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 2,
+            "minecraft:cardinal_direction": "south"
+          }
+        },
+        "weight": 2
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 2,
+            "minecraft:cardinal_direction": "east"
+          }
+        },
+        "weight": 2
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 2,
+            "minecraft:cardinal_direction": "west"
+          }
+        },
+        "weight": 2
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 3,
+            "minecraft:cardinal_direction": "north"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 3,
+            "minecraft:cardinal_direction": "south"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 3,
+            "minecraft:cardinal_direction": "east"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "minecraft:pink_petals",
+          "states": {
+            "growth": 3,
+            "minecraft:cardinal_direction": "west"
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:podzol"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:tall_grass",
+      "sf_biomes:lush_grass",
+      "sf_biomes:broad_leaf_grass_short",
+      "sf_biomes:broad_leaf_grass_tall"
+    ],
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": false
+  }
+}

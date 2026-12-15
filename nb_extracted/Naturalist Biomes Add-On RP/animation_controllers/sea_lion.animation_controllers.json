@@ -1,0 +1,94 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.sea_lion.main": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle", "face_idle"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "swim": "q.is_in_water" },
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "sleep": "q.property('sf_biomes:sleeping')" },
+            {
+              "idle_event2": "q.property('sf_biomes:idle_event') && q.property('sf_biomes:idle_variant') == 1"
+            },
+            {
+              "idle_event3": "q.property('sf_biomes:idle_event') && q.property('sf_biomes:idle_variant') == 2"
+            },
+            { "idle_event": "q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "sleep": {
+          "animations": ["sleep"],
+          "blend_transition": 0.4,
+          "transitions": [
+            { "swim": "q.is_in_water" },
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "idle": "!q.property('sf_biomes:sleeping')" }
+          ]
+        },
+        "idle_event": {
+          "animations": ["idle_event"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "swim": "q.is_in_water" },
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "idle": "!q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "idle_event2": {
+          "animations": ["idle_event2"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "swim": "q.is_in_water" },
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "idle": "!q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "idle_event3": {
+          "animations": ["idle_event3"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "swim": "q.is_in_water" },
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "idle": "!q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "walk": {
+          "animations": ["walk", "face_idle"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "swim": "q.is_in_water" },
+            { "run": "v.is_sprinting" },
+            { "idle": "!v.is_moving" }
+          ]
+        },
+        "run": {
+          "animations": ["run", "face_idle"],
+          "blend_transition": 0.25,
+          "transitions": [
+            { "swim": "q.is_in_water" },
+            { "idle": "!v.is_moving" },
+            { "walk": "!v.is_sprinting" }
+          ]
+        },
+        "swim": {
+          "animations": ["swim", "face_idle"],
+          "blend_transition": 0.3,
+          "transitions": [
+            { "run": "!q.is_in_water && v.is_sprinting" },
+            { "walk": "!q.is_in_water && v.is_moving" },
+            { "idle": "!q.is_in_water" }
+          ]
+        }
+      }
+    }
+  }
+}

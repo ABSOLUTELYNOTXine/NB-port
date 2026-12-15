@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:shortgrass_prairie_clearing_short_grass_cluster"
+    },
+    "places_feature": "sf_biomes:shortgrass_prairie_clearing_short_grass_block",
+    "iterations": "(q.noise(v.originx / 13 + 3100, v.originz / 13 + 5200) <= -0.5 ? math.random_integer(2, 4) : 0)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    }
+  }
+}

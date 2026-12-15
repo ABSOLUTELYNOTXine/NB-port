@@ -1,0 +1,14 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:flower_fields_flower_forest_flower"
+    },
+    "places_feature": "sf_biomes:flower_fields_random_flower",
+    "iterations": 1,
+    "scatter_chance": 15,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

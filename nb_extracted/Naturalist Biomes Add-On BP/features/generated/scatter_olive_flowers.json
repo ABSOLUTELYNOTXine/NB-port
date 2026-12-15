@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:scatter_olive_flowers"
+    },
+    "places_feature": "sf_biomes:wetland_olive_flower_snap",
+    "iterations": "(q.noise(v.originx / 30 + 1400, v.originz / 30 + 800) > 0.55 ? (q.noise(v.originx * 5 + 1400, v.originz * 5 + 800) > 0.6 ? math.random_integer(1, 2) : 0) : 0)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    },
+    "y": 1,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    }
+  }
+}

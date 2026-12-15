@@ -1,0 +1,12 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:sequence_feature": {
+    "description": {
+      "identifier": "sf_biomes:maple_forest_feather_grass_tall"
+    },
+    "features": [
+      "sf_biomes:maple_forest_feather_grass_tall_scatter_bottom",
+      "sf_biomes:maple_forest_feather_grass_tall_scatter_top"
+    ]
+  }
+}

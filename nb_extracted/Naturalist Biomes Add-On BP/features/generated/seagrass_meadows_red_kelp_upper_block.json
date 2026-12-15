@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:seagrass_meadows_red_kelp_upper_block"
+    },
+    "places_block": {
+      "name": "sf_biomes:red_kelp",
+      "states": {
+        "sf_biomes:red_kelp_section": 1
+      }
+    },
+    "may_replace": [
+      "minecraft:water",
+      "minecraft:seagrass",
+      "sf_biomes:seagrass",
+      "sf_biomes:tall_seagrass"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

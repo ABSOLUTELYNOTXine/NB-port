@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:tallgrass_prairie_blazing_star_mix"
+    },
+    "features": [
+      [
+        "sf_biomes:tallgrass_prairie_blazing_star_v0",
+        1
+      ],
+      [
+        "sf_biomes:tallgrass_prairie_blazing_star_v1",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:tropical_rainforest_oasis_fern_blob"
+    },
+    "places_feature": "sf_biomes:tropical_rainforest_large_oasis_fern",
+    "iterations": "(q.noise(v.originx / 18 + 1200, v.originz / 18) - math.abs(q.noise(v.originx / 36, v.originz / 36) - 0.1) * 1.5) > 0.45 ? 1 : ((q.noise(v.originx / 18 + 1200, v.originz / 18) - math.abs(q.noise(v.originx / 36, v.originz / 36) - 0.1) * 1.5) > 0.3 ? q.noise(v.originx * 3 + 1200, v.originz * 3) > 0 : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

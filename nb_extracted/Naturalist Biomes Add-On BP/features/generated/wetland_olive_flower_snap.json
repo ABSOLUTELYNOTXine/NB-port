@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "sf_biomes:wetland_olive_flower_snap"
+    },
+    "feature_to_snap": "sf_biomes:wetland_olive_flower_random",
+    "vertical_search_range": 16,
+    "surface": "floor",
+    "allow_underwater_placement": false
+  }
+}

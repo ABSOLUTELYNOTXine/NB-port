@@ -1,0 +1,21 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:rope_vine_col_10"
+    },
+    "features": [
+      "sf_biomes:rope_vine_top",
+      "sf_biomes:rope_vine_body_d1",
+      "sf_biomes:rope_vine_body_d2",
+      "sf_biomes:rope_vine_body_d3",
+      "sf_biomes:rope_vine_body_d4",
+      "sf_biomes:rope_vine_body_d5",
+      "sf_biomes:rope_vine_body_d6",
+      "sf_biomes:rope_vine_body_d7",
+      "sf_biomes:rope_vine_body_d8",
+      "sf_biomes:rope_vine_tip_d9"
+    ],
+    "early_out": "first_failure"
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:brown_mushroom_block",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.fungalForest"
+      },
+      "states": {
+        "sf_biomes:huge_mushroom_bits": [
+          14,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 14",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "down": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "north": "cap_side",
+            "west": "cap_side"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "north": "cap_side"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "north": "cap_side",
+            "east": "cap_side"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "west": "cap_side"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "east": "cap_side"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "south": "cap_side",
+            "west": "cap_side"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 8",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "south": "cap_side"
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:huge_mushroom_bits') == 9",
+        "components": {
+          "minecraft:material_instances": {
+            "cap_top": {
+              "texture": "sf_biomes:brown_mushroom_block_top",
+              "render_method": "opaque"
+            },
+            "cap_side": {
+              "texture": "sf_biomes:brown_mushroom_block_side",
+              "render_method": "opaque"
+            },
+            "*": {
+              "texture": "sf_biomes:brown_mushroom_block_inside",
+              "render_method": "opaque"
+            },
+            "up": "cap_top",
+            "south": "cap_side",
+            "east": "cap_side"
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2
+      },
+      "sf_biomes:mushroom_cap_block": {},
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:brown_mushroom_block_inside",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:item_visual": {
+        "geometry": "minecraft:geometry.full_block",
+        "material_instances": {
+          "*": {
+            "texture": "sf_biomes:brown_mushroom_block_side",
+            "render_method": "opaque"
+          },
+          "up": {
+            "texture": "sf_biomes:brown_mushroom_block_top",
+            "render_method": "opaque"
+          },
+          "down": {
+            "texture": "sf_biomes:brown_mushroom_block_inside",
+            "render_method": "opaque"
+          }
+        }
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/brown_mushroom_block.loot.json",
+      "tag:minecraft:is_axe_item_destructible": {}
+    }
+  }
+}

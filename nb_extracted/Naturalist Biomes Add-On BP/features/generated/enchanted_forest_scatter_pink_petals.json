@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_forest_scatter_pink_petals"
+    },
+    "places_feature": "sf_biomes:enchanted_forest_pink_petals_block",
+    "iterations": "math.random_integer(4, 10)",
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -4,
+        4
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -4,
+        4
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:scatter_water_lily_wetland"
+    },
+    "places_feature": "sf_biomes:water_lily_snap_surface",
+    "iterations": "(q.noise(v.originx / 72 + 600, v.originz / 72 + 200) > 0.38 ? (q.noise(v.originx * 5 + 2100, v.originz * 5 + 900) > 0.9 ? 1 : 0) : 0)",
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

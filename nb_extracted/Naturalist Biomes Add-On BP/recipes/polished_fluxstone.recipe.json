@@ -1,0 +1,24 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:polished_fluxstone"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "##",
+      "##"
+    ],
+    "key": {
+      "#": {
+        "item": "sf_biomes:fluxstone"
+      }
+    },
+    "result": {
+      "item": "sf_biomes:polished_fluxstone",
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:chiseled_fluxstone_charged",
+      "menu_category": {
+        "category": "construction",
+        "group": "sf_biomes:itemGroup.name.construction.fluxstone"
+      },
+      "states": {
+        "sf_biomes:variant": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:fluxstone_chiseled_1"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:fluxstone_chiseled_2"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:fluxstone_chiseled_3"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:variant') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:fluxstone_chiseled_4"
+            }
+          }
+        }
+      }
+    ],
+    "components": {
+      "sf_biomes:spawn_particles": {
+        "list": [
+          "sf_biomes:fluxstone_spark"
+        ]
+      },
+      "minecraft:tick": {
+        "interval_range": [
+          40,
+          100
+        ],
+        "looping": true
+      },
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:fluxstone_chiseled_0"
+        }
+      },
+      "minecraft:light_emission": 7,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/chiseled_fluxstone_charged.loot.json",
+      "tag:stone": {},
+      "tag:minecraft:stone_tier_destructible": {},
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "sf_biomes:random_variation": {
+        "state": "sf_biomes:variant",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  }
+}

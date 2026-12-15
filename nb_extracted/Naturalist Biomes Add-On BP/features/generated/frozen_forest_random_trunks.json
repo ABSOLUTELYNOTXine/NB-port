@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:frozen_forest_random_trunks"
+    },
+    "features": [
+      [
+        "sf_biomes:frozen_forest_random_fallen_trunk",
+        3
+      ],
+      [
+        "sf_biomes:frozen_forest_random_trunk",
+        1
+      ]
+    ]
+  }
+}

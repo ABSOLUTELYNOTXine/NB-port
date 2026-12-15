@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:dodo_bird",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/dodo_bird"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.dodo_bird"
+      },
+      "animations": {
+        "controller": "controller.animation.sf_biomes.dodo_bird",
+        "idle": "animation.sf_biomes.dodo_bird.idle",
+        "idle_event": "animation.sf_biomes.dodo_bird.idle_event",
+        "walk": "animation.sf_biomes.dodo_bird.walk",
+        "run": "animation.sf_biomes.dodo_bird.run"
+      },
+      "scripts": {
+        "initialize": [
+          "v.is_moving = 0;",
+          "v.is_sprinting = 0;",
+          "v.smooth_speed = 0.0;"
+        ],
+        "pre_animation": [
+          "v.anim_speed_multiplier = 1.5;",
+          "v.anim_speed_movement_max = 0.3;",
+          "v.is_moving = q.modified_move_speed >= 0.1;",
+          "v.is_sprinting = v.is_sprinting ? (q.modified_move_speed >= 0.4) : (q.modified_move_speed >= 0.5);",
+          "v.smooth_speed = Math.lerp(v.smooth_speed, q.modified_move_speed, 0.2);"
+        ],
+        "animate": ["controller"]
+      },
+      "render_controllers": ["controller.render.sf_biomes.dodo_bird"],
+      "spawn_egg": {
+        "texture": "sf_biomes:dodo_bird_spawn_egg"
+      }
+    }
+  }
+}

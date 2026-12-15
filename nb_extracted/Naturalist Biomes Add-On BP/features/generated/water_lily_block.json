@@ -1,0 +1,367 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:water_lily_block"
+    },
+    "places_block": [
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 0,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 1,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 2,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 0,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:water_lily",
+          "states": {
+            "sf_biomes:flower": 3,
+            "sf_biomes:roots": 1,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "may_replace": [
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

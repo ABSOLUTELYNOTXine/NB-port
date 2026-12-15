@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:mm_maple_forest_pumpkin_patch",
+      "places_feature": "sf_biomes:pumpkin_patch_random"
+    },
+    "conditions": {
+      "placement_pass": "before_surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:maple_forest"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": {
+        "numerator": 1,
+        "denominator": 300
+      },
+      "x": 0,
+      "y": "q.heightmap(v.originx, v.originz) - 5",
+      "z": 0
+    }
+  }
+}

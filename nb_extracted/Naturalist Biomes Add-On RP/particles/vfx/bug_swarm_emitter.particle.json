@@ -1,0 +1,63 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "sf_biomes:bug_swarm_emitter",
+      "basic_render_parameters": {
+        "material": "particles_opaque",
+        "texture": "textures/sf/biomes/particle/transparent"
+      }
+    },
+    "events": {
+      "sf_biomes:spawn": {
+        "particle_effect": {
+          "effect": "sf_biomes:bug_swarm",
+          "type": "emitter"
+        }
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 100,
+        "max_particles": 1000
+      },
+      "minecraft:emitter_lifetime_expression": {
+        "activation_expression": 1,
+        "expiration_expression": 0
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [0, 10, 0],
+        "half_dimensions": [35, 10, 35],
+        "direction": "outwards"
+      },
+      "minecraft:particle_expire_if_not_in_blocks": [
+        "minecraft:tallgrass",
+        "minecraft:fern",
+        "minecraft:bush",
+        "minecraft:vine",
+        "minecraft:reeds",
+        "minecraft:brown_mushroom",
+        "minecraft:red_mushroom",
+        "sf_biomes:cattail",
+        "sf_biomes:tall_marsh_grass",
+        "sf_biomes:marsh_grass",
+        "sf_biomes:olive_hanging",
+        "sf_biomes:babys_breath",
+        "sf_biomes:pink_jungle_flower",
+        "sf_biomes:red_jungle_flower",
+        "sf_biomes:yellow_jungle_flower",
+        "sf_biomes:pink_rainforest_flower",
+        "sf_biomes:red_rainforest_flower",
+        "sf_biomes:yellow_rainforest_flower",
+        "sf_biomes:rainforest_bush",
+        "sf_biomes:rainforest_tall_grass",
+        "sf_biomes:huge_fern",
+        "sf_biomes:sorrel"
+      ],
+      "minecraft:particle_lifetime_expression": { "max_lifetime": 1 },
+      "minecraft:particle_lifetime_events": {
+        "timeline": { "0.5": "sf_biomes:spawn" }
+      }
+    }
+  }
+}

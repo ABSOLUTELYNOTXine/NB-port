@@ -1,0 +1,104 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.buffalo.move": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": ["idle", "look_at_target"],
+          "blend_transition": 0.5,
+          "transitions": [
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "idle_event": "q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "walk": {
+          "animations": ["walk", "look_at_target"],
+          "blend_transition": 0.5,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "run": "v.is_sprinting" },
+            { "idle_event": "q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "run": {
+          "animations": ["run", "look_at_target"],
+          "blend_transition": 0.25,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "walk": "!v.is_sprinting" }
+          ]
+        },
+        "idle_event": {
+          "animations": ["idle_event"],
+          "transitions": [
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "default": "!q.property('sf_biomes:idle_event')" }
+          ],
+          "blend_transition": 0.3
+        }
+      }
+    },
+    "controller.animation.sf_biomes.buffalo.baby_move": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": ["baby_idle", "look_at_target"],
+          "blend_transition": 0.5,
+          "transitions": [
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "idle_event": "q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "walk": {
+          "animations": ["baby_walk", "look_at_target"],
+          "blend_transition": 0.5,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "run": "v.is_sprinting" },
+            { "idle_event": "q.property('sf_biomes:idle_event')" }
+          ]
+        },
+        "run": {
+          "animations": ["baby_run", "look_at_target"],
+          "blend_transition": 0.25,
+          "transitions": [
+            { "default": "!v.is_moving" },
+            { "walk": "!v.is_sprinting" }
+          ]
+        },
+        "idle_event": {
+          "animations": ["baby_idle_event"],
+          "transitions": [
+            { "run": "v.is_sprinting" },
+            { "walk": "v.is_moving" },
+            { "default": "!q.property('sf_biomes:idle_event')" }
+          ],
+          "blend_transition": 0.3
+        }
+      }
+    },
+    "controller.animation.sf_biomes.buffalo.panic": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "panic": "q.property('sf_biomes:panic_event') == true && q.is_moving > 0.0"
+            }
+          ]
+        },
+        "panic": {
+          "animations": ["panic"],
+          "transitions": [
+            {
+              "default": "q.property('sf_biomes:panic_event') == false || q.is_moving <= 0.0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

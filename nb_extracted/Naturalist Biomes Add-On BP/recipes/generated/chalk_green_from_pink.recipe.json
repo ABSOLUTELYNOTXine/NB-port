@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:chalk_green_from_pink"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "BDB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "sf_biomes:pink_chalk"
+      },
+      "D": {
+        "item": "minecraft:green_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:pink_chalk"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:green_chalk",
+      "count": 8
+    }
+  }
+}

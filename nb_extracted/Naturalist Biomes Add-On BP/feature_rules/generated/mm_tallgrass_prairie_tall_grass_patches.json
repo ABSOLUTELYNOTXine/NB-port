@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:mm_tallgrass_prairie_tall_grass_patches",
+      "places_feature": "sf_biomes:tallgrass_prairie_tall_grass_patch"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:tallgrass_prairie"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 30,
+      "scatter_chance": 25,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "uniform"
+      },
+      "y": "q.heightmap(v.worldx, v.worldz)",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "uniform"
+      }
+    }
+  }
+}

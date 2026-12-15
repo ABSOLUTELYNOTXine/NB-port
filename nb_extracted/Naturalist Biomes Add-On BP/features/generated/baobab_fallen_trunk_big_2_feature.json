@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:baobab_fallen_trunk_big_2_feature"
+    },
+    "structure_name": "sf_biomes:baobab/fallen_trunk/big/2",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:sand",
+          "minecraft:short_grass",
+          "minecraft:tall_grass"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 4
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sf_biomes:blue_mahoe_planks_to_slab"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP"
+    ],
+    "key": {
+      "P": {
+        "item": "sf_biomes:blue_mahoe_planks"
+      }
+    },
+    "unlock": [
+      {
+        "item": "sf_biomes:blue_mahoe_planks"
+      }
+    ],
+    "result": {
+      "item": "sf_biomes:blue_mahoe_slab",
+      "count": 6
+    }
+  }
+}

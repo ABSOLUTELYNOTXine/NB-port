@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "sf_biomes:volcano/big"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "sf_biomes/volcano/volcano/big/1",
+          "projection": "rigid"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

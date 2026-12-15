@@ -1,0 +1,19 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:kelp_forest_clear_seagrass_scatter"
+    },
+    "places_feature": "sf_biomes:kelp_forest_clear_vanilla_seagrass_block",
+    "iterations": 30,
+    "x": 0,
+    "y": {
+      "extent": [
+        0,
+        29
+      ],
+      "distribution": "fixed_grid"
+    },
+    "z": 0
+  }
+}

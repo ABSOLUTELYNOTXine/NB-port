@@ -1,0 +1,127 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:canopy_leaves",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.rainforest"
+      },
+      "states": {
+        "sf_biomes:decay_tier": {
+          "values": {
+            "min": 0,
+            "max": 4
+          }
+        },
+        "sf_biomes:persistent_bit": [
+          false,
+          true
+        ],
+        "sf_biomes:initialized": [
+          false,
+          true
+        ],
+        "sf_biomes:initialization_attempts": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "sf_biomes:has_ticked": [
+          false,
+          true
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:decay_tier') == 4",
+        "components": {
+          "tag:sf_biomes:decay_tier_4": {}
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:decay_tier') == 3",
+        "components": {
+          "tag:sf_biomes:decay_tier_3": {}
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:decay_tier') == 2",
+        "components": {
+          "tag:sf_biomes:decay_tier_2": {}
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:decay_tier') == 1",
+        "components": {
+          "tag:sf_biomes:decay_tier_1": {}
+        }
+      }
+    ],
+    "components": {
+      "sf_biomes:leaves": {
+        "particle": "sf_biomes:canopy_leaves"
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/canopy_leaves.loot.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.leaves",
+        "culling": "sf_biomes:culling.leaves",
+        "culling_layer": "minecraft:culling_layer.leaves"
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:canopy_leaves",
+          "render_method": "alpha_test_to_opaque",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.2
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2,
+        "item_specific_speeds": [
+          {
+            "item": "minecraft:shears",
+            "destroy_speed": 0
+          }
+        ]
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "can_contain_liquid": true,
+            "liquid_type": "water"
+          }
+        ]
+      },
+      "minecraft:flammable": {
+        "catch_chance_modifier": 30,
+        "destroy_chance_modifier": 60
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:light_dampening": 10,
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:tick": {
+        "looping": false,
+        "interval_range": [
+          1000,
+          1200
+        ]
+      },
+      "tag:minecraft:is_hoe_item_destructible": {},
+      "tag:minecraft:is_shears_item_destructible": {},
+      "tag:sf_biomes:leaves": {},
+      "tag:ulkd_ess:tree_leaves_canopy": {}
+    }
+  }
+}

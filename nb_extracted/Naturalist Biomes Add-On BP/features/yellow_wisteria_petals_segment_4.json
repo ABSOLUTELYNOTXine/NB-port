@@ -1,0 +1,71 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:yellow_wisteria_petals_segment_4"
+    },
+    "places_block": [
+      {
+        "block": {
+          "name": "sf_biomes:yellow_wisteria_petals",
+          "states": {
+            "sf_biomes:segment_amount": 4,
+            "sf_biomes:rotation": 0
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:yellow_wisteria_petals",
+          "states": {
+            "sf_biomes:segment_amount": 4,
+            "sf_biomes:rotation": 1
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:yellow_wisteria_petals",
+          "states": {
+            "sf_biomes:segment_amount": 4,
+            "sf_biomes:rotation": 2
+          }
+        },
+        "weight": 1
+      },
+      {
+        "block": {
+          "name": "sf_biomes:yellow_wisteria_petals",
+          "states": {
+            "sf_biomes:segment_amount": 4,
+            "sf_biomes:rotation": 3
+          }
+        },
+        "weight": 1
+      }
+    ],
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:podzol",
+        "minecraft:coarse_dirt",
+        "minecraft:moss_block",
+        "minecraft:packed_mud"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:tall_grass",
+      "sf_biomes:lush_grass",
+      "sf_biomes:broad_leaf_grass_short",
+      "sf_biomes:broad_leaf_grass_tall"
+    ],
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:whirring_tundra_structures"
+    },
+    "features": [
+      [
+        "sf_biomes:whirring_tundra_random_frozen_rock",
+        50
+      ],
+      [
+        "sf_biomes:whirring_tundra_random_bone",
+        5
+      ],
+      [
+        "sf_biomes:whirring_tundra_arch_1_feature",
+        1
+      ]
+    ]
+  }
+}

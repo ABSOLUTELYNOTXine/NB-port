@@ -1,0 +1,58 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:frozen_forest_rock_random_big_clustered"
+    },
+    "features": [
+      [
+        "sf_biomes:frozen_forest_rock_big_clustered_1_feature",
+        2
+      ],
+      [
+        "sf_biomes:frozen_forest_rock_big_clustered_2_feature",
+        2
+      ],
+      [
+        "sf_biomes:frozen_forest_rock_big_clustered_3_feature",
+        2
+      ],
+      [
+        "sf_biomes:frozen_forest_rock_big_clustered_4_feature",
+        2
+      ],
+      [
+        "sf_biomes:frozen_forest_rock_big_clustered_5_feature",
+        2
+      ],
+      [
+        "sf_biomes:frozen_forest_rock_big_clustered_6_feature",
+        2
+      ],
+      [
+        "sf_biomes:frozen_forest_frosty_rock_big_clustered_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:frozen_forest_frosty_rock_big_clustered_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:frozen_forest_frosty_rock_big_clustered_3_feature",
+        1
+      ],
+      [
+        "sf_biomes:frozen_forest_frosty_rock_big_clustered_4_feature",
+        1
+      ],
+      [
+        "sf_biomes:frozen_forest_frosty_rock_big_clustered_5_feature",
+        1
+      ],
+      [
+        "sf_biomes:frozen_forest_frosty_rock_big_clustered_6_feature",
+        1
+      ]
+    ]
+  }
+}

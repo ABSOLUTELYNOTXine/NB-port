@@ -1,0 +1,63 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:cooked_dodo",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "sf_biomes:eaten": [0, 1, 2, 3]
+      }
+    },
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "sf_biomes:cooked_dodo": {},
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": ["up"]
+          }
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [-7, 0, -5],
+        "size": [14, 7, 12]
+      },
+      "minecraft:selection_box": {
+        "origin": [-7, 0, -5],
+        "size": [14, 7, 12]
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.sf_biomes.cooked_dodo",
+        "bone_visibility": {
+          "skeleton": "q.block_state('sf_biomes:eaten') > 1",
+          "seg1": "q.block_state('sf_biomes:eaten') < 1",
+          "seg2": "q.block_state('sf_biomes:eaten') < 2",
+          "seg3": "q.block_state('sf_biomes:eaten') < 3",
+          "seg4": "q.block_state('sf_biomes:eaten') < 4"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "cooked_dodo",
+          "render_method": "alpha_test",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.5
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:loot": "loot_tables/blocks/cooked_dodo_empty.json"
+    }
+  }
+}

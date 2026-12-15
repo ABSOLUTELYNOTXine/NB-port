@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:hot_springs_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#78a7ff",
+        "fog_start": 0.88,
+        "fog_end": 1.0,
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_color": "#6b90d6",
+        "fog_start": 0.18,
+        "fog_end": 0.7,
+        "render_distance_type": "render"
+      },
+      "water": {
+        "fog_color": "#47b3a0",
+        "fog_start": 8.0,
+        "fog_end": 35.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

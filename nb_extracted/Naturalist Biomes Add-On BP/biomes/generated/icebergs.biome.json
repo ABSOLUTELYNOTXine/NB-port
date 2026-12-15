@@ -1,0 +1,58 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:biome": {
+    "description": {
+      "identifier": "sf_biomes:icebergs"
+    },
+    "components": {
+      "minecraft:surface_builder": {
+        "builder": {
+          "type": "minecraft:overworld",
+          "foundation_material": "minecraft:stone",
+          "top_material": "minecraft:gravel",
+          "mid_material": "minecraft:gravel",
+          "sea_floor_depth": 7,
+          "sea_floor_material": "minecraft:gravel",
+          "sea_material": "minecraft:water"
+        }
+      },
+      "minecraft:overworld_height": {
+        "noise_type": "ocean"
+      },
+      "minecraft:climate": {
+        "temperature": 0,
+        "downfall": 0.5,
+        "snow_accumulation": [
+          0.125,
+          0.5
+        ]
+      },
+      "minecraft:replace_biomes": {
+        "replacements": [
+          {
+            "dimension": "minecraft:overworld",
+            "targets": [
+              "minecraft:frozen_ocean"
+            ],
+            "amount": 0.5,
+            "noise_frequency_scale": 3
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "overworld",
+          "overworld_generation",
+          "animal",
+          "frozen",
+          "ocean",
+          "cold",
+          "sf_biomes:has_sea_lion",
+          "sf_biomes:has_jelly",
+          "sf_biomes:has_coelacanth",
+          "sf_biomes:icebergs"
+        ]
+      }
+    }
+  }
+}

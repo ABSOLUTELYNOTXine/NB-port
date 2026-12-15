@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:mm_af_scatter_pumpkins",
+      "places_feature": "sf_biomes:maple_forest_pumpkin"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "sf_biomes:maple_forest"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 2,
+      "scatter_chance": 8,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "gaussian"
+      },
+      "y": "q.heightmap(v.worldx, v.worldz)",
+      "z": {
+        "extent": [
+          0,
+          15
+        ],
+        "distribution": "gaussian"
+      }
+    }
+  }
+}

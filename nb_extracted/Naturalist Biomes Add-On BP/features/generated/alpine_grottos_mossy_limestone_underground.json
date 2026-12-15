@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sf_biomes:alpine_grottos_mossy_limestone_underground"
+    },
+    "places_feature": "sf_biomes:alpine_grottos_mossy_limestone_underground_block",
+    "iterations": "(q.noise(v.originx / 23 + 1230, v.originz / 23 + 710) * 0.52 + q.noise(v.originx / 18 + 1905, v.originz / 18 + 1320) * 0.48 > 0.05 ? 1 : 0)",
+    "x": 0,
+    "y": -2,
+    "z": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "sf_biomes:green_ash_rule",
+      "places_feature": "sf_biomes:green_ash_snap_surface"
+    },
+    "conditions": {
+      "placement_pass": "before_surface_pass",
+      "minecraft:biome_filter": {
+        "all_of": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mega_taiga"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mega_taiga_hills"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "taiga"
+          }
+        ]
+      }
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": 1,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "extent": [0, 15],
+        "distribution": "jittered_grid"
+      },
+      "y": "q.heightmap(v.worldx, v.worldz)",
+      "z": {
+        "extent": [0, 15],
+        "distribution": "jittered_grid"
+      }
+    }
+  }
+}

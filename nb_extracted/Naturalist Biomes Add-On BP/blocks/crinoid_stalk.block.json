@@ -1,0 +1,151 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sf_biomes:crinoid_stalk",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.bioluminescentDepths"
+      },
+      "states": {
+        "sf_biomes:crinoid_section": [
+          0,
+          1,
+          2
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "blocks_to_corner_with": [
+            {
+              "tags": "q.any_tag('minecraft:cornerable_stairs')"
+            }
+          ],
+          "enabled_states": [
+            "minecraft:cardinal_direction",
+            "minecraft:corner_and_cardinal_direction"
+          ]
+        },
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:vertical_half"
+          ]
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('sf_biomes:crinoid_section') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "minecraft:geometry.cross"
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:crinoid_stalk_1",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('sf_biomes:crinoid_section') == 2",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.sf_biomes.crinoid_crown"
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "sf_biomes:crinoid_crown",
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "sf_biomes:crinoid_block": {},
+      "minecraft:support": {
+        "shape": "stair"
+      },
+      "minecraft:loot": "loot_tables/sf/biomes/blocks/crinoid_stalk.loot.json",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.cross"
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true
+          }
+        ]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('dirt', 'sand', 'stone')"
+              },
+              "minecraft:mud",
+              "minecraft:deepslate",
+              "minecraft:gravel",
+              "minecraft:tuff",
+              "minecraft:dripstone_block",
+              "minecraft:clay",
+              "sf_biomes:faultrock",
+              "sf_biomes:faultrock_iron_node",
+              "sf_biomes:faultrock_copper_node",
+              "sf_biomes:faultrock_gold_node",
+              "sf_biomes:crinoid_stalk"
+            ]
+          }
+        ]
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sf_biomes:crinoid_stalk_0",
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          16,
+          12
+        ]
+      },
+      "minecraft:light_emission": 6
+    }
+  }
+}

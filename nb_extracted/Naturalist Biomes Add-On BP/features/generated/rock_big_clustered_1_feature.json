@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "sf_biomes:rock_big_clustered_1_feature"
+    },
+    "structure_name": "sf_biomes:rocks/big_clustered/1",
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:dirt",
+          "minecraft:grass_block",
+          "minecraft:short_grass",
+          "minecraft:tall_grass",
+          "sf_biomes:lush_grass",
+          "sf_biomes:broad_leaf_grass_short",
+          "sf_biomes:broad_leaf_grass_tall",
+          "sf_biomes:feather_grass"
+        ]
+      },
+      "unburied": {},
+      "grounded": {}
+    },
+    "adjustment_radius": 4
+  }
+}

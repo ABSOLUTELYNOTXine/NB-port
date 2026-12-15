@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:redwood_forest_random_rock"
+    },
+    "features": [
+      [
+        "sf_biomes:redwood_forest_rock_random_small",
+        4
+      ],
+      [
+        "sf_biomes:redwood_forest_rock_random_medium",
+        3
+      ],
+      [
+        "sf_biomes:redwood_forest_rock_random_big",
+        2
+      ],
+      [
+        "sf_biomes:redwood_forest_rock_random_big_clustered",
+        1
+      ]
+    ]
+  }
+}

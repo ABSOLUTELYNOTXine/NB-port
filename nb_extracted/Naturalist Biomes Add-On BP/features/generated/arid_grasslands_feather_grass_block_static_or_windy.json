@@ -1,0 +1,13 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:arid_grasslands_feather_grass_block_static_or_windy"
+    },
+    "features": [
+      "sf_biomes:arid_grasslands_feather_grass_block_windy_high",
+      "sf_biomes:arid_grasslands_feather_grass_block_windy_low"
+    ],
+    "early_out": "none"
+  }
+}

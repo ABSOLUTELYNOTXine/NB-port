@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_sculk_catalyst_block"
+    },
+    "places_block": "minecraft:sculk_catalyst",
+    "may_replace": [
+      "minecraft:mud",
+      "minecraft:deepslate",
+      "minecraft:gravel",
+      "minecraft:dirt",
+      "minecraft:sand"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:lush_redwood_log_plant_choice"
+    },
+    "features": [
+      [
+        "sf_biomes:fern_feature",
+        1
+      ],
+      [
+        "sf_biomes:short_grass_feature",
+        1
+      ],
+      [
+        "sf_biomes:broad_leaf_grass_short_feature",
+        1
+      ],
+      [
+        "sf_biomes:broad_leaf_grass_tall_feature",
+        1
+      ],
+      [
+        "sf_biomes:no_op_feature",
+        4
+      ]
+    ]
+  }
+}

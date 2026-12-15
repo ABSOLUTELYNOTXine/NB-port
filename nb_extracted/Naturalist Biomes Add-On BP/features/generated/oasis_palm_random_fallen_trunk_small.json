@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:oasis_palm_random_fallen_trunk_small"
+    },
+    "features": [
+      [
+        "sf_biomes:oasis_palm_fallen_trunk_small_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:oasis_palm_fallen_trunk_small_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:oasis_palm_fallen_trunk_small_3_feature",
+        1
+      ],
+      [
+        "sf_biomes:oasis_palm_fallen_trunk_small_4_feature",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_sparkle_moss_blob"
+    },
+    "count": 25,
+    "replace_rules": [
+      {
+        "places_block": "sf_biomes:sparkle_moss",
+        "may_replace": [
+          "sf_biomes:fluxstone",
+          "minecraft:stone",
+          "minecraft:deepslate",
+          "minecraft:tuff",
+          "minecraft:granite",
+          "minecraft:diorite",
+          "minecraft:andesite"
+        ]
+      }
+    ]
+  }
+}

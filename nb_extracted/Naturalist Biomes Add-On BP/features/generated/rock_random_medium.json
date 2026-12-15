@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:rock_random_medium"
+    },
+    "features": [
+      [
+        "sf_biomes:rock_medium_1_feature",
+        1
+      ],
+      [
+        "sf_biomes:rock_medium_2_feature",
+        1
+      ],
+      [
+        "sf_biomes:rock_medium_3_feature",
+        1
+      ],
+      [
+        "sf_biomes:rock_medium_4_feature",
+        1
+      ]
+    ]
+  }
+}

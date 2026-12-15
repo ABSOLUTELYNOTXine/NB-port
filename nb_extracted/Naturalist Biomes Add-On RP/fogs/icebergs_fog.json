@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sf_biomes:icebergs_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#c2d8ee",
+        "fog_start": 0.8,
+        "fog_end": 1.0,
+        "render_distance_type": "render"
+      },
+      "weather": {
+        "fog_color": "#aec4da",
+        "fog_start": 0.18,
+        "fog_end": 0.7,
+        "render_distance_type": "render"
+      },
+      "water": {
+        "fog_color": "#123a63",
+        "fog_start": 5.0,
+        "fog_end": 30.0,
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

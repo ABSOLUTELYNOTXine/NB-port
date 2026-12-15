@@ -1,0 +1,3185 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sf_biomes.asset_renderer.alpine_grottos.alpine_wind_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 1 && (q.position(1) - 21) > 60 && v.alpine_grottos_winds"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "alpine_wind_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 1 || (q.position(1) - 21) <= 60 || !v.alpine_grottos_winds"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.alpine_grottos.bug_swarm_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 1 && v.alpine_grottos_bugs"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "bug_swarm_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 1 || !v.alpine_grottos_bugs"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.alpine_grottos.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 1 && v.day && v.alpine_grottos_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 1 || !v.day || !v.alpine_grottos_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.alpine_grottos.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 1 && !v.day && v.alpine_grottos_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 1 || v.day || !v.alpine_grottos_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.alpine_grottos.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 1 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.alpine_grottos_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 1 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.alpine_grottos_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.alpine_grottos.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 1 && !v.day && v.weather == 'clear' && v.alpine_grottos_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 1 || v.day || v.weather != 'clear' || !v.alpine_grottos_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.arid_grasslands.sandstorm_sediments": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 2 && (q.position(1) - 21) > 60 && v.arid_grasslands_sandstorm_sediments"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "sandstorm_sediments",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 2 || (q.position(1) - 21) <= 60 || !v.arid_grasslands_sandstorm_sediments"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.arid_grasslands.sandstorm_fine": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 2 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.arid_grasslands_sandstorm_fine"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "sandstorm_fine",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 2 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.arid_grasslands_sandstorm_fine"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.bug_swarm_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && v.aspen_forest_bugs"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "bug_swarm_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || !v.aspen_forest_bugs"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.butterfly_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && v.aspen_forest_butterflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "butterfly_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || !v.aspen_forest_butterflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.ducks_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && v.aspen_forest_ducks"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "ducks_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 15;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || !v.aspen_forest_ducks"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.rain": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.aspen_forest_rain"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.aspen_forest_rain"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.rain_mist": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && !q.graphics_mode_is_any('deferred') && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.aspen_forest_rain_mist"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain_mist",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || q.graphics_mode_is_any('deferred') || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.aspen_forest_rain_mist"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && v.day && v.aspen_forest_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || !v.day || !v.aspen_forest_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && !v.day && v.aspen_forest_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || v.day || !v.aspen_forest_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.aspen_forest_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.aspen_forest_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.aspen_forest.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 3 && !v.day && v.weather == 'clear' && v.aspen_forest_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 3 || v.day || v.weather != 'clear' || !v.aspen_forest_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.maple_forest.butterfly_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 4 && v.maple_forest_butterflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "butterfly_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 4 || !v.maple_forest_butterflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.maple_forest.rain": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 4 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.maple_forest_rain"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 4 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.maple_forest_rain"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.maple_forest.rain_mist": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 4 && !q.graphics_mode_is_any('deferred') && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.maple_forest_rain_mist"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain_mist",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 4 || q.graphics_mode_is_any('deferred') || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.maple_forest_rain_mist"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.maple_forest.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 4 && v.day && v.maple_forest_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 4 || !v.day || !v.maple_forest_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.maple_forest.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 4 && !v.day && v.maple_forest_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 4 || v.day || !v.maple_forest_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.maple_forest.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 4 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.maple_forest_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 4 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.maple_forest_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.maple_forest.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 4 && !v.day && v.weather == 'clear' && v.maple_forest_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 4 || v.day || v.weather != 'clear' || !v.maple_forest_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.bioluminescent_depths.distant_fish": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 5 && v.underwater && v.bioluminescent_depths_distant_fish"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "distant_fish",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 5 || !v.underwater || !v.bioluminescent_depths_distant_fish"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.bioluminescent_depths.enchanted_glow_underwater": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 5 && v.underwater && v.bioluminescent_depths_glow"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "enchanted_glow_underwater",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 5 || !v.underwater || !v.bioluminescent_depths_glow"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.bioluminescent_depths.spores_underwater": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 5 && v.underwater && v.bioluminescent_depths_spores"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "spores_underwater",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 5 || !v.underwater || !v.bioluminescent_depths_spores"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.flower_fields.flower_wind_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 6 && (q.position(1) - 21) > 60 && v.flower_fields_winds"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "flower_wind_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 6 || (q.position(1) - 21) <= 60 || !v.flower_fields_winds"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.flower_fields.floating_petals": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 6 && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.flower_fields_petals"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "floating_petals",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 6 || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.flower_fields_petals"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.flower_fields.butterfly_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 6 && v.weather == 'clear' && v.flower_fields_butterflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "butterfly_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 6 || v.weather != 'clear' || !v.flower_fields_butterflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.flower_fields.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 6 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.flower_fields_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 6 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.flower_fields_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.flower_fields.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 6 && !v.day && v.weather == 'clear' && v.flower_fields_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 6 || v.day || v.weather != 'clear' || !v.flower_fields_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.flower_fields.insect_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 6 && v.weather == 'clear' && v.flower_fields_insects"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "insect_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 6 || v.weather != 'clear' || !v.flower_fields_insects"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.frozen_forest.crows_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 7 && v.frozen_forest_crows"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "crows_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 15;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 7 || !v.frozen_forest_crows"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.frozen_forest.snowfall": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 7 && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.frozen_forest_snowfall"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowfall",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.density = 100; v.intensity = 3;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 7 || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.frozen_forest_snowfall"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.frozen_forest.snowstorm_fine": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 7 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.frozen_forest_snowfall_fine"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowstorm_fine",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 7 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.frozen_forest_snowfall_fine"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.frozen_forest.snowstorm_sediments": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 7 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.frozen_forest_snowfall_sediments"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowstorm_sediments",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 7 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.frozen_forest_snowfall_sediments"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.frozen_forest.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 7 && v.day && v.frozen_forest_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 7 || !v.day || !v.frozen_forest_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.frozen_forest.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 7 && !v.day && v.frozen_forest_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 7 || v.day || !v.frozen_forest_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.frozen_forest.aurora_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 7 && !v.day && v.frozen_forest_aurora"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "aurora_emitter",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 7 || v.day || !v.frozen_forest_aurora"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.fungal_forests.bug_swarm_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 8 && v.fungal_forests_bugs"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "bug_swarm_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 8 || !v.fungal_forests_bugs"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.fungal_forests.fungal_ground_fog_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 8 && v.fungal_forests_ground_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fungal_ground_fog_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 8 || !v.fungal_forests_ground_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.fungal_forests.fungal_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 8 && v.fungal_forests_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fungal_fog",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 8 || !v.fungal_forests_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.fungal_forests.ducks_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 8 && v.fungal_forests_ducks"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "ducks_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 15;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 8 || !v.fungal_forests_ducks"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.fungal_forests.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 8 && v.day && v.fungal_forests_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 8 || !v.day || !v.fungal_forests_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.fungal_forests.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 8 && !v.day && v.fungal_forests_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 8 || v.day || !v.fungal_forests_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.fungal_forests.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 8 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.fungal_forests_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 8 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.fungal_forests_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.icebergs.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 26 && v.icebergs_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 26 || !v.icebergs_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.icebergs.snowfall": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 26 && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.icebergs_snowfall"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowfall",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.density = 100; v.intensity = 3;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 26 || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.icebergs_snowfall"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.icebergs.snowstorm_fine": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 26 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.icebergs_snowfall_fine"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowstorm_fine",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 26 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.icebergs_snowfall_fine"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.icebergs.snowstorm_sediments": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 26 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.icebergs_snowfall_sediments"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowstorm_sediments",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 26 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.icebergs_snowfall_sediments"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.icebergs.aurora_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 26 && !v.day && v.icebergs_aurora"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "aurora_emitter",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 26 || v.day || !v.icebergs_aurora"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.kelp_forest.underwater_rays": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 10 && v.underwater && v.kelp_forest_water_rays"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "underwater_rays",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 10 || !v.underwater || !v.kelp_forest_water_rays"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.kelp_forest.distant_fish": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 10 && v.underwater && v.kelp_forest_distant_fish"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "distant_fish",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 10 || !v.underwater || !v.kelp_forest_distant_fish"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.kelp_forest.plankton": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 10 && v.underwater && v.kelp_forest_plankton"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "plankton",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 10 || !v.underwater || !v.kelp_forest_plankton"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.oasis.sandstorm_sediments": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 11 && (q.position(1) - 21) > 60 && v.oasis_sandstorm_sediments"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "sandstorm_sediments",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 11 || (q.position(1) - 21) <= 60 || !v.oasis_sandstorm_sediments"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.oasis.albatross_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 11 && v.oasis_albatross"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "albatross_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 15;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 11 || !v.oasis_albatross"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.rainbow_mountains.wind_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 12 && (q.position(1) - 21) > 60 && v.rainbow_mountains_winds"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "wind_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 12 || (q.position(1) - 21) <= 60 || !v.rainbow_mountains_winds"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.rainbow_mountains.dust_devil_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 12 && (q.position(1) - 21) > 60 && v.day && v.weather == 'clear' && v.rainbow_mountains_devils"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dust_devil_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 12 || (q.position(1) - 21) <= 60 || !v.day || v.weather != 'clear' || !v.rainbow_mountains_devils"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.butterfly_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && v.redwood_forest_butterflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "butterfly_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || !v.redwood_forest_butterflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.ducks_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && v.redwood_forest_ducks"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "ducks_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 30;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || !v.redwood_forest_ducks"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.crows_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && v.redwood_forest_crows"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "crows_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 30;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || !v.redwood_forest_crows"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.rain": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.redwood_forest_rain"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.redwood_forest_rain"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.rain_mist": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && !q.graphics_mode_is_any('deferred') && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.redwood_forest_rain_mist"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain_mist",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || q.graphics_mode_is_any('deferred') || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.redwood_forest_rain_mist"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && v.day && v.redwood_forest_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || !v.day || !v.redwood_forest_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && !v.day && v.redwood_forest_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || v.day || !v.redwood_forest_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.redwood_forest_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.redwood_forest_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && !v.day && v.weather == 'clear' && v.redwood_forest_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || v.day || v.weather != 'clear' || !v.redwood_forest_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.pollen_mote": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && v.day && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.redwood_forest_pollen_mote"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "pollen_mote",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || !v.day || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.redwood_forest_pollen_mote"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.redwood_forest.insect_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 13 && v.weather == 'clear' && v.redwood_forest_insects"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "insect_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 13 || v.weather != 'clear' || !v.redwood_forest_insects"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.salt_flats.salt_devil_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 14 && (q.position(1) - 21) > 60 && v.day && v.weather == 'clear' && v.salt_flats_devils"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "salt_devil_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 14 || (q.position(1) - 21) <= 60 || !v.day || v.weather != 'clear' || !v.salt_flats_devils"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.seagrass_meadows.underwater_rays": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 15 && v.underwater && v.seagrass_meadows_water_rays"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "underwater_rays",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 15 || !v.underwater || !v.seagrass_meadows_water_rays"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.seagrass_meadows.distant_fish": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 15 && v.underwater && v.seagrass_meadows_distant_fish"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "distant_fish",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 15 || !v.underwater || !v.seagrass_meadows_distant_fish"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.seagrass_meadows.plankton": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 15 && v.underwater && v.seagrass_meadows_plankton"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "plankton",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 15 || !v.underwater || !v.seagrass_meadows_plankton"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && v.temperate_rainforest_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || !v.temperate_rainforest_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.ducks_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && v.temperate_rainforest_ducks"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "ducks_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 15;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || !v.temperate_rainforest_ducks"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.bug_swarm_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && v.temperate_rainforest_bugs"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "bug_swarm_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || !v.temperate_rainforest_bugs"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.rain": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.temperate_rainforest_rain"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.temperate_rainforest_rain"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.rain_mist": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && !q.graphics_mode_is_any('deferred') && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.temperate_rainforest_rain_mist"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain_mist",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || q.graphics_mode_is_any('deferred') || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.temperate_rainforest_rain_mist"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.butterfly_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && v.day && v.temperate_rainforest_butterflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "butterfly_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || !v.day || !v.temperate_rainforest_butterflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.temperate_rainforest_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.temperate_rainforest_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.godrays_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && !q.graphics_mode_is_any('deferred') && v.day && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.temperate_rainforest_godrays"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "godrays_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || q.graphics_mode_is_any('deferred') || !v.day || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.temperate_rainforest_godrays"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && !v.day && v.weather == 'clear' && v.temperate_rainforest_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || v.day || v.weather != 'clear' || !v.temperate_rainforest_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.pollen_mote": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && v.day && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.temperate_rainforest_pollen_mote"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "pollen_mote",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || !v.day || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.temperate_rainforest_pollen_mote"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.temperate_rainforest.insect_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 16 && v.weather == 'clear' && v.temperate_rainforest_insects"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "insect_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 16 || v.weather != 'clear' || !v.temperate_rainforest_insects"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.bug_swarm_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && v.tropical_rainforest_bugs"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "bug_swarm_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || !v.tropical_rainforest_bugs"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.butterfly_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && v.tropical_rainforest_butterflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "butterfly_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || !v.tropical_rainforest_butterflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && v.tropical_rainforest_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || !v.tropical_rainforest_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.macaws_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && v.tropical_rainforest_macaws"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "macaws_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 15;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || !v.tropical_rainforest_macaws"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.rain": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.tropical_rainforest_rain"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.tropical_rainforest_rain"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.rain_mist": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && !q.graphics_mode_is_any('deferred') && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.tropical_rainforest_rain_mist"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain_mist",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || q.graphics_mode_is_any('deferred') || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.tropical_rainforest_rain_mist"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.tropical_rainforest_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.tropical_rainforest_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.downrays_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && !q.graphics_mode_is_any('deferred') && v.day && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.tropical_rainforest_downrays"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "downrays_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || q.graphics_mode_is_any('deferred') || !v.day || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.tropical_rainforest_downrays"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.pollen_mote": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && v.day && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.tropical_rainforest_pollen_mote"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "pollen_mote",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || !v.day || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.tropical_rainforest_pollen_mote"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tropical_rainforest.insect_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 17 && v.weather == 'clear' && v.tropical_rainforest_insects"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "insect_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 17 || v.weather != 'clear' || !v.tropical_rainforest_insects"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.volcanoes.dense_smoke": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 18 && v.volcanoes_dense_smoke"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_smoke",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.intensity = 1;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 18 || !v.volcanoes_dense_smoke"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.volcanoes.ash_sediments": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 18 && v.volcanoes_ash_sediment"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "ash_sediments",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.intensity = 1;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 18 || !v.volcanoes_ash_sediment"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.volcanoes.floor_smoke_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 18 && v.volcanoes_floor_smoke"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "floor_smoke_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.intensity = 1;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 18 || !v.volcanoes_floor_smoke"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && v.wetland_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || !v.wetland_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.bug_swarm_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && v.wetland_bugs"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "bug_swarm_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || !v.wetland_bugs"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.peat_gnat_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && v.wetland_peat_gnat"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "peat_gnat_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || !v.wetland_peat_gnat"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.cattail_gnat_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && v.wetland_cattail_gnat"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "cattail_gnat_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || !v.wetland_cattail_gnat"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.swamp_bubbles_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && v.wetland_swamp_bubbles"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "swamp_bubbles_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || !v.wetland_swamp_bubbles"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.ground_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && !v.day && v.wetland_ground_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "ground_fog",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || v.day || !v.wetland_ground_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.wetland_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.wetland_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.wetland.insect_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 19 && v.weather == 'clear' && v.wetland_insects"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "insect_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 19 || v.weather != 'clear' || !v.wetland_insects"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.whirring_tundra.wind_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 20 && (q.position(1) - 21) > 60 && v.whirring_tundra_winds"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "wind_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 20 || (q.position(1) - 21) <= 60 || !v.whirring_tundra_winds"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.whirring_tundra.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 20 && v.whirring_tundra_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 20 || !v.whirring_tundra_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.whirring_tundra.snowfall": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 20 && v.weather == 'clear' && (q.position(1) - 21) > 60 && v.whirring_tundra_snowfall"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowfall",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.density = 100; v.intensity = 3;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 20 || v.weather != 'clear' || (q.position(1) - 21) <= 60 || !v.whirring_tundra_snowfall"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.whirring_tundra.snowstorm_fine": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 20 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.whirring_tundra_snowfall_fine"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowstorm_fine",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 20 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.whirring_tundra_snowfall_fine"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.whirring_tundra.snowstorm_sediments": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 20 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.whirring_tundra_snowfall_sediments"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "snowstorm_sediments",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 20 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.whirring_tundra_snowfall_sediments"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.whirring_tundra.aurora_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 20 && !v.day && v.whirring_tundra_aurora"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "aurora_emitter",
+              "locator": "water_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 20 || v.day || !v.whirring_tundra_aurora"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.butterfly_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && v.enchanted_forest_butterflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "butterfly_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || !v.enchanted_forest_butterflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.enchanted_glow": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && (q.position(1) - 21) > 60 && v.enchanted_forest_glow"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "enchanted_glow",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || (q.position(1) - 21) <= 60 || !v.enchanted_forest_glow"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.ducks_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && v.enchanted_forest_ducks"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "ducks_emitter",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;v.offset = 15;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || !v.enchanted_forest_ducks"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.rain": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.enchanted_forest_rain"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.enchanted_forest_rain"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.rain_mist": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && !q.graphics_mode_is_any('deferred') && v.weather != 'clear' && (q.position(1) - 21) > 60 && v.enchanted_forest_rain_mist"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain_mist",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || q.graphics_mode_is_any('deferred') || v.weather == 'clear' || (q.position(1) - 21) <= 60 || !v.enchanted_forest_rain_mist"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && v.day && v.enchanted_forest_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || !v.day || !v.enchanted_forest_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && !v.day && v.enchanted_forest_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || v.day || !v.enchanted_forest_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.fireflies": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && (q.position(1) - 21) > 60 && !v.day && v.weather == 'clear' && v.enchanted_forest_fireflies"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "fireflies",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || (q.position(1) - 21) <= 60 || v.day || v.weather != 'clear' || !v.enchanted_forest_fireflies"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && !v.day && v.weather == 'clear' && v.enchanted_forest_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || v.day || v.weather != 'clear' || !v.enchanted_forest_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.enchanted_forest.enchanted_cavern_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 21 && v.underground && (q.position(1) - 21) < 60 && v.enchanted_forest_cavern_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "enchanted_cavern_fog",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 21 || !v.underground || (q.position(1) - 21) >= 60 || !v.enchanted_forest_cavern_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tallgrass_prairie.wind_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 22 && (q.position(1) - 21) > 60 && v.tallgrass_prairie_winds"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "wind_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 22 || (q.position(1) - 21) <= 60 || !v.tallgrass_prairie_winds"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.tallgrass_prairie.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 22 && !v.day && v.weather == 'clear' && v.tallgrass_prairie_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 22 || v.day || v.weather != 'clear' || !v.tallgrass_prairie_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.shortgrass_prairie.wind_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 23 && (q.position(1) - 21) > 60 && v.shortgrass_prairie_winds"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "wind_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 23 || (q.position(1) - 21) <= 60 || !v.shortgrass_prairie_winds"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.shortgrass_prairie.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 23 && !v.day && v.weather == 'clear' && v.shortgrass_prairie_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 23 || v.day || v.weather != 'clear' || !v.shortgrass_prairie_shooting_stars"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.rainy_plains.rain": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 24 && (q.position(1) - 21) > 40 && v.rainy_plains_rain"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "rain",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 24 || (q.position(1) - 21) <= 40 || !v.rainy_plains_rain"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.rolling_hills.alpine_wind_emitter": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 25 && (q.position(1) - 21) > 60 && v.rolling_hills_winds"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "alpine_wind_emitter",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 25 || (q.position(1) - 21) <= 60 || !v.rolling_hills_winds"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.rolling_hills.light_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 25 && v.day && v.rolling_hills_light_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "light_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 25 || !v.day || !v.rolling_hills_light_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.rolling_hills.dense_fog": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 25 && !v.day && v.rolling_hills_dense_fog"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "dense_fog",
+              "locator": "particle_locator",
+              "pre_effect_script": "v.is_above = (q.position(1) - 21) > 60 ? 1 : 0;"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 25 || v.day || !v.rolling_hills_dense_fog"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sf_biomes.asset_renderer.rolling_hills.shooting_stars": {
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "play": "v.biome == 25 && !v.day && v.weather == 'clear' && v.rolling_hills_shooting_stars"
+            }
+          ]
+        },
+        "play": {
+          "particle_effects": [
+            {
+              "effect": "shooting_stars",
+              "locator": "particle_locator"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.biome != 25 || v.day || v.weather != 'clear' || !v.rolling_hills_shooting_stars"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

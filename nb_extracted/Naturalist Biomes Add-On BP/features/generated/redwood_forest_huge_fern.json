@@ -1,0 +1,14 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:redwood_forest_huge_fern"
+    },
+    "features": [
+      "sf_biomes:redwood_forest_huge_fern_bottom",
+      "sf_biomes:redwood_forest_huge_fern_middle_scatter",
+      "sf_biomes:redwood_forest_huge_fern_top_scatter"
+    ],
+    "early_out": "first_failure"
+  }
+}

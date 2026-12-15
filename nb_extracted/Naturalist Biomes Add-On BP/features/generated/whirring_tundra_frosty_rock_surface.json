@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:whirring_tundra_frosty_rock_surface"
+    },
+    "places_block": "sf_biomes:frosty_rock",
+    "may_replace": [
+      "sf_biomes:frozen_peat_moss",
+      "minecraft:grass_block"
+    ],
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false
+  }
+}

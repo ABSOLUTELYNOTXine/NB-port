@@ -1,0 +1,95 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:leatherback_sea_turtle",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/leatherback_sea_turtle"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.leatherback_sea_turtle"
+      },
+      "animations": {
+        "idle_land": "animation.sf_biomes.leatherback_sea_turtle.idle_land",
+        "walk": "animation.sf_biomes.leatherback_sea_turtle.walk",
+        "idle_water": "animation.sf_biomes.leatherback_sea_turtle.idle_water",
+        "swim": "animation.sf_biomes.leatherback_sea_turtle.swim",
+        "tilt": "animation.sf_biomes.leatherback_sea_turtle.tilt",
+        "dig": "animation.sf_biomes.leatherback_sea_turtle.dig",
+        "move": "controller.animation.sf_biomes.leatherback_sea_turtle.move"
+      },
+      "scripts": {
+        "initialize": [
+          "v.body_pitch_tilt = 0;",
+          "v.body_yaw_tilt = 0;",
+          "v.body_roll_tilt = 0;",
+          "v.limb_pitch_tilt = 0;",
+          "v.limb_yaw_tilt = 0;",
+          "v.limb_roll_tilt = 0;",
+          "v.swim_intensity = 1.0;",
+          "variable.walk_phase = 0;",
+          "v.smooth_speed = 0;",
+          "v.smooth_vy = 0;",
+          "v.prev_dist = 0;",
+          "v.cur_yaw = 0;",
+          "v.prev_y = 0;",
+          "v.frame = 0;"
+        ],
+        "scale": "query.life_time > 0.05 ? 1 : 0.0",
+        "pre_animation": [
+          "variable.walk_phase = (variable.walk_phase ?? 0) + query.delta_time * Math.max(1.0, Math.min(3.0, 1.0 + query.modified_move_speed * 2.5));",
+          "v.frame = v.frame + 1;",
+          "v.dt = math.max(q.delta_time, 0.001);",
+
+          "v.cur_dist = q.modified_distance_moved;",
+          "v.dist_delta = v.frame > 2 ? (v.cur_dist - v.prev_dist) / v.dt : 0;",
+          "v.prev_dist = v.cur_dist;",
+          "v.smooth_speed = math.lerp(v.smooth_speed, v.dist_delta, 0.15);",
+
+          "v.cur_y = query.position(1);",
+          "v.raw_vy = v.frame > 2 ? (v.cur_y - v.prev_y) / v.dt : 0;",
+          "v.smooth_vy = math.lerp(v.smooth_vy, v.raw_vy, 0.12);",
+          "v.prev_y = v.cur_y;",
+
+          "v.vy_dead_zone = math.abs(v.smooth_vy) < 0.3 ? 0 : v.smooth_vy;",
+          "v.pitch_target = q.is_in_water ? math.clamp(v.vy_dead_zone * -14, -50, 50) : 0;",
+          "v.body_pitch_tilt = math.lerp(v.body_pitch_tilt, v.pitch_target, 0.06);",
+
+          "v.prev_yaw = v.cur_yaw;",
+          "v.cur_yaw = query.body_y_rotation;",
+          "v.yaw_delta = v.cur_yaw - v.prev_yaw;",
+          "v.yaw_delta = v.yaw_delta > 180 ? v.yaw_delta - 360 : (v.yaw_delta < -180 ? v.yaw_delta + 360 : v.yaw_delta);",
+          "v.yaw_target = q.is_in_water ? math.clamp(v.yaw_delta * -1.5, -12, 12) : 0;",
+          "v.body_yaw_tilt = math.lerp(v.body_yaw_tilt, v.yaw_target, 0.08);",
+
+          "v.roll_target = q.is_in_water ? math.clamp(v.yaw_delta * 4.5, -35, 35) : 0;",
+          "v.body_roll_tilt = math.lerp(v.body_roll_tilt, v.roll_target, 0.06);",
+
+          "v.limb_pitch_tilt = math.lerp(v.limb_pitch_tilt, v.body_pitch_tilt, 0.035);",
+          "v.limb_yaw_tilt = math.lerp(v.limb_yaw_tilt, v.body_yaw_tilt, 0.045);",
+          "v.limb_roll_tilt = math.lerp(v.limb_roll_tilt, v.body_roll_tilt, 0.035);",
+
+          "v.swim_intensity_target = math.clamp(v.smooth_speed / 8.0, 0.0, 4.0);",
+          "v.swim_intensity = math.lerp(v.swim_intensity, v.swim_intensity_target, 0.12);"
+        ],
+        "animate": ["move", "tilt"]
+      },
+      "particle_effects": {
+        "dig": "sf_biomes:sand_dig"
+      },
+      "sound_effects": {
+        "walk": "sf_biomes:mob.leatherback_sea_turtle.walk",
+        "swim": "mob.turtle.swim"
+      },
+      "render_controllers": [
+        "controller.render.sf_biomes.leatherback_sea_turtle"
+      ],
+      "spawn_egg": {
+        "texture": "sf_biomes:leatherback_sea_turtle_spawn_egg"
+      }
+    }
+  }
+}

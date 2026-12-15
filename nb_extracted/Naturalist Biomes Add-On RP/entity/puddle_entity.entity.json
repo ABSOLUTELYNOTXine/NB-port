@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sf_biomes:puddle_entity",
+      "materials": {
+        "default": "breeze_wind"
+      },
+      "textures": {
+        "default": "textures/sf/biomes/entity/puddle_entity"
+      },
+      "geometry": {
+        "default": "geometry.sf_biomes.puddle_entity"
+      },
+      "scripts": {
+        "initialize": [
+          "v.rotation = Math.random(-360, 360);",
+          "v.size = Math.random(1, 2);",
+          "v.frame = 0;",
+          "v.random_height = Math.random(-0.05, 0.05);"
+        ],
+        "scale": "v.size",
+        "animate": [
+          "fading"
+        ]
+      },
+      "animations": {
+        "fading": "animation.sf_biomes.puddle_entity.fading"
+      },
+      "render_controllers": [
+        "controller.render.sf_biomes.puddle_entity"
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sf_biomes:bioluminescent_depths_shelf_sponge_block"
+    },
+    "places_block": "sf_biomes:shelf_sponge",
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "north": [
+        "minecraft:mud",
+        "minecraft:deepslate",
+        "minecraft:gravel",
+        "minecraft:sand",
+        "minecraft:stone",
+        "minecraft:tuff",
+        "minecraft:dripstone_block",
+        "minecraft:clay",
+        "minecraft:dirt",
+        "sf_biomes:faultrock",
+        "sf_biomes:faultrock_iron_node",
+        "sf_biomes:faultrock_copper_node",
+        "sf_biomes:faultrock_gold_node",
+        "sf_biomes:light_blue_anemone_collar",
+        "sf_biomes:light_blue_anemone_foot"
+      ],
+      "south": [
+        "minecraft:mud",
+        "minecraft:deepslate",
+        "minecraft:gravel",
+        "minecraft:sand",
+        "minecraft:stone",
+        "minecraft:tuff",
+        "minecraft:dripstone_block",
+        "minecraft:clay",
+        "minecraft:dirt",
+        "sf_biomes:faultrock",
+        "sf_biomes:faultrock_iron_node",
+        "sf_biomes:faultrock_copper_node",
+        "sf_biomes:faultrock_gold_node",
+        "sf_biomes:light_blue_anemone_collar",
+        "sf_biomes:light_blue_anemone_foot"
+      ],
+      "east": [
+        "minecraft:mud",
+        "minecraft:deepslate",
+        "minecraft:gravel",
+        "minecraft:sand",
+        "minecraft:stone",
+        "minecraft:tuff",
+        "minecraft:dripstone_block",
+        "minecraft:clay",
+        "minecraft:dirt",
+        "sf_biomes:faultrock",
+        "sf_biomes:faultrock_iron_node",
+        "sf_biomes:faultrock_copper_node",
+        "sf_biomes:faultrock_gold_node",
+        "sf_biomes:light_blue_anemone_collar",
+        "sf_biomes:light_blue_anemone_foot"
+      ],
+      "west": [
+        "minecraft:mud",
+        "minecraft:deepslate",
+        "minecraft:gravel",
+        "minecraft:sand",
+        "minecraft:stone",
+        "minecraft:tuff",
+        "minecraft:dripstone_block",
+        "minecraft:clay",
+        "minecraft:dirt",
+        "sf_biomes:faultrock",
+        "sf_biomes:faultrock_iron_node",
+        "sf_biomes:faultrock_copper_node",
+        "sf_biomes:faultrock_gold_node",
+        "sf_biomes:light_blue_anemone_collar",
+        "sf_biomes:light_blue_anemone_foot"
+      ]
+    },
+    "may_replace": [
+      "minecraft:water",
+      "minecraft:air"
+    ],
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": false
+  }
+}

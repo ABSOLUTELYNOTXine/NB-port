@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sf_biomes:fungal_forests_random_mushroom"
+    },
+    "features": [
+      [
+        "sf_biomes:fungal_forests_random_small_mushroom",
+        5
+      ],
+      [
+        "sf_biomes:fungal_forests_random_medium_mushroom",
+        3
+      ],
+      [
+        "sf_biomes:fungal_forests_random_big_mushroom",
+        1
+      ]
+    ]
+  }
+}

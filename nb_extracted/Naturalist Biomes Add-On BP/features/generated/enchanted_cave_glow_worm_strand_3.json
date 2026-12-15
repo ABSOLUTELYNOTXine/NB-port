@@ -1,0 +1,14 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "sf_biomes:enchanted_cave_glow_worm_strand_3"
+    },
+    "features": [
+      "sf_biomes:enchanted_cave_glow_worm_base_block",
+      "sf_biomes:enchanted_cave_glow_worm_body_y1",
+      "sf_biomes:enchanted_cave_glow_worm_tip_y2"
+    ],
+    "early_out": "first_failure"
+  }
+}

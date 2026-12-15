@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sf_biomes:rafflesia",
+      "menu_category": {
+        "category": "nature",
+        "group": "sf_biomes:itemGroup.name.nature.rainforest"
+      }
+    },
+    "components": {
+      "minecraft:icon": "sf_biomes:rafflesia",
+      "minecraft:block_placer": {
+        "block": "sf_biomes:rafflesia",
+        "replace_block_item": true
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      }
+    }
+  }
+}
