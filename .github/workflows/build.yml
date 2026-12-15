@@ -1,5 +1,9 @@
 name: Forge 1.20.1 Build
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -55,8 +59,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/validate_port.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build Forge mod
-        run: gradle build --no-daemon
       - name: Upload port conversion reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -67,6 +69,8 @@ jobs:
             build/generated/resources/port/nbport_*_report.json
             build/generated/resources/port/data/nbport/port_entities.json
             build/generated/resources/port/data/nbport/nbport_entity_conversion_report.json
+      - name: Build Forge mod
+        run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: naturalist-biomes-forge-1.20.1
