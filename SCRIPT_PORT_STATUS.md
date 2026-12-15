@@ -28,3 +28,5 @@ This file is Bedrock Script API code and cannot run on Forge. It must be rewritt
 - Native Block, Entity, Mob, AI goal, interaction, command and loot implementations.
 
 No script behavior should be considered ported merely because the source JavaScript remains in `nb_extracted/`. The audit report is evidence of the remaining surface area, not a behavior conversion.
+
+The separate `generate_entities.py` pass extracts limited static entity metadata and copies selected source geometry/animation files. It does not implement Bedrock script events, component-group state machines, entity AI, or Forge entity registration, so it does not reduce the outstanding script-behavior work described above.
