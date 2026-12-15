@@ -37,6 +37,7 @@ jobs:
           python tools/generate_recipes.py
           python tools/generate_loot.py
           python tools/generate_features.py
+          python tools/validate_port.py
       - name: Build Forge mod
         run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
