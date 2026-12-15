@@ -12,6 +12,7 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 
 - Forge 1.20.1 / Java 17 project, TerraBlender region registration and Windows build workflow.
 - Generated block and standalone item registrations, all exposed through a dedicated Creative Mode tab.
+- Block-tag conversion for vanilla mining/log/leaf tags and preserved custom/external namespaces.
 - Generated Boolean, Integer and enum-backed state properties from Bedrock block descriptions, including placement-direction and placement-position traits.
 - Source collision and selection boxes converted to Java VoxelShapes.
 - Basic mining/explosion resistance, light emission, friction, movement/jump factors, random ticking and tool requirements.
