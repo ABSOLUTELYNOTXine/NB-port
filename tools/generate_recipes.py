@@ -97,7 +97,7 @@ def main():
         output.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
         converted += 1
     report = {"converted":converted,"skipped_count":len(skipped),"skipped":skipped}
-    report_path = OUT.parent.parent / "nbport_recipe_conversion_report.json"
+    report_path = ROOT / "build/generated/resources/port/nbport_recipe_conversion_report.json"
     report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(f"Recipes converted: {converted}; manual translation required: {len(skipped)}")
 

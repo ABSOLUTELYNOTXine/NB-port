@@ -122,7 +122,7 @@ def main():
         except Exception as error:
             skipped.append({"source":path.relative_to(BP).as_posix(),"reason":str(error)})
     report = {"converted":converted,"skipped_count":len(skipped),"skipped":skipped}
-    report_path = OUT.parent.parent / "nbport_loot_conversion_report.json"
+    report_path = ROOT / "build/generated/resources/port/nbport_loot_conversion_report.json"
     report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(f"Loot tables converted: {converted}; manual translation required: {len(skipped)}")
 
