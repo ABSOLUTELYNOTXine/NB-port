@@ -179,6 +179,28 @@ def state_values(specification):
     return []
 
 
+def source_state_space(description):
+    result = {}
+    for key, specification in description.get("states", {}).items():
+        values = state_values(specification)
+        if values:
+            result[key.split(":")[-1]] = values
+    for trait in description.get("traits", {}).values():
+        if not isinstance(trait, dict):
+            continue
+        for state_name in trait.get("enabled_states", []):
+            name = state_name.split(":")[-1]
+            if name in result:
+                continue
+            if name == "cardinal_direction":
+                result[name] = ["north", "east", "south", "west"]
+            elif name == "block_face":
+                result[name] = ["down", "up", "north", "south", "west", "east"]
+            elif name == "vertical_half":
+                result[name] = ["bottom", "top"]
+    return result
+
+
 def merge_dict(base, overlay):
     result = dict(base)
     for key, value in overlay.items():
@@ -189,26 +211,135 @@ def merge_dict(base, overlay):
     return result
 
 
-def permutation_matches(condition, property_id, state_value):
+def tokenize_condition(condition):
+    pattern = re.compile(
+        r"\s*(q\.block_state\(['\"][^'\"]+['\"]\)|&&|\|\||==|!=|>=|<=|[()!<>]|-?\d+(?:\.\d+)?|true|false|'[^']*'|\"[^\"]*\")",
+        re.IGNORECASE
+    )
+    tokens = []
+    offset = 0
+    while offset < len(condition):
+        match = pattern.match(condition, offset)
+        if not match:
+            if condition[offset:].strip() == "":
+                break
+            return None
+        tokens.append(match.group(1))
+        offset = match.end()
+    return tokens
+
+
+class ConditionParser:
+    def __init__(self, tokens, states):
+        self.tokens = tokens
+        self.states = states
+        self.index = 0
+
+    def peek(self):
+        return self.tokens[self.index] if self.index < len(self.tokens) else None
+
+    def take(self):
+        token = self.peek()
+        if token is not None:
+            self.index += 1
+        return token
+
+    def parse(self):
+        value = self.parse_or()
+        if self.index != len(self.tokens):
+            raise ValueError("Unexpected token")
+        return bool(value)
+
+    def parse_or(self):
+        value = self.parse_and()
+        while self.peek() == "||":
+            self.take()
+            right = self.parse_and()
+            value = bool(value) or bool(right)
+        return value
+
+    def parse_and(self):
+        value = self.parse_not()
+        while self.peek() == "&&":
+            self.take()
+            right = self.parse_not()
+            value = bool(value) and bool(right)
+        return value
+
+    def parse_not(self):
+        if self.peek() == "!":
+            self.take()
+            return not bool(self.parse_not())
+        return self.parse_comparison()
+
+    def parse_comparison(self):
+        left = self.parse_primary()
+        operator = self.peek()
+        if operator not in ("==", "!=", ">", "<", ">=", "<="):
+            return left
+        self.take()
+        right = self.parse_primary()
+        if isinstance(left, (int, float)) and isinstance(right, str):
+            try:
+                right = float(right)
+            except ValueError:
+                pass
+        if isinstance(right, (int, float)) and isinstance(left, str):
+            try:
+                left = float(left)
+            except ValueError:
+                pass
+        if operator == "==":
+            return left == right
+        if operator == "!=":
+            return left != right
+        if operator == ">":
+            return left > right
+        if operator == "<":
+            return left < right
+        if operator == ">=":
+            return left >= right
+        return left <= right
+
+    def parse_primary(self):
+        token = self.take()
+        if token is None:
+            raise ValueError("Missing expression")
+        if token == "(":
+            value = self.parse_or()
+            if self.take() != ")":
+                raise ValueError("Missing closing parenthesis")
+            return value
+        if token.lower() == "true":
+            return True
+        if token.lower() == "false":
+            return False
+        if token.startswith("q.block_state"):
+            match = re.search(r"q\.block_state\(['\"]([^'\"]+)['\"]\)", token)
+            if not match:
+                raise ValueError("Invalid block state token")
+            key = match.group(1).split(":")[-1]
+            if key not in self.states:
+                raise ValueError("Unknown block state " + key)
+            return self.states[key]
+        if token.startswith("'") or token.startswith('"'):
+            return token[1:-1]
+        try:
+            return float(token) if "." in token else int(token)
+        except ValueError as error:
+            raise ValueError("Unsupported token " + token) from error
+
+
+def permutation_matches(condition, states):
     if not isinstance(condition, str):
-        return False
-    references = re.findall(r"q\.block_state\(['\"]([^'\"]+)['\"]\)", condition)
-    if not references or any(reference.split(":")[-1] != property_id for reference in references):
-        return False
-    if "&&" in condition or "||" in condition:
-        return False
-    expected = re.search(r"==\s*(true|false|-?\d+|'[^']*'|\"[^\"]*\")", condition)
-    if expected:
-        literal = expected.group(1).strip("'\"")
-        actual = str(state_value).lower() if isinstance(state_value, bool) else str(state_value)
-        return literal.lower() == actual.lower()
-    negated = re.search(r"!\s*q\.block_state\(['\"][^'\"]+['\"]\)", condition)
-    direct = re.fullmatch(r"\s*q\.block_state\(['\"][^'\"]+['\"]\)\s*", condition)
-    if negated and isinstance(state_value, bool):
-        return not state_value
-    if direct and isinstance(state_value, bool):
-        return state_value
-    return False
+        return None
+    tokens = tokenize_condition(condition)
+    if tokens is None:
+        return None
+    try:
+        return ConditionParser(tokens, states).parse()
+    except (ValueError, TypeError):
+        return None
 
 
 def make_block_model(name, block, table, geometry_index):
@@ -225,7 +356,8 @@ def make_block_model(name, block, table, geometry_index):
     geometry = components.get("minecraft:geometry")
     model, reason = geom_model(name, block, table, geometry_index) if geometry else (None, "no_custom_geometry")
     if model is None:
-        if "cross" in str(geometry).lower() or any(x in name for x in ("flower", "grass", "fern", "tuft", "mushroom", "vine", "petunia", "bluebell", "cattail", "anemone", "clover")):
+        geometry_text = str(geometry).lower()
+        if "cross" in geometry_text or any(x in name for x in ("flower", "grass", "fern", "tuft", "mushroom", "vine", "petunia", "bluebell", "cattail", "anemone", "clover")):
             model = {"parent": "minecraft:block/cross", "textures": {"cross": fallback}}
         elif set(faces).issubset({"*"}):
             model = {"parent": "minecraft:block/cube_all", "textures": {"all": fallback}}
@@ -236,7 +368,30 @@ def make_block_model(name, block, table, geometry_index):
                 "east": faces.get("east", fallback), "west": faces.get("west", fallback),
                 "particle": faces.get("particle", fallback)
             }}
-    return model, methods, reason
+    rotation = components.get("minecraft:transformation", {}).get("rotation", [0, 0, 0])
+    if not isinstance(rotation, list) or len(rotation) != 3:
+        rotation = [0, 0, 0]
+    return model, methods, reason, rotation
+
+
+def state_variant_model(name, block, table, geometry_index, states):
+    variant_block = dict(block)
+    components = dict(block.get("components", {}))
+    for permutation in block.get("permutations", []):
+        result = permutation_matches(permutation.get("condition"), states)
+        if result is True:
+            components = merge_dict(components, permutation.get("components", {}))
+    variant_block["components"] = components
+    return make_block_model(name, variant_block, table, geometry_index)
+
+
+def rotation_variant(rotation):
+    if any(not isinstance(value, (int, float)) or value % 90 != 0 for value in rotation):
+        return None
+    x, y, z = (int(value) % 360 for value in rotation)
+    if z != 0:
+        return None
+    return {"x": x, "y": y, "uvlock": True} if x or y else {}
 
 
 def write_block_and_item_models(table, geometry_index):
@@ -244,47 +399,54 @@ def write_block_and_item_models(table, geometry_index):
     items = item_docs(blocks)
     render_layers = {"cutout": [], "translucent": []}
     geometry_report = {}
+    permutation_report = {}
     for name, block in blocks.items():
-        base_model, base_methods, base_reason = make_block_model(name, block, table, geometry_index)
+        description = block.get("description", {})
+        state_space = source_state_space(description)
+        combinations = 1
+        for values in state_space.values():
+            combinations *= len(values)
+        if combinations > 512:
+            permutation_report[name] = f"state combination limit exceeded: {combinations}"
+            state_space = {}
+        variants = {}
+        all_methods = set()
+        base_model, base_methods, base_reason, base_rotation = make_block_model(name, block, table, geometry_index)
+        all_methods.update(base_methods)
         if base_reason not in (None, "no_custom_geometry"):
             geometry_report[name] = base_reason
-        all_methods = set(base_methods)
-        description = block.get("description", {})
-        states = description.get("states", {})
-        stateful_trait = any(
-            trait.get("enabled_states")
-            for trait in description.get("traits", {}).values()
-            if isinstance(trait, dict)
-        )
-        model_variants = {}
-        if len(states) == 1:
-            source_property, specification = next(iter(states.items()))
-            property_name = source_property.split(":")[-1]
-            values = state_values(specification)
-            if values:
-                for value in values:
-                    state_components = dict(block.get("components", {}))
-                    for permutation in block.get("permutations", []):
-                        if permutation_matches(permutation.get("condition"), property_name, value):
-                            state_components = merge_dict(state_components, permutation.get("components", {}))
-                    state_block = dict(block)
-                    state_block["components"] = state_components
-                    model, methods, reason = make_block_model(name, state_block, table, geometry_index)
-                    all_methods.update(methods)
-                    variant = re.sub(r"[^a-zA-Z0-9_-]", "_", str(value).lower())
-                    model_name = f"{name}__{variant}"
-                    write(OUT / "assets/nbport/models/block" / (model_name + ".json"), model)
-                    model_variants[f"{property_name}={str(value).lower()}"] = {"model": "nbport:block/" + model_name}
-                if model_variants:
-                    blockstate = {"variants": model_variants}
-                else:
-                    blockstate = {"multipart": [{"apply": {"model": "nbport:block/" + name}}]}
-            else:
-                blockstate = {"multipart": [{"apply": {"model": "nbport:block/" + name}}]}
-        elif states or stateful_trait:
-            blockstate = {"multipart": [{"apply": {"model": "nbport:block/" + name}}]}
-        else:
+        if state_space:
+            keys = list(state_space.keys())
+            value_groups = [state_space[key] for key in keys]
+            from itertools import product
+            for values in product(*value_groups):
+                state_values_map = dict(zip(keys, values))
+                state_model, methods, reason, rotation = state_variant_model(name, block, table, geometry_index, state_values_map)
+                all_methods.update(methods)
+                if reason not in (None, "no_custom_geometry"):
+                    geometry_report.setdefault(name, reason)
+                model_suffix = "__" + "__".join(
+                    re.sub(r"[^a-zA-Z0-9_-]", "_", str(value).lower()) for value in values
+                )
+                model_name = name + model_suffix
+                write(OUT / "assets/nbport/models/block" / (model_name + ".json"), state_model)
+                state_key = ",".join(f"{key}={str(value).lower()}" for key, value in state_values_map.items())
+                state_variant = {"model": "nbport:block/" + model_name}
+                transformed = rotation_variant(rotation)
+                if transformed:
+                    state_variant.update(transformed)
+                variants[state_key] = state_variant
+            blockstate = {"variants": variants}
+        elif state_space == {} and description.get("states"):
             blockstate = {"variants": {"": {"model": "nbport:block/" + name}}}
+        elif description.get("traits"):
+            blockstate = {"variants": {"": {"model": "nbport:block/" + name}}}
+        else:
+            transformed = rotation_variant(base_rotation)
+            state_variant = {"model": "nbport:block/" + name}
+            if transformed:
+                state_variant.update(transformed)
+            blockstate = {"variants": {"": state_variant}}
         write(OUT / "assets/nbport/blockstates" / (name + ".json"), blockstate)
         write(OUT / "assets/nbport/models/block" / (name + ".json"), base_model)
         write(OUT / "assets/nbport/models/item" / (name + ".json"), {"parent": "nbport:block/" + name})
@@ -309,7 +471,7 @@ def write_block_and_item_models(table, geometry_index):
                 alias = None
             model = {"parent": "minecraft:item/generated", "textures": {"layer0": texture(alias or name, table)}}
         write(OUT / "assets/nbport/models/item" / (name + ".json"), model)
-    return len(blocks), len(items), render_layers, geometry_report
+    return len(blocks), len(items), render_layers, geometry_report, permutation_report
 
 
 def write_render_layers(layers):
@@ -396,7 +558,7 @@ def write_language():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     geometry_index = build_geometry_index()
-    blocks, items, layers, geometry = write_block_and_item_models(aliases(), geometry_index)
+    blocks, items, layers, geometry, permutations = write_block_and_item_models(aliases(), geometry_index)
     write_render_layers(layers)
     sounds, refs, missing = write_sounds()
     lang = write_language()
@@ -406,6 +568,7 @@ def main():
         "missing_sound_references": missing, "language_entries": lang,
         "render_layers": {k: len(v) for k, v in layers.items()},
         "geometry_fallbacks": geometry,
+        "permutation_fallbacks": permutations,
         "note": "First pass. Unsupported Bedrock geometry features are explicitly listed; they require Java-native implementation."
     }
     write(OUT / "nbport_asset_conversion_report.json", report)
