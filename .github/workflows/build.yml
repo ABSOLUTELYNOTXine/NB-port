@@ -18,35 +18,27 @@ jobs:
   build:
     runs-on: windows-2022
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.8"
-
-      - name: Generate content sources
+      - name: Generate source conversions
         run: |
           python tools/generate_port.py
           python tools/generate_biomes.py
-
-      - name: Build mod
+          python tools/generate_assets.py
+          python tools/generate_recipes.py
+          python tools/generate_loot.py
+      - name: Build Forge mod
         run: gradle build --no-daemon
-
-      - name: Upload mod jar
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: naturalist-biomes-forge-1.20.1
           path: build/libs/*.jar

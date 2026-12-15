@@ -28,65 +28,55 @@ minecraft {
                 }
             }
         }
-
-        client {
-            property "forge.enabledGameTestNamespaces", "nbport"
-        }
-
+        client { property "forge.enabledGameTestNamespaces", "nbport" }
         server {
             property "forge.enabledGameTestNamespaces", "nbport"
             args "--nogui"
         }
-
-        gameTestServer {
-            property "forge.enabledGameTestNamespaces", "nbport"
-        }
-
-        data {
-            workingDirectory project.file("run")
-            args "--mod", "nbport", "--all", "--output", file("src/generated/resources/"), "--existing", file("src/main/resources/")
-        }
+        gameTestServer { property "forge.enabledGameTestNamespaces", "nbport" }
     }
 }
 
-sourceSets {
-    main {
-        java.srcDir layout.buildDirectory.dir("generated/sources/port/java")
-        resources.srcDir layout.buildDirectory.dir("generated/resources/port")
-    }
-}
+sourceSets.main.java.srcDir layout.buildDirectory.dir("generated/sources/port/java")
+sourceSets.main.resources.srcDir layout.buildDirectory.dir("generated/resources/port")
 
 repositories {
     maven { url = "https://maven.minecraftforge.net" }
+    maven { url = "https://jitpack.io" }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:1.20.1-47.4.28"
-    implementation fg.deobf("com.github.glitchfiend:TerraBlender-forge:1.20.1-3.0.1.11")
+    implementation fg.deobf("com.github.glitchfiend:TerraBlender-forge:1.20.1-3.0.0.167")
 }
 
-tasks.register("generatePortRegistry", Exec) {
-    inputs.dir("nb_extracted/Naturalist Biomes Add-On BP/blocks")
-    inputs.dir("nb_extracted/Naturalist Biomes Add-On BP/items")
-    inputs.file("tools/generate_port.py")
-    outputs.file(layout.buildDirectory.file("generated/sources/port/java/dev/xine/nbport/registry/GeneratedContent.java"))
-    commandLine "python", "tools/generate_port.py"
-}
+def sourceTools = [
+    "generatePortRegistry": ["tools/generate_port.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/items"],
+    "generateBiomePort": ["tools/generate_biomes.py", "nb_extracted/Naturalist Biomes Add-On BP/biomes", "nb_extracted/Naturalist Biomes Add-On RP/biomes"],
+    "generateAssetsPort": ["tools/generate_assets.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/items", "nb_extracted/Naturalist Biomes Add-On RP/textures", "nb_extracted/Naturalist Biomes Add-On RP/models", "nb_extracted/Naturalist Biomes Add-On RP/sounds"],
+    "generateRecipesPort": ["tools/generate_recipes.py", "nb_extracted/Naturalist Biomes Add-On BP/recipes"],
+    "generateLootPort": ["tools/generate_loot.py", "nb_extracted/Naturalist Biomes Add-On BP/loot_tables"]
+]
 
-tasks.register("generateBiomePort", Exec) {
-    inputs.dir("nb_extracted/Naturalist Biomes Add-On BP/biomes")
-    inputs.file("tools/generate_biomes.py")
-    outputs.dir(layout.buildDirectory.dir("generated/resources/port"))
-    outputs.dir(layout.buildDirectory.dir("generated/sources/port/java/dev/xine/nbport/worldgen"))
-    commandLine "python", "tools/generate_biomes.py"
+sourceTools.each { taskName, inputs ->
+    tasks.register(taskName, Exec) {
+        inputs.each { input ->
+            if (input.startsWith("tools/")) {
+                inputs.file(input)
+            } else {
+                inputs.dir(input)
+            }
+        }
+        commandLine "python", inputs[0]
+    }
 }
 
 tasks.named("compileJava").configure {
-    dependsOn tasks.named("generatePortRegistry"), tasks.named("generateBiomePort")
+    dependsOn "generatePortRegistry", "generateBiomePort", "generateAssetsPort"
 }
 
 tasks.named("processResources").configure {
-    dependsOn tasks.named("generateBiomePort")
+    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 

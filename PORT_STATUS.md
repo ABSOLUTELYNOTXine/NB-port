@@ -1,43 +1,37 @@
-# Port status and source inventory
+# Port status
 
-Source: `nb_extracted/Naturalist Biomes Add-On BP` and `nb_extracted/Naturalist Biomes Add-On RP`.
+Target: Minecraft 1.20.1, Forge 47.4.28, Java 17, TerraBlender 3.0.0.167.
 
-## Behavior pack inventory
+## Original source inventory
 
-| Category | Source files | Port status |
-|---|---:|---|
-| Biomes | 26 | Initial Java biome data, TerraBlender region and surface rules generated; vegetation/spawns still pending |
-| Blocks | 615 | Registration generator added; detailed block-state, model and interaction parity pending |
-| Entities | 40 | Not ported |
-| Feature rules | 477 | Not ported |
-| Features | 2,904 | Not ported; structure-template-only placements are excluded |
-| Items | 500 | Registration generator added; active item behaviors pending |
-| Loot tables | 587 | Not ported |
-| Recipes | 2,236 | Not ported |
-| Spawn rules | 7 | Not ported |
-| Structure assets | 967 `.mcstructure` files | Excluded by request |
-| Structure worldgen data | 115 files | Excluded by request |
+Behavior pack: 26 biomes, 615 block definitions, 40 entity definitions, 477 feature rules, 2,904 features, 500 item definitions, 587 loot tables, 2,236 recipes, 7 spawn-rule definitions, and 967 Bedrock \`.mcstructure\` files.
 
-## Resource pack inventory
+Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 animation controllers, 35 animations, 253 particle definitions, 27 render controllers, 31 entity client definitions, and 26 client biome definitions.
 
-| Category | Source files | Port status |
-|---|---:|---|
-| Animation controllers | 24 | Not ported |
-| Animations | 35 | Not ported |
-| Models | 115 | Not ported |
-| Particles | 253 | Not ported |
-| Render controllers | 27 | Not ported |
-| Sounds | 1,162 | Not ported |
-| Textures | 1,473 | Not ported |
+## Java conversion layers in this branch
 
-## Port phases
+- Forge project skeleton, Java 17 setup and Windows Server 2022 workflow.
+- Source-driven registration of custom blocks and standalone items.
+- Java biome JSONs, TerraBlender climate parameter regions and custom surface top/mid materials.
+- Original PNG and OGG files copied into the Java resource namespace.
+- Generated block/item models, blockstates, render-layer declarations, sound events and English translations.
+- First-pass conversion of shaped, shapeless, stonecutter and furnace recipes.
+- First-pass conversion of basic item loot entries and common loot functions.
 
-1. Establish Forge build and generated registries.
-2. Validate the first block/item and biome output against Forge 1.20.1.
-3. Convert non-structure placed features and feature rules, preserving biome-specific vegetation and terrain decoration.
-4. Port mob entity types, AI, attributes, animations, spawn rules and loot behavior.
-5. Convert Bedrock geometry/materials into Java block/entity models and connect textures, sounds, particles and animations.
-6. Port recipes, item use behavior, loot tables and remaining gameplay systems.
-7. Run a full client/server test, inspect world generation and verify that no source content category was silently dropped.
+## Explicit structure exclusion
 
-The source files remain in the archive so each conversion can be checked against the original. The port is not considered complete while any included source category remains unaccounted for.
+All Bedrock \`.mcstructure\` assets, structure-template features, structure sets, structure definitions and template pools are excluded. Ordinary trees, vegetation, ground cover and natural biome decoration remain in scope.
+
+## Not yet equivalent to the Bedrock source
+
+- Full feature/feature-rule conversion and biome decoration graphs.
+- Custom entity classes, AI, attributes, spawn rules, interactions and entity loot parity.
+- Every block permutation/state, support rule, collision/selection shape, redstone property and custom event.
+- Full geometry conversion for rotated/hierarchical bones and exact model UV transforms.
+- Bedrock particles, animations, animation controllers and render controllers.
+- Complex recipes, loot conditions/functions and all custom item behaviors.
+- Complete biome spawn tables, client effects, grass/foliage colors and surface noise adjustments.
+
+Generated reports list unsupported geometry, recipes, loot entries and missing sound references; unsupported inputs are never counted as successful parity.
+
+A build passing is necessary but not sufficient. Code-level completion requires every included source behavior to have a Java implementation or a documented exact equivalence.
