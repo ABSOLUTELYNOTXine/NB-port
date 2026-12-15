@@ -32,7 +32,7 @@ The conversion report records unresolved references, duplicate IDs, unmapped pal
 ## Not yet at source parity
 
 - Full block permutation conditions and state-dependent component changes, including dynamic geometry/texture/loot, multipart structures, redstone and door/slab/trapdoor behavior.
-- Complete non-structure feature conversion and all 477 feature-rule placements.
+- Complete non-structure feature conversion and all 477 feature-rule placements. Biome-filter evaluation now uses the source addon-biome tag sets and supports `has_biome_tag` equality/inequality plus nested `all_of`, `any_of` and `none_of`; rules that match no addon biome or use unknown filter operators remain explicitly unsupported.
 - Exact spawn filters for block allow/deny lists, brightness/weather/surface constraints and custom Naturalist entity spawn rules.
 - Runtime Forge entity registration and species behavior: entity classes, AI goals, attributes, interactions, breeding, lifecycle/events, spawn conditions, client renderers and working animations. The current extraction pass is metadata-only; there is no GeckoLib runtime integration yet.
 - Full geometry conversion for rotated/hierarchical bones and exact UV transforms.

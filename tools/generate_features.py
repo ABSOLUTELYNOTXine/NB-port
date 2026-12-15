@@ -81,6 +81,8 @@ class FeatureConverter:
         self.native_molang_scatter_features_converted = 0
         self.ore_features_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
+        self.biome_tags = {}
+        self.biome_load_errors = []
 
     def load(self):
         for path in sorted((BP / "features").rglob("*.json")):
@@ -96,6 +98,27 @@ class FeatureConverter:
                         self.documents[identifier] = (key, value, path)
                         self.feature_types[key] += 1
                     break
+
+    def load_biome_tags(self):
+        for path in sorted((BP / "biomes").rglob("*.biome.json")):
+            try:
+                document = read(path)
+                biome = document.get("minecraft:biome", {})
+                description = biome.get("description", {})
+                name = parse_id(description.get("identifier"))
+                if name not in BIOME_NAMES:
+                    continue
+                components = biome.get("components", {})
+                tag_component = components.get("minecraft:tags", {})
+                source_tags = tag_component.get("tags", []) if isinstance(tag_component, dict) else []
+                if not isinstance(source_tags, list):
+                    self.biome_load_errors.append(f"{path.relative_to(BP).as_posix()}: biome tags are not an array")
+                    continue
+                tags = {tag for tag in source_tags if isinstance(tag, str)}
+                tags.add("sf_biomes:" + name)
+                self.biome_tags[name] = tags
+            except Exception as error:
+                self.biome_load_errors.append(f"{path.relative_to(BP).as_posix()}: {error}")
 
     def make_state_provider(self, source):
         if isinstance(source, list):
@@ -488,20 +511,63 @@ class FeatureConverter:
         self.skipped_features[name] = reason
         return [], reason
 
+    def evaluate_biome_filter(self, expression, tags):
+        if isinstance(expression, list):
+            results = [self.evaluate_biome_filter(item, tags) for item in expression]
+            if any(result is False for result in results):
+                return False
+            return True if all(result is True for result in results) else None
+
+        if not isinstance(expression, dict):
+            return None
+
+        if "test" in expression:
+            if expression.get("test") != "has_biome_tag":
+                return None
+            target = expression.get("value")
+            if not isinstance(target, str):
+                return None
+            operator = expression.get("operator", "==")
+            present = target in tags
+            if operator == "==":
+                return present
+            if operator == "!=":
+                return not present
+            return None
+
+        for key in ("all_of", "any_of", "none_of"):
+            if key not in expression:
+                continue
+            children = expression[key]
+            if not isinstance(children, list):
+                return None
+            results = [self.evaluate_biome_filter(item, tags) for item in children]
+            if key == "all_of":
+                if any(result is False for result in results):
+                    return False
+                return True if all(result is True for result in results) else None
+            if key == "any_of":
+                if any(result is True for result in results):
+                    return True
+                return False if all(result is False for result in results) else None
+            if any(result is True for result in results):
+                return False
+            return True if all(result is False for result in results) else None
+
+        return None
+
     def biome_names(self, value):
+        if not self.biome_tags:
+            return set(), "no source biome tag definitions were loaded"
+
         found = set()
-        if isinstance(value, dict):
-            if value.get("test") == "has_biome_tag":
-                target = value.get("value")
-                name = parse_id(target)
-                if name in BIOME_NAMES:
-                    found.add(name)
-            for child in value.values():
-                found.update(self.biome_names(child))
-        elif isinstance(value, list):
-            for child in value:
-                found.update(self.biome_names(child))
-        return found
+        for name, tags in self.biome_tags.items():
+            matches = self.evaluate_biome_filter(value, tags)
+            if matches is None:
+                return set(), "unsupported biome_filter expression"
+            if matches:
+                found.add(name)
+        return found, None
 
     def count_modifier(self, value):
         if isinstance(value, int):
@@ -757,9 +823,12 @@ class FeatureConverter:
                     self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":error})
                     continue
                 filters = source.get("conditions",{}).get("minecraft:biome_filter",{})
-                biomes = self.biome_names(filters)
+                biomes, biome_filter_error = self.biome_names(filters)
+                if biome_filter_error:
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":biome_filter_error})
+                    continue
                 if not biomes:
-                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"no source biome target found"})
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"biome_filter matches none of the 26 source biomes"})
                     continue
                 for index,(configured_id,nested_modifiers) in enumerate(resolved):
                     placed_name = rule_name if len(resolved)==1 else f"{rule_name}_{index}"
@@ -806,6 +875,7 @@ class FeatureConverter:
             "source_feature_type_counts":dict(sorted(self.feature_types.items())),
             "source_feature_references_from_rules":len(self.feature_references),
             "referenced_feature_definitions_missing":sorted(self.feature_references - set(self.documents)),
+            "source_biomes_with_tags":len(self.biome_tags),
             "source_feature_rules":len(list((BP/"feature_rules").rglob("*.json"))),
             "configured_features":len(self.configured),
             "converted_feature_rules":self.converted_rules,
@@ -831,6 +901,15 @@ class FeatureConverter:
 
     def run(self):
         self.load()
+        self.load_biome_tags()
+        missing_biomes = sorted(BIOME_NAMES - set(self.biome_tags))
+        if missing_biomes or self.biome_load_errors:
+            details = "; ".join(self.biome_load_errors)
+            raise RuntimeError(
+                "Could not load all source biome tag definitions. "
+                + "Missing: " + ", ".join(missing_biomes)
+                + (". " + details if details else "")
+            )
         self.convert_rules()
         for feature_id, config in self.configured.items():
             name = feature_id.split(":",1)[1]
