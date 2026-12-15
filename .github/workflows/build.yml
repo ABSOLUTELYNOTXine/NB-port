@@ -37,8 +37,10 @@ jobs:
         with:
           gradle-version: "8.8"
 
-      - name: Generate registrations
-        run: python tools/generate_port.py
+      - name: Generate content sources
+        run: |
+          python tools/generate_port.py
+          python tools/generate_biomes.py
 
       - name: Build mod
         run: gradle build --no-daemon
