@@ -336,7 +336,7 @@ def generate():
         if entry["no_occlusion"]:
             lines.append(f"        {local}.noOcclusion();")
         if entry["redstone_conductor"] is not None:
-            lines.append(f"        {local}.isRedstoneConductor(state -> {str(entry['redstone_conductor']).lower()});")
+            lines.append(f"        {local}.isRedstoneConductor((state, level, pos) -> {str(entry['redstone_conductor']).lower()});")
         if entry["push_reaction"] is not None:
             lines.append(f"        {local}.pushReaction(PushReaction.{entry['push_reaction']});")
         block_item_stack = block_item_options.get(entry["id"], {}).get("stack", 64)
