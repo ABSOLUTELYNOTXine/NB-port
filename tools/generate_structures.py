@@ -149,7 +149,10 @@ def tag_scalar(tag, default=None):
 
 def read_bedrock_structure(path):
     raw = path.read_bytes()
-    _, root = LittleEndianNbtReader(raw).named_root()
+    _, root_tag = LittleEndianNbtReader(raw).named_root()
+    if root_tag.type != 10:
+        raise ValueError("Bedrock structure root is not a compound")
+    root = root_tag.value
     compression = unwrap(root, "compression", 0)
     structure_tag = root.get("structure")
     if compression == 1:
@@ -160,6 +163,8 @@ def read_bedrock_structure(path):
             _, structure_root = LittleEndianNbtReader(inflated).named_root()
         except Exception:
             structure_root = LittleEndianNbtReader(inflated).unnamed_compound()
+        if structure_root.type != 10:
+            raise ValueError("Decompressed structure payload is not a compound")
         root = dict(root)
         root["structure"] = NbtTag(10, structure_root.value)
     elif not isinstance(structure_tag, NbtTag) or structure_tag.type != 10:
