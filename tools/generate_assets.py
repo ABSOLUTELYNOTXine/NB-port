@@ -270,7 +270,9 @@ def write_sounds():
                     ref[attr] = data[attr]
             sounds.append(ref)
         if sounds:
-            result[namespace + ":" + path] = {"category": definition.get("category", "neutral"), "sounds": sounds}
+            category = definition.get("category", "neutral")
+            category = {"ui":"master", "block":"block", "player":"player"}.get(category, category)
+            result[namespace + ":" + path] = {"category": category, "sounds": sounds}
     write(OUT / "assets/nbport/sounds.json", result)
     return len(result), sum(len(v["sounds"]) for v in result.values()), missing
 

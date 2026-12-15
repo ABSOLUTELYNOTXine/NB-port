@@ -30,7 +30,7 @@ def ingredient(value):
             return {"tag": value["tag"]}
     if isinstance(value, list):
         converted = [ingredient(v) for v in value]
-        return {"items": [v["item"] for v in converted if v and "item" in v]} if converted else None
+        return [v for v in converted if v] if converted else None
     return None
 
 

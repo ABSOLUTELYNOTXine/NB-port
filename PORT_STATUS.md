@@ -17,8 +17,8 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 - Basic mining/explosion resistance, light emission, friction, movement/jump factors, random ticking and tool requirements.
 - 26 Java biome definitions with source-derived climate and client visual colors.
 - 1,465 original PNG textures and 1,162 OGG sounds copied into Java resource paths.
-- First-pass block/item models, sound events, render layers and English language entries.
-- First-pass shaped, shapeless, stonecutter and furnace recipes.
+- First-pass block/item models, sound events, render layers and English language entries; UI-category source sounds are mapped to Java master category.
+- First-pass shaped, shapeless, stonecutter and furnace recipes; alternate ingredient options are preserved in Java ingredient arrays.
 - First-pass basic loot pools, item/empty entries and common loot functions.
 
 ## Explicit structure exclusion
