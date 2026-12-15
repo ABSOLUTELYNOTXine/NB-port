@@ -15,6 +15,7 @@ python tools/generate_recipes.py
 python tools/generate_loot.py
 python tools/generate_features.py
 python tools/generate_tags.py
+python tools/generate_entities.py
 python tools/audit_bedrock_script.py
 python tools/validate_port.py
 gradle build --no-daemon
