@@ -76,6 +76,62 @@ def biome_source(path):
     return identifier.split(":",1)[1], data
 
 
+def source_biome_names(value):
+    found = set()
+    if isinstance(value, dict):
+        if value.get("test") == "has_biome_tag":
+            name = value.get("value", "")
+            if isinstance(name, str) and name.startswith("sf_biomes:"):
+                candidate = name.split(":",1)[1]
+                if candidate in BIOME_NAMES:
+                    found.add(candidate)
+        for child in value.values():
+            found.update(source_biome_names(child))
+    elif isinstance(value, list):
+        for child in value:
+            found.update(source_biome_names(child))
+    return found
+
+
+def spawn_tables():
+    tables = {name:{category:[] for category in CATEGORIES} for name in BIOME_NAMES}
+    converted_rules = 0
+    for path in sorted((BP / "spawn_rules").rglob("*.spawn_rule.json")):
+        source = read(path).get("minecraft:spawn_rules", {})
+        description = source.get("description", {})
+        identifier = description.get("identifier", "")
+        entity_name = identifier.split(":",1)[-1].removesuffix("_spawner")
+        if not entity_name:
+            continue
+        population = description.get("population_control", "animal")
+        category = {
+            "animal":"creature",
+            "water_animal":"water_creature",
+            "water_ambient":"water_ambient",
+            "monster":"monster",
+            "ambient":"ambient"
+        }.get(population, "creature")
+        for condition in source.get("conditions", []):
+            biomes = source_biome_names(condition.get("minecraft:biome_filter", {}))
+            if not biomes:
+                continue
+            weight = condition.get("minecraft:weight", {}).get("default", 1)
+            herd = condition.get("minecraft:herd", {})
+            minimum = int(herd.get("min_size", 1))
+            maximum = int(herd.get("max_size", minimum))
+            entry = {
+                "type":"minecraft:" + entity_name,
+                "weight":int(weight),
+                "minCount":minimum,
+                "maxCount":maximum
+            }
+            for biome in biomes:
+                if entry not in tables[biome][category]:
+                    tables[biome][category].append(entry)
+            converted_rules += 1
+    return tables, converted_rules
+
+
 def biome_data(name, source):
     components = source.get("components", {})
     climate = components.get("minecraft:climate", {})
@@ -198,11 +254,13 @@ def surface_rules(entries):
 def main():
     entries, surfaces, skipped = [], [], []
     BIOME_ROOT.mkdir(parents=True, exist_ok=True)
+    spawns, spawn_rule_conditions = spawn_tables()
     for path in sorted((BP / "biomes").rglob("*.biome.json")):
         name, source = biome_source(path)
         if not name:
             continue
         data,temp,downfall = biome_data(name, source)
+        data["spawners"] = spawns.get(name, {category:[] for category in CATEGORIES})
         write(BIOME_ROOT / (name + ".json"), data)
         entries.append((name,temp,downfall))
         builder = source.get("components",{}).get("minecraft:surface_builder",{}).get("builder",{})
@@ -218,15 +276,17 @@ def main():
         "biomes":len(entries),
         "client_effects_from_resource_pack":len(entries),
         "surface_rules":len(surfaces),
+        "source_spawn_rule_conditions":spawn_rule_conditions,
+        "biome_spawn_entries":sum(len(entries) for table in spawns.values() for entries in table.values()),
         "surface_material_adjustment_biomes":skipped,
         "missing":[],
         "limitations":[
-            "Biome configured/placed features and spawn tables are not yet populated.",
+            "Spawn tables include the seven source rules for vanilla animal proxies; custom Naturalist mob spawn rules still need porting.",
             "Bedrock surface noise adjustment rules need a Java noise-rule translation.",
             "Biome climate parameter mapping uses source temperature/downfall and broad land/ocean placement ranges."
         ]
     })
-    print(f"Generated {len(entries)} biome definitions, client colors, and TerraBlender region mappings.")
+    print(f"Generated {len(entries)} biome definitions, client colors, {spawn_rule_conditions} vanilla spawn-rule conditions, and TerraBlender region mappings.")
 
 
 if __name__ == "__main__":

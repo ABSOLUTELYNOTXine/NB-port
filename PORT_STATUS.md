@@ -15,7 +15,7 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 - Generated Boolean, Integer and enum-backed state properties from Bedrock block descriptions, including placement-direction and placement-position traits.
 - Source collision and selection boxes converted to Java VoxelShapes.
 - Basic mining/explosion resistance, light emission, friction, movement/jump factors, random ticking and tool requirements.
-- 26 Java biome definitions with source-derived climate and client visual colors.
+- 26 Java biome definitions with source-derived climate and client visual colors, plus the seven vanilla-animal spawn-rule definitions with weights and herd sizes.
 - 1,465 original PNG textures and 1,162 OGG sounds copied into Java resource paths.
 - First-pass block/item models, sound events, render layers and English language entries; UI-category source sounds are mapped to Java master category.
 - First-pass shaped, shapeless, stonecutter and furnace recipes; alternate ingredient options are preserved in Java ingredient arrays.
@@ -29,7 +29,7 @@ All Bedrock \`.mcstructure\` files, structure-template features, structure sets,
 
 - Full block permutation conditions and state-dependent component changes, including dynamic geometry/texture/loot, multipart structures, redstone and door/slab/trapdoor behavior.
 - Complete non-structure feature conversion and all 477 feature-rule placements.
-- Biome feature arrays and exact mob spawn lists.
+- Custom Naturalist entity spawn rules and exact biome spawn lists beyond the seven vanilla-animal proxies.
 - Custom entities, AI goals, attributes, interactions, breeding, events, spawn conditions, client models and animations.
 - Full geometry conversion for rotated/hierarchical bones and exact UV transforms.
 - Particle systems, animation controllers, render controllers and Bedrock script API behavior.
