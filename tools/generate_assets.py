@@ -73,26 +73,32 @@ def item_docs(blocks):
     return result
 
 
-def find_geo(identifier):
-    if isinstance(identifier, dict):
-        identifier = identifier.get("identifier", "")
-    if not isinstance(identifier, str) or not identifier.startswith("geometry."):
-        return None
-    short = identifier.rsplit(".", 1)[-1]
+def build_geometry_index():
+    index = {}
     for path in (RP / "models/blocks").rglob("*.geo.json"):
         try:
             geometry = read(path).get("minecraft:geometry", [])
-            if any(g.get("description", {}).get("identifier") == identifier for g in geometry):
-                return path, geometry
+            for entry in geometry:
+                identifier = entry.get("description", {}).get("identifier")
+                if identifier:
+                    index[identifier] = (path, geometry)
         except (ValueError, TypeError):
             continue
-    return None
+    return index
 
 
-def geom_model(name, block, table):
+def find_geo(identifier, geometry_index):
+    if isinstance(identifier, dict):
+        identifier = identifier.get("identifier", "")
+    if not isinstance(identifier, str):
+        return None
+    return geometry_index.get(identifier)
+
+
+def geom_model(name, block, table, geometry_index):
     component = block.get("components", {})
     geo_id = component.get("minecraft:geometry")
-    found = find_geo(geo_id)
+    found = find_geo(geo_id, geometry_index)
     materials = component.get("minecraft:material_instances", {})
     base_alias = materials.get("*", {}).get("texture") if isinstance(materials.get("*"), dict) else None
     base_texture = texture(base_alias, table)
@@ -155,7 +161,7 @@ def geom_model(name, block, table):
     return model, None
 
 
-def write_block_and_item_models(table):
+def write_block_and_item_models(table, geometry_index):
     blocks = block_docs()
     items = item_docs(blocks)
     render_layers = {"cutout": [], "translucent": []}
@@ -172,7 +178,7 @@ def write_block_and_item_models(table):
                     methods.add(data["render_method"])
         fallback = faces.get("*") or next(iter(faces.values()), "minecraft:block/stone")
         geometry = components.get("minecraft:geometry")
-        model, reason = geom_model(name, block, table) if geometry else (None, "no_custom_geometry")
+        model, reason = geom_model(name, block, table, geometry_index) if geometry else (None, "no_custom_geometry")
         if model is None:
             geometry_report[name] = reason
             if "cross" in str(geometry).lower() or any(x in name for x in ("flower", "grass", "fern", "tuft", "mushroom", "vine", "petunia", "bluebell", "cattail", "anemone", "clover")):
@@ -186,9 +192,11 @@ def write_block_and_item_models(table):
                     "east": faces.get("east", fallback), "west": faces.get("west", fallback),
                     "particle": faces.get("particle", fallback)
                 }}
-        write(OUT / "assets/nbport/blockstates" / (name + ".json"), {
-            "variants": {"": {"model": "nbport:block/" + name}}
-        })
+        if block.get("description", {}).get("states"):
+            blockstate = {"multipart": [{"apply": {"model": "nbport:block/" + name}}]}
+        else:
+            blockstate = {"variants": {"": {"model": "nbport:block/" + name}}}
+        write(OUT / "assets/nbport/blockstates" / (name + ".json"), blockstate)
         write(OUT / "assets/nbport/models/block" / (name + ".json"), model)
         write(OUT / "assets/nbport/models/item" / (name + ".json"), {"parent": "nbport:block/" + name})
         if "blend" in methods:
@@ -295,7 +303,8 @@ def write_language():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    blocks, items, layers, geometry = write_block_and_item_models(aliases())
+    geometry_index = build_geometry_index()
+    blocks, items, layers, geometry = write_block_and_item_models(aliases(), geometry_index)
     write_render_layers(layers)
     sounds, refs, missing = write_sounds()
     lang = write_language()
