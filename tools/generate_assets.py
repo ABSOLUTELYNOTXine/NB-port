@@ -30,16 +30,20 @@ def rid(value):
 
 def aliases():
     result = {}
-    for key, data in read(RP / "textures/terrain_texture.json").get("texture_data", {}).items():
-        raw = data.get("textures") if isinstance(data, dict) else data
-        values = raw if isinstance(raw, list) else [raw]
-        if isinstance(raw, dict):
-            values = raw.get("variations", raw.get("textures", []))
-        if values:
-            value = values[0]
-            path = value if isinstance(value, str) else value.get("path")
-            if path:
-                result[key] = path.removeprefix("textures/").removesuffix(".png")
+    for atlas_name in ("terrain_texture.json", "item_texture.json"):
+        atlas_path = RP / "textures" / atlas_name
+        if not atlas_path.exists():
+            continue
+        for key, data in read(atlas_path).get("texture_data", {}).items():
+            raw = data.get("textures") if isinstance(data, dict) else data
+            values = raw if isinstance(raw, list) else [raw]
+            if isinstance(raw, dict):
+                values = raw.get("variations", raw.get("textures", []))
+            if values:
+                value = values[0]
+                path = value if isinstance(value, str) else value.get("path")
+                if path:
+                    result[key] = path.removeprefix("textures/").removesuffix(".png")
     return result
 
 
