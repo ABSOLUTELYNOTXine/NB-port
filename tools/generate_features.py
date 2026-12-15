@@ -74,6 +74,7 @@ class FeatureConverter:
         self.converted_rules = 0
         self.converted_placed = 0
         self.structure_features_converted = 0
+        self.search_features_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
 
     def load(self):
@@ -127,6 +128,65 @@ class FeatureConverter:
         active = set(active)
         active.add(name)
         kind, source, path = self.documents[name]
+        if kind == "minecraft:search_feature":
+            target = source.get("places_feature")
+            nested, error = self.resolve(target, active)
+            if not nested:
+                return [], error or "search_feature child could not be resolved"
+            if len(nested) != 1:
+                return [], "search_feature requires exactly one configured child feature"
+            configured_child, child_modifiers = nested[0]
+            if child_modifiers:
+                return [], "search_feature child has placement modifiers; only configured features can be searched"
+            volume = source.get("search_volume", {})
+            if not isinstance(volume, dict):
+                return [], "search_feature search_volume must be an object"
+            minimum = volume.get("min")
+            maximum = volume.get("max")
+            if (
+                not isinstance(minimum, list) or not isinstance(maximum, list)
+                or len(minimum) != 3 or len(maximum) != 3
+                or not all(isinstance(value, int) for value in minimum + maximum)
+            ):
+                return [], "search_feature min/max must be three-integer vectors"
+            if any(minimum[index] > maximum[index] for index in range(3)):
+                return [], "search_feature min coordinates must not exceed max coordinates"
+            axis_map = {
+                "+x":"east", "-x":"west",
+                "+y":"up", "-y":"down",
+                "+z":"south", "-z":"north"
+            }
+            search_axis = axis_map.get(source.get("search_axis"))
+            if not search_axis:
+                return [], "unsupported search_feature search_axis"
+            try:
+                required = int(source.get("required_successes", 1))
+            except (TypeError, ValueError):
+                return [], "search_feature required_successes must be an integer"
+            if required < 1:
+                return [], "search_feature required_successes must be positive"
+            volume_size = 1
+            for index in range(3):
+                volume_size *= maximum[index] - minimum[index] + 1
+            if required > volume_size:
+                return [], "search_feature required_successes exceeds search volume size"
+
+            feature_id = "nbport:" + name
+            self.configured[feature_id] = {
+                "type":"nbport:search_feature",
+                "config":{
+                    "feature":configured_child,
+                    "min":minimum,
+                    "max":maximum,
+                    "search_axis":search_axis,
+                    "required_successes":required
+                }
+            }
+            self.search_features_converted += 1
+            result = [(feature_id, [])]
+            self.resolution_cache[name] = result
+            return result, None
+
         if kind == "minecraft:structure_template_feature":
             structure_name = parse_id(source.get("structure_name"))
             if not structure_name:
@@ -235,7 +295,7 @@ class FeatureConverter:
             result = [(feature_id, [])]
             self.resolution_cache[name] = result
             return result, None
-        if kind in ("minecraft:scatter_feature", "minecraft:search_feature", "minecraft:snap_to_surface_feature"):
+        if kind in ("minecraft:scatter_feature", "minecraft:snap_to_surface_feature"):
             target = source.get("feature_to_snap") if kind == "minecraft:snap_to_surface_feature" else source.get("places_feature")
             result, error = self.resolve(target, active)
             if not result:
@@ -573,9 +633,10 @@ class FeatureConverter:
             "skipped_feature_rule_reason_counts":dict(Counter(entry.get("reason", "unknown") for entry in self.skipped_rules)),
             "skipped_feature_definition_reason_counts":dict(Counter(self.skipped_features.values())),
             "structure_template_features_converted":self.structure_features_converted,
+            "search_features_converted":self.search_features_converted,
             "limitations":[
                 "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
-                "Search features, dynamic Molang expressions, arbitrary support rules and exact Bedrock distribution expressions still need native Java implementations.",
+                "Search features whose children require their own placement-modifier pipelines are reported as unsupported; direct configured-feature children use a native ordered search wrapper.",
                 "Surface placement pass mapping is a best-effort mapping to Java generation steps and needs exact visual/worldgen validation."
             ]
         }

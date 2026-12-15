@@ -2,6 +2,8 @@ package dev.xine.nbport.registry;
 
 import dev.xine.nbport.NBPort;
 import dev.xine.nbport.feature.StructureTemplateConfiguration;
+import dev.xine.nbport.feature.PortSearchConfiguration;
+import dev.xine.nbport.feature.PortSearchFeature;
 import dev.xine.nbport.feature.StructureTemplateFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -15,6 +17,9 @@ public final class PortFeatures {
 
     public static final RegistryObject<Feature<StructureTemplateConfiguration>> STRUCTURE_TEMPLATE =
         FEATURES.register("structure_template", StructureTemplateFeature::new);
+
+    public static final RegistryObject<Feature<PortSearchConfiguration>> SEARCH_FEATURE =
+        FEATURES.register("search_feature", PortSearchFeature::new);
 
     private PortFeatures() {
     }
