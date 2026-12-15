@@ -165,47 +165,132 @@ def geom_model(name, block, table, geometry_index):
     return model, None
 
 
+def state_values(specification):
+    if isinstance(specification, list):
+        return specification
+    if isinstance(specification, dict):
+        values = specification.get("values")
+        if isinstance(values, list):
+            return values
+        if isinstance(values, dict) and "min" in values and "max" in values:
+            minimum, maximum = int(values["min"]), int(values["max"])
+            if maximum - minimum <= 64:
+                return list(range(minimum, maximum + 1))
+    return []
+
+
+def merge_dict(base, overlay):
+    result = dict(base)
+    for key, value in overlay.items():
+        if isinstance(value, dict) and isinstance(result.get(key), dict):
+            result[key] = merge_dict(result[key], value)
+        else:
+            result[key] = value
+    return result
+
+
+def permutation_matches(condition, property_id, state_value):
+    if not isinstance(condition, str):
+        return False
+    references = re.findall(r"q\.block_state\(['\"]([^'\"]+)['\"]\)", condition)
+    if not references or any(reference.split(":")[-1] != property_id for reference in references):
+        return False
+    if "&&" in condition or "||" in condition:
+        return False
+    expected = re.search(r"==\s*(true|false|-?\d+|'[^']*'|\"[^\"]*\")", condition)
+    if expected:
+        literal = expected.group(1).strip("'\"")
+        actual = str(state_value).lower() if isinstance(state_value, bool) else str(state_value)
+        return literal.lower() == actual.lower()
+    negated = re.search(r"!\s*q\.block_state\(['\"][^'\"]+['\"]\)", condition)
+    direct = re.fullmatch(r"\s*q\.block_state\(['\"][^'\"]+['\"]\)\s*", condition)
+    if negated and isinstance(state_value, bool):
+        return not state_value
+    if direct and isinstance(state_value, bool):
+        return state_value
+    return False
+
+
+def make_block_model(name, block, table, geometry_index):
+    components = block.get("components", {})
+    mats = components.get("minecraft:material_instances", {})
+    faces = {}
+    methods = set()
+    for face, data in mats.items():
+        if isinstance(data, dict):
+            faces[face] = texture(data.get("texture"), table)
+            if data.get("render_method"):
+                methods.add(data["render_method"])
+    fallback = faces.get("*") or next(iter(faces.values()), "minecraft:block/stone")
+    geometry = components.get("minecraft:geometry")
+    model, reason = geom_model(name, block, table, geometry_index) if geometry else (None, "no_custom_geometry")
+    if model is None:
+        if "cross" in str(geometry).lower() or any(x in name for x in ("flower", "grass", "fern", "tuft", "mushroom", "vine", "petunia", "bluebell", "cattail", "anemone", "clover")):
+            model = {"parent": "minecraft:block/cross", "textures": {"cross": fallback}}
+        elif set(faces).issubset({"*"}):
+            model = {"parent": "minecraft:block/cube_all", "textures": {"all": fallback}}
+        else:
+            model = {"parent": "minecraft:block/cube", "textures": {
+                "down": faces.get("down", fallback), "up": faces.get("up", fallback),
+                "north": faces.get("north", fallback), "south": faces.get("south", fallback),
+                "east": faces.get("east", fallback), "west": faces.get("west", fallback),
+                "particle": faces.get("particle", fallback)
+            }}
+    return model, methods, reason
+
+
 def write_block_and_item_models(table, geometry_index):
     blocks = block_docs()
     items = item_docs(blocks)
     render_layers = {"cutout": [], "translucent": []}
     geometry_report = {}
     for name, block in blocks.items():
-        components = block.get("components", {})
-        mats = components.get("minecraft:material_instances", {})
-        faces = {}
-        methods = set()
-        for face, data in mats.items():
-            if isinstance(data, dict):
-                faces[face] = texture(data.get("texture"), table)
-                if data.get("render_method"):
-                    methods.add(data["render_method"])
-        fallback = faces.get("*") or next(iter(faces.values()), "minecraft:block/stone")
-        geometry = components.get("minecraft:geometry")
-        model, reason = geom_model(name, block, table, geometry_index) if geometry else (None, "no_custom_geometry")
-        if model is None:
-            geometry_report[name] = reason
-            if "cross" in str(geometry).lower() or any(x in name for x in ("flower", "grass", "fern", "tuft", "mushroom", "vine", "petunia", "bluebell", "cattail", "anemone", "clover")):
-                model = {"parent": "minecraft:block/cross", "textures": {"cross": fallback}}
-            elif set(faces).issubset({"*"}):
-                model = {"parent": "minecraft:block/cube_all", "textures": {"all": fallback}}
+        base_model, base_methods, base_reason = make_block_model(name, block, table, geometry_index)
+        if base_reason not in (None, "no_custom_geometry"):
+            geometry_report[name] = base_reason
+        all_methods = set(base_methods)
+        description = block.get("description", {})
+        states = description.get("states", {})
+        stateful_trait = any(
+            trait.get("enabled_states")
+            for trait in description.get("traits", {}).values()
+            if isinstance(trait, dict)
+        )
+        model_variants = {}
+        if len(states) == 1:
+            source_property, specification = next(iter(states.items()))
+            property_name = source_property.split(":")[-1]
+            values = state_values(specification)
+            if values:
+                for value in values:
+                    state_components = dict(block.get("components", {}))
+                    for permutation in block.get("permutations", []):
+                        if permutation_matches(permutation.get("condition"), property_name, value):
+                            state_components = merge_dict(state_components, permutation.get("components", {}))
+                    state_block = dict(block)
+                    state_block["components"] = state_components
+                    model, methods, reason = make_block_model(name, state_block, table, geometry_index)
+                    all_methods.update(methods)
+                    variant = re.sub(r"[^a-zA-Z0-9_-]", "_", str(value).lower())
+                    model_name = f"{name}__{variant}"
+                    write(OUT / "assets/nbport/models/block" / (model_name + ".json"), model)
+                    model_variants[f"{property_name}={str(value).lower()}"] = {"model": "nbport:block/" + model_name}
+                if model_variants:
+                    blockstate = {"variants": model_variants}
+                else:
+                    blockstate = {"multipart": [{"apply": {"model": "nbport:block/" + name}}]}
             else:
-                model = {"parent": "minecraft:block/cube", "textures": {
-                    "down": faces.get("down", fallback), "up": faces.get("up", fallback),
-                    "north": faces.get("north", fallback), "south": faces.get("south", fallback),
-                    "east": faces.get("east", fallback), "west": faces.get("west", fallback),
-                    "particle": faces.get("particle", fallback)
-                }}
-        if block.get("description", {}).get("states"):
+                blockstate = {"multipart": [{"apply": {"model": "nbport:block/" + name}}]}
+        elif states or stateful_trait:
             blockstate = {"multipart": [{"apply": {"model": "nbport:block/" + name}}]}
         else:
             blockstate = {"variants": {"": {"model": "nbport:block/" + name}}}
         write(OUT / "assets/nbport/blockstates" / (name + ".json"), blockstate)
-        write(OUT / "assets/nbport/models/block" / (name + ".json"), model)
+        write(OUT / "assets/nbport/models/block" / (name + ".json"), base_model)
         write(OUT / "assets/nbport/models/item" / (name + ".json"), {"parent": "nbport:block/" + name})
-        if "blend" in methods:
+        if "blend" in all_methods:
             render_layers["translucent"].append(name)
-        elif methods.intersection({"alpha_test", "alpha_test_single_sided"}):
+        elif all_methods.intersection({"alpha_test", "alpha_test_single_sided", "alpha_test_to_opaque"}):
             render_layers["cutout"].append(name)
     for name, item in items.items():
         component = item.get("components", {})
