@@ -195,7 +195,7 @@ class FeatureConverter:
                         modifiers.append({"type":"minecraft:count","count":count})
                 elif isinstance(count, str):
                     import re
-                    random_count = re.fullmatch(r"\\s*math\\.random_integer\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*\\)\\s*", count)
+                    random_count = re.fullmatch(r"\s*math\.random_integer\(\s*(\d+)\s*,\s*(\d+)\s*\)\s*", count)
                     if random_count:
                         minimum, maximum = map(int, random_count.groups())
                         if minimum < 0 or maximum < minimum:
@@ -280,24 +280,61 @@ class FeatureConverter:
                 found.update(self.biome_names(child))
         return found
 
+    def count_modifier(self, value):
+        if isinstance(value, int):
+            if value <= 1:
+                return None, None
+            return {"type":"minecraft:count","count":value}, None
+        if isinstance(value, str):
+            random_count = re.fullmatch(r"\s*math\.random_integer\(\s*(\d+)\s*,\s*(\d+)\s*\)\s*", value)
+            if not random_count:
+                return None, "dynamic Molang iteration expression"
+            minimum, maximum = map(int, random_count.groups())
+            if minimum < 0 or maximum < minimum:
+                return None, "invalid random_integer iteration bounds"
+            if minimum == maximum:
+                return ({"type":"minecraft:count","count":minimum} if minimum > 1 else None), None
+            return {
+                "type":"minecraft:count",
+                "count":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}
+            }, None
+        return None, "unsupported iteration value"
+
     def rule_modifiers(self, source):
         distribution = source.get("distribution", {})
         modifiers = []
-        iterations = distribution.get("iterations", 1)
-        if isinstance(iterations, int):
-            if iterations > 1:
-                modifiers.append({"type":"minecraft:count","count":iterations})
-        elif iterations not in (None, 0, 1):
-            return None, "dynamic feature-rule iteration expression"
+        count, error = self.count_modifier(distribution.get("iterations", 1))
+        if error:
+            return None, error
+        if count:
+            modifiers.append(count)
         chance = distribution.get("scatter_chance")
         if isinstance(chance, (int, float)) and 0 < chance < 100:
-            modifiers.append({"type":"minecraft:rarity_filter","chance":max(1,round(100.0/chance))})
-        if distribution.get("x") not in (None,0) or distribution.get("z") not in (None,0):
-            modifiers.append({"type":"minecraft:in_square"})
+            if int(chance) != chance or 100 % int(chance) != 0:
+                return None, "scatter_chance cannot be represented exactly by Java rarity_filter"
+            modifiers.append({"type":"minecraft:rarity_filter","chance":100 // int(chance)})
+        x = distribution.get("x", 0)
+        z = distribution.get("z", 0)
+        if isinstance(x, dict) or isinstance(z, dict):
+            if not isinstance(x, dict) or not isinstance(z, dict):
+                return None, "feature-rule x/z distributions must both be defined"
+            x_extent = x.get("extent")
+            z_extent = z.get("extent")
+            if x.get("distribution") != "uniform" or z.get("distribution") != "uniform":
+                return None, "non-uniform feature-rule x/z distribution"
+            if x_extent == [0,15] and z_extent == [0,15]:
+                modifiers.append({"type":"minecraft:in_square"})
+            elif x_extent == z_extent and isinstance(x_extent, list) and len(x_extent) == 2 and x_extent[0] == -x_extent[1]:
+                modifiers.append({"type":"minecraft:random_offset","xz_spread":int(x_extent[1]),"y_spread":0})
+            else:
+                return None, "feature-rule x/z extent has no exact Java placement equivalent"
+        elif x not in (None,0) or z not in (None,0):
+            return None, "numeric feature-rule x/z offsets need a Java offset modifier"
         y = distribution.get("y")
         if isinstance(y, str) and "heightmap" in y:
             modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
-
+        elif y not in (None, 0):
+            return None, "feature-rule y expression needs a Java heightmap/offset translation"
         return modifiers, None
 
     def placement_step(self, placement_pass):
