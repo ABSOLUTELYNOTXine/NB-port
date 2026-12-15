@@ -22,15 +22,17 @@ public class PortShapeBlock extends Block implements SimpleWaterloggedBlock {
     private final VoxelShape outlineShape;
     private final int flammability;
     private final int fireSpreadSpeed;
+    private final int lightDampening;
     private final boolean breaksOnLiquid;
 
     public PortShapeBlock(Properties properties, VoxelShape collisionShape, VoxelShape outlineShape,
-                          int flammability, int fireSpreadSpeed, boolean breaksOnLiquid) {
+                          int flammability, int fireSpreadSpeed, int lightDampening, boolean breaksOnLiquid) {
         super(properties);
         this.collisionShape = collisionShape;
         this.outlineShape = outlineShape;
         this.flammability = flammability;
         this.fireSpreadSpeed = fireSpreadSpeed;
+        this.lightDampening = Math.max(0, Math.min(15, lightDampening));
         this.breaksOnLiquid = breaksOnLiquid;
     }
 
@@ -47,6 +49,11 @@ public class PortShapeBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
         return this.collisionShape;
+    }
+
+    @Override
+    public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
+        return this.lightDampening;
     }
 
     @Override

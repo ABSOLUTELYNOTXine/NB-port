@@ -179,7 +179,8 @@ def state_values(specification):
     return []
 
 
-def source_state_space(description):
+def source_state_space(block):
+    description = block.get("description", {})
     result = {}
     for key, specification in description.get("states", {}).items():
         values = state_values(specification)
@@ -198,6 +199,15 @@ def source_state_space(description):
                 result[name] = ["down", "up", "north", "south", "west", "east"]
             elif name == "vertical_half":
                 result[name] = ["bottom", "top"]
+    liquid_detection = block.get("components", {}).get("minecraft:liquid_detection", {})
+    detection_rules = liquid_detection.get("detection_rules", []) if isinstance(liquid_detection, dict) else []
+    if any(
+        isinstance(rule, dict)
+        and rule.get("can_contain_liquid") is True
+        and rule.get("liquid_type", "water") == "water"
+        for rule in detection_rules
+    ):
+        result.setdefault("waterlogged", [False, True])
     return result
 
 
@@ -402,7 +412,7 @@ def write_block_and_item_models(table, geometry_index):
     permutation_report = {}
     for name, block in blocks.items():
         description = block.get("description", {})
-        state_space = source_state_space(description)
+        state_space = source_state_space(block)
         combinations = 1
         for values in state_space.values():
             combinations *= len(values)

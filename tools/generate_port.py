@@ -322,8 +322,8 @@ def generate():
             lines.append(f"    private static final Property<?> {field_name} = {expression};")
         lines.extend([
             f"    private static final class {class_name} extends PortShapeBlock {{",
-            f"        private {class_name}(BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, boolean breaksOnLiquid) {{",
-            "            super(properties, collision, outline, flammability, fireSpreadSpeed, breaksOnLiquid);",
+            f"        private {class_name}(BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, int lightDampening, boolean breaksOnLiquid) {{",
+            "            super(properties, collision, outline, flammability, fireSpreadSpeed, lightDampening, breaksOnLiquid);",
             "        }",
             "        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {",
             "            super.createBlockStateDefinition(builder);",
@@ -344,8 +344,6 @@ def generate():
         )
         if entry["light"] > 0:
             lines.append(f"        {local}.lightLevel(state -> {entry['light']});")
-        if entry["light_dampening"] is not None:
-            lines.append(f"        {local}.lightBlock({entry['light_dampening']});")
         if entry["random_ticks"]:
             lines.append(f"        {local}.randomTicks();")
         if entry["requires_tool"]:
@@ -361,12 +359,12 @@ def generate():
             class_name = state_classes[index]
             lines.append(
                 f"        registerStatefulBlock(\"{entry['id']}\", () -> new {class_name}({local},"
-                f" {entry['collision']}, {entry['outline']}, {entry['flammability']}, {entry['fire_spread_speed']}, {str(entry['breaks_on_liquid']).lower()}), {block_item_stack});"
+                f" {entry['collision']}, {entry['outline']}, {entry['flammability']}, {entry['fire_spread_speed']}, {entry['light_dampening'] if entry['light_dampening'] is not None else 0}, {str(entry['breaks_on_liquid']).lower()}), {block_item_stack});"
             )
         else:
             lines.append(
                 f"        registerBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']},"
-                f" {entry['flammability']}, {entry['fire_spread_speed']}, {str(entry['breaks_on_liquid']).lower()}, {block_item_stack});"
+                f" {entry['flammability']}, {entry['fire_spread_speed']}, {entry['light_dampening'] if entry['light_dampening'] is not None else 0}, {str(entry['breaks_on_liquid']).lower()}, {block_item_stack});"
             )
     for entry in standalone_items.values():
         properties = f"new Item.Properties().stacksTo({entry['stack']})"
@@ -378,8 +376,8 @@ def generate():
         "",
         "    private GeneratedContent() {}",
         "",
-        "    private static void registerBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, boolean breaksOnLiquid, int itemStackSize) {",
-        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortShapeBlock(properties, collision, outline, flammability, fireSpreadSpeed, breaksOnLiquid));",
+        "    private static void registerBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, int lightDampening, boolean breaksOnLiquid, int itemStackSize) {",
+        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortShapeBlock(properties, collision, outline, flammability, fireSpreadSpeed, lightDampening, breaksOnLiquid));",
         "        BLOCKS_BY_ID.put(id, block);",
         "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties().stacksTo(itemStackSize)));",
         "    }",
