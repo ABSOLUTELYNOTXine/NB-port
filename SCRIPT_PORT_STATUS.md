@@ -1,8 +1,8 @@
 # Bedrock Script API port status
 
-Source: \`nb_extracted/Naturalist Biomes Add-On BP/scripts/main.js\`.
+Source: `nb_extracted/Naturalist Biomes Add-On BP/scripts/main.js`.
 
-An automated source audit currently identifies approximately 348 named functions, 108 event subscriptions, and dozens of scheduled tick/timeout/job operations. The exact report is generated as \`nbport_script_api_audit.json\`.
+An automated source audit currently identifies approximately 348 named functions, 108 event subscriptions, and dozens of scheduled tick/timeout/job operations. The exact report is generated as `nbport_script_api_audit.json`.
 
 ## Behavior clusters identified in the original script
 
@@ -27,4 +27,4 @@ This file is Bedrock Script API code and cannot run on Forge. It must be rewritt
 - Server/client state synchronization for discovery progress, player camera/fade behavior and animations.
 - Native Block, Entity, Mob, AI goal, interaction, command and loot implementations.
 
-No script behavior should be considered ported merely because the source JavaScript remains in \`nb_extracted/\`. The audit report is evidence of the remaining surface area, not a behavior conversion.
+No script behavior should be considered ported merely because the source JavaScript remains in `nb_extracted/`. The audit report is evidence of the remaining surface area, not a behavior conversion.

@@ -9,10 +9,6 @@ OUTPUT = ROOT / "build/generated/resources/port/nbport_script_api_audit.json"
 
 def main():
     source = SOURCE.read_text(encoding="utf-8-sig")
-    events = Counter(
-        match.group(2)
-        for match in re.finditer(r"(?:world|system)\d*\.(?:beforeEvents|afterEvents)\.([A-Za-z0-9_]+)\.subscribe", source)
-    )
     # Event subscriptions are captured separately with their event namespace.
     event_details = Counter(
         match.group(1) + "." + match.group(2)
