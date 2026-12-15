@@ -236,33 +236,23 @@ class FeatureConverter:
             self.resolution_cache[name] = result
             return result, None
         if kind in ("minecraft:scatter_feature", "minecraft:search_feature", "minecraft:snap_to_surface_feature"):
-            target = source.get("places_feature")
+            target = source.get("feature_to_snap") if kind == "minecraft:snap_to_surface_feature" else source.get("places_feature")
             result, error = self.resolve(target, active)
             if not result:
                 return [], error or "nested feature unresolved"
             if kind == "minecraft:search_feature":
                 return [], "search feature requires Java environment-scan placement semantics"
+
             modifiers = []
             if kind == "minecraft:scatter_feature":
-                count = source.get("iterations", 1)
-                if isinstance(count, int):
-                    if count > 1:
-                        modifiers.append({"type":"minecraft:count","count":count})
-                elif isinstance(count, str):
-                    import re
-                    random_count = re.fullmatch(r"\s*math\.random_integer\(\s*(\d+)\s*,\s*(\d+)\s*\)\s*", count)
-                    if random_count:
-                        minimum, maximum = map(int, random_count.groups())
-                        if minimum < 0 or maximum < minimum:
-                            return [], "invalid random_integer scatter bounds"
-                        modifiers.append({"type":"minecraft:count","count":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}})
-                    else:
-                        return [], "dynamic Molang scatter iteration expression"
-                else:
-                    return [], "unsupported scatter iteration value"
+                count, error = self.count_modifier(source.get("iterations", 1))
+                if error:
+                    return [], error
+                if count:
+                    modifiers.append(count)
                 chance = source.get("scatter_chance")
-                if isinstance(chance, (int,float)) and chance < 100:
-                    if chance <= 0 or 100 % int(chance) != 0:
+                if isinstance(chance, (int, float)) and chance < 100:
+                    if chance <= 0 or int(chance) != chance or 100 % int(chance) != 0:
                         return [], "scatter_chance cannot be represented exactly by Java rarity_filter"
                     modifiers.append({"type":"minecraft:rarity_filter","chance":100 // int(chance)})
                 x = source.get("x", 0)
@@ -288,14 +278,61 @@ class FeatureConverter:
                 elif isinstance(y, int) and y == 0:
                     pass
                 elif isinstance(y, int):
-                    return [], "non-zero fixed scatter y offset needs an explicit Java offset modifier"
+                    modifiers.append({"type":"minecraft:random_offset","xz_spread":0,"y_spread":y})
                 elif isinstance(y, dict):
                     return [], "scatter y distribution requires a Java height range translation"
                 else:
                     return [], "unsupported scatter y expression"
+
             if kind == "minecraft:snap_to_surface_feature":
-                modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
-            return [(feature, local + modifiers) for feature,local in result], None
+                surface = source.get("surface", "floor")
+                if surface not in {"floor", "ceiling"}:
+                    return [], "unsupported snap_to_surface surface: " + str(surface)
+                try:
+                    max_steps = int(source.get("vertical_search_range", 1))
+                except (TypeError, ValueError):
+                    return [], "invalid snap_to_surface vertical_search_range"
+                if not 1 <= max_steps <= 32:
+                    return [], "snap_to_surface vertical_search_range must be between 1 and 32"
+                allowed_blocks = source.get("allowed_surface_blocks", [])
+                if not isinstance(allowed_blocks, list) or not allowed_blocks:
+                    return [], "snap_to_surface has no allowed_surface_blocks"
+                normalized_blocks = []
+                for block in allowed_blocks:
+                    if not isinstance(block, str) or ":" not in block:
+                        return [], "invalid snap_to_surface allowed surface block"
+                    namespace, block_path = block.split(":", 1)
+                    if namespace == "sf_biomes":
+                        namespace = "nbport"
+                    normalized_blocks.append(namespace + ":" + block_path)
+
+                direction = "down" if surface == "floor" else "up"
+                vertical_offset = 1 if surface == "floor" else -1
+                modifiers.extend([
+                    {
+                        "_after_rule": True,
+                        "type":"minecraft:environment_scan",
+                        "direction_of_search":direction,
+                        "max_steps":max_steps,
+                        "target_condition":{
+                            "type":"minecraft:matching_blocks",
+                            "blocks":normalized_blocks
+                        }
+                    },
+                    {
+                        "_after_rule": True,
+                        "type":"minecraft:random_offset",
+                        "xz_spread":{"type":"minecraft:constant","value":0},
+                        "y_spread":{"type":"minecraft:constant","value":vertical_offset}
+                    }
+                ])
+
+            merged_results = []
+            for feature, local_modifiers in result:
+                before = [modifier for modifier in local_modifiers if not modifier.get("_after_rule")]
+                after = [modifier for modifier in local_modifiers if modifier.get("_after_rule")]
+                merged_results.append((feature, before + modifiers + after))
+            return merged_results, None
         if kind == "minecraft:sequence_feature":
             results = []
             for target in source.get("features", []):
@@ -431,11 +468,20 @@ class FeatureConverter:
                 for index,(configured_id,nested_modifiers) in enumerate(resolved):
                     placed_name = rule_name if len(resolved)==1 else f"{rule_name}_{index}"
                     placed_id = "nbport:" + placed_name
-                    placement = list(nested_modifiers) + list(distribution)
+                    before_rule = [
+                        {key:value for key,value in modifier.items() if key != "_after_rule"}
+                        for modifier in nested_modifiers if not modifier.get("_after_rule")
+                    ]
+                    after_rule = [
+                        {key:value for key,value in modifier.items() if key != "_after_rule"}
+                        for modifier in nested_modifiers if modifier.get("_after_rule")
+                    ]
+                    placement = before_rule + list(distribution)
                     if not any(m.get("type")=="minecraft:in_square" for m in placement):
                         placement.append({"type":"minecraft:in_square"})
                     if not any(m.get("type")=="minecraft:heightmap" for m in placement):
                         placement.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
+                    placement.extend(after_rule)
                     placement.append({"type":"minecraft:biome"})
                     write(FEATURE_ROOT / "placed_feature" / (placed_name + ".json"), {
                         "feature":configured_id,
