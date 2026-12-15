@@ -57,7 +57,8 @@ def sourceTools = [
     "generateRecipesPort": ["tools/generate_recipes.py", "nb_extracted/Naturalist Biomes Add-On BP/recipes"],
     "generateLootPort": ["tools/generate_loot.py", "nb_extracted/Naturalist Biomes Add-On BP/loot_tables"],
     "generateFeaturesPort": ["tools/generate_features.py", "nb_extracted/Naturalist Biomes Add-On BP/features", "nb_extracted/Naturalist Biomes Add-On BP/feature_rules"],
-    "generateTagsPort": ["tools/generate_tags.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks"]
+    "generateTagsPort": ["tools/generate_tags.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks"],
+    "auditScriptPort": ["tools/audit_bedrock_script.py", "nb_extracted/Naturalist Biomes Add-On BP/scripts"]
 ]
 
 sourceTools.each { taskName, inputPaths ->
@@ -82,7 +83,7 @@ tasks.named("compileJava").configure {
 }
 
 tasks.named("processResources").configure {
-    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort"
+    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort", "auditScriptPort"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 

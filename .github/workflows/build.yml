@@ -38,6 +38,7 @@ jobs:
           python tools/generate_loot.py
           python tools/generate_features.py
           python tools/generate_tags.py
+          python tools/audit_bedrock_script.py
           python tools/validate_port.py
       - name: Build Forge mod
         run: gradle build --no-daemon

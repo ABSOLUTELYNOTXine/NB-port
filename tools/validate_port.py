@@ -95,7 +95,9 @@ def main():
         RES / "nbport_asset_conversion_report.json",
         RES / "nbport_recipe_conversion_report.json",
         RES / "nbport_loot_conversion_report.json",
-        RES / "nbport_feature_conversion_report.json"
+        RES / "nbport_feature_conversion_report.json",
+        RES / "nbport_tag_conversion_report.json",
+        RES / "nbport_script_api_audit.json"
     ]
     missing_reports = [p.name for p in report_paths if not p.exists()]
     check(not missing_reports, "Missing conversion reports: " + ", ".join(missing_reports), errors)
