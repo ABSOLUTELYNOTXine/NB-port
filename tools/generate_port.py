@@ -115,7 +115,7 @@ def source_states(root, enum_types):
             elif key == "corner_and_cardinal_direction":
                 states["cardinal_direction"] = 'DirectionProperty.create("cardinal_direction", Direction.Plane.HORIZONTAL)'
                 values = ["none", "inner_left", "inner_right", "outer_left", "outer_right"]
-                digest = hashlib.sha1("\\0".join(values).encode("utf-8")).hexdigest()[:10]
+                digest = hashlib.sha1("\0".join(values).encode("utf-8")).hexdigest()[:10]
                 enum_name = "PortState_" + digest
                 enum_types[enum_name] = values
                 states["corner"] = f'EnumProperty.create("corner", {enum_name}.class)'
