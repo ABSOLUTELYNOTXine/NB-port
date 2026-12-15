@@ -64,6 +64,7 @@ jobs:
           path: |
             build/generated/resources/port/nbport_*_report.json
             build/generated/resources/port/data/nbport/port_entities.json
+            build/generated/resources/port/data/nbport/nbport_entity_conversion_report.json
       - uses: actions/upload-artifact@v4
         with:
           name: naturalist-biomes-forge-1.20.1
