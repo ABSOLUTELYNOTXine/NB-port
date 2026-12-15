@@ -266,12 +266,23 @@ class FeatureConverter:
                         return [], "non-uniform scatter x/z distribution"
                     if x_extent == [0,15] and z_extent == [0,15]:
                         modifiers.append({"type":"minecraft:in_square"})
-                    elif x_extent == z_extent and isinstance(x_extent, list) and len(x_extent) == 2 and x_extent[0] == -x_extent[1]:
-                        modifiers.append({"type":"minecraft:random_offset","xz_spread":int(x_extent[1]),"y_spread":0})
+                    elif x_extent == z_extent and isinstance(x_extent, list) and len(x_extent) == 2:
+                        minimum, maximum = x_extent
+                        if not all(isinstance(value, int) for value in (minimum, maximum)) or minimum < -16 or maximum > 16 or minimum > maximum:
+                            return [], "scatter x/z uniform extent is outside Java random_offset bounds"
+                        if minimum != 0 or maximum != 0:
+                            modifiers.append({
+                                "type":"minecraft:random_offset",
+                                "xz_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum},
+                                "y_spread":0
+                            })
                     elif x_extent != [0,0] or z_extent != [0,0]:
                         return [], "scatter x/z extent has no exact Java placement equivalent"
+                elif isinstance(x, int) and isinstance(z, int) and x == z and -16 <= x <= 16:
+                    if x != 0:
+                        modifiers.append({"type":"minecraft:random_offset","xz_spread":x,"y_spread":0})
                 elif x not in (0,None) or z not in (0,None):
-                    return [], "numeric scatter x/z offsets require a Java offset modifier"
+                    return [], "numeric scatter x/z offsets cannot share one Java xz provider"
                 y = source.get("y", 0)
                 if isinstance(y, str) and "heightmap" in y:
                     modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
@@ -280,7 +291,17 @@ class FeatureConverter:
                 elif isinstance(y, int):
                     modifiers.append({"type":"minecraft:random_offset","xz_spread":0,"y_spread":y})
                 elif isinstance(y, dict):
-                    return [], "scatter y distribution requires a Java height range translation"
+                    extent = y.get("extent")
+                    if y.get("distribution") != "uniform" or not isinstance(extent, list) or len(extent) != 2:
+                        return [], "scatter y distribution is not a Java uniform IntProvider"
+                    minimum, maximum = extent
+                    if not all(isinstance(value, int) for value in (minimum, maximum)) or minimum < -16 or maximum > 16 or minimum > maximum:
+                        return [], "scatter y uniform extent is outside Java random_offset bounds"
+                    modifiers.append({
+                        "type":"minecraft:random_offset",
+                        "xz_spread":0,
+                        "y_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}
+                    })
                 else:
                     return [], "unsupported scatter y expression"
 
@@ -416,15 +437,41 @@ class FeatureConverter:
                 return None, "non-uniform feature-rule x/z distribution"
             if x_extent == [0,15] and z_extent == [0,15]:
                 modifiers.append({"type":"minecraft:in_square"})
-            elif x_extent == z_extent and isinstance(x_extent, list) and len(x_extent) == 2 and x_extent[0] == -x_extent[1]:
-                modifiers.append({"type":"minecraft:random_offset","xz_spread":int(x_extent[1]),"y_spread":0})
+            elif x_extent == z_extent and isinstance(x_extent, list) and len(x_extent) == 2:
+                minimum, maximum = x_extent
+                if not all(isinstance(value, int) for value in (minimum, maximum)) or minimum < -16 or maximum > 16 or minimum > maximum:
+                    return None, "feature-rule x/z uniform extent is outside Java random_offset bounds"
+                if minimum != 0 or maximum != 0:
+                    modifiers.append({
+                        "type":"minecraft:random_offset",
+                        "xz_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum},
+                        "y_spread":0
+                    })
             else:
                 return None, "feature-rule x/z extent has no exact Java placement equivalent"
+        elif isinstance(x, int) and isinstance(z, int) and x == z and -16 <= x <= 16:
+            if x != 0:
+                modifiers.append({"type":"minecraft:random_offset","xz_spread":x,"y_spread":0})
         elif x not in (None,0) or z not in (None,0):
-            return None, "numeric feature-rule x/z offsets need a Java offset modifier"
+            return None, "numeric feature-rule x/z offsets cannot share one Java xz provider"
         y = distribution.get("y")
         if isinstance(y, str) and "heightmap" in y:
             modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
+        elif isinstance(y, int) and -16 <= y <= 16:
+            if y != 0:
+                modifiers.append({"type":"minecraft:random_offset","xz_spread":0,"y_spread":y})
+        elif isinstance(y, dict):
+            extent = y.get("extent")
+            if y.get("distribution") != "uniform" or not isinstance(extent, list) or len(extent) != 2:
+                return None, "feature-rule y distribution is not a Java uniform IntProvider"
+            minimum, maximum = extent
+            if not all(isinstance(value, int) for value in (minimum, maximum)) or minimum < -16 or maximum > 16 or minimum > maximum:
+                return None, "feature-rule y uniform extent is outside Java random_offset bounds"
+            modifiers.append({
+                "type":"minecraft:random_offset",
+                "xz_spread":0,
+                "y_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}
+            })
         elif y not in (None, 0):
             return None, "feature-rule y expression needs a Java heightmap/offset translation"
         return modifiers, None
