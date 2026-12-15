@@ -18,6 +18,11 @@ public final class PortPlacementModifiers {
         new ResourceLocation(NBPort.MOD_ID, "environment_scan"),
         () -> PortEnvironmentScanPlacement.CODEC
     );
+    public static final PlacementModifierType<PortBedrockScatterPlacement> BEDROCK_SCATTER = Registry.register(
+        BuiltInRegistries.PLACEMENT_MODIFIER_TYPE,
+        new ResourceLocation(NBPort.MOD_ID, "bedrock_scatter"),
+        () -> PortBedrockScatterPlacement.CODEC
+    );
 
     private PortPlacementModifiers() {
     }
