@@ -655,6 +655,7 @@ def main():
         "unsupported_structure_entities": int(report.get("unsupported_entities", 0)),
         "unrepresentable_secondary_layers": int(report.get("unrepresentable_secondary_layers", 0)),
         "waterlogged_blocks_merged": int(report.get("waterlogged_blocks_merged", 0)),
+        "implicit_water_layers": int(report.get("implicit_water_layers", 0)),
         "bedrock_block_entity_payloads_not_converted": int(report.get("block_entity_payloads", 0)),
         "invalid_source_block_ids": int(report.get("invalid_block_ids", 0)),
         "unknown_source_state_properties": int(report.get("unknown_state_properties", 0)),
