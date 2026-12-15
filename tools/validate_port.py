@@ -40,6 +40,29 @@ def main():
     source_features = sorted((BP / "features").rglob("*.json"))
     source_rules = sorted((BP / "feature_rules").rglob("*.json"))
 
+    source_structures = sorted((BP / "structures").rglob("*.mcstructure"))
+    structure_report_path = RES / "nbport_structure_conversion_report.json"
+    structure_report = {}
+    if structure_report_path.exists():
+        structure_report = load(structure_report_path)
+        converted_structures = structure_report.get("converted_structures", 0)
+        failed_structures = structure_report.get("failed_structures", 0)
+        missing_structure_references = structure_report.get("missing_structure_references", [])
+        duplicate_structure_ids = structure_report.get("duplicate_structure_ids", {})
+        generated_structures = list((RES / "data/nbport/structures").rglob("*.nbt"))
+        check(structure_report.get("source_structure_files") == len(source_structures),
+              f"Structure report source count mismatch: expected {len(source_structures)}, found {structure_report.get('source_structure_files')}", errors)
+        check(converted_structures == len(generated_structures),
+              f"Structure output count mismatch: report says {converted_structures}, found {len(generated_structures)}", errors)
+        check(failed_structures == 0, f"Structure converter failed to convert {failed_structures} source structures", errors)
+        check(not missing_structure_references,
+              f"Structure feature references unresolved: {len(missing_structure_references)}", errors)
+        check(not duplicate_structure_ids,
+              f"Duplicate structure identifiers: {len(duplicate_structure_ids)}", errors)
+    else:
+        generated_structures = []
+        errors.append("Missing structure conversion report: nbport_structure_conversion_report.json")
+
     source_entities = sorted((BP / "entities").rglob("*.behavior.json"))
     entity_report_path = RES / "data/nbport/nbport_entity_conversion_report.json"
     entity_data_path = RES / "data/nbport/port_entities.json"
@@ -152,6 +175,7 @@ def main():
         RES / "nbport_recipe_conversion_report.json",
         RES / "nbport_loot_conversion_report.json",
         RES / "nbport_feature_conversion_report.json",
+        RES / "nbport_structure_conversion_report.json",
         RES / "nbport_tag_conversion_report.json",
         RES / "nbport_script_api_audit.json"
     ]
@@ -166,6 +190,8 @@ def main():
         "source_loot_tables":len(source_loot),
         "source_features":len(source_features),
         "source_feature_rules":len(source_rules),
+        "source_structure_files":len(source_structures),
+        "converted_structures":len(generated_structures),
         "source_entity_behavior_files":len(source_entities),
         "converted_living_entities":len(converted_entities),
         "skipped_entity_behavior_files":entity_skipped_count,
