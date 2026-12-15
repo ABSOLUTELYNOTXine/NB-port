@@ -1,16 +1,21 @@
+import hashlib
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BP = ROOT / "nb_extracted" / "Naturalist Biomes Add-On BP"
-OUTPUT = ROOT / "build" / "generated" / "sources" / "port" / "java" / "dev" / "xine" / "nbport" / "registry" / "GeneratedContent.java"
+OUTPUT = ROOT / "build/generated/sources/port/java/dev/xine/nbport/registry/GeneratedContent.java"
 VALID_ID = re.compile(r"^[a-z0-9_./-]+$")
 
 
 def read_json(path):
     with path.open("r", encoding="utf-8-sig") as stream:
         return json.load(stream)
+
+
+def java_string(value):
+    return json.dumps(str(value))
 
 
 def resource_id(document):
@@ -51,13 +56,65 @@ def block_shape(components, key, default):
         (float(origin[1]) + float(size[1])) / 16.0,
         (float(origin[2]) + float(size[2]) + 8.0) / 16.0
     ]
-    for index in (3,4,5):
-        if coords[index] <= coords[index-3]:
-            coords[index] = coords[index-3] + 0.001
-    return "Shapes.box(" + ", ".join(f"{v:.5f}D" for v in coords) + ")"
+    for index in (3, 4, 5):
+        if coords[index] <= coords[index - 3]:
+            coords[index] = coords[index - 3] + 0.001
+    return "Shapes.box(" + ", ".join(f"{value:.5f}D" for value in coords) + ")"
 
 
-def block_definition(path):
+def parse_state(name, specification, enum_types):
+    property_name = name.split(":")[-1]
+    if isinstance(specification, dict) and "values" in specification:
+        values = specification["values"]
+        if isinstance(values, dict) and "min" in values and "max" in values:
+            return f"IntegerProperty.create({java_string(property_name)}, {int(values['min'])}, {int(values['max'])})"
+        specification = values
+    if not isinstance(specification, list) or not specification:
+        return None
+    if all(isinstance(value, bool) for value in specification):
+        return f"BooleanProperty.create({java_string(property_name)})"
+    if all(isinstance(value, int) and not isinstance(value, bool) for value in specification):
+        ordered = sorted(set(specification))
+        if ordered == list(range(ordered[0], ordered[-1] + 1)):
+            return f"IntegerProperty.create({java_string(property_name)}, {ordered[0]}, {ordered[-1]})"
+        return None
+    if all(isinstance(value, str) for value in specification):
+        values = list(dict.fromkeys(specification))
+        digest = hashlib.sha1("\0".join(values).encode("utf-8")).hexdigest()[:10]
+        enum_name = "PortState_" + digest
+        enum_types[enum_name] = values
+        return f"EnumProperty.create({java_string(property_name)}, {enum_name}.class)"
+    return None
+
+
+def source_states(root, enum_types):
+    description = root.get("description", {})
+    states = {}
+    for name, spec in description.get("states", {}).items():
+        expression = parse_state(name, spec, enum_types)
+        if expression:
+            states[name.split(":")[-1]] = expression
+    for trait in description.get("traits", {}).values():
+        if not isinstance(trait, dict):
+            continue
+        for state_name in trait.get("enabled_states", []):
+            key = state_name.split(":")[-1]
+            if key in states:
+                continue
+            if key == "cardinal_direction":
+                states[key] = 'DirectionProperty.create("cardinal_direction", Direction.Plane.HORIZONTAL)'
+            elif key == "block_face":
+                states[key] = 'DirectionProperty.create("block_face")'
+            elif key == "vertical_half":
+                values = ["bottom", "top"]
+                digest = hashlib.sha1("\0".join(values).encode("utf-8")).hexdigest()[:10]
+                enum_name = "PortState_" + digest
+                enum_types[enum_name] = values
+                states[key] = f'EnumProperty.create("vertical_half", {enum_name}.class)'
+    return states
+
+
+def block_definition(path, enum_types):
     document = read_json(path)
     root = document.get("minecraft:block", {})
     identifier = resource_id(document)
@@ -65,11 +122,7 @@ def block_definition(path):
         return None
     components = root.get("components", {})
     mining = components.get("minecraft:destructible_by_mining", {})
-    explosion = components.get("minecraft:destructible_by_explosion", {})
-    if mining is False:
-        hardness = -1.0
-    else:
-        hardness = component_value(components, "minecraft:destructible_by_mining", "seconds_to_destroy", 1.5)
+    hardness = -1.0 if mining is False else component_value(components, "minecraft:destructible_by_mining", "seconds_to_destroy", 1.5)
     resistance = component_value(components, "minecraft:destructible_by_explosion", "explosion_resistance", 6.0)
     light = component_value(components, "minecraft:light_emission", "emission", 0)
     friction = component_value(components, "minecraft:friction", "value", 0.6)
@@ -77,16 +130,13 @@ def block_definition(path):
     jump = component_value(components, "minecraft:jump_modifier", "value", 1.0)
     random_ticks = "minecraft:random_ticking" in components or "minecraft:tick" in components
     tags = set(components)
-    requires_tool = any(tag in tags for tag in (
-        "tag:minecraft:is_pickaxe_item_destructible",
-        "tag:minecraft:is_axe_item_destructible",
-        "tag:minecraft:is_shovel_item_destructible"
-    ))
+    requires_tool = any("is_" + tool + "_item_destructible" in tag for tag in tags for tool in ("pickaxe", "axe", "shovel", "hoe", "shears"))
     material = components.get("minecraft:material_instances", {})
     no_occlusion = any(
-        isinstance(entry, dict) and entry.get("render_method") in {"blend", "alpha_test", "alpha_test_single_sided"}
+        isinstance(entry, dict) and entry.get("render_method") in {"blend", "alpha_test", "alpha_test_single_sided", "alpha_test_to_opaque"}
         for entry in material.values()
     )
+    states = source_states(root, enum_types)
     return {
         "id": identifier,
         "hardness": max(-1.0, min(hardness, 100.0)),
@@ -99,7 +149,8 @@ def block_definition(path):
         "requires_tool": requires_tool,
         "no_occlusion": no_occlusion,
         "collision": block_shape(components, "minecraft:collision_box", True),
-        "outline": block_shape(components, "minecraft:selection_box", True)
+        "outline": block_shape(components, "minecraft:selection_box", True),
+        "states": states
     }
 
 
@@ -108,8 +159,7 @@ def item_definition(path):
     identifier = resource_id(document)
     if not identifier:
         return None
-    root = document.get("minecraft:item", {})
-    components = root.get("components", {})
+    components = document.get("minecraft:item", {}).get("components", {})
     stack = components.get("minecraft:max_stack_size", 64)
     if isinstance(stack, dict):
         stack = stack.get("value", 64)
@@ -117,32 +167,50 @@ def item_definition(path):
         stack = int(stack)
     except (TypeError, ValueError):
         stack = 64
-    max_damage = components.get("minecraft:durability", {})
-    if isinstance(max_damage, dict):
-        max_damage = max_damage.get("max_durability", 0)
+    damage = components.get("minecraft:durability", {})
+    if isinstance(damage, dict):
+        damage = damage.get("max_durability", 0)
     else:
-        max_damage = 0
+        damage = 0
     try:
-        max_damage = int(max_damage)
+        damage = int(damage)
     except (TypeError, ValueError):
-        max_damage = 0
-    return {"id": identifier, "stack": max(1, min(stack, 99)), "max_damage": max(0, max_damage)}
+        damage = 0
+    return {"id": identifier, "stack": max(1, min(stack, 99)), "max_damage": max(0, damage)}
 
 
-def java_float(value):
-    return f"{value:.4f}F"
+def emit_enum(enum_name, values):
+    lines = [f"    private enum {enum_name} implements StringRepresentable {{"]
+    constants = []
+    used = set()
+    for index, value in enumerate(values):
+        token = re.sub(r"[^A-Z0-9_]", "_", value.upper())
+        if not token or token[0].isdigit():
+            token = "VALUE_" + token
+        base = token
+        suffix = 2
+        while token in used:
+            token = f"{base}_{suffix}"
+            suffix += 1
+        used.add(token)
+        constants.append(f"        {token}({java_string(value)})")
+    lines.extend([",\n".join(constants) + ";", "        private final String serializedName;",
+                  f"        {enum_name}(String serializedName) {{ this.serializedName = serializedName; }}",
+                  "        @Override public String getSerializedName() { return this.serializedName; }",
+                  "    }"])
+    return lines
 
 
 def generate():
-    block_files = sorted((BP / "blocks").rglob("*.block.json"))
-    item_files = sorted((BP / "items").rglob("*.item.json"))
+    enum_types = {}
     blocks_by_id = {}
-    for path in block_files:
-        entry = block_definition(path)
+    for path in sorted((BP / "blocks").rglob("*.block.json")):
+        entry = block_definition(path, enum_types)
         if entry:
             blocks_by_id.setdefault(entry["id"], entry)
+
     standalone_items = {}
-    for path in item_files:
+    for path in sorted((BP / "items").rglob("*.item.json")):
         entry = item_definition(path)
         if entry and entry["id"] not in blocks_by_id:
             standalone_items.setdefault(entry["id"], entry)
@@ -152,12 +220,20 @@ def generate():
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
+        "import net.minecraft.core.Direction;",
         "import net.minecraft.core.registries.BuiltInRegistries;",
         "import net.minecraft.resources.ResourceLocation;",
+        "import net.minecraft.util.StringRepresentable;",
         "import net.minecraft.world.item.BlockItem;",
         "import net.minecraft.world.item.Item;",
         "import net.minecraft.world.level.block.Block;",
         "import net.minecraft.world.level.block.state.BlockBehaviour;",
+        "import net.minecraft.world.level.block.state.StateDefinition;",
+        "import net.minecraft.world.level.block.state.BlockState;",
+        "import net.minecraft.world.level.block.state.properties.BooleanProperty;",
+        "import net.minecraft.world.level.block.state.properties.DirectionProperty;",
+        "import net.minecraft.world.level.block.state.properties.EnumProperty;",
+        "import net.minecraft.world.level.block.state.properties.IntegerProperty;",
         "import net.minecraft.world.phys.shapes.Shapes;",
         "import net.minecraft.world.phys.shapes.VoxelShape;",
         "import net.minecraftforge.eventbus.api.IEventBus;",
@@ -171,36 +247,63 @@ def generate():
         "    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NBPort.MOD_ID);",
         "    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NBPort.MOD_ID);",
         "    private static final Map<String, RegistryObject<Block>> BLOCKS_BY_ID = new LinkedHashMap<>();",
-        "",
-        "    static {"
+        ""
     ]
-    for entry in blocks_by_id.values():
+    for enum_name, values in enum_types.items():
+        lines.extend(emit_enum(enum_name, values))
+        lines.append("")
+    lines.extend(["    static {"])
+    for index, entry in enumerate(blocks_by_id.values()):
+        local = f"properties_{index}"
         lines.append(
-            "        registerBlock("
-            f"\"{entry['id']}\", {java_float(entry['hardness'])}, {java_float(entry['resistance'])}, "
-            f"{entry['light']}, {java_float(entry['friction'])}, {java_float(entry['speed'])}, "
-            f"{java_float(entry['jump'])}, {str(entry['random_ticks']).lower()}, "
-            f"{str(entry['requires_tool']).lower()}, {str(entry['no_occlusion']).lower()}, "
-            f"{entry['collision']}, {entry['outline']});"
+            f"        BlockBehaviour.Properties {local} = BlockBehaviour.Properties.of()"
+            f".strength({entry['hardness']:.4f}F, {entry['resistance']:.4f}F)"
+            f".friction({entry['friction']:.4f}F).speedFactor({entry['speed']:.4f}F).jumpFactor({entry['jump']:.4f}F);"
         )
+        if entry["light"] > 0:
+            lines.append(f"        {local}.lightLevel(state -> {entry['light']});")
+        if entry["random_ticks"]:
+            lines.append(f"        {local}.randomTicks();")
+        if entry["requires_tool"]:
+            lines.append(f"        {local}.requiresCorrectToolForDrops();")
+        if entry["no_occlusion"]:
+            lines.append(f"        {local}.noOcclusion();")
+        state_lines = ", ".join(entry["states"].values())
+        if entry["states"]:
+            lines.append(
+                f"        registerStatefulBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']},"
+                f" new net.minecraft.world.level.block.state.properties.Property<?>[] {{{state_lines}}});"
+            )
+        else:
+            lines.append(
+                f"        registerBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']});"
+            )
     for entry in standalone_items.values():
         properties = f"new Item.Properties().stacksTo({entry['stack']})"
         if entry["max_damage"] > 0:
             properties = f"new Item.Properties().durability({entry['max_damage']})"
         lines.append(f"        ITEMS.register(\"{entry['id']}\", () -> new Item({properties}));")
-
     lines.extend([
         "    }",
         "",
         "    private GeneratedContent() {}",
         "",
-        "    private static void registerBlock(String id, float hardness, float resistance, int light, float friction, float speed, float jump, boolean randomTicks, boolean requiresTool, boolean noOcclusion, VoxelShape collision, VoxelShape outline) {",
-        "        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(hardness, resistance).friction(friction).speedFactor(speed).jumpFactor(jump);",
-        "        if (light > 0) properties.lightLevel(state -> light);",
-        "        if (randomTicks) properties.randomTicks();",
-        "        if (requiresTool) properties.requiresCorrectToolForDrops();",
-        "        if (noOcclusion) properties.noOcclusion();",
+        "    private static void registerBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline) {",
         "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortShapeBlock(properties, collision, outline));",
+        "        BLOCKS_BY_ID.put(id, block);",
+        "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
+        "    }",
+        "",
+        "    private static void registerStatefulBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, net.minecraft.world.level.block.state.properties.Property<?>[] stateProperties) {",
+        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new Block(properties) {",
+        "            @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {",
+        "                super.createBlockStateDefinition(builder);",
+        "                builder.add(stateProperties);",
+        "            }",
+        "            @Override public VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) { return outline; }",
+        "            @Override public VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) { return collision; }",
+        "            @Override public VoxelShape getOcclusionShape(BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) { return collision; }",
+        "        });",
         "        BLOCKS_BY_ID.put(id, block);",
         "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
         "    }",
@@ -217,19 +320,15 @@ def generate():
         "        return BuiltInRegistries.BLOCK.get(new ResourceLocation(namespace, id));",
         "    }",
         "",
-        "    public static void register(IEventBus modBus) {",
-        "        BLOCKS.register(modBus);",
-        "        ITEMS.register(modBus);",
-        "    }",
-        "",
+        "    public static void register(IEventBus modBus) { BLOCKS.register(modBus); ITEMS.register(modBus); }",
         "    public static int blockCount() { return BLOCKS_BY_ID.size(); }",
-        "    public static int itemCount() { return ITEMS.getEntries().size(); }",
         "}",
         ""
     ])
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Generated {len(blocks_by_id)} block registrations and {len(standalone_items)} standalone items.")
+    print(f"Generated {len(blocks_by_id)} block registrations ({sum(len(v['states']) > 0 for v in blocks_by_id.values())} stateful) and {len(standalone_items)} standalone items.")
+    print(f"Generated {len(enum_types)} source-backed state enums.")
 
 
 if __name__ == "__main__":

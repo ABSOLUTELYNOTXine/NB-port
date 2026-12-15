@@ -91,12 +91,14 @@ def main():
         if data is None:
             skipped.append({"source":path.relative_to(BP).as_posix(),"reason":reason})
             continue
-        identifier = path.name.removesuffix(".recipe.json")
-        (OUT / (identifier + ".json")).write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
+        identifier = path.relative_to(BP / "recipes").as_posix().removesuffix(".recipe.json")
+        output = OUT / (identifier + ".json")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
         converted += 1
     report = {"converted":converted,"skipped_count":len(skipped),"skipped":skipped}
-    out = OUT.parent.parent / "nbport_recipe_conversion_report.json"
-    out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    report_path = OUT.parent.parent / "nbport_recipe_conversion_report.json"
+    report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(f"Recipes converted: {converted}; manual translation required: {len(skipped)}")
 
 
