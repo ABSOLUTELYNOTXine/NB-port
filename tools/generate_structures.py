@@ -220,7 +220,7 @@ def compound_tag(values):
 
 
 def list_tag(element_type, values):
-    return (9, (element_type, values))
+    return (element_type, values)
 
 
 def java_structure_bytes(size, palette, blocks, entities):
@@ -561,7 +561,6 @@ def convert_structure(path, state_allowlist, report):
     report.update(local_report)
     report["source_blocks"] += volume
     report["placed_blocks"] += len(blocks)
-    report["converted_structures"] += 1
     report["total_palette_entries"] += len(palette)
     return size_values, palette, blocks, entities
 
@@ -587,6 +586,7 @@ def main():
             size, palette, blocks, entities = convert_structure(path, state_allowlist, report)
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(java_structure_bytes(size, palette, blocks, entities))
+            report["converted_structures"] += 1
             converted_ids.add(structure_id)
             destination_ids.setdefault(structure_id, []).append(path.relative_to(SOURCE_ROOT).as_posix())
             report["output_bytes"] += output.stat().st_size
