@@ -55,6 +55,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build Forge mod
         run: gradle build --no-daemon
+      - name: Upload port conversion reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: naturalist-biomes-port-reports
+          if-no-files-found: warn
+          path: |
+            build/generated/resources/port/nbport_*_report.json
+            build/generated/resources/port/data/nbport/port_entities.json
       - uses: actions/upload-artifact@v4
         with:
           name: naturalist-biomes-forge-1.20.1
