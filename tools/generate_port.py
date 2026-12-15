@@ -87,17 +87,31 @@ def parse_state(name, specification, enum_types):
     return None
 
 
+def is_source_leaves(components):
+    return any(
+        key.startswith("sf_biomes:") and "leaves" in key
+        for key in components
+    )
+
+
 def source_states(root, enum_types):
     description = root.get("description", {})
+    components = root.get("components", {})
+    leaf_block = is_source_leaves(components)
     states = {}
     for name, spec in description.get("states", {}).items():
+        property_name = name.split(":")[-1]
+        if leaf_block and property_name in {"persistent_bit", "distance"}:
+            continue
         expression = parse_state(name, spec, enum_types)
         if expression:
-            states[name.split(":")[-1]] = expression
-    components = root.get("components", {})
+            states[property_name] = expression
     liquid_detection = components.get("minecraft:liquid_detection", {})
     rules = liquid_detection.get("detection_rules", []) if isinstance(liquid_detection, dict) else []
-    if any(isinstance(rule, dict) and rule.get("can_contain_liquid") and rule.get("liquid_type", "water") == "water" for rule in rules):
+    if not leaf_block and any(
+        isinstance(rule, dict) and rule.get("can_contain_liquid") and rule.get("liquid_type", "water") == "water"
+        for rule in rules
+    ):
         states["waterlogged"] = 'BooleanProperty.create("waterlogged")'
     for trait in description.get("traits", {}).values():
         if not isinstance(trait, dict):
@@ -179,9 +193,11 @@ def block_definition(path, enum_types):
         isinstance(entry, dict) and entry.get("render_method") in {"blend", "alpha_test", "alpha_test_single_sided", "alpha_test_to_opaque"}
         for entry in material.values()
     )
+    leaf_block = is_source_leaves(components)
     states = source_states(root, enum_types)
     return {
         "id": identifier,
+        "leaves": leaf_block,
         "hardness": max(-1.0, min(hardness, 100.0)),
         "resistance": max(0.0, min(resistance, 3600000.0)),
         "light": max(0, min(int(light), 15)),
@@ -304,6 +320,7 @@ def generate():
         "import net.minecraftforge.registries.RegistryObject;",
         "import dev.xine.nbport.NBPort;",
         "import dev.xine.nbport.block.PortShapeBlock;",
+        "import dev.xine.nbport.block.PortLeavesBlock;",
         "",
         "public final class GeneratedContent {",
         "    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NBPort.MOD_ID);",
@@ -323,7 +340,7 @@ def generate():
 
     state_classes = {}
     for index, entry in enumerate(blocks_by_id.values()):
-        if not entry["states"]:
+        if not entry["states"] and not entry["leaves"]:
             continue
         class_name = f"GeneratedStateBlock_{index}"
         property_fields = []
@@ -331,14 +348,19 @@ def generate():
             field_name = f"STATE_{index}_{state_index}"
             property_fields.append(field_name)
             lines.append(f"    private static final Property<?> {field_name} = {expression};")
+        base_class = "PortLeavesBlock" if entry["leaves"] else "PortShapeBlock"
+        state_definition = (
+            f"            builder.add({', '.join(property_fields)});"
+            if property_fields else ""
+        )
         lines.extend([
-            f"    private static final class {class_name} extends PortShapeBlock {{",
+            f"    private static final class {class_name} extends {base_class} {{",
             f"        private {class_name}(BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, int lightDampening, boolean breaksOnLiquid) {{",
             "            super(properties, collision, outline, flammability, fireSpreadSpeed, lightDampening, breaksOnLiquid);",
             "        }",
             "        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {",
             "            super.createBlockStateDefinition(builder);",
-            f"            builder.add({', '.join(property_fields)});",
+            state_definition,
             "        }",
             "    }",
             ""
@@ -366,7 +388,7 @@ def generate():
         if entry["push_reaction"] is not None:
             lines.append(f"        {local}.pushReaction(PushReaction.{entry['push_reaction']});")
         block_item_stack = block_item_options.get(entry["id"], {}).get("stack", 64)
-        if entry["states"]:
+        if entry["states"] or entry["leaves"]:
             class_name = state_classes[index]
             lines.append(
                 f"        registerStatefulBlock(\"{entry['id']}\", () -> new {class_name}({local},"
