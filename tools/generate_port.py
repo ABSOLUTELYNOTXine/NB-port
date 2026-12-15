@@ -243,6 +243,7 @@ def generate():
         "",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
+        "import java.util.function.Supplier;",
         "import net.minecraft.core.Direction;",
         "import net.minecraft.core.registries.Registries;",
         "import net.minecraft.network.chat.Component;",
@@ -262,6 +263,8 @@ def generate():
         "import net.minecraft.world.level.block.state.properties.DirectionProperty;",
         "import net.minecraft.world.level.block.state.properties.EnumProperty;",
         "import net.minecraft.world.level.block.state.properties.IntegerProperty;",
+        "import net.minecraft.world.level.block.state.properties.Property;",
+        "import net.minecraft.world.level.material.PushReaction;",
         "import net.minecraft.world.level.material.PushReaction;",
         "import net.minecraft.world.phys.shapes.Shapes;",
         "import net.minecraft.world.phys.shapes.VoxelShape;",
@@ -288,6 +291,31 @@ def generate():
     for enum_name, values in enum_types.items():
         lines.extend(emit_enum(enum_name, values))
         lines.append("")
+
+    state_classes = {}
+    for index, entry in enumerate(blocks_by_id.values()):
+        if not entry["states"]:
+            continue
+        class_name = f"GeneratedStateBlock_{index}"
+        property_fields = []
+        for state_index, expression in enumerate(entry["states"].values()):
+            field_name = f"STATE_{index}_{state_index}"
+            property_fields.append(field_name)
+            lines.append(f"    private static final Property<?> {field_name} = {expression};")
+        lines.extend([
+            f"    private static final class {class_name} extends PortShapeBlock {{",
+            f"        private {class_name}(BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed) {{",
+            "            super(properties, collision, outline, flammability, fireSpreadSpeed);",
+            "        }",
+            "        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {",
+            "            super.createBlockStateDefinition(builder);",
+            f"            builder.add({', '.join(property_fields)});",
+            "        }",
+            "    }",
+            ""
+        ])
+        state_classes[index] = class_name
+
     lines.extend(["    static {"])
     for index, entry in enumerate(blocks_by_id.values()):
         local = f"properties_{index}"
@@ -308,12 +336,11 @@ def generate():
             lines.append(f"        {local}.isRedstoneConductor(state -> {str(entry['redstone_conductor']).lower()});")
         if entry["push_reaction"] is not None:
             lines.append(f"        {local}.pushReaction(PushReaction.{entry['push_reaction']});")
-        state_lines = ", ".join(entry["states"].values())
         if entry["states"]:
+            class_name = state_classes[index]
             lines.append(
-                f"        registerStatefulBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']},"
-                f" {entry['flammability']}, {entry['fire_spread_speed']},"
-                f" new net.minecraft.world.level.block.state.properties.Property<?>[] {{{state_lines}}});"
+                f"        registerStatefulBlock(\"{entry['id']}\", () -> new {class_name}({local},"
+                f" {entry['collision']}, {entry['outline']}, {entry['flammability']}, {entry['fire_spread_speed']}));"
             )
         else:
             lines.append(
@@ -336,8 +363,8 @@ def generate():
         "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
         "    }",
         "",
-        "    private static void registerStatefulBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, net.minecraft.world.level.block.state.properties.Property<?>[] stateProperties) {",
-        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortStatefulBlock(properties, collision, outline, flammability, fireSpreadSpeed, stateProperties));",
+        "    private static void registerStatefulBlock(String id, Supplier<Block> blockFactory) {",
+        "        RegistryObject<Block> block = BLOCKS.register(id, blockFactory);",
         "        BLOCKS_BY_ID.put(id, block);",
         "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
         "    }",
