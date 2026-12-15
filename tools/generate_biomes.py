@@ -84,15 +84,31 @@ def biome_source(path):
     return identifier.split(":",1)[1], data
 
 
+SOURCE_BIOME_TAGS = {}
+
+
+def build_source_biome_tag_index():
+    index = {}
+    for path in sorted((BP / "biomes").rglob("*.biome.json")):
+        source = read(path).get("minecraft:biome", {})
+        identifier = source.get("description", {}).get("identifier", "")
+        if not identifier.startswith("sf_biomes:"):
+            continue
+        biome_name = identifier.split(":", 1)[1]
+        tags = source.get("components", {}).get("minecraft:tags", {}).get("tags", [])
+        for tag in tags:
+            if isinstance(tag, str):
+                index.setdefault(tag, set()).add(biome_name)
+    return index
+
+
 def source_biome_names(value):
     found = set()
     if isinstance(value, dict):
         if value.get("test") == "has_biome_tag":
-            name = value.get("value", "")
-            if isinstance(name, str) and name.startswith("sf_biomes:"):
-                candidate = name.split(":",1)[1]
-                if candidate in BIOME_NAMES:
-                    found.add(candidate)
+            tag = value.get("value", "")
+            if isinstance(tag, str):
+                found.update(SOURCE_BIOME_TAGS.get(tag, set()))
         for child in value.values():
             found.update(source_biome_names(child))
     elif isinstance(value, list):
@@ -260,6 +276,8 @@ def surface_rules(entries):
 
 
 def main():
+    global SOURCE_BIOME_TAGS
+    SOURCE_BIOME_TAGS = build_source_biome_tag_index()
     entries, surfaces, skipped = [], [], []
     BIOME_ROOT.mkdir(parents=True, exist_ok=True)
     spawns, spawn_rule_conditions = spawn_tables()
@@ -286,10 +304,13 @@ def main():
         "surface_rules":len(surfaces),
         "source_spawn_rule_conditions":spawn_rule_conditions,
         "biome_spawn_entries":sum(len(entries) for table in spawns.values() for entries in table.values()),
+        "biome_tag_index_entries":len(SOURCE_BIOME_TAGS),
+        "spawn_rule_tags_resolved":sorted(SOURCE_BIOME_TAGS),
         "surface_material_adjustment_biomes":skipped,
         "missing":[],
         "limitations":[
             "Spawn tables include the seven source rules for vanilla animal proxies; custom Naturalist mob spawn rules still need porting.",
+            "Biome spawn conditions that filter by exact block lists, prevented-block lists, brightness, weather or surface placement are not enforced by biome spawn lists alone."
             "Bedrock surface noise adjustment rules need a Java noise-rule translation.",
             "Biome climate parameter mapping uses source temperature/downfall and broad land/ocean placement ranges."
         ]
