@@ -13,6 +13,7 @@ python tools/generate_biomes.py
 python tools/generate_assets.py
 python tools/generate_recipes.py
 python tools/generate_loot.py
+python tools/generate_structures.py
 python tools/generate_features.py
 python tools/generate_tags.py
 python tools/generate_entities.py
