@@ -547,7 +547,7 @@ class FeatureConverter:
         if isinstance(value, dict):
             distribution = value.get("distribution")
             extent = value.get("extent")
-            if distribution not in {"uniform","fixed_grid"}:
+            if distribution not in {"uniform", "gaussian", "inverse_gaussian", "triangle", "fixed_grid", "jittered_grid"}:
                 return None, f"unsupported {coordinate} distribution type: {distribution}"
             if not isinstance(extent, list) or len(extent) != 2 or not all(isinstance(item, int) and not isinstance(item, bool) for item in extent):
                 return None, f"invalid {coordinate} distribution extent"
@@ -555,11 +555,11 @@ class FeatureConverter:
             if minimum > maximum:
                 return None, f"invalid {coordinate} distribution bounds"
             result = {"distribution":distribution,"min":minimum,"max":maximum}
-            if distribution == "fixed_grid":
+            if distribution in {"fixed_grid", "jittered_grid"}:
                 step = value.get("step_size", 1)
                 offset = value.get("grid_offset", 0)
                 if not isinstance(step, int) or step < 1 or not isinstance(offset, int):
-                    return None, f"invalid {coordinate} fixed_grid step_size or grid_offset"
+                    return None, f"invalid {coordinate} grid step_size or grid_offset"
                 result["step_size"] = step
                 result["grid_offset"] = offset
             return result, None
