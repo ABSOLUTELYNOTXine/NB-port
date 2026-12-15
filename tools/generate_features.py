@@ -570,9 +570,15 @@ class FeatureConverter:
         if not isinstance(distribution, dict):
             return None, "feature-rule distribution must be an object"
 
-        count, error = self.count_modifier(distribution.get("iterations", 1))
+        iteration_source = distribution.get("iterations", 1)
+        count, error = self.count_modifier(iteration_source)
+        iterations_expression = ""
         if error:
-            return None, error
+            if isinstance(iteration_source, str):
+                iterations_expression = iteration_source
+                count = None
+            else:
+                return None, error
         iterations = count["count"] if count else 1
 
         axes = {}
@@ -584,7 +590,7 @@ class FeatureConverter:
             else:
                 axes[coordinate] = axis
 
-        has_fixed_grid = any(axis.get("distribution") == "fixed_grid" for axis in axes.values())
+        has_fixed_grid = any(axis.get("distribution") in {"fixed_grid", "jittered_grid"} for axis in axes.values())
         if has_fixed_grid:
             if axis_errors:
                 return None, axis_errors[0]
@@ -608,18 +614,21 @@ class FeatureConverter:
                 return None, "unsupported Molang scatter_chance expression"
             if isinstance(chance, (int,float)) and chance < 1:
                 modifiers.append({"type":"nbport:random_chance","chance":float(chance)})
-            modifiers.append({
+            scatter_modifier = {
                 "type":"nbport:bedrock_scatter",
                 "iterations":iterations,
                 "coordinate_eval_order":evaluation_order,
                 "x":axes["x"],
                 "y":axes["y"],
                 "z":axes["z"]
-            })
+            }
+            if iterations_expression:
+                scatter_modifier["iterations_expression"] = iterations_expression
+            modifiers.append(scatter_modifier)
             self.fixed_grid_rules_converted += 1
             return modifiers, None
 
-        if any(isinstance(distribution.get(axis), dict) for axis in ("x", "z")):
+        if iterations_expression or any(isinstance(distribution.get(axis), dict) for axis in ("x", "y", "z")):
             if axis_errors:
                 return None, axis_errors[0]
             evaluation_order = distribution.get("coordinate_eval_order", "xzy")
@@ -640,19 +649,22 @@ class FeatureConverter:
             elif isinstance(chance, (int, float)):
                 if not 0 <= chance <= 100:
                     return None, "scatter_chance must be between 0 and 100 percent"
-                chance = float(chance) / 100.0 if chance > 1 else float(chance)
+                chance = float(chance) / 100.0
             elif chance is not None:
                 return None, "unsupported Molang scatter_chance expression"
             if isinstance(chance, (int, float)) and chance < 1:
                 modifiers.append({"type": "nbport:random_chance", "chance": float(chance)})
-            modifiers.append({
+            scatter_modifier = {
                 "type": "nbport:bedrock_scatter",
                 "iterations": iterations,
                 "coordinate_eval_order": evaluation_order,
                 "x": axes["x"],
                 "y": axes["y"],
                 "z": axes["z"]
-            })
+            }
+            if iterations_expression:
+                scatter_modifier["iterations_expression"] = iterations_expression
+            modifiers.append(scatter_modifier)
             self.native_axis_scatter_rules_converted += 1
             return modifiers, None
 
