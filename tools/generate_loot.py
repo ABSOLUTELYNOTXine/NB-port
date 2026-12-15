@@ -81,9 +81,52 @@ def entry(value):
     return None
 
 
+def collect_referenced_tables():
+    referenced = set()
+    for folder, pattern in (("blocks", "*.block.json"), ("entities", "*.behavior.json")):
+        for definition_path in sorted((BP / folder).rglob(pattern)):
+            try:
+                if folder == "blocks":
+                    components = read(definition_path).get("minecraft:block", {}).get("components", {})
+                    loot_reference = components.get("minecraft:loot")
+                    if isinstance(loot_reference, str):
+                        referenced.add(loot_reference.removeprefix("loot_tables/"))
+                    for permutation in read(definition_path).get("minecraft:block", {}).get("permutations", []):
+                        reference = permutation.get("components", {}).get("minecraft:loot")
+                        if isinstance(reference, str):
+                            referenced.add(reference.removeprefix("loot_tables/"))
+                else:
+                    entity = read(definition_path).get("minecraft:entity", {})
+                    references = []
+                    root_loot = entity.get("components", {}).get("minecraft:loot")
+                    if isinstance(root_loot, dict):
+                        references.append(root_loot.get("table"))
+                    for group in entity.get("component_groups", {}).values():
+                        loot = group.get("minecraft:loot")
+                        if isinstance(loot, dict):
+                            references.append(loot.get("table"))
+                    for reference in references:
+                        if isinstance(reference, str):
+                            referenced.add(reference.removeprefix("loot_tables/"))
+            except Exception:
+                continue
+    return referenced
+
+
+def java_table_path(source_path, is_referenced):
+    rel = source_path.relative_to(BP / "loot_tables").as_posix()
+    if rel.startswith("sf/biomes/"):
+        rel = rel[len("sf/biomes/"):]
+    rel = rel.removesuffix(".loot.json").removesuffix(".json")
+    if not is_referenced:
+        rel = "legacy/" + rel
+    return rel + ".json"
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    converted, skipped = 0, []
+    referenced = collect_referenced_tables()
+    converted, skipped, written = 0, [], {}
     for path in sorted((BP / "loot_tables").rglob("*.json")):
         try:
             source = read(path)
@@ -100,28 +143,26 @@ def main():
             if not pools:
                 skipped.append({"source":path.relative_to(BP).as_posix(),"reason":"no supported loot entries"})
                 continue
-            # Keep the table namespace, but move the source's blocks/entities folders to Java conventions.
-            rel = path.relative_to(BP / "loot_tables").as_posix()
-            rel = rel.removesuffix(".loot.json").removesuffix(".json")
-            if "/blocks/" in rel:
-                rel = "blocks/" + rel.rsplit("/blocks/",1)[1]
-                table_type = "minecraft:block"
-            elif "/entities/" in rel:
-                rel = "entities/" + rel.rsplit("/entities/",1)[1]
-                table_type = "minecraft:entity"
-            elif rel.startswith("blocks/"):
+            source_relative = path.relative_to(BP / "loot_tables").as_posix()
+            is_referenced = source_relative in referenced
+            rel = java_table_path(path, is_referenced)
+            if rel.startswith("blocks/"):
                 table_type = "minecraft:block"
             elif rel.startswith("entities/"):
                 table_type = "minecraft:entity"
             else:
                 table_type = "minecraft:generic"
-            out_path = OUT / (rel + ".json")
+            out_path = OUT / rel
+            if out_path in written:
+                skipped.append({"source":source_relative,"reason":"output path collision with " + written[out_path]})
+                continue
             out_path.parent.mkdir(parents=True,exist_ok=True)
             out_path.write_text(json.dumps({"type":table_type,"pools":pools},indent=2)+"\n",encoding="utf-8")
+            written[out_path] = source_relative
             converted += 1
         except Exception as error:
             skipped.append({"source":path.relative_to(BP).as_posix(),"reason":str(error)})
-    report = {"converted":converted,"skipped_count":len(skipped),"skipped":skipped}
+    report = {"converted":converted,"referenced_source_tables":len(referenced),"legacy_tables_preserved":sum(1 for source in written.values() if (BP/"loot_tables"/source).exists() and source not in referenced),"skipped_count":len(skipped),"skipped":skipped}
     report_path = ROOT / "build/generated/resources/port/nbport_loot_conversion_report.json"
     report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(f"Loot tables converted: {converted}; manual translation required: {len(skipped)}")
