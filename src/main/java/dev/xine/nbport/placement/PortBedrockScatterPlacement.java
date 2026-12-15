@@ -25,7 +25,7 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
         ).apply(instance, Axis::new));
 
         public Axis {
-            if (!List.of("fixed", "uniform", "uniform_inclusive", "fixed_grid", "heightmap").contains(distribution)) {
+            if (!List.of("fixed", "uniform", "uniform_inclusive", "gaussian", "inverse_gaussian", "triangle", "fixed_grid", "jittered_grid", "heightmap").contains(distribution)) {
                 throw new IllegalArgumentException("Unsupported Bedrock coordinate distribution: " + distribution);
             }
             if (min > max) {
@@ -98,7 +98,7 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
         for (int index = 0; index < this.coordinateEvalOrder.length(); index++) {
             char coordinate = this.coordinateEvalOrder.charAt(index);
             Axis axis = axis(coordinate);
-            if (axis.distribution().equals("fixed_grid")) {
+            if (axis.distribution().equals("fixed_grid") || axis.distribution().equals("jittered_grid")) {
                 gridAxes.add(new AxisStep(coordinate, axis, gridAxes.stream().mapToLong(step -> step.axis().gridSize()).reduce(1L, (left, right) -> left * right)));
             }
         }
@@ -144,14 +144,59 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
             case "uniform_inclusive" -> axis.min() + (axis.max() > axis.min()
                 ? random.nextInt(axis.max() - axis.min() + 1)
                 : 0);
-            case "fixed_grid" -> {
+            case "gaussian" -> gaussianValue(axis, random);
+            case "inverse_gaussian" -> inverseGaussianValue(axis, random);
+            case "triangle" -> triangleValue(axis, random);
+            case "fixed_grid", "jittered_grid" -> {
                 AxisStep step = gridAxes.stream().filter(value -> value.coordinate() == coordinate).findFirst().orElseThrow();
                 int index = (int) ((iteration / step.stride()) % axis.gridSize());
-                yield axis.gridMinimum() + index * axis.stepSize();
+                int cellStart = axis.gridMinimum() + index * axis.stepSize();
+                if (axis.distribution().equals("fixed_grid")) {
+                    yield cellStart;
+                }
+                int cellEnd = Math.min(axis.gridMaximum(), cellStart + axis.stepSize() - 1);
+                yield cellStart + (cellEnd > cellStart ? random.nextInt(cellEnd - cellStart + 1) : 0);
             }
             case "heightmap" -> context.getLevel().getHeight(Heightmap.Types.WORLD_SURFACE_WG, worldX, worldZ) - origin.getY() + axis.min();
             default -> throw new IllegalStateException("Unsupported coordinate distribution: " + axis.distribution());
         };
+    }
+
+    private static int gaussianValue(Axis axis, RandomSource random) {
+        if (axis.max() <= axis.min() + 1) {
+            return axis.min();
+        }
+        double center = (axis.min() + axis.max() - 1) / 2.0;
+        double deviation = Math.max(1.0 / 6.0, (axis.max() - axis.min()) / 6.0);
+        for (int attempt = 0; attempt < 32; attempt++) {
+            double sample = center + random.nextGaussian() * deviation;
+            if (sample >= axis.min() && sample < axis.max()) {
+                return (int) Math.floor(sample);
+            }
+        }
+        return Math.max(axis.min(), Math.min(axis.max() - 1, (int) Math.round(center)));
+    }
+
+    private static int inverseGaussianValue(Axis axis, RandomSource random) {
+        if (axis.max() <= axis.min() + 1) {
+            return axis.min();
+        }
+        int edge = random.nextBoolean() ? axis.min() : axis.max() - 1;
+        double deviation = Math.max(1.0 / 6.0, (axis.max() - axis.min()) / 6.0);
+        double inward = Math.abs(random.nextGaussian()) * deviation;
+        int sample = edge == axis.min()
+            ? (int) Math.floor(edge + inward)
+            : (int) Math.ceil(edge - inward);
+        return Math.max(axis.min(), Math.min(axis.max() - 1, sample));
+    }
+
+    private static int triangleValue(Axis axis, RandomSource random) {
+        if (axis.max() <= axis.min()) {
+            return axis.min();
+        }
+        double sample = (random.nextDouble() + random.nextDouble()) / 2.0;
+        int value = axis.min() + (int) Math.floor(sample * (axis.max() - axis.min()));
+        return Math.max(axis.min(), Math.min(axis.max() - 1, value));
     }
 
     @Override
