@@ -77,6 +77,8 @@ class FeatureConverter:
         self.search_features_converted = 0
         self.fixed_grid_rules_converted = 0
         self.native_axis_scatter_rules_converted = 0
+        self.native_scatter_features_converted = 0
+        self.native_molang_scatter_features_converted = 0
         self.ore_features_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
 
@@ -354,66 +356,58 @@ class FeatureConverter:
 
             modifiers = []
             if kind == "minecraft:scatter_feature":
-                count, error = self.count_modifier(source.get("iterations", 1))
+                iteration_source = source.get("iterations", 1)
+                count, error = self.count_modifier(iteration_source)
+                iterations_expression = ""
                 if error:
-                    return [], error
-                if count:
-                    modifiers.append(count)
+                    if isinstance(iteration_source, str):
+                        iterations_expression = iteration_source
+                        count = None
+                    else:
+                        return [], error
+
+                evaluation_order = source.get("coordinate_eval_order", "xzy")
+                if not isinstance(evaluation_order, str) or len(evaluation_order) != 3 or set(evaluation_order) != {"x", "y", "z"}:
+                    return [], "invalid scatter coordinate_eval_order"
+
+                axes = {}
+                for coordinate in ("x", "y", "z"):
+                    axis, axis_error = self.bedrock_axis(source.get(coordinate, 0), coordinate)
+                    if axis_error:
+                        return [], axis_error
+                    axes[coordinate] = axis
+
                 chance = source.get("scatter_chance")
-                if isinstance(chance, (int, float)):
+                if isinstance(chance, dict):
+                    numerator = chance.get("numerator")
+                    denominator = chance.get("denominator")
+                    if not isinstance(numerator, int) or not isinstance(denominator, int) or denominator <= 0 or numerator < 0 or numerator > denominator:
+                        return [], "invalid scatter_chance fraction"
+                    chance = numerator / denominator
+                elif isinstance(chance, (int, float)):
                     if not 0 <= chance <= 100:
                         return [], "scatter_chance must be between 0 and 100 percent"
-                    if chance < 100:
-                        modifiers.append({"type":"nbport:random_chance","chance":float(chance) / 100.0})
-                x = source.get("x", 0)
-                z = source.get("z", 0)
-                if isinstance(x, dict) or isinstance(z, dict):
-                    if not isinstance(x, dict) or not isinstance(z, dict):
-                        return [], "scatter x/z distributions must both be defined"
-                    x_extent = x.get("extent")
-                    z_extent = z.get("extent")
-                    if x.get("distribution") != "uniform" or z.get("distribution") != "uniform":
-                        return [], "non-uniform scatter x/z distribution"
-                    if x_extent == [0,15] and z_extent == [0,15]:
-                        modifiers.append({"type":"minecraft:in_square"})
-                    elif x_extent == z_extent and isinstance(x_extent, list) and len(x_extent) == 2:
-                        minimum, maximum = x_extent
-                        if not all(isinstance(value, int) for value in (minimum, maximum)) or minimum < -16 or maximum > 16 or minimum > maximum:
-                            return [], "scatter x/z uniform extent is outside Java random_offset bounds"
-                        if minimum != 0 or maximum != 0:
-                            modifiers.append({
-                                "type":"minecraft:random_offset",
-                                "xz_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum},
-                                "y_spread":0
-                            })
-                    elif x_extent != [0,0] or z_extent != [0,0]:
-                        return [], "scatter x/z extent has no exact Java placement equivalent"
-                elif isinstance(x, int) and isinstance(z, int) and x == z and -16 <= x <= 16:
-                    if x != 0:
-                        modifiers.append({"type":"minecraft:random_offset","xz_spread":x,"y_spread":0})
-                elif x not in (0,None) or z not in (0,None):
-                    return [], "numeric scatter x/z offsets cannot share one Java xz provider"
-                y = source.get("y", 0)
-                if isinstance(y, str) and "heightmap" in y:
-                    modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
-                elif isinstance(y, int) and y == 0:
-                    pass
-                elif isinstance(y, int):
-                    modifiers.append({"type":"minecraft:random_offset","xz_spread":0,"y_spread":y})
-                elif isinstance(y, dict):
-                    extent = y.get("extent")
-                    if y.get("distribution") != "uniform" or not isinstance(extent, list) or len(extent) != 2:
-                        return [], "scatter y distribution is not a Java uniform IntProvider"
-                    minimum, maximum = extent
-                    if not all(isinstance(value, int) for value in (minimum, maximum)) or minimum < -16 or maximum > 16 or minimum > maximum:
-                        return [], "scatter y uniform extent is outside Java random_offset bounds"
-                    modifiers.append({
-                        "type":"minecraft:random_offset",
-                        "xz_spread":0,
-                        "y_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}
-                    })
+                    chance = float(chance) / 100.0
+                elif chance is not None:
+                    return [], "unsupported Molang scatter_chance expression"
+
+                if isinstance(chance, (int, float)) and chance < 1:
+                    modifiers.append({"type": "nbport:random_chance", "chance": float(chance)})
+
+                scatter_modifier = {
+                    "type": "nbport:bedrock_scatter",
+                    "iterations": count["count"] if count else 1,
+                    "coordinate_eval_order": evaluation_order,
+                    "x": axes["x"],
+                    "y": axes["y"],
+                    "z": axes["z"]
+                }
+                if iterations_expression:
+                    scatter_modifier["iterations_expression"] = iterations_expression
+                    self.native_molang_scatter_features_converted += 1
                 else:
-                    return [], "unsupported scatter y expression"
+                    self.native_scatter_features_converted += 1
+                modifiers.append(scatter_modifier)
 
             if kind == "minecraft:snap_to_surface_feature":
                 surface = source.get("surface", "floor")
@@ -511,7 +505,11 @@ class FeatureConverter:
 
     def count_modifier(self, value):
         if isinstance(value, int):
-            if value <= 1:
+            if value < 0:
+                return None, "scatter iterations cannot be negative"
+            if value == 0:
+                return {"type":"minecraft:count","count":0}, None
+            if value == 1:
                 return None, None
             return {"type":"minecraft:count","count":value}, None
         if isinstance(value, str):
@@ -819,6 +817,8 @@ class FeatureConverter:
             "structure_template_features_converted":self.structure_features_converted,
             "fixed_grid_feature_rules_converted":self.fixed_grid_rules_converted,
             "native_axis_scatter_feature_rules_converted":self.native_axis_scatter_rules_converted,
+            "native_scatter_features_converted":self.native_scatter_features_converted,
+            "native_molang_scatter_features_converted":self.native_molang_scatter_features_converted,
             "ore_features_converted":self.ore_features_converted,
             "search_features_converted":self.search_features_converted,
             "limitations":[
