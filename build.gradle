@@ -57,6 +57,7 @@ def sourceTools = [
     "generateRecipesPort": ["tools/generate_recipes.py", "nb_extracted/Naturalist Biomes Add-On BP/recipes"],
     "generateLootPort": ["tools/generate_loot.py", "nb_extracted/Naturalist Biomes Add-On BP/loot_tables"],
     "generateFeaturesPort": ["tools/generate_features.py", "nb_extracted/Naturalist Biomes Add-On BP/features", "nb_extracted/Naturalist Biomes Add-On BP/feature_rules"],
+    "generateStructuresPort": ["tools/generate_structures.py", "nb_extracted/Naturalist Biomes Add-On BP/structures", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/features"],
     "generateTagsPort": ["tools/generate_tags.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks"],
     "auditScriptPort": ["tools/audit_bedrock_script.py", "nb_extracted/Naturalist Biomes Add-On BP/scripts"],
     "generateEntitiesPort": ["tools/generate_entities.py", "nb_extracted/Naturalist Biomes Add-On BP/entities", "nb_extracted/Naturalist Biomes Add-On RP/models/entity", "nb_extracted/Naturalist Biomes Add-On RP/animations/entity", "nb_extracted/Naturalist Biomes Add-On RP/entity"]
@@ -76,7 +77,7 @@ sourceTools.each { taskName, inputPaths ->
 }
 
 tasks.named("generateFeaturesPort").configure {
-    dependsOn "generateBiomePort"
+    dependsOn "generateBiomePort", "generateStructuresPort"
 }
 
 tasks.named("compileJava").configure {
