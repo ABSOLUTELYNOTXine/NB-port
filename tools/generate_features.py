@@ -1,4 +1,5 @@
 import json, re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +69,8 @@ class FeatureConverter:
         self.resolution_cache = {}
         self.skipped_features = {}
         self.skipped_rules = []
+        self.feature_types = Counter()
+        self.feature_references = set()
         self.converted_rules = 0
         self.converted_placed = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
@@ -84,6 +87,7 @@ class FeatureConverter:
                     identifier = parse_id(value.get("description", {}).get("identifier"))
                     if identifier:
                         self.documents[identifier] = (key, value, path)
+                        self.feature_types[key] += 1
                     break
 
     def make_state_provider(self, source):
@@ -105,6 +109,8 @@ class FeatureConverter:
 
     def resolve(self, identifier, active=None):
         name = parse_id(identifier)
+        if isinstance(name, str):
+            self.feature_references.add(name)
         if not name:
             if isinstance(identifier, str) and identifier.startswith("minecraft:"):
                 return [(identifier, [])], None
@@ -121,7 +127,8 @@ class FeatureConverter:
         active.add(name)
         kind, source, path = self.documents[name]
         if kind == "minecraft:structure_template_feature":
-            return [], "Bedrock structure feature excluded by request"
+            self.skipped_features[name] = "Bedrock structure-template feature excluded by request"
+            return [], "Bedrock structure-template feature excluded by request"
         if kind == "minecraft:single_block_feature":
             provider = self.make_state_provider(source.get("places_block"))
             if provider is None:
@@ -168,7 +175,9 @@ class FeatureConverter:
                     return [], error or "aggregate child unresolved"
                 results.extend(nested)
             return results, None
-        return [], "unsupported Bedrock feature type " + kind
+        reason = "unsupported Bedrock feature type " + kind
+        self.skipped_features[name] = reason
+        return [], reason
 
     def biome_names(self, value):
         found = set()
@@ -273,12 +282,17 @@ class FeatureConverter:
     def write_report(self):
         report = {
             "source_feature_definitions":len(self.documents),
+            "source_feature_type_counts":dict(sorted(self.feature_types.items())),
+            "source_feature_references_from_rules":len(self.feature_references),
+            "referenced_feature_definitions_missing":sorted(self.feature_references - set(self.documents)),
             "source_feature_rules":len(list((BP/"feature_rules").rglob("*.json"))),
             "configured_features":len(self.configured),
             "converted_feature_rules":self.converted_rules,
             "generated_placed_features":self.converted_placed,
             "skipped_source_features":self.skipped_features,
             "skipped_feature_rules":self.skipped_rules,
+            "skipped_feature_rule_reason_counts":dict(Counter(entry.get("reason", "unknown") for entry in self.skipped_rules)),
+            "skipped_feature_definition_reason_counts":dict(Counter(self.skipped_features.values())),
             "structure_template_feature_files_excluded":sum(1 for k,v in self.documents.items() if v[0]=="minecraft:structure_template_feature"),
             "limitations":[
                 "Only simple-block, nested scatter, sequence and aggregate features are converted in this pass.",
