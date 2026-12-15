@@ -1,0 +1,97 @@
+plugins {
+    id "net.minecraftforge.gradle" version "[6.0,6.2)"
+}
+
+group = "dev.xine.nbport"
+version = "0.1.0"
+
+base {
+    archivesName = "naturalist-biomes"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+minecraft {
+    mappings channel: "official", version: "1.20.1"
+
+    runs {
+        configureEach {
+            workingDirectory project.file("run")
+            property "forge.logging.console.level", "info"
+            mods {
+                nbport {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property "forge.enabledGameTestNamespaces", "nbport"
+        }
+
+        server {
+            property "forge.enabledGameTestNamespaces", "nbport"
+            args "--nogui"
+        }
+
+        gameTestServer {
+            property "forge.enabledGameTestNamespaces", "nbport"
+        }
+
+        data {
+            workingDirectory project.file("run")
+            args "--mod", "nbport", "--all", "--output", file("src/generated/resources/"), "--existing", file("src/main/resources/")
+        }
+    }
+}
+
+sourceSets.main.java.srcDir layout.buildDirectory.dir("generated/sources/port/java")
+
+repositories {
+    maven { url = "https://maven.minecraftforge.net" }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.4.28"
+}
+
+tasks.register("generatePortRegistry", Exec) {
+    inputs.dir("nb_extracted/Naturalist Biomes Add-On BP/blocks")
+    inputs.dir("nb_extracted/Naturalist Biomes Add-On BP/items")
+    inputs.file("tools/generate_port.py")
+    outputs.file(layout.buildDirectory.file("generated/sources/port/java/dev/xine/nbport/registry/GeneratedContent.java"))
+    commandLine "python", "tools/generate_port.py"
+}
+
+tasks.named("compileJava").configure {
+    dependsOn tasks.named("generatePortRegistry")
+}
+
+tasks.named("processResources").configure {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
+
+jar {
+    manifest {
+        attributes([
+            "Specification-Title": "Naturalist Biomes",
+            "Specification-Vendor": "Xine",
+            "Specification-Version": "1",
+            "Implementation-Title": project.name,
+            "Implementation-Version": project.jar.archiveVersion,
+            "Implementation-Vendor": "Xine"
+        ])
+    }
+}
+
+tasks.withType(Jar).configureEach {
+    finalizedBy "reobfJar"
+}

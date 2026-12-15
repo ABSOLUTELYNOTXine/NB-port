@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="nbport"
+version="0.1.0"
+displayName="Naturalist Biomes"
+description='''
+A Java Edition port of Naturalist Biomes for Minecraft 1.20.1 Forge.
+'''
+
+[[dependencies.nbport]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.28,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.nbport]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
