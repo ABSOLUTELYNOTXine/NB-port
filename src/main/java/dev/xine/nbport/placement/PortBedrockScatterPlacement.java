@@ -25,7 +25,7 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
         ).apply(instance, Axis::new));
 
         public Axis {
-            if (!List.of("fixed", "uniform", "fixed_grid", "heightmap").contains(distribution)) {
+            if (!List.of("fixed", "uniform", "uniform_inclusive", "fixed_grid", "heightmap").contains(distribution)) {
                 throw new IllegalArgumentException("Unsupported Bedrock coordinate distribution: " + distribution);
             }
             if (min > max) {
@@ -140,6 +140,9 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
             case "fixed" -> axis.min();
             case "uniform" -> axis.min() + (axis.max() > axis.min()
                 ? random.nextInt(axis.max() - axis.min())
+                : 0);
+            case "uniform_inclusive" -> axis.min() + (axis.max() > axis.min()
+                ? random.nextInt(axis.max() - axis.min() + 1)
                 : 0);
             case "fixed_grid" -> {
                 AxisStep step = gridAxes.stream().filter(value -> value.coordinate() == coordinate).findFirst().orElseThrow();
