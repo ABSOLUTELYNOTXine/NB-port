@@ -603,7 +603,7 @@ class FeatureConverter:
             elif isinstance(chance, (int,float)):
                 if not 0 <= chance <= 100:
                     return None, "scatter_chance must be between 0 and 100 percent"
-                chance = float(chance) / 100.0 if chance > 1 else float(chance)
+                chance = float(chance) / 100.0
             elif chance is not None:
                 return None, "unsupported Molang scatter_chance expression"
             if isinstance(chance, (int,float)) and chance < 1:
