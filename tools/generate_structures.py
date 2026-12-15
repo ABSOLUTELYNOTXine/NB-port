@@ -493,8 +493,20 @@ def convert_structure(path, state_allowlist, report):
             secondary = palette[secondary_state_index]
             local_report[f"secondary_layer_pair::{primary['Name']}::{secondary['Name']}"] += 1
             if secondary["Name"] == "minecraft:water":
+                if primary["Name"] in {"minecraft:seagrass", "minecraft:kelp"}:
+                    local_report["implicit_water_layers"] += 1
+                    continue
+
                 properties = dict(primary["Properties"])
-                if "waterlogged" in state_allowlist.get(primary["Name"], set()):
+                source_properties = state_allowlist.get(primary["Name"], set())
+                java_waterloggable = {
+                    "minecraft:amethyst_cluster",
+                    "minecraft:large_amethyst_bud",
+                    "minecraft:medium_amethyst_bud",
+                    "minecraft:small_amethyst_bud",
+                    "minecraft:mossy_cobblestone_stairs"
+                }
+                if "waterlogged" in source_properties or primary["Name"] in java_waterloggable:
                     properties["waterlogged"] = "true"
                     key = (primary["Name"], tuple(sorted(properties.items())))
                     if key not in palette_lookup:
