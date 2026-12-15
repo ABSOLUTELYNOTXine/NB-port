@@ -73,6 +73,7 @@ class FeatureConverter:
         self.feature_references = set()
         self.converted_rules = 0
         self.converted_placed = 0
+        self.structure_features_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
 
     def load(self):
@@ -127,8 +128,62 @@ class FeatureConverter:
         active.add(name)
         kind, source, path = self.documents[name]
         if kind == "minecraft:structure_template_feature":
-            self.skipped_features[name] = "Bedrock structure-template feature excluded by request"
-            return [], "Bedrock structure-template feature excluded by request"
+            structure_name = parse_id(source.get("structure_name"))
+            if not structure_name:
+                return [], "invalid or unsupported structure_name identifier"
+            structure_path = RESOURCE / "data/nbport/structures" / (structure_name + ".nbt")
+            if not structure_path.is_file():
+                return [], "converted Java structure template is missing: " + structure_name
+
+            constraints = source.get("constraints", {})
+            if not isinstance(constraints, dict):
+                constraints = {}
+            intersection = constraints.get("block_intersection", {})
+            if not isinstance(intersection, dict):
+                intersection = {}
+            allowlist = intersection.get("block_allowlist", intersection.get("block_whitelist", []))
+            if not isinstance(allowlist, list):
+                allowlist = []
+            normalized_allowlist = []
+            for block in allowlist:
+                if isinstance(block, str) and ":" in block:
+                    namespace, block_path = block.split(":", 1)
+                    if namespace == "sf_biomes":
+                        namespace = "nbport"
+                    normalized_allowlist.append(namespace + ":" + block_path)
+
+            facing = source.get("facing_direction", "random")
+            if facing not in {"north", "south", "east", "west", "random"}:
+                return [], "unsupported structure facing_direction: " + str(facing)
+            try:
+                adjustment_radius = max(0, min(16, int(source.get("adjustment_radius", 0))))
+                ground_level = int(source.get("ground_level", 0))
+            except (TypeError, ValueError):
+                return [], "invalid structure adjustment_radius or ground_level"
+
+            feature_id = "nbport:" + name
+            self.configured[feature_id] = {
+                "type": "nbport:structure_template",
+                "config": {
+                    "template": "nbport:" + structure_name,
+                    "facing_direction": facing,
+                    "adjustment_radius": adjustment_radius,
+                    "ground_level": ground_level,
+                    "rotate_around_center": bool(source.get("rotate_around_center", False)),
+                    "grounded": "grounded" in constraints,
+                    "unburied": "unburied" in constraints,
+                    "leveled": "leveled" in constraints,
+                    "max_steepness": int(constraints.get("leveled", {}).get("max_steepness", 2))
+                        if isinstance(constraints.get("leveled", {}), dict) else 2,
+                    "block_intersection_enabled": isinstance(constraints.get("block_intersection"), dict),
+                    "block_allowlist": normalized_allowlist,
+                    "only_check_motion_blocking_blocks": bool(intersection.get("only_check_intersection_for_motion_blocking_blocks", True))
+                }
+            }
+            self.structure_features_converted += 1
+            result = [(feature_id, [])]
+            self.resolution_cache[name] = result
+            return result, None
         if kind == "minecraft:single_block_feature":
             provider = self.make_state_provider(source.get("places_block"))
             if provider is None:
@@ -416,10 +471,10 @@ class FeatureConverter:
             "skipped_feature_rules":self.skipped_rules,
             "skipped_feature_rule_reason_counts":dict(Counter(entry.get("reason", "unknown") for entry in self.skipped_rules)),
             "skipped_feature_definition_reason_counts":dict(Counter(self.skipped_features.values())),
-            "structure_template_feature_files_excluded":sum(1 for k,v in self.documents.items() if v[0]=="minecraft:structure_template_feature"),
+            "structure_template_features_converted":self.structure_features_converted,
             "limitations":[
-                "Only simple-block, nested scatter, sequence and aggregate features are converted in this pass.",
-                "Dynamic Molang expressions, search features, arbitrary block filters, support rules and exact Bedrock distribution expressions need native Java implementations.",
+                "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
+                "Search features, dynamic Molang expressions, arbitrary support rules and exact Bedrock distribution expressions still need native Java implementations.",
                 "Surface placement pass mapping is a best-effort mapping to Java generation steps and needs exact visual/worldgen validation."
             ]
         }
