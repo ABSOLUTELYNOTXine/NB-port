@@ -128,7 +128,26 @@ def block_definition(path, enum_types):
     friction = component_value(components, "minecraft:friction", "value", 0.6)
     speed = component_value(components, "minecraft:movement_modifier", "value", 1.0)
     jump = component_value(components, "minecraft:jump_modifier", "value", 1.0)
-    random_ticks = "minecraft:random_ticking" in components or "minecraft:tick" in components
+    random_ticks = "minecraft:random_ticking" in components
+    flammable = components.get("minecraft:flammable", {})
+    if not isinstance(flammable, dict):
+        flammable = {}
+    flammability = max(0, min(int(flammable.get("destroy_chance_modifier", 0) or 0), 300))
+    fire_spread_speed = max(0, min(int(flammable.get("catch_chance_modifier", 0) or 0), 300))
+    redstone_component = components.get("minecraft:redstone_conductivity")
+    redstone_conductor = None
+    if isinstance(redstone_component, dict) and isinstance(redstone_component.get("redstone_conductor"), bool):
+        redstone_conductor = redstone_component["redstone_conductor"]
+    movable = components.get("minecraft:movable", {})
+    movement_type = movable.get("movement_type") if isinstance(movable, dict) else None
+    push_reactions = {
+        "pushable": "NORMAL",
+        "popped": "DESTROY",
+        "immovable": "BLOCK",
+        "push_only": "PUSH_ONLY",
+        "pass_through": "IGNORE"
+    }
+    push_reaction = push_reactions.get(movement_type)
     tags = set(components)
     requires_tool = any("is_" + tool + "_item_destructible" in tag for tag in tags for tool in ("pickaxe", "axe", "shovel", "hoe", "shears"))
     material = components.get("minecraft:material_instances", {})
@@ -146,6 +165,10 @@ def block_definition(path, enum_types):
         "speed": max(0.01, min(speed, 10.0)),
         "jump": max(0.01, min(jump, 10.0)),
         "random_ticks": random_ticks,
+        "flammability": flammability,
+        "fire_spread_speed": fire_spread_speed,
+        "redstone_conductor": redstone_conductor,
+        "push_reaction": push_reaction,
         "requires_tool": requires_tool,
         "no_occlusion": no_occlusion,
         "collision": block_shape(components, "minecraft:collision_box", True),
@@ -239,6 +262,7 @@ def generate():
         "import net.minecraft.world.level.block.state.properties.DirectionProperty;",
         "import net.minecraft.world.level.block.state.properties.EnumProperty;",
         "import net.minecraft.world.level.block.state.properties.IntegerProperty;",
+        "import net.minecraft.world.level.material.PushReaction;",
         "import net.minecraft.world.phys.shapes.Shapes;",
         "import net.minecraft.world.phys.shapes.VoxelShape;",
         "import net.minecraftforge.eventbus.api.IEventBus;",
@@ -247,6 +271,7 @@ def generate():
         "import net.minecraftforge.registries.RegistryObject;",
         "import dev.xine.nbport.NBPort;",
         "import dev.xine.nbport.block.PortShapeBlock;",
+        "import dev.xine.nbport.block.PortStatefulBlock;",
         "",
         "public final class GeneratedContent {",
         "    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NBPort.MOD_ID);",
@@ -279,15 +304,21 @@ def generate():
             lines.append(f"        {local}.requiresCorrectToolForDrops();")
         if entry["no_occlusion"]:
             lines.append(f"        {local}.noOcclusion();")
+        if entry["redstone_conductor"] is not None:
+            lines.append(f"        {local}.isRedstoneConductor(state -> {str(entry['redstone_conductor']).lower()});")
+        if entry["push_reaction"] is not None:
+            lines.append(f"        {local}.pushReaction(PushReaction.{entry['push_reaction']});")
         state_lines = ", ".join(entry["states"].values())
         if entry["states"]:
             lines.append(
                 f"        registerStatefulBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']},"
+                f" {entry['flammability']}, {entry['fire_spread_speed']},"
                 f" new net.minecraft.world.level.block.state.properties.Property<?>[] {{{state_lines}}});"
             )
         else:
             lines.append(
-                f"        registerBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']});"
+                f"        registerBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']},"
+                f" {entry['flammability']}, {entry['fire_spread_speed']});"
             )
     for entry in standalone_items.values():
         properties = f"new Item.Properties().stacksTo({entry['stack']})"
@@ -299,22 +330,14 @@ def generate():
         "",
         "    private GeneratedContent() {}",
         "",
-        "    private static void registerBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline) {",
-        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortShapeBlock(properties, collision, outline));",
+        "    private static void registerBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed) {",
+        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortShapeBlock(properties, collision, outline, flammability, fireSpreadSpeed));",
         "        BLOCKS_BY_ID.put(id, block);",
         "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
         "    }",
         "",
-        "    private static void registerStatefulBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, net.minecraft.world.level.block.state.properties.Property<?>[] stateProperties) {",
-        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new Block(properties) {",
-        "            @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {",
-        "                super.createBlockStateDefinition(builder);",
-        "                builder.add(stateProperties);",
-        "            }",
-        "            @Override public VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) { return outline; }",
-        "            @Override public VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) { return collision; }",
-        "            @Override public VoxelShape getOcclusionShape(BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) { return collision; }",
-        "        });",
+        "    private static void registerStatefulBlock(String id, BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, net.minecraft.world.level.block.state.properties.Property<?>[] stateProperties) {",
+        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortStatefulBlock(properties, collision, outline, flammability, fireSpreadSpeed, stateProperties));",
         "        BLOCKS_BY_ID.put(id, block);",
         "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
         "    }",

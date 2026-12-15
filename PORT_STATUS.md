@@ -15,7 +15,7 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 - Block-tag conversion for vanilla mining/log/leaf tags and preserved custom/external namespaces.
 - Generated Boolean, Integer and enum-backed state properties from Bedrock block descriptions, including placement-direction and placement-position traits.
 - Source collision and selection boxes converted to Java VoxelShapes.
-- Basic mining/explosion resistance, light emission, friction, movement/jump factors, random ticking and tool requirements.
+- Basic mining/explosion resistance, light emission, friction, movement/jump factors, random ticking, tool requirements, redstone conduction, piston reaction and Forge flammability/fire-spread values.
 - 26 Java biome definitions with source-derived climate and client visual colors, plus the seven vanilla-animal spawn-rule definitions with weights and herd sizes.
 - 1,465 original PNG textures and 1,162 OGG sounds copied into Java resource paths.
 - First-pass block/item models, sound events, render layers and English language entries; UI-category source sounds are mapped to Java master category.
