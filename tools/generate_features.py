@@ -625,7 +625,7 @@ class FeatureConverter:
             evaluation_order = distribution.get("coordinate_eval_order", "xzy")
             if not isinstance(evaluation_order, str) or len(evaluation_order) != 3 or set(evaluation_order) != {"x", "y", "z"}:
                 return None, "invalid coordinate_eval_order"
-            if not all(axes[axis]["distribution"] in {"fixed", "uniform", "uniform_inclusive", "heightmap"} for axis in ("x", "y", "z")):
+            if not all(axes[axis]["distribution"] in {"fixed", "uniform", "uniform_inclusive", "gaussian", "inverse_gaussian", "triangle", "jittered_grid", "heightmap"} for axis in ("x", "y", "z")):
                 return None, "unsupported axis distribution combination for native Bedrock scatter"
             iterations = count["count"] if count else 1
             modifiers = []
