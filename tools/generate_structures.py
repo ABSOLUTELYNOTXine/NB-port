@@ -294,14 +294,24 @@ def load_source_block_states():
         if not normalized:
             continue
         description = root.get("description", {})
+        components = root.get("components", {})
+        leaf_block = any(
+            key.startswith("sf_biomes:") and "leaves" in key
+            for key in components
+        )
         allowed = {}
         for raw_name, specification in description.get("states", {}).items():
             name = raw_name.split(":")[-1]
+            if leaf_block and name == "persistent_bit":
+                name = "persistent"
             values = specification.get("values") if isinstance(specification, dict) else specification
             if isinstance(values, dict) and "min" in values and "max" in values:
                 allowed[name] = set(str(value) for value in range(int(values["min"]), int(values["max"]) + 1))
             elif isinstance(values, list):
                 allowed[name] = {scalar_to_property(value) for value in values}
+        if leaf_block:
+            allowed["distance"] = {str(value) for value in range(1, 8)}
+            allowed["persistent"] = {"true", "false"}
         for trait in description.get("traits", {}).values():
             if not isinstance(trait, dict):
                 continue
@@ -354,6 +364,8 @@ def normalize_palette_entry(entry, state_allowlist, report):
     if isinstance(source_states, dict):
         for raw_key, raw_value in source_states.items():
             name = raw_key.split(":")[-1]
+            if name == "persistent_bit" and "distance" in state_allowlist.get(block_id, {}) and "persistent" in state_allowlist.get(block_id, {}):
+                name = "persistent"
             value = scalar_to_property(raw_value)
             if value is None:
                 report["unsupported_state_values"] += 1
