@@ -40,6 +40,62 @@ def main():
     source_features = sorted((BP / "features").rglob("*.json"))
     source_rules = sorted((BP / "feature_rules").rglob("*.json"))
 
+    source_entities = sorted((BP / "entities").rglob("*.behavior.json"))
+    entity_report_path = RES / "nbport_entity_conversion_report.json"
+    entity_data_path = RES / "data/nbport/port_entities.json"
+    converted_entities = []
+    entity_skipped_count = 0
+
+    if entity_report_path.exists():
+        entity_report = load(entity_report_path)
+        check(entity_data_path.exists(), "Missing generated data/nbport/port_entities.json", errors)
+        if entity_data_path.exists():
+            entity_data = load(entity_data_path)
+            raw_entities = entity_data.get("entities", [])
+            if isinstance(raw_entities, list):
+                converted_entities = raw_entities
+            else:
+                errors.append("Generated port_entities.json must contain an entities array")
+
+        reported_source_count = entity_report.get("source_behavior_entity_files")
+        reported_converted_count = entity_report.get("converted_living_entities")
+        skipped_entities = entity_report.get("skipped", {})
+        if not isinstance(skipped_entities, dict):
+            errors.append("Entity conversion report skipped field must be an object")
+            skipped_entities = {}
+        entity_skipped_count = len(skipped_entities)
+
+        check(reported_source_count == len(source_entities),
+              f"Entity report source count mismatch: expected {len(source_entities)}, found {reported_source_count}", errors)
+        check(reported_converted_count == len(converted_entities),
+              f"Entity report conversion count mismatch: report says {reported_converted_count}, metadata contains {len(converted_entities)}", errors)
+        check(reported_source_count == len(converted_entities) + entity_skipped_count,
+              "Entity conversion report does not account for every source behavior definition", errors)
+
+        entity_ids = [entry.get("id") for entry in converted_entities if isinstance(entry, dict)]
+        check(len(entity_ids) == len(converted_entities),
+              "Generated entity metadata contains a non-object entry", errors)
+        check(len(entity_ids) == len(set(entity_ids)),
+              "Generated entity metadata contains duplicate entity IDs", errors)
+
+        for entry in converted_entities:
+            if not isinstance(entry, dict):
+                continue
+            model = entry.get("model")
+            animation = entry.get("animation")
+            if isinstance(model, str):
+                check((RES / "assets/nbport" / model).is_file(),
+                      f"Entity {entry.get('id')} references missing model asset {model}", errors)
+            else:
+                errors.append(f"Entity {entry.get('id')} has no model asset path")
+            if isinstance(animation, str):
+                check((RES / "assets/nbport" / animation).is_file(),
+                      f"Entity {entry.get('id')} references missing animation asset {animation}", errors)
+            else:
+                errors.append(f"Entity {entry.get('id')} has no animation asset path")
+    else:
+        errors.append("Missing entity conversion report: nbport_entity_conversion_report.json")
+
     generated_models = list((RES / "assets/nbport/models/block").glob("*.json"))
     generated_blockstates = list((RES / "assets/nbport/blockstates").glob("*.json"))
     generated_items = list((RES / "assets/nbport/models/item").glob("*.json"))
