@@ -310,10 +310,17 @@ def load_source_block_states():
                 trait_values = {
                     "cardinal_direction": {"north", "south", "east", "west"},
                     "block_face": {"down", "up", "north", "south", "west", "east"},
-                    "vertical_half": {"bottom", "top"}
+                    "vertical_half": {"bottom", "top"},
+                    "corner": {"none", "inner_left", "inner_right", "outer_left", "outer_right"}
                 }.get(name)
                 if trait_values:
                     allowed.setdefault(name, trait_values)
+                elif name == "cardinal_connections":
+                    for direction in ("north", "south", "east", "west"):
+                        allowed.setdefault("connection_" + direction, {"true", "false"})
+                elif name == "corner_and_cardinal_direction":
+                    allowed.setdefault("cardinal_direction", {"north", "south", "east", "west"})
+                    allowed.setdefault("corner", {"none", "inner_left", "inner_right", "outer_left", "outer_right"})
         components = root.get("components", {})
         liquid = components.get("minecraft:liquid_detection", {})
         rules = liquid.get("detection_rules", []) if isinstance(liquid, dict) else []
