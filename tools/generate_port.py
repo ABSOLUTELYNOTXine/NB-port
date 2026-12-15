@@ -24,15 +24,37 @@ def resource_id(document):
     return path
 
 
-def number_component(components, key, field, default):
+def component_value(components, key, field, default):
     value = components.get(key, {})
     if isinstance(value, dict):
-        result = value.get(field, default)
-        try:
-            return float(result)
-        except (TypeError, ValueError):
-            return default
+        value = value.get(field, default)
+    if isinstance(value, (int, float)):
+        return float(value)
     return default
+
+
+def block_shape(components, key, default):
+    value = components.get(key, default)
+    if value is False:
+        return "Shapes.empty()"
+    if value is True or value is None:
+        return "Shapes.block()"
+    if not isinstance(value, dict):
+        return "Shapes.block()"
+    origin = value.get("origin", [-8, 0, -8])
+    size = value.get("size", [16, 16, 16])
+    coords = [
+        (float(origin[0]) + 8.0) / 16.0,
+        float(origin[1]) / 16.0,
+        (float(origin[2]) + 8.0) / 16.0,
+        (float(origin[0]) + float(size[0]) + 8.0) / 16.0,
+        (float(origin[1]) + float(size[1])) / 16.0,
+        (float(origin[2]) + float(size[2]) + 8.0) / 16.0
+    ]
+    for index in (3,4,5):
+        if coords[index] <= coords[index-3]:
+            coords[index] = coords[index-3] + 0.001
+    return "Shapes.box(" + ", ".join(f"{v:.5f}D" for v in coords) + ")"
 
 
 def block_definition(path):
@@ -41,25 +63,43 @@ def block_definition(path):
     identifier = resource_id(document)
     if not identifier:
         return None
-
     components = root.get("components", {})
-    hardness = number_component(components, "minecraft:destructible_by_mining", "seconds_to_destroy", 1.5)
-    resistance = number_component(components, "minecraft:destructible_by_explosion", "explosion_resistance", 6.0)
-    light = number_component(components, "minecraft:light_emission", "emission", 0)
-    collision = components.get("minecraft:collision_box", True)
-    no_collision = collision is False
+    mining = components.get("minecraft:destructible_by_mining", {})
+    explosion = components.get("minecraft:destructible_by_explosion", {})
+    if mining is False:
+        hardness = -1.0
+    else:
+        hardness = component_value(components, "minecraft:destructible_by_mining", "seconds_to_destroy", 1.5)
+    resistance = component_value(components, "minecraft:destructible_by_explosion", "explosion_resistance", 6.0)
+    light = component_value(components, "minecraft:light_emission", "emission", 0)
+    friction = component_value(components, "minecraft:friction", "value", 0.6)
+    speed = component_value(components, "minecraft:movement_modifier", "value", 1.0)
+    jump = component_value(components, "minecraft:jump_modifier", "value", 1.0)
+    random_ticks = "minecraft:random_ticking" in components or "minecraft:tick" in components
+    tags = set(components)
+    requires_tool = any(tag in tags for tag in (
+        "tag:minecraft:is_pickaxe_item_destructible",
+        "tag:minecraft:is_axe_item_destructible",
+        "tag:minecraft:is_shovel_item_destructible"
+    ))
     material = components.get("minecraft:material_instances", {})
     no_occlusion = any(
-        isinstance(entry, dict) and entry.get("render_method") in {"blend", "alpha_test"}
+        isinstance(entry, dict) and entry.get("render_method") in {"blend", "alpha_test", "alpha_test_single_sided"}
         for entry in material.values()
     )
     return {
         "id": identifier,
-        "hardness": max(0.0, min(hardness, 100.0)),
+        "hardness": max(-1.0, min(hardness, 100.0)),
         "resistance": max(0.0, min(resistance, 3600000.0)),
         "light": max(0, min(int(light), 15)),
-        "no_collision": no_collision,
+        "friction": max(0.0, min(friction, 1.0)),
+        "speed": max(0.01, min(speed, 10.0)),
+        "jump": max(0.01, min(jump, 10.0)),
+        "random_ticks": random_ticks,
+        "requires_tool": requires_tool,
         "no_occlusion": no_occlusion,
+        "collision": block_shape(components, "minecraft:collision_box", True),
+        "outline": block_shape(components, "minecraft:selection_box", True)
     }
 
 
@@ -77,23 +117,30 @@ def item_definition(path):
         stack = int(stack)
     except (TypeError, ValueError):
         stack = 64
-    return {"id": identifier, "stack": max(1, min(stack, 99))}
+    max_damage = components.get("minecraft:durability", {})
+    if isinstance(max_damage, dict):
+        max_damage = max_damage.get("max_durability", 0)
+    else:
+        max_damage = 0
+    try:
+        max_damage = int(max_damage)
+    except (TypeError, ValueError):
+        max_damage = 0
+    return {"id": identifier, "stack": max(1, min(stack, 99)), "max_damage": max(0, max_damage)}
 
 
 def java_float(value):
-    return f"{value:.3f}F"
+    return f"{value:.4f}F"
 
 
 def generate():
     block_files = sorted((BP / "blocks").rglob("*.block.json"))
     item_files = sorted((BP / "items").rglob("*.item.json"))
-
     blocks_by_id = {}
     for path in block_files:
         entry = block_definition(path)
         if entry:
             blocks_by_id.setdefault(entry["id"], entry)
-
     standalone_items = {}
     for path in item_files:
         entry = item_definition(path)
@@ -111,11 +158,14 @@ def generate():
         "import net.minecraft.world.item.Item;",
         "import net.minecraft.world.level.block.Block;",
         "import net.minecraft.world.level.block.state.BlockBehaviour;",
+        "import net.minecraft.world.phys.shapes.Shapes;",
+        "import net.minecraft.world.phys.shapes.VoxelShape;",
         "import net.minecraftforge.eventbus.api.IEventBus;",
         "import net.minecraftforge.registries.DeferredRegister;",
         "import net.minecraftforge.registries.ForgeRegistries;",
         "import net.minecraftforge.registries.RegistryObject;",
         "import dev.xine.nbport.NBPort;",
+        "import dev.xine.nbport.block.PortShapeBlock;",
         "",
         "public final class GeneratedContent {",
         "    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NBPort.MOD_ID);",
@@ -124,38 +174,33 @@ def generate():
         "",
         "    static {"
     ]
-
     for entry in blocks_by_id.values():
-        props = (
-            f"registerBlock(\"{entry['id']}\", {java_float(entry['hardness'])}, "
-            f"{java_float(entry['resistance'])}, {entry['light']}, "
-            f"{str(entry['no_collision']).lower()}, {str(entry['no_occlusion']).lower()});"
-        )
-        lines.append("        " + props)
-
-    for entry in standalone_items.values():
         lines.append(
-            f"        ITEMS.register(\"{entry['id']}\", () -> new Item(new Item.Properties().stacksTo({entry['stack']})));"
+            "        registerBlock("
+            f"\"{entry['id']}\", {java_float(entry['hardness'])}, {java_float(entry['resistance'])}, "
+            f"{entry['light']}, {java_float(entry['friction'])}, {java_float(entry['speed'])}, "
+            f"{java_float(entry['jump'])}, {str(entry['random_ticks']).lower()}, "
+            f"{str(entry['requires_tool']).lower()}, {str(entry['no_occlusion']).lower()}, "
+            f"{entry['collision']}, {entry['outline']});"
         )
+    for entry in standalone_items.values():
+        properties = f"new Item.Properties().stacksTo({entry['stack']})"
+        if entry["max_damage"] > 0:
+            properties = f"new Item.Properties().durability({entry['max_damage']})"
+        lines.append(f"        ITEMS.register(\"{entry['id']}\", () -> new Item({properties}));")
 
     lines.extend([
         "    }",
         "",
-        "    private GeneratedContent() {",
-        "    }",
+        "    private GeneratedContent() {}",
         "",
-        "    private static void registerBlock(String id, float hardness, float resistance, int light, boolean noCollision, boolean noOcclusion) {",
-        "        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(hardness, resistance);",
-        "        if (light > 0) {",
-        "            properties.lightLevel(state -> light);",
-        "        }",
-        "        if (noCollision) {",
-        "            properties.noCollission();",
-        "        }",
-        "        if (noOcclusion) {",
-        "            properties.noOcclusion();",
-        "        }",
-        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new Block(properties));",
+        "    private static void registerBlock(String id, float hardness, float resistance, int light, float friction, float speed, float jump, boolean randomTicks, boolean requiresTool, boolean noOcclusion, VoxelShape collision, VoxelShape outline) {",
+        "        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(hardness, resistance).friction(friction).speedFactor(speed).jumpFactor(jump);",
+        "        if (light > 0) properties.lightLevel(state -> light);",
+        "        if (randomTicks) properties.randomTicks();",
+        "        if (requiresTool) properties.requiresCorrectToolForDrops();",
+        "        if (noOcclusion) properties.noOcclusion();",
+        "        RegistryObject<Block> block = BLOCKS.register(id, () -> new PortShapeBlock(properties, collision, outline));",
         "        BLOCKS_BY_ID.put(id, block);",
         "        ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));",
         "    }",
@@ -164,14 +209,10 @@ def generate():
         "        String id = sourceId;",
         "        int separator = sourceId.indexOf(':');",
         "        String namespace = separator >= 0 ? sourceId.substring(0, separator) : NBPort.MOD_ID;",
-        "        if (separator >= 0) {",
-        "            id = sourceId.substring(separator + 1);",
-        "        }",
-        "        if (namespace.equals(\"sf_biomes\")) {",
+        "        if (separator >= 0) id = sourceId.substring(separator + 1);",
+        "        if (namespace.equals(\"sf_biomes\") || namespace.equals(NBPort.MOD_ID)) {",
         "            RegistryObject<Block> block = BLOCKS_BY_ID.get(id);",
-        "            if (block != null) {",
-        "                return block.get();",
-        "            }",
+        "            if (block != null) return block.get();",
         "        }",
         "        return BuiltInRegistries.BLOCK.get(new ResourceLocation(namespace, id));",
         "    }",
@@ -181,17 +222,14 @@ def generate():
         "        ITEMS.register(modBus);",
         "    }",
         "",
-        "    public static int blockCount() {",
-        "        return BLOCKS_BY_ID.size();",
-        "    }",
+        "    public static int blockCount() { return BLOCKS_BY_ID.size(); }",
+        "    public static int itemCount() { return ITEMS.getEntries().size(); }",
         "}",
         ""
     ])
-
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"Generated {len(blocks_by_id)} block registrations and {len(standalone_items)} standalone item registrations.")
-    print("Bedrock structures are intentionally excluded from the Java port.")
+    print(f"Generated {len(blocks_by_id)} block registrations and {len(standalone_items)} standalone items.")
 
 
 if __name__ == "__main__":
