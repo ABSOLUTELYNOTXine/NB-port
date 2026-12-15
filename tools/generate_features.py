@@ -76,6 +76,7 @@ class FeatureConverter:
         self.structure_features_converted = 0
         self.search_features_converted = 0
         self.fixed_grid_rules_converted = 0
+        self.native_axis_scatter_rules_converted = 0
         self.ore_features_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
 
@@ -618,6 +619,43 @@ class FeatureConverter:
             self.fixed_grid_rules_converted += 1
             return modifiers, None
 
+        if any(isinstance(distribution.get(axis), dict) for axis in ("x", "z")):
+            if axis_errors:
+                return None, axis_errors[0]
+            evaluation_order = distribution.get("coordinate_eval_order", "xzy")
+            if not isinstance(evaluation_order, str) or len(evaluation_order) != 3 or set(evaluation_order) != {"x", "y", "z"}:
+                return None, "invalid coordinate_eval_order"
+            if not all(axes[axis]["distribution"] in {"fixed", "uniform", "uniform_inclusive", "heightmap"} for axis in ("x", "y", "z")):
+                return None, "unsupported axis distribution combination for native Bedrock scatter"
+            iterations = count["count"] if count else 1
+            modifiers = []
+            chance = distribution.get("scatter_chance")
+            if isinstance(chance, dict):
+                numerator = chance.get("numerator")
+                denominator = chance.get("denominator")
+                if not isinstance(numerator, int) or not isinstance(denominator, int) or denominator <= 0 or numerator < 0 or numerator > denominator:
+                    return None, "invalid scatter_chance fraction"
+                chance = numerator / denominator
+                chance /= 100.0 if chance > 1 else 1.0
+            elif isinstance(chance, (int, float)):
+                if not 0 <= chance <= 100:
+                    return None, "scatter_chance must be between 0 and 100 percent"
+                chance = float(chance) / 100.0 if chance > 1 else float(chance)
+            elif chance is not None:
+                return None, "unsupported Molang scatter_chance expression"
+            if isinstance(chance, (int, float)) and chance < 1:
+                modifiers.append({"type": "nbport:random_chance", "chance": float(chance)})
+            modifiers.append({
+                "type": "nbport:bedrock_scatter",
+                "iterations": iterations,
+                "coordinate_eval_order": evaluation_order,
+                "x": axes["x"],
+                "y": axes["y"],
+                "z": axes["z"]
+            })
+            self.native_axis_scatter_rules_converted += 1
+            return modifiers, None
+
         modifiers = []
         if count:
             modifiers.append(count)
@@ -768,6 +806,7 @@ class FeatureConverter:
             "skipped_feature_definition_reason_counts":dict(Counter(self.skipped_features.values())),
             "structure_template_features_converted":self.structure_features_converted,
             "fixed_grid_feature_rules_converted":self.fixed_grid_rules_converted,
+            "native_axis_scatter_feature_rules_converted":self.native_axis_scatter_rules_converted,
             "ore_features_converted":self.ore_features_converted,
             "search_features_converted":self.search_features_converted,
             "limitations":[
