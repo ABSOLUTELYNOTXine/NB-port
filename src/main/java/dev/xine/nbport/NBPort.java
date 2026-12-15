@@ -1,6 +1,7 @@
 package dev.xine.nbport;
 
 import dev.xine.nbport.registry.GeneratedContent;
+import dev.xine.nbport.registry.PortFeatures;
 import dev.xine.nbport.worldgen.NaturalistRegion;
 import dev.xine.nbport.worldgen.NaturalistSurfaceRules;
 import net.minecraft.resources.ResourceLocation;
@@ -18,6 +19,7 @@ public final class NBPort {
     public NBPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         GeneratedContent.register(modBus);
+        PortFeatures.register(modBus);
         modBus.addListener(this::commonSetup);
     }
 
