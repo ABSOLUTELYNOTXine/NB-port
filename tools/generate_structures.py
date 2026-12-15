@@ -428,7 +428,8 @@ def convert_structure(path, state_allowlist, report):
     local_report = Counter()
     palette = []
     palette_lookup = {}
-    for raw_entry in raw_palette:
+    normalized_raw_palette = {}
+    for raw_index, raw_entry in enumerate(raw_palette):
         if raw_entry.type != 10:
             continue
         entry = normalize_palette_entry(raw_entry.value, state_allowlist, local_report)
@@ -438,6 +439,7 @@ def convert_structure(path, state_allowlist, report):
         if key not in palette_lookup:
             palette_lookup[key] = len(palette)
             palette.append(entry)
+        normalized_raw_palette[raw_index] = entry
     if not palette:
         raise ValueError("No usable block palette entries")
 
@@ -449,17 +451,10 @@ def convert_structure(path, state_allowlist, report):
     if len(index_layers) > 1 and len(index_layers[1]) != volume:
         raise ValueError(f"Secondary layer has {len(index_layers[1])} entries, expected {volume}")
 
-    raw_palette_entries = list_values(palette_compound.get("block_palette"))
     remapped = {}
-    for raw_index, raw_entry in enumerate(raw_palette_entries):
-        if raw_entry.type != 10:
-            continue
-        entry = normalize_palette_entry(raw_entry.value, state_allowlist, local_report)
-        if entry is None:
-            continue
+    for raw_index, entry in normalized_raw_palette.items():
         key = (entry["Name"], tuple(sorted(entry["Properties"].items())))
-        if key in palette_lookup:
-            remapped[raw_index] = palette_lookup[key]
+        remapped[raw_index] = palette_lookup[key]
 
     def index_to_pos(index):
         x = index // (sy * sz)
