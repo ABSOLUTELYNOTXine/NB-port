@@ -51,6 +51,7 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
 
     public static final Codec<PortBedrockScatterPlacement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         IntProvider.CODEC.fieldOf("iterations").forGetter(PortBedrockScatterPlacement::iterations),
+        Codec.STRING.optionalFieldOf("iterations_expression", "").forGetter(PortBedrockScatterPlacement::iterationsExpression),
         Codec.STRING.optionalFieldOf("coordinate_eval_order", "xzy").forGetter(PortBedrockScatterPlacement::coordinateEvalOrder),
         Axis.CODEC.fieldOf("x").forGetter(PortBedrockScatterPlacement::x),
         Axis.CODEC.fieldOf("y").forGetter(PortBedrockScatterPlacement::y),
@@ -58,13 +59,20 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
     ).apply(instance, PortBedrockScatterPlacement::new));
 
     private final IntProvider iterations;
+    private final String iterationsExpression;
     private final String coordinateEvalOrder;
     private final Axis x;
     private final Axis y;
     private final Axis z;
 
     public PortBedrockScatterPlacement(IntProvider iterations, String coordinateEvalOrder, Axis x, Axis y, Axis z) {
+        this(iterations, "", coordinateEvalOrder, x, y, z);
+    }
+
+    public PortBedrockScatterPlacement(IntProvider iterations, String iterationsExpression,
+                                       String coordinateEvalOrder, Axis x, Axis y, Axis z) {
         this.iterations = iterations;
+        this.iterationsExpression = iterationsExpression;
         this.coordinateEvalOrder = coordinateEvalOrder;
         this.x = x;
         this.y = y;
@@ -73,6 +81,10 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
 
     public IntProvider iterations() {
         return this.iterations;
+    }
+
+    public String iterationsExpression() {
+        return this.iterationsExpression;
     }
 
     public String coordinateEvalOrder() {
@@ -93,7 +105,10 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
 
     @Override
     public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos origin) {
-        int count = Math.max(0, Math.min(16384, this.iterations.sample(random)));
+        double sampledIterations = this.iterationsExpression.isBlank()
+            ? this.iterations.sample(random)
+            : PortMolangExpression.evaluate(this.iterationsExpression, origin, context, random);
+        int count = Math.max(0, Math.min(16384, (int) Math.floor(sampledIterations)));
         List<AxisStep> gridAxes = new ArrayList<>();
         for (int index = 0; index < this.coordinateEvalOrder.length(); index++) {
             char coordinate = this.coordinateEvalOrder.charAt(index);
