@@ -21,6 +21,7 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 - First-pass block/item models, sound events, render layers and English language entries; UI-category source sounds are mapped to Java master category.
 - First-pass shaped, shapeless, stonecutter and furnace recipes; alternate ingredient options are preserved in Java ingredient arrays.
 - First-pass basic loot pools, item/empty entries and common loot functions.
+- First-pass source-driven entity metadata extraction for definitions that pass a minimum completeness check, including selected adult/baby geometry and source animation files. This produces an audit/report and asset copies only; it does not register playable Forge entities or provide their runtime rendering/AI.
 
 ## Explicit structure exclusion
 
@@ -31,7 +32,7 @@ All Bedrock \`.mcstructure\` files, structure-template features, structure sets,
 - Full block permutation conditions and state-dependent component changes, including dynamic geometry/texture/loot, multipart structures, redstone and door/slab/trapdoor behavior.
 - Complete non-structure feature conversion and all 477 feature-rule placements.
 - Exact spawn filters for block allow/deny lists, brightness/weather/surface constraints and custom Naturalist entity spawn rules.
-- Custom entities, AI goals, attributes, interactions, breeding, events, spawn conditions, client models and animations.
+- Runtime Forge entity registration and species behavior: entity classes, AI goals, attributes, interactions, breeding, lifecycle/events, spawn conditions, client renderers and working animations. The current extraction pass is metadata-only; there is no GeckoLib runtime integration yet.
 - Full geometry conversion for rotated/hierarchical bones and exact UV transforms.
 - Particle systems, animation controllers, render controllers and Bedrock script API behavior.
 - Remaining recipes, loot conditions/functions, block loot links and item use behaviors.
