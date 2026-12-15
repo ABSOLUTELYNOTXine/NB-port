@@ -43,6 +43,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/generate_loot.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/generate_structures.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/generate_features.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/generate_tags.py
