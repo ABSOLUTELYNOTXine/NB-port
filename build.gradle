@@ -59,16 +59,16 @@ def sourceTools = [
     "generateFeaturesPort": ["tools/generate_features.py", "nb_extracted/Naturalist Biomes Add-On BP/features", "nb_extracted/Naturalist Biomes Add-On BP/feature_rules"]
 ]
 
-sourceTools.each { taskName, inputs ->
+sourceTools.each { taskName, inputPaths ->
     tasks.register(taskName, Exec) {
-        inputs.each { input ->
-            if (input.startsWith("tools/")) {
-                inputs.file(input)
+        inputPaths.each { inputPath ->
+            if (inputPath.startsWith("tools/")) {
+                inputs.file(inputPath)
             } else {
-                inputs.dir(input)
+                inputs.dir(inputPath)
             }
         }
-        commandLine "python", inputs[0]
+        commandLine "python", inputPaths[0]
     }
 }
 
