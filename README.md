@@ -4,7 +4,7 @@ Target: Minecraft Java 1.20.1, Forge 47.4.28, Java 17, TerraBlender 3.0.0.167.
 
 Bedrock BP/RP sources remain in `nb_extracted/` as a reference archive. The Java port converts source definitions and reuses original PNG/OGG assets. Bedrock formats are not copied as if Java understood them natively.
 
-Bedrock `.mcstructure` assets and structure-only placements are excluded by request. All ordinary biome vegetation and natural world decoration remain in scope.
+Bedrock `.mcstructure` assets and their `structure_template_feature` placements are part of the port. The build converts the original little-endian Bedrock NBT into compressed Java structure NBT and routes structure placement through a native Forge world-generation feature. The source BP/RP archive remains available for verification.
 
 ## Build
 ```powershell
