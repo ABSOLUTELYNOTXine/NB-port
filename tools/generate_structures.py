@@ -357,6 +357,7 @@ def normalize_palette_entry(entry, state_allowlist, report):
                 continue
             if allowed is not None and name not in allowed:
                 report["unknown_state_properties"] += 1
+                report[f"unknown_state_property::{block_id}::{name}"] += 1
                 continue
             properties[name] = value
     return {"Name": block_id, "Properties": properties}
@@ -483,6 +484,7 @@ def convert_structure(path, state_allowlist, report):
             primary_index = raw_blocks[index]
             primary = palette[primary_index]
             secondary = palette[secondary_state_index]
+            local_report[f"secondary_layer_pair::{primary['Name']}::{secondary['Name']}"] += 1
             if secondary["Name"] == "minecraft:water":
                 properties = dict(primary["Properties"])
                 if "waterlogged" in state_allowlist.get(primary["Name"], set()):
@@ -637,6 +639,28 @@ def main():
         "bedrock_block_entity_payloads_not_converted": int(report.get("block_entity_payloads", 0)),
         "invalid_source_block_ids": int(report.get("invalid_block_ids", 0)),
         "unknown_source_state_properties": int(report.get("unknown_state_properties", 0)),
+        "unknown_source_state_property_examples": [
+            {
+                "block": key.split("::", 2)[1],
+                "property": key.split("::", 2)[2],
+                "occurrences": count
+            }
+            for key, count in sorted(
+                ((key, value) for key, value in report.items() if key.startswith("unknown_state_property::")),
+                key=lambda item: (-item[1], item[0])
+            )[:50]
+        ],
+        "secondary_layer_pair_examples": [
+            {
+                "primary": key.split("::", 2)[1],
+                "secondary": key.split("::", 2)[2],
+                "occurrences": count
+            }
+            for key, count in sorted(
+                ((key, value) for key, value in report.items() if key.startswith("secondary_layer_pair::")),
+                key=lambda item: (-item[1], item[0])
+            )[:50]
+        ],
         "invalid_source_state_values": int(report.get("invalid_state_values", 0)),
         "unsupported_state_values": int(report.get("unsupported_state_values", 0)),
         "unmapped_primary_blocks": int(report.get("unmapped_primary_blocks", 0)),
