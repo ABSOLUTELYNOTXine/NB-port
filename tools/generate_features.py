@@ -142,20 +142,102 @@ class FeatureConverter:
             result = [(feature_id, [])]
             self.resolution_cache[name] = result
             return result, None
+        if kind == "minecraft:weighted_random_feature":
+            entries = source.get("features", [])
+            choices = []
+            for entry in entries:
+                if not isinstance(entry, list) or len(entry) != 2:
+                    return [], "invalid weighted_random_feature entry"
+                target, weight = entry
+                try:
+                    weight = float(weight)
+                except (TypeError, ValueError):
+                    return [], "non-numeric weighted_random_feature weight"
+                if weight <= 0:
+                    continue
+                nested, error = self.resolve(target, active)
+                if len(nested) != 1 or nested[0][1]:
+                    return [], error or "weighted feature branch requires a single directly placeable child"
+                choices.append((nested[0][0], weight))
+            if not choices:
+                return [], "weighted_random_feature has no valid positive-weight entries"
+            total = sum(weight for _,weight in choices)
+            weighted = []
+            remaining = total
+            for feature, weight in choices[:-1]:
+                chance = weight / remaining
+                weighted.append({"chance":chance,"feature":feature})
+                remaining -= weight
+            configured = {
+                "type":"minecraft:random_selector",
+                "config":{
+                    "features":weighted,
+                    "default":choices[-1][0]
+                }
+            }
+            feature_id = "nbport:" + name
+            self.configured[feature_id] = configured
+            result = [(feature_id, [])]
+            self.resolution_cache[name] = result
+            return result, None
         if kind in ("minecraft:scatter_feature", "minecraft:search_feature", "minecraft:snap_to_surface_feature"):
             target = source.get("places_feature")
             result, error = self.resolve(target, active)
             if not result:
                 return [], error or "nested feature unresolved"
+            if kind == "minecraft:search_feature":
+                return [], "search feature requires Java environment-scan placement semantics"
             modifiers = []
             if kind == "minecraft:scatter_feature":
-                count = source.get("iterations")
-                if isinstance(count, int) and count > 1:
-                    modifiers.append({"type":"minecraft:count","count":count})
-                elif count not in (0, 1):
-                    return [], "dynamic or non-integer scatter iteration expression"
-            if kind == "minecraft:search_feature":
-                return [], "search feature requires Java search-feature semantics"
+                count = source.get("iterations", 1)
+                if isinstance(count, int):
+                    if count > 1:
+                        modifiers.append({"type":"minecraft:count","count":count})
+                elif isinstance(count, str):
+                    import re
+                    random_count = re.fullmatch(r"\\s*math\\.random_integer\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*\\)\\s*", count)
+                    if random_count:
+                        minimum, maximum = map(int, random_count.groups())
+                        if minimum < 0 or maximum < minimum:
+                            return [], "invalid random_integer scatter bounds"
+                        modifiers.append({"type":"minecraft:count","count":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}})
+                    else:
+                        return [], "dynamic Molang scatter iteration expression"
+                else:
+                    return [], "unsupported scatter iteration value"
+                chance = source.get("scatter_chance")
+                if isinstance(chance, (int,float)) and chance < 100:
+                    if chance <= 0 or 100 % int(chance) != 0:
+                        return [], "scatter_chance cannot be represented exactly by Java rarity_filter"
+                    modifiers.append({"type":"minecraft:rarity_filter","chance":100 // int(chance)})
+                x = source.get("x", 0)
+                z = source.get("z", 0)
+                if isinstance(x, dict) or isinstance(z, dict):
+                    if not isinstance(x, dict) or not isinstance(z, dict):
+                        return [], "scatter x/z distributions must both be defined"
+                    x_extent = x.get("extent")
+                    z_extent = z.get("extent")
+                    if x.get("distribution") != "uniform" or z.get("distribution") != "uniform":
+                        return [], "non-uniform scatter x/z distribution"
+                    if x_extent == [0,15] and z_extent == [0,15]:
+                        modifiers.append({"type":"minecraft:in_square"})
+                    elif x_extent == z_extent and isinstance(x_extent, list) and len(x_extent) == 2 and x_extent[0] == -x_extent[1]:
+                        modifiers.append({"type":"minecraft:random_offset","xz_spread":int(x_extent[1]),"y_spread":0})
+                    elif x_extent != [0,0] or z_extent != [0,0]:
+                        return [], "scatter x/z extent has no exact Java placement equivalent"
+                elif x not in (0,None) or z not in (0,None):
+                    return [], "numeric scatter x/z offsets require a Java offset modifier"
+                y = source.get("y", 0)
+                if isinstance(y, str) and "heightmap" in y:
+                    modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
+                elif isinstance(y, int) and y == 0:
+                    pass
+                elif isinstance(y, int):
+                    return [], "non-zero fixed scatter y offset needs an explicit Java offset modifier"
+                elif isinstance(y, dict):
+                    return [], "scatter y distribution requires a Java height range translation"
+                else:
+                    return [], "unsupported scatter y expression"
             if kind == "minecraft:snap_to_surface_feature":
                 modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
             return [(feature, local + modifiers) for feature,local in result], None
@@ -165,16 +247,20 @@ class FeatureConverter:
                 nested, error = self.resolve(target, active)
                 if not nested:
                     return [], error or "sequence child unresolved"
+                if any(modifiers for _,modifiers in nested):
+                    return [], "sequence child feature requires placement modifiers"
                 results.extend(nested)
-            return results, None
+            return [], "sequence_feature requires a Java composite feature implementation"
         if kind == "minecraft:aggregate_feature":
             results = []
             for target in source.get("features", []):
                 nested, error = self.resolve(target, active)
                 if not nested:
                     return [], error or "aggregate child unresolved"
+                if any(modifiers for _,modifiers in nested):
+                    return [], "aggregate child feature requires placement modifiers"
                 results.extend(nested)
-            return results, None
+            return [], "aggregate_feature requires a Java composite feature implementation"
         reason = "unsupported Bedrock feature type " + kind
         self.skipped_features[name] = reason
         return [], reason
