@@ -41,7 +41,7 @@ def main():
     source_rules = sorted((BP / "feature_rules").rglob("*.json"))
 
     source_entities = sorted((BP / "entities").rglob("*.behavior.json"))
-    entity_report_path = RES / "nbport_entity_conversion_report.json"
+    entity_report_path = RES / "data/nbport/nbport_entity_conversion_report.json"
     entity_data_path = RES / "data/nbport/port_entities.json"
     converted_entities = []
     entity_skipped_count = 0
@@ -166,6 +166,9 @@ def main():
         "source_loot_tables":len(source_loot),
         "source_features":len(source_features),
         "source_feature_rules":len(source_rules),
+        "source_entity_behavior_files":len(source_entities),
+        "converted_living_entities":len(converted_entities),
+        "skipped_entity_behavior_files":entity_skipped_count,
         "java_block_models":len(generated_models),
         "java_blockstates":len(generated_blockstates),
         "java_item_models":len(generated_items),
