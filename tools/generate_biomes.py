@@ -88,7 +88,7 @@ def biome_data(name, source):
         "carvers": {},
         "downfall": downfall,
         "effects": effects,
-        "features": [[] for _ in range(8)],
+        "features": [[] for _ in range(11)],
         "has_precipitation": precipitation,
         "spawn_costs": {},
         "spawners": {key:[] for key in CATEGORIES},

@@ -1,0 +1,309 @@
+import json, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BP = ROOT / "nb_extracted/Naturalist Biomes Add-On BP"
+RESOURCE = ROOT / "build/generated/resources/port"
+FEATURE_ROOT = RESOURCE / "data/nbport/worldgen"
+BIOME_ROOT = RESOURCE / "data/nbport/worldgen/biome"
+NAMESPACE = "nbport"
+BIOME_NAMES = {
+    "alpine_grottos","arid_grasslands","aspen_forest","bioluminescent_depths",
+    "enchanted_forest","flower_fields","frozen_forest","fungal_forests",
+    "hot_springs","icebergs","kelp_forest","maple_forest","oasis",
+    "rainbow_mountains","rainy_plains","redwood_forest","rolling_hills",
+    "salt_flats","seagrass_meadows","shortgrass_prairie","tallgrass_prairie",
+    "temperate_rainforest","tropical_rainforest","volcanoes","wetland","whirring_tundra"
+}
+ID = re.compile(r"^[a-z0-9_./-]+$")
+
+
+def read(path):
+    with path.open("r", encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def parse_id(value):
+    if not isinstance(value, str) or ":" not in value:
+        return None
+    ns, name = value.split(":", 1)
+    if ns != "sf_biomes" or not ID.fullmatch(name):
+        return None
+    return name
+
+
+def block_state(block):
+    if isinstance(block, str):
+        name, states = block, {}
+    elif isinstance(block, dict):
+        name = block.get("name")
+        states = block.get("states", {})
+    else:
+        return None
+    if not isinstance(name, str):
+        return None
+    namespace, path = name.split(":", 1) if ":" in name else ("minecraft", name)
+    if namespace == "sf_biomes":
+        namespace = "nbport"
+    if not re.fullmatch(r"[a-z0-9_.-]+", namespace) or not ID.fullmatch(path):
+        return None
+    properties = {}
+    for key, value in states.items():
+        properties[key.split(":")[-1]] = str(value).lower() if isinstance(value, bool) else str(value)
+    state = {"Name": namespace + ":" + path}
+    if properties:
+        state["Properties"] = properties
+    return state
+
+
+class FeatureConverter:
+    def __init__(self):
+        self.documents = {}
+        self.configured = {}
+        self.resolution_cache = {}
+        self.skipped_features = {}
+        self.skipped_rules = []
+        self.converted_rules = 0
+        self.converted_placed = 0
+        self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
+
+    def load(self):
+        for path in sorted((BP / "features").rglob("*.json")):
+            try:
+                document = read(path)
+            except Exception as error:
+                self.skipped_features[path.as_posix()] = "invalid JSON: " + str(error)
+                continue
+            for key, value in document.items():
+                if key.startswith("minecraft:") and isinstance(value, dict) and "description" in value:
+                    identifier = parse_id(value.get("description", {}).get("identifier"))
+                    if identifier:
+                        self.documents[identifier] = (key, value, path)
+                    break
+
+    def make_state_provider(self, source):
+        if isinstance(source, list):
+            entries = []
+            for value in source:
+                if not isinstance(value, dict):
+                    continue
+                state = block_state(value.get("block"))
+                if state:
+                    entries.append({"data": state, "weight": int(value.get("weight", 1))})
+            if not entries:
+                return None
+            if len(entries) == 1:
+                return {"type":"minecraft:simple_state_provider","state":entries[0]["data"]}
+            return {"type":"minecraft:weighted_state_provider","entries":entries}
+        state = block_state(source)
+        return {"type":"minecraft:simple_state_provider","state":state} if state else None
+
+    def resolve(self, identifier, active=None):
+        name = parse_id(identifier)
+        if not name:
+            return [], "not a source-pack feature identifier"
+        if name in self.resolution_cache:
+            return self.resolution_cache[name], None
+        if active is None:
+            active = set()
+        if name in active:
+            return [], "cyclic feature reference"
+        if name not in self.documents:
+            return [], "referenced feature definition not found"
+        active = set(active)
+        active.add(name)
+        kind, source, path = self.documents[name]
+        if kind == "minecraft:structure_template_feature":
+            return [], "Bedrock structure feature excluded by request"
+        if kind == "minecraft:single_block_feature":
+            provider = self.make_state_provider(source.get("places_block"))
+            if provider is None:
+                return [], "unsupported or missing block state provider"
+            configured = {
+                "type":"minecraft:simple_block",
+                "config":{"to_place":provider}
+            }
+            feature_id = "nbport:" + name
+            self.configured[feature_id] = configured
+            result = [(feature_id, [])]
+            self.resolution_cache[name] = result
+            return result, None
+        if kind in ("minecraft:scatter_feature", "minecraft:search_feature", "minecraft:snap_to_surface_feature"):
+            target = source.get("places_feature")
+            result, error = self.resolve(target, active)
+            if not result:
+                return [], error or "nested feature unresolved"
+            modifiers = []
+            if kind == "minecraft:scatter_feature":
+                count = source.get("iterations")
+                if isinstance(count, int) and count > 1:
+                    modifiers.append({"type":"minecraft:count","count":count})
+                elif count not in (0, 1):
+                    return [], "dynamic or non-integer scatter iteration expression"
+            if kind == "minecraft:search_feature":
+                return [], "search feature requires Java search-feature semantics"
+            if kind == "minecraft:snap_to_surface_feature":
+                modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
+            return [(feature, local + modifiers) for feature,local in result], None
+        if kind == "minecraft:sequence_feature":
+            results = []
+            for target in source.get("features", []):
+                nested, error = self.resolve(target, active)
+                if not nested:
+                    return [], error or "sequence child unresolved"
+                results.extend(nested)
+            return results, None
+        if kind == "minecraft:aggregate_feature":
+            results = []
+            for target in source.get("features", []):
+                nested, error = self.resolve(target, active)
+                if not nested:
+                    return [], error or "aggregate child unresolved"
+                results.extend(nested)
+            return results, None
+        return [], "unsupported Bedrock feature type " + kind
+
+    def biome_names(self, value):
+        found = set()
+        if isinstance(value, dict):
+            if value.get("test") == "has_biome_tag":
+                target = value.get("value")
+                name = parse_id(target)
+                if name in BIOME_NAMES:
+                    found.add(name)
+            for child in value.values():
+                found.update(self.biome_names(child))
+        elif isinstance(value, list):
+            for child in value:
+                found.update(self.biome_names(child))
+        return found
+
+    def rule_modifiers(self, source):
+        distribution = source.get("distribution", {})
+        modifiers = []
+        iterations = distribution.get("iterations", 1)
+        if isinstance(iterations, int):
+            if iterations > 1:
+                modifiers.append({"type":"minecraft:count","count":iterations})
+        elif iterations not in (None, 0, 1):
+            return None, "dynamic feature-rule iteration expression"
+        chance = distribution.get("scatter_chance")
+        if isinstance(chance, (int, float)) and 0 < chance < 100:
+            modifiers.append({"type":"minecraft:rarity_filter","chance":max(1,round(100.0/chance))})
+        if distribution.get("x") not in (None,0) or distribution.get("z") not in (None,0):
+            modifiers.append({"type":"minecraft:in_square"})
+        y = distribution.get("y")
+        if isinstance(y, str) and "heightmap" in y:
+            modifiers.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
+        elif isinstance(y, dict) and y.get("extent"):
+            # A Java height range is used for bounded vertical placements where no Bedrock expression is required.
+            extent = y.get("extent")
+            if len(extent) == 2 and all(isinstance(v, int) for v in extent):
+                modifiers.append({"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"above_bottom":int(extent[0])},"max_inclusive":{"above_bottom":int(extent[1])}}})
+        return modifiers, None
+
+    def placement_step(self, placement_pass):
+        if placement_pass == "before_surface_pass":
+            return 2
+        if placement_pass == "surface_pass":
+            return 9
+        if placement_pass == "after_surface_pass":
+            return 9
+        return 9
+
+    def convert_rules(self):
+        for path in sorted((BP / "feature_rules").rglob("*.json")):
+            try:
+                document = read(path)
+                source = next((v for k,v in document.items() if k == "minecraft:feature_rules"), None)
+                if not isinstance(source, dict):
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"unknown rule type"})
+                    continue
+                description = source.get("description", {})
+                rule_name = parse_id(description.get("identifier"))
+                if not rule_name:
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"invalid rule identifier"})
+                    continue
+                target = description.get("places_feature")
+                resolved, error = self.resolve(target)
+                if not resolved:
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":error})
+                    continue
+                distribution, error = self.rule_modifiers(source)
+                if distribution is None:
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":error})
+                    continue
+                filters = source.get("conditions",{}).get("minecraft:biome_filter",{})
+                biomes = self.biome_names(filters)
+                if not biomes:
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"no source biome target found"})
+                    continue
+                for index,(configured_id,nested_modifiers) in enumerate(resolved):
+                    placed_name = rule_name if len(resolved)==1 else f"{rule_name}_{index}"
+                    placed_id = "nbport:" + placed_name
+                    placement = list(nested_modifiers) + list(distribution)
+                    if not any(m.get("type")=="minecraft:in_square" for m in placement):
+                        placement.append({"type":"minecraft:in_square"})
+                    if not any(m.get("type")=="minecraft:heightmap" for m in placement):
+                        placement.append({"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"})
+                    placement.append({"type":"minecraft:biome"})
+                    write(FEATURE_ROOT / "placed_feature" / (placed_name + ".json"), {
+                        "feature":configured_id,
+                        "placement":placement
+                    })
+                    self.converted_placed += 1
+                    step = self.placement_step(source.get("conditions",{}).get("placement_pass"))
+                    for biome in biomes:
+                        self.biome_features[biome][step].append(placed_id)
+                self.converted_rules += 1
+            except Exception as error:
+                self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":str(error)})
+
+    def write_biome_features(self):
+        for name, features in self.biome_features.items():
+            path = BIOME_ROOT / (name + ".json")
+            if path.exists():
+                data = read(path)
+                data["features"] = features
+                write(path, data)
+
+    def write_report(self):
+        report = {
+            "source_feature_definitions":len(self.documents),
+            "source_feature_rules":len(list((BP/"feature_rules").rglob("*.json"))),
+            "configured_features":len(self.configured),
+            "converted_feature_rules":self.converted_rules,
+            "generated_placed_features":self.converted_placed,
+            "skipped_source_features":self.skipped_features,
+            "skipped_feature_rules":self.skipped_rules,
+            "structure_template_feature_files_excluded":sum(1 for k,v in self.documents.items() if v[0]=="minecraft:structure_template_feature"),
+            "limitations":[
+                "Only simple-block, nested scatter, sequence and aggregate features are converted in this pass.",
+                "Dynamic Molang expressions, search features, arbitrary block filters, support rules and exact Bedrock distribution expressions need native Java implementations.",
+                "Surface placement pass mapping is a best-effort mapping to Java generation steps and needs exact visual/worldgen validation."
+            ]
+        }
+        write(RESOURCE / "nbport_feature_conversion_report.json", report)
+
+    def run(self):
+        self.load()
+        self.convert_rules()
+        for feature_id, config in self.configured.items():
+            name = feature_id.split(":",1)[1]
+            write(FEATURE_ROOT / "configured_feature" / (name + ".json"), config)
+        self.write_biome_features()
+        self.write_report()
+        print(f"Configured features: {len(self.configured)}; converted feature rules: {self.converted_rules}; placed features: {self.converted_placed}; skipped rules: {len(self.skipped_rules)}")
+
+
+def main():
+    FeatureConverter().run()
+
+
+if __name__ == "__main__":
+    main()

@@ -55,7 +55,8 @@ def sourceTools = [
     "generateBiomePort": ["tools/generate_biomes.py", "nb_extracted/Naturalist Biomes Add-On BP/biomes", "nb_extracted/Naturalist Biomes Add-On RP/biomes"],
     "generateAssetsPort": ["tools/generate_assets.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/items", "nb_extracted/Naturalist Biomes Add-On RP/textures", "nb_extracted/Naturalist Biomes Add-On RP/models", "nb_extracted/Naturalist Biomes Add-On RP/sounds"],
     "generateRecipesPort": ["tools/generate_recipes.py", "nb_extracted/Naturalist Biomes Add-On BP/recipes"],
-    "generateLootPort": ["tools/generate_loot.py", "nb_extracted/Naturalist Biomes Add-On BP/loot_tables"]
+    "generateLootPort": ["tools/generate_loot.py", "nb_extracted/Naturalist Biomes Add-On BP/loot_tables"],
+    "generateFeaturesPort": ["tools/generate_features.py", "nb_extracted/Naturalist Biomes Add-On BP/features", "nb_extracted/Naturalist Biomes Add-On BP/feature_rules"]
 ]
 
 sourceTools.each { taskName, inputs ->
@@ -76,7 +77,7 @@ tasks.named("compileJava").configure {
 }
 
 tasks.named("processResources").configure {
-    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort"
+    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort", "generateFeaturesPort"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
