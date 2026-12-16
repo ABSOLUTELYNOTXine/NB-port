@@ -484,6 +484,10 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         "texture_variants": texture_variants,
         "animation": "animations/entity/" + name + ".animation.json",
         "animations": animations_map,
+        "animation_aliases": {
+            alias: value for alias, value in animation_refs.items()
+            if isinstance(alias, str) and isinstance(value, str) and value.startswith("animation.")
+        },
         "ambient_sound": ambient_sound,
         "loot_table": loot_path,
         "spawn_egg": spawn_egg
@@ -596,6 +600,7 @@ def generate_java(entities):
             java_literal(animations.get("walk")),
             java_literal(animations.get("run")),
             java_literal(animations.get("fly")),
+            java_map(entity.get("animation_aliases", {})),
             java_map(entity.get("sound_effects", {})),
             java_literal(entity.get("loot_table")),
             java_literal(bool(entity.get("spawn_egg")))

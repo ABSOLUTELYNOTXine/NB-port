@@ -66,11 +66,16 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class NaturalistMob extends Animal implements GeoEntity {
     private static final Map<String, RawAnimation> ANIMATION_CACHE = new ConcurrentHashMap<>();
     private static final EntityDataAccessor<Integer> JELLY_SIZE = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<String> CLIMATE_VARIANT = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> HORN_VARIANT = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Integer> TEMPERATE_VARIANT = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> SALAMANDER_FUELED = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.BOOLEAN);
 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final NaturalistMobDefinition definition;
     private final List<Item> foodItems;
     private boolean juvenileProfileApplied;
+    private boolean sourceVariantsInitialized;
 
     public NaturalistMob(EntityType<? extends NaturalistMob> type, Level level) {
         super(type, level);
@@ -114,10 +119,95 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(JELLY_SIZE, 1);
+        this.entityData.define(CLIMATE_VARIANT, "temperate");
+        this.entityData.define(HORN_VARIANT, "straight");
+        this.entityData.define(TEMPERATE_VARIANT, 0);
+        this.entityData.define(SALAMANDER_FUELED, false);
     }
 
     public int getJellySize() {
         return this.entityData.get(JELLY_SIZE);
+    }
+
+
+    public String getClimateVariant() {
+        return this.entityData.get(CLIMATE_VARIANT);
+    }
+
+    public void setClimateVariant(String variant) {
+        String value = switch (variant == null ? "" : variant) {
+            case "warm", "cold" -> variant;
+            default -> "temperate";
+        };
+        this.entityData.set(CLIMATE_VARIANT, value);
+    }
+
+    public String getHornVariant() {
+        return this.entityData.get(HORN_VARIANT);
+    }
+
+    public void setHornVariant(String variant) {
+        String value = switch (variant == null ? "" : variant) {
+            case "curly", "none", "big" -> variant;
+            default -> "straight";
+        };
+        this.entityData.set(HORN_VARIANT, value);
+    }
+
+    public int getTemperateVariant() {
+        return this.entityData.get(TEMPERATE_VARIANT);
+    }
+
+    public void setTemperateVariant(int variant) {
+        this.entityData.set(TEMPERATE_VARIANT, Math.floorMod(variant, 3));
+    }
+
+    public boolean isSalamanderFueled() {
+        return this.entityData.get(SALAMANDER_FUELED);
+    }
+
+    public void setSalamanderFueled(boolean fueled) {
+        if ("salamander".equals(this.definition.id())) {
+            this.entityData.set(SALAMANDER_FUELED, fueled);
+        }
+    }
+
+    public String getSourceTextureVariant() {
+        String id = this.definition.id();
+        if ("billy_goat".equals(id)) {
+            String prefix = isBaby() ? "baby_" : "";
+            if ("temperate".equals(getClimateVariant())) {
+                return prefix + "temperate_" + (getTemperateVariant() + 1);
+            }
+            return prefix + getClimateVariant();
+        }
+        if ("buffalo".equals(id)) {
+            return (isBaby() ? "baby_" : "") + getClimateVariant();
+        }
+        if ("salamander".equals(id)) {
+            return isSalamanderFueled() ? "fueled" : "default";
+        }
+        return isBaby() ? "baby" : "default";
+    }
+
+    private void initializeSourceVariants() {
+        String id = this.definition.id();
+        if (!"billy_goat".equals(id) && !"buffalo".equals(id)) {
+            this.sourceVariantsInitialized = true;
+            return;
+        }
+        float temperature = this.level().getBiome(this.blockPosition()).value().getBaseTemperature();
+        String climate = temperature >= 1.0F ? "warm" : temperature <= 0.15F ? "cold" : "temperate";
+        setClimateVariant(climate);
+        if ("billy_goat".equals(id)) {
+            setTemperateVariant(this.getRandom().nextInt(3));
+            setHornVariant("warm".equals(climate) ? "big" : switch (this.getRandom().nextInt(3)) {
+                case 1 -> "curly";
+                case 2 -> "none";
+                default -> "straight";
+            });
+        }
+        this.sourceVariantsInitialized = true;
     }
 
     public float getJellyScale() {
@@ -164,6 +254,9 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         super.aiStep();
         if ("jelly".equals(this.definition.id())) {
             this.setNoGravity(this.isInWaterOrBubble());
+        }
+        if (!this.level().isClientSide && !this.sourceVariantsInitialized) {
+            initializeSourceVariants();
         }
         if (!this.juvenileProfileApplied && this.isBaby()) {
             applyJuvenileProfile();
@@ -380,6 +473,12 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if (offspring instanceof NaturalistMob naturalistBaby) {
             naturalistBaby.setAge(-this.definition.babyAgeTicks());
             naturalistBaby.applyJuvenileProfile();
+            if ("billy_goat".equals(this.definition.id()) || "buffalo".equals(this.definition.id())) {
+                naturalistBaby.setClimateVariant(getClimateVariant());
+                naturalistBaby.setTemperateVariant(getTemperateVariant());
+                naturalistBaby.setHornVariant(getHornVariant());
+                naturalistBaby.sourceVariantsInitialized = true;
+            }
             return naturalistBaby;
         }
         return null;
@@ -443,13 +542,18 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             state.setAnimation(raw);
             return PlayState.CONTINUE;
         });
-        String id = this.definition.id();
-        if ("woodpecker".equals(id)) {
-            controller.triggerableAnim("perch", RawAnimation.begin().thenLoop("animation.sf_biomes.woodpecker.perch"));
-            controller.triggerableAnim("peck", RawAnimation.begin().thenPlay("animation.sf_biomes.woodpecker.peck"));
-        } else if ("wooly_rhino".equals(id)) {
-            controller.triggerableAnim("attack", RawAnimation.begin().thenPlay("animation.sf_biomes.wooly_rhino.attack"));
-            controller.triggerableAnim("stun", RawAnimation.begin().thenPlay("animation.sf_biomes.wooly_rhino.stunned"));
+        for (String alias : List.of(
+            "attack", "bite", "faint", "faint_loop", "stunned", "sleep",
+            "perch", "peck", "dig", "grazing", "graze", "panic", "flap",
+            "idle_event", "idle_event2", "idle_event3", "baby_transform"
+        )) {
+            String animation = this.definition.animationAliases().get(alias);
+            if (animation != null) {
+                RawAnimation raw = alias.endsWith("_loop")
+                    ? RawAnimation.begin().thenLoop(animation)
+                    : RawAnimation.begin().thenPlay(animation);
+                controller.triggerableAnim(alias, raw);
+            }
         }
         controller.setSoundKeyframeHandler(event -> {
             SoundEvent sound = soundFor(event.getKeyframeData().getSound());
@@ -467,32 +571,88 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         controllers.add(controller);
     }
 
+    private String animationAlias(String... aliases) {
+        for (String alias : aliases) {
+            String animation = this.definition.animationAliases().get(alias);
+            if (animation != null) {
+                return animation;
+            }
+        }
+        return null;
+    }
+
     private String selectAnimation(boolean moving) {
-        NaturalistMobDefinition definition = getDefinition();
-        if (definition == null) {
-            return null;
+        String id = this.definition.id();
+        if (this.isBaby()) {
+            if (moving) {
+                String babyMove = animationAlias("baby_walk", "baby_run", "baby_move");
+                if (babyMove != null) {
+                    return babyMove;
+                }
+            } else {
+                String babyIdle = animationAlias("baby_idle", "baby_idle_event");
+                if (babyIdle != null) {
+                    return babyIdle;
+                }
+            }
+        }
+
+        if ("jelly".equals(id)) {
+            if (this.isInWaterOrBubble()) {
+                return animationAlias(moving ? "squid_swim" : "idle_water", "idle_water");
+            }
+            return animationAlias(moving ? "bounce" : "idle_ground", "idle_ground", "fall");
+        }
+        if ("leatherback_sea_turtle".equals(id)) {
+            if (this.isInWaterOrBubble()) {
+                return animationAlias(moving ? "swim" : "idle_water", "idle_water", "tilt");
+            }
+            return animationAlias(moving ? "walk" : "idle_land", "idle_land");
+        }
+        if ("sea_lion".equals(id) && this.isInWaterOrBubble()) {
+            return animationAlias(moving ? "swim" : "face_idle", "idle", "face_idle");
         }
         if (moving) {
-            if (this.isInWater() && definition.walkAnimation() != null) {
-                return definition.walkAnimation();
+            if (this.isSprinting()) {
+                String run = animationAlias("run", "run_UB", "fly");
+                if (run != null) {
+                    return run;
+                }
             }
-            if (this.isSprinting() && definition.runAnimation() != null) {
-                return definition.runAnimation();
+            if (this.isInWaterOrBubble()) {
+                String swim = animationAlias("swim", "walk_UB", "walk");
+                if (swim != null) {
+                    return swim;
+                }
             }
-            if (definition.flying() && definition.flyAnimation() != null) {
-                return definition.flyAnimation();
+            String walk = animationAlias("walk", "fly", "flap");
+            if (walk != null) {
+                return walk;
             }
-            if (definition.walkAnimation() != null) {
-                return definition.walkAnimation();
-            }
-            if (definition.flyAnimation() != null) {
-                return definition.flyAnimation();
+            return this.definition.walkAnimation() != null
+                ? this.definition.walkAnimation()
+                : this.definition.flyAnimation();
+        }
+
+        String idle = animationAlias("idle", "idle_land", "idle_water", "face_idle");
+        if (idle != null) {
+            return idle;
+        }
+        return this.definition.idleAnimation() != null
+            ? this.definition.idleAnimation()
+            : this.definition.walkAnimation();
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        boolean hit = super.doHurtTarget(target);
+        if (hit) {
+            String alias = this.definition.animationAliases().containsKey("bite") ? "bite" : "attack";
+            if (this.definition.animationAliases().containsKey(alias)) {
+                triggerAnim("movement", alias);
             }
         }
-        if (definition.idleAnimation() != null) {
-            return definition.idleAnimation();
-        }
-        return definition.walkAnimation();
+        return hit;
     }
 
     @Override

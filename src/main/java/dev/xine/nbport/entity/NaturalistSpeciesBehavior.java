@@ -79,6 +79,10 @@ public final class NaturalistSpeciesBehavior {
             case "crocodile" -> tickCrocodile(mob);
             case "tumbleweed" -> tickTumbleweed(mob);
             case "sea_lion", "leatherback_sea_turtle" -> tickAmphibianTransition(mob);
+            case "billy_goat" -> tickBillyGoat(mob);
+            case "buffalo", "gazelle", "okapi" -> tickHerdAnimal(mob);
+            case "dodo_bird" -> tickTimedIdle(mob, 160, 440, 32, "idle_event");
+            case "sabertooth_tiger" -> tickSabertooth(mob);
         }
     }
 
@@ -94,7 +98,11 @@ public final class NaturalistSpeciesBehavior {
             shatterTumbleweed(mob, false, true);
             return;
         }
-        if ("wooly_rhino".equals(id)) {
+        if ("billy_goat".equals(id)) {
+            startGoatFaint(mob);
+        } else if ("buffalo".equals(id) || "gazelle".equals(id) || "okapi".equals(id)) {
+            startHerdPanic(mob);
+        } else if ("wooly_rhino".equals(id)) {
             angerRhinoHerd(mob, event.getSource().getEntity());
         } else if ("giant_squid".equals(id)) {
             provokeGiantSquid(mob, event);
@@ -176,6 +184,7 @@ public final class NaturalistSpeciesBehavior {
             }
             mob.getPersistentData().putBoolean(DATA_PREFIX + "salamander_fueled", true);
             mob.getPersistentData().putLong(DATA_PREFIX + "salamander_fuel_until", mob.level().getGameTime() + duration);
+            mob.setSalamanderFueled(true);
             if (!event.getEntity().getAbilities().instabuild) {
                 held.shrink(1);
             }
@@ -363,6 +372,170 @@ public final class NaturalistSpeciesBehavior {
     }
 
 
+
+
+    private static void tickBillyGoat(NaturalistMob goat) {
+        CompoundTag data = goat.getPersistentData();
+        long now = goat.level().getGameTime();
+        String eligibleKey = DATA_PREFIX + "goat_faint_eligible";
+        if (!data.contains(eligibleKey)) {
+            data.putBoolean(eligibleKey, goat.getRandom().nextFloat() < 0.05F);
+        }
+        long faintUntil = data.getLong(DATA_PREFIX + "goat_faint_until");
+        if (faintUntil > now) {
+            goat.getNavigation().stop();
+            goat.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
+            if (now + 20 >= faintUntil) {
+                goat.triggerAnim("movement", "faint_loop");
+            }
+            return;
+        }
+        if (faintUntil != 0L) {
+            data.remove(DATA_PREFIX + "goat_faint_until");
+            data.putBoolean(eligibleKey, true);
+            goat.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
+                .setBaseValue(goat.getDefinition().speed());
+            goat.stopTriggeredAnimation("movement", null);
+        }
+        tickTimedIdle(goat, 240, 600, 80, "grazing");
+    }
+
+    private static void startGoatFaint(NaturalistMob goat) {
+        CompoundTag data = goat.getPersistentData();
+        String eligibleKey = DATA_PREFIX + "goat_faint_eligible";
+        if (!data.getBoolean(eligibleKey) || data.getLong(DATA_PREFIX + "goat_faint_until") > goat.level().getGameTime()) {
+            return;
+        }
+        data.putBoolean(eligibleKey, false);
+        data.putLong(DATA_PREFIX + "goat_faint_until", goat.level().getGameTime() + 100L);
+        goat.getNavigation().stop();
+        goat.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
+        goat.triggerAnim("movement", "faint");
+    }
+
+    private static void startHerdPanic(NaturalistMob animal) {
+        animal.getPersistentData().putLong(DATA_PREFIX + "herd_panic_until", animal.level().getGameTime() + 100L);
+        animal.triggerAnim("movement", "panic");
+    }
+
+    private static void tickHerdAnimal(NaturalistMob animal) {
+        CompoundTag data = animal.getPersistentData();
+        long now = animal.level().getGameTime();
+        long panicUntil = data.getLong(DATA_PREFIX + "herd_panic_until");
+        if (panicUntil > now) {
+            double radius = "gazelle".equals(animal.getDefinition().id()) ? 10.0D : 16.0D;
+            AABB area = animal.getBoundingBox().inflate(radius);
+            List<LivingEntity> threats = animal.level().getEntitiesOfClass(
+                LivingEntity.class,
+                area,
+                candidate -> isHerdThreat(animal, candidate)
+            );
+            if (!threats.isEmpty()) {
+                LivingEntity threat = threats.stream()
+                    .min(Comparator.comparingDouble(animal::distanceToSqr))
+                    .orElse(null);
+                if (threat != null) {
+                    Vec3 away = animal.position().subtract(threat.position());
+                    away = new Vec3(away.x, 0.0D, away.z);
+                    if (away.lengthSqr() > 1.0E-5D) {
+                        away = away.normalize().scale(animal.getDefinition().speed() * 1.4D);
+                        Vec3 current = animal.getDeltaMovement();
+                        animal.setDeltaMovement(away.x, current.y, away.z);
+                        animal.hasImpulse = true;
+                    }
+                }
+            }
+        } else if (panicUntil != 0L) {
+            data.remove(DATA_PREFIX + "herd_panic_until");
+            animal.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
+                .setBaseValue(animal.getDefinition().speed());
+            animal.stopTriggeredAnimation("movement", "panic");
+        }
+        long minCooldown = "buffalo".equals(animal.getDefinition().id()) ? 300L
+            : "gazelle".equals(animal.getDefinition().id()) ? 240L : 300L;
+        long maxCooldown = "buffalo".equals(animal.getDefinition().id()) ? 700L
+            : "gazelle".equals(animal.getDefinition().id()) ? 600L : 700L;
+        tickTimedIdle(animal, (int)minCooldown, (int)maxCooldown, 54, "idle_event");
+        if (now % 100L == 0L && animal.getTarget() == null) {
+            if (animal.getRandom().nextFloat() < 0.08F) {
+                animal.triggerAnim("movement", "grazing");
+            }
+        }
+    }
+
+    private static boolean isHerdThreat(NaturalistMob animal, LivingEntity candidate) {
+        if (candidate == animal || !candidate.isAlive()) {
+            return false;
+        }
+        String id = animal.getDefinition().id();
+        if ("buffalo".equals(id) || "okapi".equals(id)) {
+            return candidate instanceof NaturalistMob other
+                && id.equals(other.getDefinition().id());
+        }
+        if (candidate instanceof Player) {
+            return true;
+        }
+        if (candidate instanceof NaturalistMob other) {
+            return other.getDefinition().families().contains("predator")
+                || "crocodile".equals(other.getDefinition().id());
+        }
+        return candidate instanceof net.minecraft.world.entity.animal.Wolf;
+    }
+
+    private static void tickSabertooth(NaturalistMob tiger) {
+        CompoundTag data = tiger.getPersistentData();
+        long now = tiger.level().getGameTime();
+        long sleepUntil = data.getLong(DATA_PREFIX + "tiger_sleep_until");
+        if (sleepUntil > now) {
+            tiger.getNavigation().stop();
+            tiger.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
+            return;
+        }
+        if (sleepUntil != 0L) {
+            data.remove(DATA_PREFIX + "tiger_sleep_until");
+            tiger.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
+                .setBaseValue(tiger.getDefinition().speed());
+            tiger.stopTriggeredAnimation("movement", "sleep");
+        }
+        if (tiger.getTarget() == null && tiger.onGround() && now >= data.getLong(DATA_PREFIX + "tiger_sleep_next")) {
+            int cooldown = 1200 + tiger.getRandom().nextInt(1601);
+            int duration = 240 + tiger.getRandom().nextInt(241);
+            data.putLong(DATA_PREFIX + "tiger_sleep_next", now + cooldown);
+            data.putLong(DATA_PREFIX + "tiger_sleep_until", now + duration);
+            tiger.getNavigation().stop();
+            tiger.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
+            tiger.triggerAnim("movement", "sleep");
+        }
+        tickTimedIdle(tiger, 280, 600, 50, "idle_event");
+    }
+
+    private static void tickTimedIdle(
+        NaturalistMob mob,
+        int minCooldown,
+        int maxCooldown,
+        int duration,
+        String animation
+    ) {
+        CompoundTag data = mob.getPersistentData();
+        long now = mob.level().getGameTime();
+        String endKey = DATA_PREFIX + "idle_" + animation + "_until";
+        String nextKey = DATA_PREFIX + "idle_" + animation + "_next";
+        long end = data.getLong(endKey);
+        if (end > now) {
+            return;
+        }
+        if (end != 0L) {
+            data.remove(endKey);
+            mob.stopTriggeredAnimation("movement", animation);
+        }
+        if (now < data.getLong(nextKey)) {
+            return;
+        }
+        long cooldown = minCooldown + mob.getRandom().nextInt(Math.max(1, maxCooldown - minCooldown + 1));
+        data.putLong(nextKey, now + cooldown);
+        data.putLong(endKey, now + duration);
+        mob.triggerAnim("movement", animation);
+    }
 
     private static void tickAmphibianTransition(NaturalistMob mob) {
         CompoundTag data = mob.getPersistentData();
@@ -579,12 +752,14 @@ public final class NaturalistSpeciesBehavior {
             }
         }
         if (!data.getBoolean(DATA_PREFIX + "salamander_fueled")) {
+            salamander.setSalamanderFueled(false);
             removeOwnedLight(salamander);
             return;
         }
         long until = data.getLong(DATA_PREFIX + "salamander_fuel_until");
         if (salamander.level().getGameTime() >= until) {
             data.putBoolean(DATA_PREFIX + "salamander_fueled", false);
+            salamander.setSalamanderFueled(false);
             removeOwnedLight(salamander);
             return;
         }

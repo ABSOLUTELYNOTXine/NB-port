@@ -25,9 +25,14 @@ public final class NaturalistMobModel extends GeoModel<NaturalistMob> {
     public ResourceLocation getTextureResource(NaturalistMob mob) {
         NaturalistMobDefinition definition = mob.getDefinition();
         String variant = jellyVariant(mob);
-        String path = variant == null ? null : definition.textureVariants().get(variant);
+        String path = variant == null
+            ? definition.textureVariants().get(mob.getSourceTextureVariant())
+            : definition.textureVariants().get(variant);
         if (path == null && mob.isBaby()) {
             path = definition.babyTexture();
+        }
+        if (path == null && mob.isBaby()) {
+            path = definition.textureVariants().get("baby");
         }
         if (path == null) {
             path = definition.textureVariants().getOrDefault("default", definition.texture());

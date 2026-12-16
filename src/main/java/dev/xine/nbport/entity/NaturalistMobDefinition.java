@@ -42,6 +42,7 @@ public record NaturalistMobDefinition(
     String walkAnimation,
     String runAnimation,
     String flyAnimation,
+    Map<String, String> animationAliases,
     Map<String, String> soundEffects,
     String lootTable,
     boolean spawnEgg
@@ -53,6 +54,7 @@ public record NaturalistMobDefinition(
         targetBabyFamilies = List.copyOf(targetBabyFamilies);
         geometryVariants = Map.copyOf(geometryVariants);
         textureVariants = Map.copyOf(textureVariants);
+        animationAliases = Map.copyOf(animationAliases);
         soundEffects = Map.copyOf(soundEffects);
     }
 }
