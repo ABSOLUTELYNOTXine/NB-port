@@ -18,6 +18,7 @@ public record NaturalistMobDefinition(
     boolean melee,
     boolean targetPlayers,
     boolean breed,
+    boolean followParent,
     boolean tempt,
     boolean randomStroll,
     boolean lookAtPlayer,

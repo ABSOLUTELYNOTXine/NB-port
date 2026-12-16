@@ -457,6 +457,7 @@ def generate_java(entities):
             java_literal(bool(ai.get("melee"))),
             java_literal(bool(ai.get("target_players"))),
             java_literal(bool(ai.get("breed"))),
+            java_literal(bool(ai.get("follow_parent"))),
             java_literal(bool(ai.get("tempt"))),
             java_literal(bool(ai.get("random_stroll"))),
             java_literal(bool(ai.get("look_at_player"))),

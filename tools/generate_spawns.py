@@ -168,6 +168,7 @@ def main():
         "    public static final boolean ENFORCE_BRIGHTNESS_FILTER = " + str(bool(placement_config.get("enforceBrightnessFilter", True))).lower() + ";",
         "    public static final boolean ENFORCE_PLACEMENT_RULE = " + str(bool(placement_config.get("enforcePlacementRule", True))).lower() + ";",
         "    public static final boolean ENFORCE_BLOCK_BLACKLIST = " + str(bool(placement_config.get("enforceBlockBlacklist", True))).lower() + ";",
+        "    public static final String LIGHT_DETECTION_MODE = " + json.dumps(str(placement_config.get("lightDetectionMode", "probe"))) + ";",
         "    public static final List<Rule> RULES = List.of("
     ]
     for index, rule in enumerate(rules):

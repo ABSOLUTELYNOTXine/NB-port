@@ -115,6 +115,12 @@ public final class NaturalistSpawner {
             if (spot == null || !placementAllowed(level, rule, spot, biomeId)) {
                 continue;
             }
+            if (usesProbe(rule)) {
+                int measuredLight = level.getMaxLocalRawBrightness(spot);
+                if (measuredLight < rule.minLight() || measuredLight > rule.maxLight()) {
+                    return;
+                }
+            }
             spawnHerd(level, rule, spot);
             return;
         }
@@ -226,11 +232,10 @@ public final class NaturalistSpawner {
         }
 
         boolean underground = isUnderground(level, position);
-        if (GeneratedNaturalistSpawns.ENFORCE_BRIGHTNESS_FILTER) {
-            int light = level.getMaxLocalRawBrightness(position);
-            if (light < rule.minLight() || light > rule.maxLight()) {
-                return false;
-            }
+        if (GeneratedNaturalistSpawns.ENFORCE_BRIGHTNESS_FILTER
+            && !usesProbe(rule)
+            && !proxyLightAllowed(level, rule, underground)) {
+            return false;
         }
         if (GeneratedNaturalistSpawns.ENFORCE_PLACEMENT_RULE) {
             if (!"both".equals(rule.placement())) {
@@ -253,6 +258,24 @@ public final class NaturalistSpawner {
             return false;
         }
         return rule.allowedBlocks().isEmpty() || rule.allowedBlocks().contains(floorId);
+    }
+
+    private static boolean usesProbe(GeneratedNaturalistSpawns.Rule rule) {
+        return GeneratedNaturalistSpawns.ENFORCE_BRIGHTNESS_FILTER
+            && "probe".equals(GeneratedNaturalistSpawns.LIGHT_DETECTION_MODE)
+            && (rule.minLight() > 0 || rule.maxLight() < 15);
+    }
+
+    private static boolean proxyLightAllowed(
+        ServerLevel level,
+        GeneratedNaturalistSpawns.Rule rule,
+        boolean underground
+    ) {
+        if (rule.minLight() <= 0 && rule.maxLight() >= 15) {
+            return true;
+        }
+        int estimatedLight = underground ? 0 : level.isDay() ? 15 : 4;
+        return estimatedLight >= rule.minLight() && estimatedLight <= rule.maxLight();
     }
 
     private static boolean blockDenied(GeneratedNaturalistSpawns.Rule rule, String blockId) {
@@ -278,17 +301,16 @@ public final class NaturalistSpawner {
             .getOrDefault(rule.category(), java.util.Set.of()).contains(blockId)) {
             return true;
         }
-        String environment = switch (rule.category()) {
-            case "forest_aerial" -> "aerial";
-            case "ocean_water", "swamp_water" -> "water";
-            default -> "land";
-        };
+        int separator = rule.category().lastIndexOf('_');
+        String environment = separator >= 0
+            ? rule.category().substring(separator + 1)
+            : rule.category();
         return GeneratedNaturalistSpawns.ENVIRONMENT_BLACKLIST
             .getOrDefault(environment, java.util.Set.of()).contains(blockId);
     }
 
     private static boolean isUnderground(ServerLevel level, BlockPos position) {
-        int topmost = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, position.getX(), position.getZ()) - 1;
+        int topmost = level.getHeight(Heightmap.Types.MOTION_BLOCKING, position.getX(), position.getZ()) - 1;
         if (topmost <= position.getY()) {
             return false;
         }

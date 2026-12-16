@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -78,7 +79,6 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             this.setNoGravity(true);
         }
         this.navigation = createNavigation(level);
-        this.registerGoals();
     }
 
     private NaturalistMobDefinition definitionData() {
@@ -134,6 +134,9 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if (definition.breed() && !breedingFood.isEmpty()) {
             this.goalSelector.addGoal(3, new BreedGoal(this, 1.0D));
         }
+        if (definition.followParent()) {
+            this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1D));
+        }
         if (definition.tempt() && !breedingFood.isEmpty()) {
             Item[] ingredientItems = breedingFood.toArray(Item[]::new);
             this.goalSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.TemptGoal(
@@ -186,12 +189,12 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             boolean matches;
             switch (family) {
                 case "player" -> matches = target instanceof Player;
-                case "fish" -> matches = target instanceof AbstractFish;
-                case "rabbit" -> matches = target instanceof Rabbit;
-                case "sheep" -> matches = target instanceof Sheep;
-                case "animal" -> matches = target instanceof Animal;
-                case "mob" -> matches = target instanceof Mob;
-                case "monster" -> matches = target instanceof Monster;
+                case "fish" -> matches = target instanceof AbstractFish || hasNaturalistFamily(target, family);
+                case "rabbit" -> matches = target instanceof Rabbit || hasNaturalistFamily(target, family);
+                case "sheep" -> matches = target instanceof Sheep || hasNaturalistFamily(target, family);
+                case "animal" -> matches = target instanceof Animal || hasNaturalistFamily(target, family);
+                case "mob" -> matches = target instanceof Mob || hasNaturalistFamily(target, family);
+                case "monster" -> matches = target instanceof Monster || hasNaturalistFamily(target, family);
                 default -> {
                     String expectedPath = family.startsWith("nbport:")
                         ? family.substring("nbport:".length())
@@ -219,6 +222,17 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             return true;
         }
         return false;
+    }
+
+    private static boolean hasNaturalistFamily(LivingEntity target, String family) {
+        if (!(target instanceof NaturalistMob naturalist)) {
+            return false;
+        }
+        NaturalistMobDefinition targetDefinition = naturalist.getDefinition();
+        if (targetDefinition == null) {
+            return false;
+        }
+        return targetDefinition.families().contains(family);
     }
 
     @Override
