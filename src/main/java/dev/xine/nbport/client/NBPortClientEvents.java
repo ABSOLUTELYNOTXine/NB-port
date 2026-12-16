@@ -2,7 +2,6 @@ package dev.xine.nbport.client;
 
 import dev.xine.nbport.NBPort;
 import dev.xine.nbport.entity.PortEntities;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

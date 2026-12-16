@@ -3,6 +3,7 @@ package dev.xine.nbport.entity;
 import dev.xine.nbport.NBPort;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -15,14 +16,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -103,7 +96,7 @@ public final class LeafPileEntity extends Entity {
         this.entityData.set(DIRECTION, Math.floorMod(value, 4));
     }
 
-    public int getDirection() {
+    public int getFacingIndex() {
         return this.entityData.get(DIRECTION);
     }
 
@@ -167,7 +160,7 @@ public final class LeafPileEntity extends Entity {
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("LeafType", this.getLeafType());
         tag.putInt("Growth", this.getGrowth());
-        tag.putInt("Direction", this.getDirection());
+        tag.putInt("Direction", this.getFacingIndex());
         tag.putInt("FadeTicks", this.getFadeTicks());
     }
 
@@ -180,7 +173,7 @@ public final class LeafPileEntity extends Entity {
     }
 
     @Override
-    public Packet<?> getAddEntityPacket() {
+    public Packet<ClientGamePacketListener> getAddEntityPacket() {
         return NetworkHooks.getEntitySpawningPacket(this);
     }
 }

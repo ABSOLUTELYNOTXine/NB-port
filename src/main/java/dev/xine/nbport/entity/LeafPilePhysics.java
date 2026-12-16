@@ -7,7 +7,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -102,9 +101,13 @@ public final class LeafPilePhysics {
                     int amount = Math.max(1, Math.min(4, state.getValue(amountProperty)));
                     Direction facing = resolveFacing(state);
                     int facingIndex = directionIndex(facing);
-                    int offsetIndex = facing.ordinal() == Direction.NORTH.ordinal() ? 0
-                        : facing == Direction.WEST ? 1
-                        : facing == Direction.SOUTH ? 2 : 3;
+                    int offsetIndex = switch (facing) {
+                        case NORTH -> 0;
+                        case WEST -> 1;
+                        case SOUTH -> 2;
+                        case EAST -> 3;
+                        default -> 0;
+                    };
                     List<LeafPileEntity> spawned = new ArrayList<>(amount);
                     for (int layer = 0; layer < amount; layer++) {
                         LeafPileEntity entity = PortEntities.LEAF_PILE.get().create(level);
@@ -208,7 +211,7 @@ public final class LeafPilePhysics {
 
     private static int getLeafTypeIndex(Block block) {
         for (int index = 0; index < LEAF_TYPE_IDS.length; index++) {
-            if (block == getPileBlock(index)) {
+            if (getPileBlock(index) != Blocks.AIR && block == getPileBlock(index)) {
                 return index;
             }
         }

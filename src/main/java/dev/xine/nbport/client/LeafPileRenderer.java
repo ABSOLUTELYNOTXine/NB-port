@@ -5,9 +5,8 @@ import dev.xine.nbport.entity.LeafPileEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.OverlayTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -42,7 +41,7 @@ public final class LeafPileRenderer extends EntityRenderer<LeafPileEntity> {
     ) {
         poseStack.pushPose();
         poseStack.translate(0.0D, 0.002D, 0.0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(entity.getDirection() * 90.0F));
+        poseStack.mulPose(Axis.YP.rotationDegrees(entity.getFacingIndex() * 90.0F));
 
         int growth = entity.getGrowth();
         int frame = entity.getFadeTicks() < 0
@@ -56,10 +55,10 @@ public final class LeafPileRenderer extends EntityRenderer<LeafPileEntity> {
 
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(this.getTextureLocation(entity)));
         PoseStack.Pose pose = poseStack.last();
-        vertex(consumer, pose, -0.25F, 0.0F, -0.25F, uMax, vMax);
-        vertex(consumer, pose, -0.25F, 0.0F, 0.25F, uMax, vMin);
-        vertex(consumer, pose, 0.25F, 0.0F, 0.25F, uMin, vMin);
-        vertex(consumer, pose, 0.25F, 0.0F, -0.25F, uMin, vMax);
+        vertex(consumer, pose, -0.25F, 0.0F, -0.25F, uMax, vMax, packedLight);
+        vertex(consumer, pose, -0.25F, 0.0F, 0.25F, uMax, vMin, packedLight);
+        vertex(consumer, pose, 0.25F, 0.0F, 0.25F, uMin, vMin, packedLight);
+        vertex(consumer, pose, 0.25F, 0.0F, -0.25F, uMin, vMax, packedLight);
 
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
@@ -82,14 +81,15 @@ public final class LeafPileRenderer extends EntityRenderer<LeafPileEntity> {
         float y,
         float z,
         float u,
-        float v
+        float v,
+        int packedLight
     ) {
-        consumer.vertex(pose, x, y, z)
+        consumer.vertex(pose.pose(), x, y, z)
             .color(255, 255, 255, 255)
             .uv(u, v)
             .overlayCoords(OverlayTexture.NO_OVERLAY)
-            .uv2(LightTexture.FULL_BRIGHT)
-            .normal(pose, 0.0F, 1.0F, 0.0F)
+            .uv2(packedLight)
+            .normal(pose.normal(), 0.0F, 1.0F, 0.0F)
             .endVertex();
     }
 }
