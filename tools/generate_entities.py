@@ -90,6 +90,92 @@ def resolve_model(reference, geometries, copied):
     return "geo/entity/" + output_relative.as_posix()
 
 
+
+def event_adds_group(action, group_names, events, visited=None):
+    if not isinstance(action, dict):
+        return False
+    if visited is None:
+        visited = set()
+    added = action.get("add", {})
+    if isinstance(added, dict):
+        if set(added.get("component_groups", [])) & group_names:
+            return True
+    for key in ("event", "trigger"):
+        name = action.get(key)
+        if isinstance(name, str) and name in events and name not in visited:
+            if event_adds_group(events[name], group_names, events, visited | {name}):
+                return True
+    for key in ("sequence", "first_valid"):
+        values = action.get(key)
+        if isinstance(values, list) and any(event_adds_group(value, group_names, events, visited) for value in values):
+            return True
+    return False
+
+
+def source_baby_profile(entity):
+    groups = entity.get("component_groups", {})
+    events = entity.get("events", {})
+    baby_groups = {
+        name for name, value in groups.items()
+        if isinstance(value, dict) and "minecraft:is_baby" in value
+    }
+    baby_group = next(
+        (groups[name] for name in sorted(baby_groups)),
+        {}
+    )
+    if not isinstance(baby_group, dict):
+        baby_group = {}
+    ageable = baby_group.get("minecraft:ageable", {})
+    baby_health_component = baby_group.get("minecraft:health", {})
+    baby_health = 0.0
+    if isinstance(baby_health_component, dict):
+        baby_health = float(baby_health_component.get("max", baby_health_component.get("value", 0)) or 0)
+    baby_age_ticks = 1200
+    if isinstance(ageable, dict):
+        duration = ageable.get("duration", 1200)
+        if isinstance(duration, (int, float)):
+            baby_age_ticks = int(duration)
+
+    spawn_event = events.get("minecraft:entity_spawned", {})
+    chance = 0.0
+
+    def find_chance(node):
+        nonlocal chance
+        if isinstance(node, dict):
+            choices = node.get("randomize")
+            if isinstance(choices, list):
+                total_weight = 0.0
+                baby_weight = 0.0
+                for choice in choices:
+                    if not isinstance(choice, dict):
+                        continue
+                    weight = max(0.0, float(choice.get("weight", 1)))
+                    total_weight += weight
+                    if event_adds_group(choice, baby_groups, events):
+                        baby_weight += weight
+                if total_weight > 0 and baby_weight > 0:
+                    chance = baby_weight / total_weight
+                    return True
+            for key in ("sequence", "first_valid"):
+                children = node.get(key)
+                if isinstance(children, list):
+                    for child in children:
+                        if find_chance(child):
+                            return True
+        elif isinstance(node, list):
+            for child in node:
+                if find_chance(child):
+                    return True
+        return False
+
+    find_chance(spawn_event)
+    return {
+        "baby_spawn_chance": max(0.0, min(chance, 1.0)),
+        "baby_health": max(0.0, min(baby_health, 2048.0)),
+        "baby_age_ticks": max(1, min(baby_age_ticks, 120000))
+    }
+
+
 def build_entity(path, geometries, animations, copied_geometries, copied_animations):
     document = read(path)
     entity = document.get("minecraft:entity", {})
@@ -103,6 +189,7 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
 
     component_groups = entity.get("component_groups", {})
     components = dict(entity.get("components", {}))
+    baby_profile = source_baby_profile(entity)
     for property_name, property_data in description.get("properties", {}).items():
         if not isinstance(property_data, dict):
             continue
@@ -381,6 +468,7 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         "health": max(1.0, min(max_health, 2048.0)),
         "speed": max(0.01, min(speed, 2.0)),
         "attack_damage": max(0.0, min(attack_damage, 2048.0)),
+        **baby_profile,
         "knockback_resistance": max(0.0, min(knockback, 1.0)),
         "ai": ai,
         "breed_items": food_items,
@@ -476,6 +564,9 @@ def generate_java(entities):
             java_literal(float(entity.get("health", 10.0))),
             java_literal(float(entity.get("speed", 0.2))),
             java_literal(float(entity.get("attack_damage", 0.0))),
+            java_literal(float(entity.get("baby_spawn_chance", 0.0))),
+            java_literal(float(entity.get("baby_health", 0.0))),
+            java_literal(int(entity.get("baby_age_ticks", 1200))),
             java_literal(bool(ai.get("aquatic"))),
             java_literal(bool(ai.get("amphibious"))),
             java_literal(bool(ai.get("flying"))),

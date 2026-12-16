@@ -70,6 +70,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final NaturalistMobDefinition definition;
     private final List<Item> foodItems;
+    private boolean juvenileProfileApplied;
 
     public NaturalistMob(EntityType<? extends NaturalistMob> type, Level level) {
         super(type, level);
@@ -84,6 +85,11 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             setJellySize(roll < 2 ? 0 : roll < 5 ? 1 : 2);
         }
         this.foodItems = resolveFoodItems(this.definition.foodItems());
+        if (this.definition.babySpawnChance() > 0.0D
+            && level.random.nextFloat() < this.definition.babySpawnChance()) {
+            this.setAge(-this.definition.babyAgeTicks());
+            this.juvenileProfileApplied = false;
+        }
         if (this.definition.flying()) {
             this.moveControl = new FlyingMoveControl(this, 20, true);
             this.setNoGravity(true);
@@ -159,7 +165,29 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if ("jelly".equals(this.definition.id())) {
             this.setNoGravity(this.isInWaterOrBubble());
         }
+        if (!this.juvenileProfileApplied && this.isBaby()) {
+            applyJuvenileProfile();
+        } else if (this.juvenileProfileApplied && !this.isBaby()) {
+            applyAdultProfile();
+        }
         NaturalistSpeciesBehavior.tick(this);
+    }
+
+    private void applyJuvenileProfile() {
+        double babyHealth = this.definition.babyHealth() > 0.0D
+            ? this.definition.babyHealth()
+            : this.definition.health();
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(babyHealth);
+        this.setHealth((float)Math.min(this.getHealth(), babyHealth));
+        this.juvenileProfileApplied = true;
+        this.refreshDimensions();
+    }
+
+    private void applyAdultProfile() {
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.definition.health());
+        this.setHealth((float)Math.min(this.getHealth(), this.definition.health()));
+        this.juvenileProfileApplied = false;
+        this.refreshDimensions();
     }
 
     private static List<Item> resolveFoodItems(List<String> identifiers) {
@@ -350,7 +378,8 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
         Entity offspring = this.getType().create(level);
         if (offspring instanceof NaturalistMob naturalistBaby) {
-            naturalistBaby.setBaby(true);
+            naturalistBaby.setAge(-this.definition.babyAgeTicks());
+            naturalistBaby.applyJuvenileProfile();
             return naturalistBaby;
         }
         return null;
