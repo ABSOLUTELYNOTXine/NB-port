@@ -1,9 +1,13 @@
 package dev.xine.nbport.registry;
 
 import dev.xine.nbport.NBPort;
-import dev.xine.nbport.feature.StructureTemplateConfiguration;
+import dev.xine.nbport.feature.PortAggregateConfiguration;
+import dev.xine.nbport.feature.PortAggregateFeature;
 import dev.xine.nbport.feature.PortSearchConfiguration;
 import dev.xine.nbport.feature.PortSearchFeature;
+import dev.xine.nbport.feature.PortWeightedRandomConfiguration;
+import dev.xine.nbport.feature.PortWeightedRandomFeature;
+import dev.xine.nbport.feature.StructureTemplateConfiguration;
 import dev.xine.nbport.feature.StructureTemplateFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -20,6 +24,12 @@ public final class PortFeatures {
 
     public static final RegistryObject<Feature<PortSearchConfiguration>> SEARCH_FEATURE =
         FEATURES.register("search_feature", PortSearchFeature::new);
+
+    public static final RegistryObject<Feature<PortAggregateConfiguration>> AGGREGATE_FEATURE =
+        FEATURES.register("aggregate_feature", PortAggregateFeature::new);
+
+    public static final RegistryObject<Feature<PortWeightedRandomConfiguration>> WEIGHTED_RANDOM_FEATURE =
+        FEATURES.register("weighted_random_feature", PortWeightedRandomFeature::new);
 
     private PortFeatures() {
     }

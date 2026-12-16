@@ -347,27 +347,25 @@ class FeatureConverter:
                 if weight <= 0:
                     continue
                 nested, error = self.resolve(target, active)
-                if len(nested) != 1 or nested[0][1]:
-                    return [], error or "weighted feature branch requires a single directly placeable child"
-                choices.append((nested[0][0], weight))
+                if len(nested) != 1:
+                    return [], error or "weighted feature branch must resolve to one configured child"
+                child_feature, child_modifiers = nested[0]
+                placement = [
+                    {key: value for key, value in modifier.items() if key != "_after_rule"}
+                    for modifier in child_modifiers
+                ]
+                choices.append({
+                    "feature": child_feature,
+                    "placement": placement,
+                    "weight": weight
+                })
             if not choices:
                 return [], "weighted_random_feature has no valid positive-weight entries"
-            total = sum(weight for _,weight in choices)
-            weighted = []
-            remaining = total
-            for feature, weight in choices[:-1]:
-                chance = weight / remaining
-                weighted.append({"chance":chance,"feature":feature})
-                remaining -= weight
-            configured = {
-                "type":"minecraft:random_selector",
-                "config":{
-                    "features":weighted,
-                    "default":choices[-1][0]
-                }
-            }
             feature_id = "nbport:" + name
-            self.configured[feature_id] = configured
+            self.configured[feature_id] = {
+                "type": "nbport:weighted_random_feature",
+                "config": {"features": choices}
+            }
             result = [(feature_id, [])]
             self.resolution_cache[name] = result
             return result, None
@@ -498,17 +496,33 @@ class FeatureConverter:
                 if any(modifiers for _,modifiers in nested):
                     return [], "sequence child feature requires placement modifiers"
                 results.extend(nested)
-            return [], "sequence_feature requires a Java composite feature implementation"
+            return [], "sequence_feature requires output-position propagation between child features"
+
         if kind == "minecraft:aggregate_feature":
-            results = []
+            children = []
             for target in source.get("features", []):
                 nested, error = self.resolve(target, active)
                 if not nested:
                     return [], error or "aggregate child unresolved"
-                if any(modifiers for _,modifiers in nested):
-                    return [], "aggregate child feature requires placement modifiers"
-                results.extend(nested)
-            return [], "aggregate_feature requires a Java composite feature implementation"
+                for child_feature, child_modifiers in nested:
+                    placement = [
+                        {key: value for key, value in modifier.items() if key != "_after_rule"}
+                        for modifier in child_modifiers
+                    ]
+                    children.append({"feature": child_feature, "placement": placement})
+            if not children:
+                return [], "aggregate_feature has no valid child features"
+            early_out = source.get("early_out", "none")
+            if early_out not in {"none", "first_failure", "first_success"}:
+                return [], "unsupported aggregate_feature early_out mode: " + str(early_out)
+            feature_id = "nbport:" + name
+            self.configured[feature_id] = {
+                "type": "nbport:aggregate_feature",
+                "config": {"features": children, "early_out": early_out}
+            }
+            result = [(feature_id, [])]
+            self.resolution_cache[name] = result
+            return result, None
         reason = "unsupported Bedrock feature type " + kind
         self.skipped_features[name] = reason
         return [], reason
@@ -958,6 +972,7 @@ class FeatureConverter:
             "limitations":[
                 "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
                 "Search features whose children require their own placement-modifier pipelines are reported as unsupported; direct configured-feature children use a native ordered search wrapper.",
+                "Aggregate and weighted-random features execute nested placed-feature pipelines through native Forge wrappers; sequence features remain unsupported because their source semantics require propagating each child's output position.",
                 "Source vanilla-biome feature rules are emitted as Forge biome modifiers only for the verified plains, savanna and forest tag patterns; other vanilla tags remain unsupported.",
                 "Surface placement pass mapping is a best-effort mapping to Java generation steps and needs exact visual/worldgen validation."
             ]
