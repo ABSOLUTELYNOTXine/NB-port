@@ -580,7 +580,10 @@ def generate_java(entities):
         breed_food = entity.get("breed_items", [])
         tempt_food = entity.get("tempt_items", [])
         animations = entity.get("animations", {})
-        category = "WATER_CREATURE" if name in aquatic_ids else ("AMBIENT" if name in ambient_ids else "CREATURE")
+        if "monster" in entity.get("families", []):
+            category = "MONSTER"
+        else:
+            category = "WATER_CREATURE" if name in aquatic_ids else ("AMBIENT" if name in ambient_ids else "CREATURE")
         fields = [
             java_literal(name),
             java_literal(float(entity.get("width", 0.6))),
@@ -714,6 +717,14 @@ def main():
         language["entity.nbport." + entity["id"]] = display_name
         if entity["spawn_egg"]:
             language["item.nbport." + entity["id"] + "_spawn_egg"] = display_name + " Spawn Egg"
+    for bucket_id, display_name in (
+        ("coelacanth_bucket", "Coelacanth Bucket"),
+        ("silverside_bucket", "Silverside Bucket"),
+        ("bucket_jelly", "Jelly Bucket"),
+        ("bucket_jelly_small", "Small Jelly Bucket"),
+        ("bucket_jelly_large", "Large Jelly Bucket")
+    ):
+        language["item.nbport." + bucket_id] = display_name
     write(language_path, language)
     report = {
         "source_behavior_entity_files": len(list((BP / "entities").rglob("*.behavior.json"))),

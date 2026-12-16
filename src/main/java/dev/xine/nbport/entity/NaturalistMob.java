@@ -541,18 +541,11 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             state.setAnimation(raw);
             return PlayState.CONTINUE;
         });
-        for (String alias : List.of(
-            "attack", "bite", "faint", "faint_loop", "stunned", "sleep",
-            "perch", "peck", "dig", "grazing", "graze", "panic", "flap",
-            "idle_event", "idle_event2", "idle_event3", "baby_transform", "hide", "unhide"
-        )) {
-            String animation = this.definition.animationAliases().get(alias);
-            if (animation != null) {
-                RawAnimation raw = alias.endsWith("_loop")
-                    ? RawAnimation.begin().thenLoop(animation)
-                    : RawAnimation.begin().thenPlay(animation);
-                controller.triggerableAnim(alias, raw);
-            }
+        for (Map.Entry<String, String> animationEntry : this.definition.animationAliases().entrySet()) {
+            String alias = animationEntry.getKey();
+            String animation = animationEntry.getValue();
+            RawAnimation raw = RawAnimation.begin().thenPlay(animation);
+            controller.triggerableAnim(alias, raw);
         }
         controller.setSoundKeyframeHandler(event -> {
             SoundEvent sound = soundFor(event.getKeyframeData().getSound());

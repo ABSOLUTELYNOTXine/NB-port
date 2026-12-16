@@ -841,17 +841,40 @@ public final class NaturalistSpeciesBehavior {
                 }
             }
         }
+        String fireSoundKey = DATA_PREFIX + "salamander_fire_sound_next";
         if (!data.getBoolean(DATA_PREFIX + "salamander_fueled")) {
+            data.remove(fireSoundKey);
             salamander.setSalamanderFueled(false);
             removeOwnedLight(salamander);
             return;
         }
+        long now = salamander.level().getGameTime();
         long until = data.getLong(DATA_PREFIX + "salamander_fuel_until");
-        if (salamander.level().getGameTime() >= until) {
+        if (now >= until) {
             data.putBoolean(DATA_PREFIX + "salamander_fueled", false);
+            data.remove(fireSoundKey);
             salamander.setSalamanderFueled(false);
             removeOwnedLight(salamander);
             return;
+        }
+        long nextFireSound = data.getLong(fireSoundKey);
+        if (nextFireSound == 0L) {
+            data.putLong(fireSoundKey, now + 60L + salamander.getRandom().nextInt(61));
+        } else if (now >= nextFireSound) {
+            SoundEvent fireSound = BuiltInRegistries.SOUND_EVENT
+                .getOptional(new ResourceLocation("minecraft", "block.fire.ambient"))
+                .orElse(null);
+            if (fireSound != null) {
+                salamander.level().playSound(
+                    null,
+                    salamander.blockPosition(),
+                    fireSound,
+                    SoundSource.NEUTRAL,
+                    1.0F,
+                    1.2F
+                );
+            }
+            data.putLong(fireSoundKey, now + 60L + salamander.getRandom().nextInt(61));
         }
         BlockPos previous = storedLightPos(data);
         BlockPos candidate = findLightPosition(salamander.level(), salamander.blockPosition());
