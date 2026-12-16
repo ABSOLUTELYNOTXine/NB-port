@@ -279,21 +279,65 @@ def main():
         check(len(entity_ids) == len(set(entity_ids)),
               "Generated entity metadata contains duplicate entity IDs", errors)
 
+        generated_entity_source = (
+            ROOT / "build/generated/sources/port/java/dev/xine/nbport/registry/GeneratedNaturalistEntities.java"
+        )
+        generated_entity_java = generated_entity_source.read_text(encoding="utf-8") if generated_entity_source.exists() else ""
         for entry in converted_entities:
             if not isinstance(entry, dict):
                 continue
+            entity_id = entry.get("id", "<unknown>")
             model = entry.get("model")
+            baby_model = entry.get("baby_model")
             animation = entry.get("animation")
-            if isinstance(model, str):
-                check((RES / "assets/nbport" / model).is_file(),
-                      f"Entity {entry.get('id')} references missing model asset {model}", errors)
-            else:
-                errors.append(f"Entity {entry.get('id')} has no model asset path")
+            model_paths = [model, baby_model] + list(entry.get("geometry_variants", {}).values())
+            for model_path in filter(lambda value: isinstance(value, str), model_paths):
+                check((RES / "assets/nbport" / model_path).is_file(),
+                      f"Entity {entity_id} references missing model asset {model_path}", errors)
+            if not isinstance(model, str):
+                errors.append(f"Entity {entity_id} has no model asset path")
+
+            texture_paths = [
+                entry.get("texture"),
+                entry.get("baby_texture"),
+                *entry.get("texture_variants", {}).values()
+            ]
+            for texture_path in filter(lambda value: isinstance(value, str), texture_paths):
+                texture_file = RES / "assets/nbport/textures" / (texture_path.removesuffix(".png") + ".png")
+                check(texture_file.is_file(),
+                      f"Entity {entity_id} references missing texture asset {texture_path}", errors)
+            if not isinstance(entry.get("texture"), str):
+                errors.append(f"Entity {entity_id} has no primary texture path")
+
             if isinstance(animation, str):
-                check((RES / "assets/nbport" / animation).is_file(),
-                      f"Entity {entry.get('id')} references missing animation asset {animation}", errors)
+                animation_file = RES / "assets/nbport" / animation
+                check(animation_file.is_file(),
+                      f"Entity {entity_id} references missing animation asset {animation}", errors)
+                if animation_file.is_file():
+                    try:
+                        animation_names = set(load(animation_file).get("animations", {}))
+                        for alias, animation_name in entry.get("animation_aliases", {}).items():
+                            check(animation_name in animation_names,
+                                  f"Entity {entity_id} animation alias {alias} points to missing animation {animation_name}", errors)
+                    except Exception as error:
+                        errors.append(f"Entity {entity_id} animation file cannot be read: {error}")
             else:
-                errors.append(f"Entity {entry.get('id')} has no animation asset path")
+                errors.append(f"Entity {entity_id} has no animation asset path")
+
+            if entry.get("spawn_egg"):
+                check((entity_id + "_spawn_egg") in generated_entity_java,
+                      f"Entity {entity_id} has source spawn-egg metadata but no registered Forge egg", errors)
+
+        check(generated_entity_source.is_file(),
+              "Missing generated Java entity registry source", errors)
+        spawn_report_path = RES / "nbport_spawn_conversion_report.json"
+        check(spawn_report_path.is_file(), "Missing spawn conversion report", errors)
+        if spawn_report_path.is_file():
+            spawn_report = load(spawn_report_path)
+            managed_ids = set(spawn_report.get("managed_entity_ids", []))
+            converted_ids = set(entity_ids)
+            check(converted_ids.issubset(managed_ids),
+                  "Living entities missing source-driven spawn rules: " + ", ".join(sorted(converted_ids - managed_ids)), errors)
     else:
         errors.append("Missing entity conversion report: nbport_entity_conversion_report.json")
 
@@ -355,7 +399,8 @@ def main():
         RES / "nbport_feature_conversion_report.json",
         RES / "nbport_structure_conversion_report.json",
         RES / "nbport_tag_conversion_report.json",
-        RES / "nbport_script_api_audit.json"
+        RES / "nbport_script_api_audit.json",
+        RES / "nbport_spawn_conversion_report.json"
     ]
     missing_reports = [p.name for p in report_paths if not p.exists()]
     check(not missing_reports, "Missing conversion reports: " + ", ".join(missing_reports), errors)

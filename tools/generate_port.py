@@ -504,7 +504,16 @@ def generate():
                 f"        registerBlock(\"{entry['id']}\", {local}, {entry['collision']}, {entry['outline']},"
                 f" {entry['flammability']}, {entry['fire_spread_speed']}, {entry['light_dampening'] if entry['light_dampening'] is not None else 0}, {str(entry['breaks_on_liquid']).lower()}, {block_item_stack});"
             )
+    custom_bucket_ids = {
+        "coelacanth_bucket",
+        "silverside_bucket",
+        "bucket_jelly",
+        "bucket_jelly_small",
+        "bucket_jelly_large"
+    }
     for entry in standalone_items.values():
+        if entry["id"] in custom_bucket_ids:
+            continue
         properties = f"new Item.Properties().stacksTo({entry['stack']})"
         if entry["max_damage"] > 0:
             properties = f"new Item.Properties().durability({entry['max_damage']})"

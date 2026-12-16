@@ -196,6 +196,27 @@ public final class NaturalistSpeciesBehavior {
             event.getEntity().swing(event.getHand());
             return;
         }
+        if (("coelacanth".equals(id) || "silverside".equals(id)) && held.is(Items.WATER_BUCKET)) {
+            String bucketId = "coelacanth".equals(id) ? "coelacanth_bucket" : "silverside_bucket";
+            Item bucket = BuiltInRegistries.ITEM.get(new ResourceLocation(NBPort.MOD_ID, bucketId));
+            if (bucket == Items.AIR) {
+                return;
+            }
+            Player player = event.getEntity();
+            ItemStack bucketStack = new ItemStack(bucket);
+            if (player.getAbilities().instabuild) {
+                if (!player.getInventory().add(bucketStack)) {
+                    player.drop(bucketStack, false);
+                }
+            } else {
+                player.setItemInHand(event.getHand(), bucketStack);
+            }
+            mob.level().playSound(null, mob.blockPosition(), SoundEvents.BUCKET_FILL_FISH, SoundSource.PLAYERS, 1.0F, 1.0F);
+            mob.discard();
+            event.setCanceled(true);
+            player.swing(event.getHand());
+            return;
+        }
         if ("jelly".equals(id) && held.is(Items.WATER_BUCKET)) {
             String bucketName = switch (mob.getJellySize()) {
                 case 0 -> "bucket_jelly_small";

@@ -533,7 +533,8 @@ def generate_java(entities):
         "import dev.xine.nbport.NBPort;",
         "import dev.xine.nbport.entity.NaturalistMob;",
         "import dev.xine.nbport.entity.NaturalistMobDefinition;",
-        "import net.minecraft.world.entity.MobCategory;",
+        "import dev.xine.nbport.item.NaturalistMobBucketItem;",
+        "import net.minecraft.world.entity.MobCategory;"
         "import net.minecraft.world.entity.EntityType;",
         "import net.minecraft.world.item.Item;",
         "import net.minecraftforge.common.ForgeSpawnEggItem;",
@@ -607,6 +608,17 @@ def generate_java(entities):
         ]
         lines.append("        register(new NaturalistMobDefinition(" + ", ".join(fields) + "), MobCategory." + category + ");")
     lines += [
+        '        registerBucket("coelacanth_bucket", "coelacanth", -1);',
+        '        registerBucket("silverside_bucket", "silverside", -1);',
+        '        registerBucket("bucket_jelly", "jelly", 1);',
+        '        registerBucket("bucket_jelly_small", "jelly", 0);',
+        '        registerBucket("bucket_jelly_large", "jelly", 2);',
+        "    }",
+        "",
+        "    private static void registerBucket(String bucketId, String entityId, int jellySize) {",
+        "        RegistryObject<EntityType<NaturalistMob>> type = TYPES.get(entityId);",
+        '        if (type == null) throw new IllegalStateException("Missing Naturalist bucket entity " + entityId);',
+        "        ITEMS.register(bucketId, () -> new NaturalistMobBucketItem(type, jellySize));",
         "    }",
         "",
         "    private static void register(NaturalistMobDefinition definition, MobCategory category) {",
