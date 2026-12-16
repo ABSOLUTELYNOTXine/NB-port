@@ -1,6 +1,6 @@
 # Port status
 
-Target: Minecraft 1.20.1, Forge 47.4.28, Java 17, TerraBlender 3.0.0.167.
+Target: Minecraft 1.20.1, Forge 47.4.28, Java 17, TerraBlender 3.0.0.167, GeckoLib 4.8.6.
 
 ## Source inventory
 
@@ -17,11 +17,27 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 - Source collision and selection boxes converted to Java VoxelShapes.
 - Basic mining/explosion resistance, light emission, friction, movement/jump factors, random ticking, tool requirements, redstone conduction, piston reaction and Forge flammability/fire-spread values.
 - 26 Java biome definitions with source-derived climate and client visual colors, plus the seven vanilla-animal spawn-rule definitions resolved through source biome tags and retaining weights/herd sizes.
-- 1,465 original PNG textures and 1,162 OGG sounds copied into Java resource paths.
+- 1,465 original PNG textures and 1,162 OGG sounds copied into Java resource paths. Converted sound definitions receive Forge SoundEvent registrations for mob sounds and GeckoLib animation keyframes.
 - First-pass block/item models, sound events, render layers and English language entries; UI-category source sounds are mapped to Java master category.
 - First-pass shaped, shapeless, stonecutter and furnace recipes; alternate ingredient options are preserved in Java ingredient arrays.
 - First-pass basic loot pools, item/empty entries and common loot functions.
-- First-pass source-driven entity metadata extraction for definitions that pass a minimum completeness check, including selected adult/baby geometry and source animation files. This produces an audit/report and asset copies only; it does not register playable Forge entities or provide their runtime rendering/AI.
+
+## Naturalist mob runtime
+
+The current entity conversion report identifies 19 standalone living-creature definitions that pass the source completeness check:
+
+- Billy Goat, Buffalo, Coelacanth, Crocodile, Dodo Bird, Gazelle, Giant Squid, Jelly, Lava Snail, Leatherback Sea Turtle.
+- Moth, Okapi, Sabertooth Tiger, Salamander, Sea Lion, Silverside, Tumbleweed, Woodpecker and Woolly Rhino.
+
+The Forge runtime registers all 19 living entities and 18 source-marked spawn eggs. Tumbleweed has no source spawn egg. The original selected geometry, texture and animation resources are copied into GeckoLib resource locations; the default adult/baby model references, source stats, dimensions, food/breeding metadata, loot-table references and common locomotion animation choices are read from the converted metadata.
+
+The common AI layer supports the source behavior families available in the definitions: panic, retaliation, melee, temptation, breeding, swimming, flying, strolling, looking and source target-family filters (including baby-only target filters where the source encodes them). Entity family metadata is retained for inter-species targeting. Source sound definitions are registered as Forge sound events and animation sound keyframes are routed through them.
+
+The server-side Naturalist spawner converts the source weighted templates for the 19 living creatures. It uses the source template weights, herd bounds, density limits, player-biome selectors, height/light limits, aquatic placement, permitted floor blocks and per-mob/category/environment block blacklists. The source's probe-based light check is approximated using Minecraft's local raw-light value. The generated spawn report records the 20 source templates and the 19 templates connected to living Forge entities.
+
+The remaining behavior JSON definitions are not all independent living animals. Spawner helpers, shared asset renderers, large doors, projectiles, falling/ambient objects, the guide book and rift utility entities remain separate work rather than being registered as animals.
+
+This is a first playable entity runtime, not full Bedrock entity-behavior parity. CI compile and conversion validation do not prove the entities have been visually/gameplay tested in a live client.
 
 ## Structure preservation
 
@@ -32,11 +48,12 @@ The conversion report records unresolved references, duplicate IDs, unmapped pal
 ## Not yet at source parity
 
 - Full block permutation conditions and state-dependent component changes, including dynamic geometry/texture/loot, multipart structures, redstone and door/slab/trapdoor behavior.
-- Non-structure features cover aggregate/weighted-random nesting, runtime-output sequence pipelines, state-aware `single_block_feature` attachment filters, `auto_rotate` for face-attached ivy, `snap_to_surface` traversal and large ore veins. All 75 sapling-growth rules use source-backed custom sapling blocks. Biome selectors cover addon tags and supported vanilla plains, savanna, forest, non-frozen river and swamp patterns. Conversion reports remain the source of truth for exact rule counts; build success alone is not proof of in-world equivalence.
-- Exact spawn filters for block allow/deny lists, brightness/weather/surface constraints and custom Naturalist entity spawn rules.
-- Runtime Forge entity registration and species behavior: entity classes, AI goals, attributes, interactions, breeding, lifecycle/events, spawn conditions, client renderers and working animations. The current extraction pass is metadata-only; there is no GeckoLib runtime integration yet.
-- Full geometry conversion for rotated/hierarchical bones and exact UV transforms.
-- Particle systems, animation controllers, render controllers and Bedrock script API behavior.
-- Remaining recipes, loot conditions/functions, block loot links and item use behaviors.
+- Non-structure features cover aggregate/weighted-random nesting, runtime-output sequence pipelines, state-aware \`single_block_feature\` attachment filters, \`auto_rotate\` for face-attached ivy, \`snap_to_surface\` traversal and large ore veins. All 75 sapling-growth rules use source-backed custom sapling blocks. Biome selectors cover addon tags and supported vanilla plains, savanna, forest, non-frozen river and swamp patterns.
+- Species-specific behavior state machines remain: woolly rhino charging/stun/herd anger; salamander fueling, temporary light blocks and taming; moth light seeking/orbiting; woodpecker perching/pecking/tree interactions; jelly size and land/water/hostility/bucket states; crocodile hunting/cooldown; and sea-lion/turtle land-water transitions.
+- Exact baby/adult event timing, all conditional component-group transitions, variant selection, specialized navigation and per-species interactions.
+- Complete geometry conversion for rotated/hierarchical bones and exact UV transforms; render controllers, layered/variant rendering and all Molang controller behavior.
+- Particle systems and particle event hooks.
+- Bedrock Script API behavior remains a major outstanding area. The automated audit identifies approximately 348 named functions, 108 event subscriptions and scheduled tick/timeout/job operations. The mob runtime replaces common baseline behavior only; it does not port every script system.
+- Remaining recipe variants, loot conditions/functions, block loot links and item-use behaviors remain lower-priority parity work.
 
-Conversion reports are intended to expose unsupported content instead of silently treating it as complete. A passing build remains necessary but is not proof of behavior parity.
+Conversion reports expose unsupported content instead of silently treating it as complete. A passing build proves the source conversion scripts and Forge project compile; it does not prove every mob or feature behaves identically in-game.

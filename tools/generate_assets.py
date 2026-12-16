@@ -511,6 +511,54 @@ def write_render_layers(layers):
     (JAVA / "GeneratedRenderLayers.java").write_text("\n".join(lines), encoding="utf-8")
 
 
+
+def write_sound_registry(definitions):
+    event_ids = sorted(
+        key.split(":", 1)[1]
+        for key, value in definitions.items()
+        if key.startswith("nbport:") and value.get("sounds")
+    )
+    java_root = ROOT / "build/generated/sources/port/java/dev/xine/nbport/registry"
+    java_root.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "package dev.xine.nbport.registry;",
+        "",
+        "import dev.xine.nbport.NBPort;",
+        "import net.minecraft.resources.ResourceLocation;",
+        "import net.minecraft.sounds.SoundEvent;",
+        "import net.minecraftforge.eventbus.api.IEventBus;",
+        "import net.minecraftforge.registries.DeferredRegister;",
+        "import net.minecraftforge.registries.ForgeRegistries;",
+        "import net.minecraftforge.registries.RegistryObject;",
+        "import java.util.LinkedHashMap;",
+        "import java.util.Map;",
+        "",
+        "public final class GeneratedNaturalistSounds {",
+        "    private static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, NBPort.MOD_ID);",
+        "    private static final Map<String, RegistryObject<SoundEvent>> EVENTS = new LinkedHashMap<>();",
+        "",
+        "    static {"
+    ]
+    for path in event_ids:
+        event_id = "nbport:" + path
+        lines.append(
+            "        EVENTS.put(" + json.dumps(event_id) +
+            ", SOUND_EVENTS.register(" + json.dumps(path) +
+            ", () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(NBPort.MOD_ID, " +
+            json.dumps(path) + "))));"
+        )
+    lines += [
+        "    }",
+        "",
+        "    public static void register(IEventBus modBus) { SOUND_EVENTS.register(modBus); }",
+        "    public static RegistryObject<SoundEvent> get(String id) { return EVENTS.get(id); }",
+        "    private GeneratedNaturalistSounds() {}",
+        "}"
+    ]
+    (java_root / "GeneratedNaturalistSounds.java").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(event_ids)
+
+
 def write_sounds():
     definitions = read(RP / "sounds/sound_definitions.json").get("sound_definitions", {})
     available = {p.relative_to(RP / "sounds").as_posix().removesuffix(".ogg") for p in (RP / "sounds").rglob("*.ogg")}
@@ -535,7 +583,8 @@ def write_sounds():
             category = {"ui":"master", "block":"block", "player":"player"}.get(category, category)
             result[namespace + ":" + path] = {"category": category, "sounds": sounds}
     write(OUT / "assets/nbport/sounds.json", result)
-    return len(result), sum(len(v["sounds"]) for v in result.values()), missing
+    registered_sounds = write_sound_registry(result)
+    return len(result), sum(len(v["sounds"]) for v in result.values()), missing, registered_sounds
 
 
 def write_language():
@@ -570,11 +619,11 @@ def main():
     geometry_index = build_geometry_index()
     blocks, items, layers, geometry, permutations = write_block_and_item_models(aliases(), geometry_index)
     write_render_layers(layers)
-    sounds, refs, missing = write_sounds()
+    sounds, refs, missing, registered_sounds = write_sounds()
     lang = write_language()
     report = {
         "block_models": blocks, "standalone_item_models": items,
-        "sound_events": sounds, "sound_references": refs,
+        "sound_events": sounds, "registered_sound_events": registered_sounds, "sound_references": refs,
         "missing_sound_references": missing, "language_entries": lang,
         "render_layers": {k: len(v) for k, v in layers.items()},
         "geometry_fallbacks": geometry,
@@ -582,7 +631,7 @@ def main():
         "note": "First pass. Unsupported Bedrock geometry features are explicitly listed; they require Java-native implementation."
     }
     write(OUT / "nbport_asset_conversion_report.json", report)
-    print(f"Generated {blocks} block models, {items} item models, {sounds} sound events, {lang} language entries.")
+    print(f"Generated {blocks} block models, {items} item models, {sounds} sound events ({registered_sounds} registered), {lang} language entries.")
     print(f"Custom geometry fallbacks: {len(geometry)}; missing sound references: {len(missing)}.")
 
 

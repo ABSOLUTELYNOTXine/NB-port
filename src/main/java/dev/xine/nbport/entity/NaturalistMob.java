@@ -2,12 +2,18 @@ package dev.xine.nbport.entity;
 
 import dev.xine.nbport.NBPort;
 import dev.xine.nbport.registry.GeneratedNaturalistEntities;
+import dev.xine.nbport.registry.GeneratedNaturalistSounds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
@@ -27,12 +33,17 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Rabbit;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.registries.RegistryObject;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -67,6 +78,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             this.setNoGravity(true);
         }
         this.navigation = createNavigation(level);
+        this.registerGoals();
     }
 
     private NaturalistMobDefinition definitionData() {
@@ -109,8 +121,10 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if (definition == null) {
             return;
         }
+
         List<Item> breedingFood = resolveFoodItems(definition.foodItems());
         this.goalSelector.addGoal(0, new FloatGoal(this));
+
         if (definition.panic()) {
             this.goalSelector.addGoal(1, new PanicGoal(this, 1.45D));
         }
@@ -123,7 +137,10 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if (definition.tempt() && !breedingFood.isEmpty()) {
             Item[] ingredientItems = breedingFood.toArray(Item[]::new);
             this.goalSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.TemptGoal(
-                this, 1.1D, net.minecraft.world.item.crafting.Ingredient.of(ingredientItems), false
+                this,
+                1.1D,
+                net.minecraft.world.item.crafting.Ingredient.of(ingredientItems),
+                false
             ));
         }
         if (definition.swim()) {
@@ -140,12 +157,68 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if (definition.randomLook()) {
             this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         }
+
         if (definition.hurtByTarget()) {
             this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         }
-        if (definition.targetPlayers()) {
-            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        if (!definition.targetFamilies().isEmpty()) {
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this,
+                LivingEntity.class,
+                10,
+                true,
+                false,
+                this::matchesTargetFamily
+            ));
         }
+    }
+
+    private boolean matchesTargetFamily(LivingEntity target) {
+        NaturalistMobDefinition definition = definitionData();
+        if (definition == null || target == this || !target.isAlive()) {
+            return false;
+        }
+
+        ResourceLocation targetKey = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
+        String targetId = targetKey == null ? "" : targetKey.toString();
+
+        for (String family : definition.targetFamilies()) {
+            boolean matches;
+            switch (family) {
+                case "player" -> matches = target instanceof Player;
+                case "fish" -> matches = target instanceof AbstractFish;
+                case "rabbit" -> matches = target instanceof Rabbit;
+                case "sheep" -> matches = target instanceof Sheep;
+                case "animal" -> matches = target instanceof Animal;
+                case "mob" -> matches = target instanceof Mob;
+                case "monster" -> matches = target instanceof Monster;
+                default -> {
+                    String expectedPath = family.startsWith("nbport:")
+                        ? family.substring("nbport:".length())
+                        : family;
+                    matches = targetId.equals(family)
+                        || target instanceof NaturalistMob naturalist
+                            && naturalist.getDefinition() != null
+                            && (naturalist.getDefinition().id().equals(expectedPath)
+                                || naturalist.getDefinition().families().contains(family));
+                }
+            }
+
+            if (!matches) {
+                continue;
+            }
+            if (definition.targetBabyFamilies().contains(family)
+                && (!(target instanceof AgeableMob ageable) || !ageable.isBaby())) {
+                continue;
+            }
+            if ("wooly_rhino".equals(definition.id())
+                && target instanceof Player
+                && this.level().getMaxLocalRawBrightness(this.blockPosition()) >= 8) {
+                continue;
+            }
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -164,6 +237,13 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             return new AmphibiousPathNavigation(this, level);
         }
         return new GroundPathNavigation(this, level);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public boolean canBreatheUnderwater() {
+        NaturalistMobDefinition definition = definitionData();
+        return definition != null && (definition.aquatic() || definition.amphibious());
     }
 
     @Override
@@ -190,6 +270,42 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         return super.getDefaultLootTable();
     }
 
+    private SoundEvent soundFor(String alias) {
+        NaturalistMobDefinition definition = definitionData();
+        if (definition == null || alias == null) {
+            return null;
+        }
+        String soundId = definition.soundEffects().get(alias);
+        if (soundId == null && alias.indexOf(':') >= 0) {
+            soundId = alias;
+        }
+        ResourceLocation id = ResourceLocation.tryParse(soundId == null ? "" : soundId);
+        if (id == null) {
+            return null;
+        }
+        RegistryObject<SoundEvent> registered = GeneratedNaturalistSounds.get(id.toString());
+        return registered == null ? BuiltInRegistries.SOUND_EVENT.getOptional(id).orElse(null) : registered.get();
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        SoundEvent sound = soundFor("ambient");
+        if (sound == null) {
+            sound = soundFor("idle");
+        }
+        return sound == null ? soundFor("default") : sound;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return soundFor("hurt");
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return soundFor("death");
+    }
+
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "movement", 5, state -> {
@@ -198,10 +314,23 @@ public final class NaturalistMob extends Animal implements GeoEntity {
                 return PlayState.STOP;
             }
             RawAnimation raw = ANIMATION_CACHE.computeIfAbsent(
-                animation, key -> RawAnimation.begin().thenLoop(key)
+                animation,
+                key -> RawAnimation.begin().thenLoop(key)
             );
             state.setAnimation(raw);
             return PlayState.CONTINUE;
+        }).setSoundKeyframeHandler(event -> {
+            SoundEvent sound = soundFor(event.getKeyframeData().getSound());
+            if (sound != null) {
+                this.level().playSound(
+                    null,
+                    this.blockPosition(),
+                    sound,
+                    SoundSource.NEUTRAL,
+                    1.0F,
+                    1.0F
+                );
+            }
         }));
     }
 

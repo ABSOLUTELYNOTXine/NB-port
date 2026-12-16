@@ -1,17 +1,50 @@
 package dev.xine.nbport.entity;
 
 import java.util.List;
+import java.util.Map;
 
 public record NaturalistMobDefinition(
-    String id, double width, double height, double health, double speed, double attackDamage,
-    boolean aquatic, boolean amphibious, boolean flying, boolean panic, boolean hurtByTarget,
-    boolean melee, boolean targetPlayers, boolean breed, boolean tempt, boolean randomStroll,
-    boolean lookAtPlayer, boolean randomLook, boolean swim, List<String> foodItems,
-    String model, String babyModel, String texture, String babyTexture, String animation,
-    String idleAnimation, String walkAnimation, String runAnimation, String flyAnimation,
-    String lootTable, boolean spawnEgg
+    String id,
+    double width,
+    double height,
+    double health,
+    double speed,
+    double attackDamage,
+    boolean aquatic,
+    boolean amphibious,
+    boolean flying,
+    boolean panic,
+    boolean hurtByTarget,
+    boolean melee,
+    boolean targetPlayers,
+    boolean breed,
+    boolean tempt,
+    boolean randomStroll,
+    boolean lookAtPlayer,
+    boolean randomLook,
+    boolean swim,
+    List<String> foodItems,
+    List<String> families,
+    List<String> targetFamilies,
+    List<String> targetBabyFamilies,
+    String model,
+    String babyModel,
+    String texture,
+    String babyTexture,
+    String animation,
+    String idleAnimation,
+    String walkAnimation,
+    String runAnimation,
+    String flyAnimation,
+    Map<String, String> soundEffects,
+    String lootTable,
+    boolean spawnEgg
 ) {
     public NaturalistMobDefinition {
         foodItems = List.copyOf(foodItems);
+        families = List.copyOf(families);
+        targetFamilies = List.copyOf(targetFamilies);
+        targetBabyFamilies = List.copyOf(targetBabyFamilies);
+        soundEffects = Map.copyOf(soundEffects);
     }
 }

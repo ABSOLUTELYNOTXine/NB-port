@@ -23,3 +23,9 @@ gradle build --no-daemon
 ```
 
 See [PORT_STATUS.md](PORT_STATUS.md) for the source inventory, converted systems and remaining parity work. Conversion reports are generated under `build/generated/resources/port`.
+
+
+## Runtime dependency
+
+Install GeckoLib Forge 1.20.1 version 4.8.6 on both the client and server. The Naturalist mob model and animation runtime uses GeckoLib; this mod does not bundle the library.
+

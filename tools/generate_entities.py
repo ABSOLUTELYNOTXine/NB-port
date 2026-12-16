@@ -173,6 +173,17 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
     if not adult_texture:
         return None, "no usable client texture mapping"
 
+    type_family = components.get("minecraft:type_family", {})
+    raw_families = type_family.get("family", []) if isinstance(type_family, dict) else []
+    if isinstance(raw_families, str):
+        raw_families = [raw_families]
+    entity_families = []
+    for family in raw_families or []:
+        if isinstance(family, str):
+            normalized = "nbport:" + family.split(":", 1)[1] if family.startswith("sf_biomes:") else family
+            if normalized not in entity_families:
+                entity_families.append(normalized)
+
     breedable = components.get("minecraft:breedable", {})
     breed_items = breedable.get("breed_items", []) if isinstance(breedable, dict) else []
     tempt = components.get("minecraft:behavior.tempt", {})
@@ -192,14 +203,68 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         if item not in food_items:
             food_items.append(item)
 
-    def contains_player_family(value):
+    def collect_family_values(value):
+        found = set()
         if isinstance(value, dict):
-            if value.get("test") == "is_family" and value.get("value") == "player":
+            if value.get("test") == "is_family" and value.get("subject", "other") == "other":
+                family = value.get("value")
+                if isinstance(family, str):
+                    found.add("nbport:" + family.split(":", 1)[1] if family.startswith("sf_biomes:") else family)
+            for child in value.values():
+                found.update(collect_family_values(child))
+        elif isinstance(value, list):
+            for child in value:
+                found.update(collect_family_values(child))
+        return found
+
+    def has_baby_filter(value):
+        if isinstance(value, dict):
+            if value.get("test") == "is_baby" and value.get("subject", "other") == "other" and value.get("value") is True:
                 return True
-            return any(contains_player_family(child) for child in value.values())
+            return any(has_baby_filter(child) for child in value.values())
         if isinstance(value, list):
-            return any(contains_player_family(child) for child in value)
+            return any(has_baby_filter(child) for child in value)
         return False
+
+    def collect_target_families(value):
+        normal, babies = set(), set()
+        if isinstance(value, dict):
+            if value.get("test") == "is_family" and value.get("subject", "other") == "other":
+                family = value.get("value")
+                if isinstance(family, str):
+                    normal.add("nbport:" + family.split(":", 1)[1] if family.startswith("sf_biomes:") else family)
+            for key, child in value.items():
+                if key == "all_of" and isinstance(child, list):
+                    families = collect_family_values(child)
+                    normal.update(families)
+                    if has_baby_filter(child):
+                        babies.update(families)
+                elif isinstance(child, (dict, list)):
+                    child_normal, child_babies = collect_target_families(child)
+                    normal.update(child_normal)
+                    babies.update(child_babies)
+        elif isinstance(value, list):
+            for child in value:
+                child_normal, child_babies = collect_target_families(child)
+                normal.update(child_normal)
+                babies.update(child_babies)
+        return normal, babies
+
+    target_families, target_baby_families = set(), set()
+    for candidate_components in [components] + [
+        group for group in component_groups.values() if isinstance(group, dict)
+    ]:
+        target_component = candidate_components.get("minecraft:behavior.nearest_attackable_target")
+        if not isinstance(target_component, dict):
+            continue
+        entity_types = target_component.get("entity_types", [])
+        if not isinstance(entity_types, list):
+            continue
+        for entity_type in entity_types:
+            if isinstance(entity_type, dict):
+                families, baby_families = collect_target_families(entity_type.get("filters", {}))
+                target_families.update(families)
+                target_baby_families.update(baby_families)
 
     navigation = components.get("minecraft:navigation.generic", {})
     if not isinstance(navigation, dict):
@@ -216,11 +281,12 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         "melee": any(key in components or key in all_group_keys for key in (
             "minecraft:behavior.melee_attack",
             "minecraft:behavior.slime_attack",
-            "minecraft:behavior.melee_box_attack"
+            "minecraft:behavior.melee_box_attack",
+            "minecraft:behavior.eat_mob"
         )),
-        "target_players": contains_player_family(nearest_target),
+        "target_players": "player" in target_families,
         "panic": "minecraft:behavior.panic" in components,
-        "hurt_by_target": "minecraft:behavior.hurt_by_target" in components,
+        "hurt_by_target": "minecraft:behavior.hurt_by_target" in components or "minecraft:behavior.hurt_by_target" in all_group_keys,
         "breed": "minecraft:behavior.breed" in components and bool(breed_items),
         "tempt": "minecraft:behavior.tempt" in components and bool(tempt_items),
         "follow_parent": "minecraft:behavior.follow_parent" in all_group_keys,
@@ -254,11 +320,16 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
 
     sounds = client_root.get("sound_effects", {})
     ambient_sound = None
+    sound_effects = {}
     if isinstance(sounds, dict):
+        for alias, value in sounds.items():
+            if not isinstance(alias, str) or not isinstance(value, str):
+                continue
+            sound_effects[alias] = "nbport:" + value.split(":", 1)[1] if value.startswith("sf_biomes:") else value
         for key in ("ambient", "idle", "default"):
             value = sounds.get(key)
             if isinstance(value, str):
-                ambient_sound = value
+                ambient_sound = "nbport:" + value.split(":", 1)[1] if value.startswith("sf_biomes:") else value
                 break
 
     loot = components.get("minecraft:loot", {})
@@ -298,6 +369,10 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         "knockback_resistance": max(0.0, min(knockback, 1.0)),
         "ai": ai,
         "breed_items": food_items,
+        "families": entity_families,
+        "target_families": sorted(target_families),
+        "target_baby_families": sorted(target_baby_families),
+        "sound_effects": sound_effects,
         "model": adult_model,
         "baby_model": baby_model,
         "texture": adult_texture,
@@ -309,6 +384,15 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         "spawn_egg": spawn_egg
     }, None
 
+
+
+def java_map(value):
+    if not value:
+        return "Map.of()"
+    entries = []
+    for key, item in sorted(value.items()):
+        entries.append("Map.entry(" + java_literal(key) + ", " + java_literal(item) + ")")
+    return "Map.ofEntries(" + ", ".join(entries) + ")"
 
 
 def java_literal(value):
@@ -379,6 +463,9 @@ def generate_java(entities):
             java_literal(bool(ai.get("random_look"))),
             java_literal(bool(ai.get("swim"))),
             "List.of(" + ", ".join(java_literal(v) for v in food) + ")",
+            "List.of(" + ", ".join(java_literal(v) for v in entity.get("families", [])) + ")",
+            "List.of(" + ", ".join(java_literal(v) for v in entity.get("target_families", [])) + ")",
+            "List.of(" + ", ".join(java_literal(v) for v in entity.get("target_baby_families", [])) + ")",
             java_literal(entity.get("model")),
             java_literal(entity.get("baby_model")),
             java_literal(entity.get("texture")),
@@ -388,6 +475,7 @@ def generate_java(entities):
             java_literal(animations.get("walk")),
             java_literal(animations.get("run")),
             java_literal(animations.get("fly")),
+            java_map(entity.get("sound_effects", {})),
             java_literal(entity.get("loot_table")),
             java_literal(bool(entity.get("spawn_egg")))
         ]

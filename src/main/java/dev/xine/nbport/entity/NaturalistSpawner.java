@@ -5,12 +5,15 @@ import dev.xine.nbport.registry.GeneratedNaturalistEntities;
 import dev.xine.nbport.registry.GeneratedNaturalistSpawns;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,6 +28,10 @@ import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = NBPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class NaturalistSpawner {
+    private static final TagKey<Block> NATURALIST_LEAVES = TagKey.create(
+        Registries.BLOCK,
+        new ResourceLocation(NBPort.MOD_ID, "leaves")
+    );
     private static final int MAX_ATTEMPTS = 8;
     private static final int MAX_DROP = 12;
     private static final int MAX_RADIUS = 48;
@@ -132,14 +139,32 @@ public final class NaturalistSpawner {
     }
 
     private static int vicinityCount(ServerLevel level, BlockPos origin) {
-        AABB area = new AABB(origin).inflate(MAX_RADIUS + 16.0D);
-        return level.getEntitiesOfClass(NaturalistMob.class, area).size();
+        double radius = MAX_RADIUS + 16.0D;
+        double radiusSqr = radius * radius;
+        double x = origin.getX() + 0.5D;
+        double y = origin.getY() + 0.5D;
+        double z = origin.getZ() + 0.5D;
+        AABB area = new AABB(origin).inflate(radius);
+        return level.getEntitiesOfClass(
+            NaturalistMob.class,
+            area,
+            mob -> mob.distanceToSqr(x, y, z) <= radiusSqr
+        ).size();
     }
 
     private static int typeCount(ServerLevel level, BlockPos origin, String id) {
         EntityType<NaturalistMob> type = GeneratedNaturalistEntities.types().get(id).get();
-        AABB area = new AABB(origin).inflate(MAX_RADIUS + 16.0D);
-        return level.getEntitiesOfClass(NaturalistMob.class, area, mob -> mob.getType() == type).size();
+        double radius = MAX_RADIUS + 16.0D;
+        double radiusSqr = radius * radius;
+        double x = origin.getX() + 0.5D;
+        double y = origin.getY() + 0.5D;
+        double z = origin.getZ() + 0.5D;
+        AABB area = new AABB(origin).inflate(radius);
+        return level.getEntitiesOfClass(
+            NaturalistMob.class,
+            area,
+            mob -> mob.getType() == type && mob.distanceToSqr(x, y, z) <= radiusSqr
+        ).size();
     }
 
     private static BlockPos findGround(ServerLevel level, int x, int originY, int z) {
@@ -208,11 +233,10 @@ public final class NaturalistSpawner {
             }
         }
         if (GeneratedNaturalistSpawns.ENFORCE_PLACEMENT_RULE) {
-            if ("surface".equals(rule.placement()) && underground) {
-                return false;
-            }
-            if ("underground".equals(rule.placement()) && !underground) {
-                return false;
+            if (!"both".equals(rule.placement())) {
+                if (underground ? !"underground".equals(rule.placement()) : !"surface".equals(rule.placement())) {
+                    return false;
+                }
             }
         }
 
@@ -232,7 +256,7 @@ public final class NaturalistSpawner {
     }
 
     private static boolean blockDenied(GeneratedNaturalistSpawns.Rule rule, String blockId) {
-        if (blockId == null) {
+        if (!GeneratedNaturalistSpawns.ENFORCE_BLOCK_BLACKLIST || blockId == null) {
             return false;
         }
         if (GeneratedNaturalistSpawns.MOB_ALLOWLIST
@@ -322,7 +346,8 @@ public final class NaturalistSpawner {
     }
 
     private static boolean isLeaves(ServerLevel level, BlockPos position) {
-        return level.getBlockState(position).is(BlockTags.LEAVES);
+        BlockState state = level.getBlockState(position);
+        return state.is(BlockTags.LEAVES) || state.is(NATURALIST_LEAVES);
     }
 
     private static String blockId(ServerLevel level, BlockPos position) {
