@@ -73,7 +73,6 @@ public final class NaturalistMob extends Animal implements GeoEntity {
 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final NaturalistMobDefinition definition;
-    private final List<Item> foodItems;
     private boolean juvenileProfileApplied;
     private boolean sourceVariantsInitialized;
 
@@ -89,7 +88,6 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             int roll = level.random.nextInt(6);
             setJellySize(roll < 2 ? 0 : roll < 5 ? 1 : 2);
         }
-        this.foodItems = resolveFoodItems(this.definition.foodItems());
         if (this.definition.babySpawnChance() > 0.0D
             && level.random.nextFloat() < this.definition.babySpawnChance()) {
             this.setAge(-this.definition.babyAgeTicks());
@@ -313,7 +311,8 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             return;
         }
 
-        List<Item> breedingFood = resolveFoodItems(definition.foodItems());
+        List<Item> breedingFood = resolveFoodItems(definition.breedItems());
+        List<Item> temptationFood = resolveFoodItems(definition.temptItems());
         this.goalSelector.addGoal(0, new FloatGoal(this));
 
         if (definition.panic()) {
@@ -328,8 +327,8 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if (definition.followParent()) {
             this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1D));
         }
-        if (definition.tempt() && !breedingFood.isEmpty()) {
-            Item[] ingredientItems = breedingFood.toArray(Item[]::new);
+        if (definition.tempt() && !temptationFood.isEmpty()) {
+            Item[] ingredientItems = temptationFood.toArray(Item[]::new);
             this.goalSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.TemptGoal(
                 this,
                 1.1D,
@@ -464,7 +463,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     @Override
     public boolean isFood(ItemStack stack) {
         ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return itemId != null && this.definition.foodItems().contains(itemId.toString());
+        return itemId != null && this.definition.breedItems().contains(itemId.toString());
     }
 
     @Override

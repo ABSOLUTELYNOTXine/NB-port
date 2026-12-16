@@ -300,23 +300,27 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
                 entity_families.append(normalized)
 
     breedable = components.get("minecraft:breedable", {})
-    breed_items = breedable.get("breed_items", []) if isinstance(breedable, dict) else []
+    raw_breed_items = breedable.get("breed_items", []) if isinstance(breedable, dict) else []
     tempt = components.get("minecraft:behavior.tempt", {})
-    tempt_items = tempt.get("items", []) if isinstance(tempt, dict) else []
-    if isinstance(breed_items, str):
-        breed_items = [breed_items]
-    if isinstance(tempt_items, str):
-        tempt_items = [tempt_items]
-    food_items = []
-    for item in list(breed_items or []) + list(tempt_items or []):
-        if not isinstance(item, str):
-            continue
-        if ":" not in item:
-            item = "minecraft:" + item
-        elif item.startswith("sf_biomes:"):
-            item = "nbport:" + item.split(":", 1)[1]
-        if item not in food_items:
-            food_items.append(item)
+    raw_tempt_items = tempt.get("items", []) if isinstance(tempt, dict) else []
+
+    def normalize_items(values):
+        if isinstance(values, str):
+            values = [values]
+        result = []
+        for item in values or []:
+            if not isinstance(item, str):
+                continue
+            if ":" not in item:
+                item = "minecraft:" + item
+            elif item.startswith("sf_biomes:"):
+                item = "nbport:" + item.split(":", 1)[1]
+            if item not in result:
+                result.append(item)
+        return result
+
+    breed_items = normalize_items(raw_breed_items)
+    tempt_items = normalize_items(raw_tempt_items)
 
     def collect_family_values(value):
         found = set()
@@ -484,7 +488,8 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         **baby_profile,
         "knockback_resistance": max(0.0, min(knockback, 1.0)),
         "ai": ai,
-        "breed_items": food_items,
+        "breed_items": breed_items,
+        "tempt_items": tempt_items,
         "families": entity_families,
         "target_families": sorted(target_families),
         "target_baby_families": sorted(target_baby_families),
@@ -572,7 +577,8 @@ def generate_java(entities):
     for entity in entities:
         name = entity["id"]
         ai = entity.get("ai", {})
-        food = entity.get("breed_items", [])
+        breed_food = entity.get("breed_items", [])
+        tempt_food = entity.get("tempt_items", [])
         animations = entity.get("animations", {})
         category = "WATER_CREATURE" if name in aquatic_ids else ("AMBIENT" if name in ambient_ids else "CREATURE")
         fields = [
@@ -599,7 +605,8 @@ def generate_java(entities):
             java_literal(bool(ai.get("look_at_player"))),
             java_literal(bool(ai.get("random_look"))),
             java_literal(bool(ai.get("swim"))),
-            "List.of(" + ", ".join(java_literal(v) for v in food) + ")",
+            "List.of(" + ", ".join(java_literal(v) for v in breed_food) + ")",
+            "List.of(" + ", ".join(java_literal(v) for v in tempt_food) + ")",
             "List.of(" + ", ".join(java_literal(v) for v in entity.get("families", [])) + ")",
             "List.of(" + ", ".join(java_literal(v) for v in entity.get("target_families", [])) + ")",
             "List.of(" + ", ".join(java_literal(v) for v in entity.get("target_baby_families", [])) + ")",

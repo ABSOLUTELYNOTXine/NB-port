@@ -75,6 +75,7 @@ public final class NaturalistSpeciesBehavior {
             case "salamander" -> tickSalamander(mob);
             case "woodpecker" -> tickWoodpecker(mob);
             case "moth" -> tickMoth(mob);
+            case "jelly" -> tickJelly(mob);
             case "giant_squid" -> tickGiantSquid(mob);
             case "crocodile" -> tickCrocodile(mob);
             case "tumbleweed" -> tickTumbleweed(mob);
@@ -154,6 +155,7 @@ public final class NaturalistSpeciesBehavior {
             if (held.is(Items.SPIDER_EYE) && !data.hasUUID(DATA_PREFIX + "salamander_owner")) {
                 data.putUUID(DATA_PREFIX + "salamander_owner", player.getUUID());
                 data.putBoolean(DATA_PREFIX + "salamander_sitting", false);
+                mob.setPersistenceRequired();
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                 }
@@ -259,7 +261,10 @@ public final class NaturalistSpeciesBehavior {
                 continue;
             }
             iterator.remove();
-            spawnJelly(level, split.position(), split.childSize());
+            int count = 2 + level.random.nextInt(3);
+            for (int i = 0; i < count; i++) {
+                spawnJelly(level, split.position(), split.childSize());
+            }
         }
         if (pending.isEmpty()) {
             JELLY_SPLITS.remove(level);
@@ -359,7 +364,7 @@ public final class NaturalistSpeciesBehavior {
             && player.isShiftKeyDown()
             && player.getOffhandItem().is(Items.SHIELD)) {
             CompoundTag data = rhino.getPersistentData();
-            data.putLong(DATA_PREFIX + "rhino_stunned_until", rhino.level().getGameTime() + 100);
+            data.putLong(DATA_PREFIX + "rhino_stunned_until", rhino.level().getGameTime() + 60);
             data.putBoolean(DATA_PREFIX + "rhino_ramming", false);
             rhino.setDeltaMovement(Vec3.ZERO);
             rhino.getNavigation().stop();
@@ -396,6 +401,48 @@ public final class NaturalistSpeciesBehavior {
 
 
 
+
+
+    private static void tickJelly(NaturalistMob jelly) {
+        if (jelly.isInWaterOrBubble() || !jelly.onGround()) {
+            return;
+        }
+        CompoundTag data = jelly.getPersistentData();
+        long now = jelly.level().getGameTime();
+        long nextJump = data.getLong(DATA_PREFIX + "jelly_next_jump");
+        if (now < nextJump) {
+            return;
+        }
+
+        LivingEntity target = jelly.getTarget();
+        boolean aggressive = target != null && target.isAlive();
+        int delay = aggressive
+            ? 3 + jelly.getRandom().nextInt(8)
+            : 10 + jelly.getRandom().nextInt(21);
+        data.putLong(DATA_PREFIX + "jelly_next_jump", now + delay);
+
+        double jumpPower = switch (jelly.getJellySize()) {
+            case 0 -> 0.42D;
+            case 2 -> 0.62D;
+            default -> 0.50D;
+        };
+        Vec3 horizontal;
+        if (aggressive) {
+            horizontal = new Vec3(target.getX() - jelly.getX(), 0.0D, target.getZ() - jelly.getZ());
+            if (horizontal.lengthSqr() > 1.0E-5D) {
+                horizontal = horizontal.normalize().scale(0.14D + jelly.getJellySize() * 0.035D);
+            }
+        } else {
+            horizontal = new Vec3(
+                jelly.getRandom().nextDouble() - 0.5D,
+                0.0D,
+                jelly.getRandom().nextDouble() - 0.5D
+            ).normalize().scale(0.08D + jelly.getJellySize() * 0.025D);
+        }
+        Vec3 current = jelly.getDeltaMovement();
+        jelly.setDeltaMovement(horizontal.x, Math.max(current.y, jumpPower), horizontal.z);
+        jelly.hasImpulse = true;
+    }
 
     private static void tickLavaSnail(NaturalistMob snail) {
         CompoundTag data = snail.getPersistentData();
@@ -629,9 +676,9 @@ public final class NaturalistSpeciesBehavior {
         double bestDistance = Double.MAX_VALUE;
         for (int i = 0; i < 80; i++) {
             BlockPos candidate = origin.offset(
-                mob.getRandom().nextInt(65) - 32,
-                mob.getRandom().nextInt(65) - 32,
-                mob.getRandom().nextInt(65) - 32
+                mob.getRandom().nextInt(49) - 24,
+                mob.getRandom().nextInt(11) - 5,
+                mob.getRandom().nextInt(49) - 24
             );
             BlockPos feet = candidate.above();
             if (!mob.level().isLoaded(feet) || !mob.level().isLoaded(feet.above())) {
@@ -863,7 +910,7 @@ public final class NaturalistSpeciesBehavior {
             if (now < nextSeek || now % 20 != 0) {
                 return;
             }
-            BlockPos log = findNearestLog(bird.level(), bird.blockPosition(), 3);
+            BlockPos log = findNearestLog(bird.level(), bird.blockPosition(), 2);
             if (log == null) {
                 data.putLong(DATA_PREFIX + "woodpecker_next_seek", now + 40);
                 return;
@@ -1022,6 +1069,7 @@ public final class NaturalistSpeciesBehavior {
         long now = moth.level().getGameTime();
         if (!night) {
             clearMothOrbit(moth);
+            data.remove(DATA_PREFIX + "moth_next_search");
             data.putLong(DATA_PREFIX + "moth_cooldown", now + 100 + moth.getRandom().nextInt(101));
             return;
         }
@@ -1044,10 +1092,15 @@ public final class NaturalistSpeciesBehavior {
             moth.setDeltaMovement(Vec3.ZERO);
             return;
         }
-        if (now < data.getLong(DATA_PREFIX + "moth_cooldown")) {
+        if (now < data.getLong(DATA_PREFIX + "moth_cooldown")
+            || now < data.getLong(DATA_PREFIX + "moth_next_search")) {
             return;
         }
-        BlockPos light = findNearbyMothLight(moth.level(), moth.blockPosition(), 2);
+        data.putLong(DATA_PREFIX + "moth_next_search", now + 20L);
+        if (moth.getRandom().nextFloat() >= 0.5F) {
+            return;
+        }
+        BlockPos light = findNearbyMothLight(moth.level(), moth.blockPosition(), 12, 6);
         if (light == null) {
             return;
         }
@@ -1056,6 +1109,10 @@ public final class NaturalistSpeciesBehavior {
         double z = light.getZ() + 0.5D;
         if (moth.distanceToSqr(x, y, z) > 2.25D) {
             moth.getNavigation().moveTo(x, y, z, 1.0D);
+            return;
+        }
+        if (!hasMothHoverSpace(moth.level(), light)) {
+            data.putLong(DATA_PREFIX + "moth_cooldown", now + 100 + moth.getRandom().nextInt(101));
             return;
         }
         double radius = hasMothOrbitSpace(moth.level(), light) ? 0.85D : 0.0D;
@@ -1069,10 +1126,10 @@ public final class NaturalistSpeciesBehavior {
         moth.getNavigation().stop();
     }
 
-    private static BlockPos findNearbyMothLight(Level level, BlockPos origin, int radius) {
+    private static BlockPos findNearbyMothLight(Level level, BlockPos origin, int radius, int verticalRadius) {
         BlockPos best = null;
         double bestDistance = Double.MAX_VALUE;
-        for (int dy = -2; dy <= 2; dy++) {
+        for (int dy = -verticalRadius; dy <= verticalRadius; dy++) {
             for (int dx = -radius; dx <= radius; dx++) {
                 for (int dz = -radius; dz <= radius; dz++) {
                     BlockPos pos = origin.offset(dx, dy, dz);
@@ -1098,9 +1155,14 @@ public final class NaturalistSpeciesBehavior {
         return id != null && MOTHLIGHTS.contains(id.toString());
     }
 
+    private static boolean hasMothHoverSpace(Level level, BlockPos light) {
+        BlockPos above = light.above();
+        return level.isLoaded(above) && level.getBlockState(above).isAir();
+    }
+
     private static boolean hasMothOrbitSpace(Level level, BlockPos light) {
         BlockPos above = light.above();
-        if (!level.isLoaded(above) || !level.getBlockState(above).isAir()) {
+        if (!hasMothHoverSpace(level, light)) {
             return false;
         }
         for (int dx = -1; dx <= 1; dx++) {

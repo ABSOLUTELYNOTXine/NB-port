@@ -27,7 +27,8 @@ public record NaturalistMobDefinition(
     boolean lookAtPlayer,
     boolean randomLook,
     boolean swim,
-    List<String> foodItems,
+    List<String> breedItems,
+    List<String> temptItems,
     List<String> families,
     List<String> targetFamilies,
     List<String> targetBabyFamilies,
@@ -48,7 +49,8 @@ public record NaturalistMobDefinition(
     boolean spawnEgg
 ) {
     public NaturalistMobDefinition {
-        foodItems = List.copyOf(foodItems);
+        breedItems = List.copyOf(breedItems);
+        temptItems = List.copyOf(temptItems);
         families = List.copyOf(families);
         targetFamilies = List.copyOf(targetFamilies);
         targetBabyFamilies = List.copyOf(targetBabyFamilies);
