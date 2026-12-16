@@ -124,7 +124,7 @@ public class PortSaplingBlock extends PortShapeBlock implements BonemealableBloc
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean isClient) {
         return findGridOrigin(level, pos).isPresent();
     }
 
