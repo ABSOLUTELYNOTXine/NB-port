@@ -83,6 +83,8 @@ class FeatureConverter:
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
         self.biome_tags = {}
         self.biome_load_errors = []
+        self.vanilla_biome_modifiers = 0
+        self.vanilla_biome_tag_counts = Counter()
 
     def load(self):
         for path in sorted((BP / "features").rglob("*.json")):
@@ -556,6 +558,49 @@ class FeatureConverter:
 
         return None
 
+    def vanilla_biome_tag(self, expression):
+        category_tags = {
+            "plains": "#minecraft:is_plains",
+            "savanna": "#minecraft:is_savanna",
+            "forest": "#minecraft:is_forest"
+        }
+        excluded_tags = {"taiga", "mega_taiga", "mega_taiga_hills"}
+
+        def flatten(node):
+            if isinstance(node, list):
+                result = []
+                for child in node:
+                    nested = flatten(child)
+                    if nested is None:
+                        return None
+                    result.extend(nested)
+                return result
+            if not isinstance(node, dict):
+                return None
+            if "all_of" in node:
+                if len(node) != 1 or not isinstance(node["all_of"], list):
+                    return None
+                return flatten(node["all_of"])
+            if node.get("test") != "has_biome_tag":
+                return None
+            value = node.get("value")
+            operator = node.get("operator", "==")
+            if not isinstance(value, str) or operator not in {"==", "!="}:
+                return None
+            return [(operator, value)]
+
+        predicates = flatten(expression)
+        if predicates is None:
+            return None
+
+        positive = [value for operator, value in predicates if operator == "=="]
+        negative = [value for operator, value in predicates if operator == "!="]
+        if len(positive) != 1 or positive[0] not in category_tags:
+            return None
+        if any(value not in excluded_tags and not value.startswith("sf_biomes:") for value in negative):
+            return None
+        return category_tags[positive[0]]
+
     def biome_names(self, value):
         if not self.biome_tags:
             return set(), "no source biome tag definitions were loaded"
@@ -827,8 +872,9 @@ class FeatureConverter:
                 if biome_filter_error:
                     self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":biome_filter_error})
                     continue
-                if not biomes:
-                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"biome_filter matches none of the 26 source biomes"})
+                vanilla_biome_tag = self.vanilla_biome_tag(filters)
+                if not biomes and not vanilla_biome_tag:
+                    self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"biome_filter matches no addon biome and has no supported vanilla biome-tag mapping"})
                     continue
                 for index,(configured_id,nested_modifiers) in enumerate(resolved):
                     placed_name = rule_name if len(resolved)==1 else f"{rule_name}_{index}"
@@ -857,6 +903,22 @@ class FeatureConverter:
                     step = self.placement_step(source.get("conditions",{}).get("placement_pass"))
                     for biome in biomes:
                         self.biome_features[biome][step].append(placed_id)
+                    if vanilla_biome_tag:
+                        step_names = [
+                            "raw_generation", "lakes", "local_modifications",
+                            "underground_structures", "surface_structures", "strongholds",
+                            "underground_ores", "underground_decoration", "fluid_springs",
+                            "vegetal_decoration", "top_layer_modification"
+                        ]
+                        modifier_name = placed_name + "_vanilla"
+                        write(RESOURCE / "data/nbport/forge/biome_modifier" / (modifier_name + ".json"), {
+                            "type": "forge:add_features",
+                            "biomes": vanilla_biome_tag,
+                            "features": placed_id,
+                            "step": step_names[step]
+                        })
+                        self.vanilla_biome_modifiers += 1
+                        self.vanilla_biome_tag_counts[vanilla_biome_tag] += 1
                 self.converted_rules += 1
             except Exception as error:
                 self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":str(error)})
@@ -880,6 +942,8 @@ class FeatureConverter:
             "configured_features":len(self.configured),
             "converted_feature_rules":self.converted_rules,
             "generated_placed_features":self.converted_placed,
+            "vanilla_biome_modifiers":self.vanilla_biome_modifiers,
+            "vanilla_biome_tag_counts":dict(sorted(self.vanilla_biome_tag_counts.items())),
             "skipped_source_features":self.skipped_features,
             "skipped_feature_rules":self.skipped_rules,
             "skipped_feature_rule_reason_counts":dict(Counter(entry.get("reason", "unknown") for entry in self.skipped_rules)),
@@ -894,6 +958,7 @@ class FeatureConverter:
             "limitations":[
                 "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
                 "Search features whose children require their own placement-modifier pipelines are reported as unsupported; direct configured-feature children use a native ordered search wrapper.",
+                "Source vanilla-biome feature rules are emitted as Forge biome modifiers only for the verified plains, savanna and forest tag patterns; other vanilla tags remain unsupported.",
                 "Surface placement pass mapping is a best-effort mapping to Java generation steps and needs exact visual/worldgen validation."
             ]
         }
