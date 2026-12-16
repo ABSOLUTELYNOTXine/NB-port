@@ -29,6 +29,12 @@ All 967 source \`.mcstructure\` files remain in scope. The structure converter r
 
 The conversion report records unresolved references, duplicate IDs, unmapped palette entries, block-entity payloads and unsupported co-located secondary layers. Passing conversion does not by itself establish exact in-world parity; actual generation and placement behavior still require verification.
 
+## Ground leaf-pile physics
+
+The Forge runtime now has a dedicated, synchronized leaf-pile entity and client renderer. The server scans the same 5-by-1-by-5 area around nearby players every five ticks, converts each source pile block into one to four independently simulated falling layers, and preserves the source's nine leaf/petal variants and four facing orientations. Layers settle back into their matching pile block when no player remains within 12 blocks; same-type layers merge up to four segments, while obstructed or overfilled layers use the source two-second fade and drop their matching pile item. The original source textures are reused for the animated entity renderer.
+
+The light-ray and underwater/forest volumetric-light effects are intentionally excluded from this port scope.
+
 ## Not yet at source parity
 
 - Full block permutation conditions and state-dependent component changes, including dynamic geometry/texture/loot, multipart structures, redstone and door/slab/trapdoor behavior.
