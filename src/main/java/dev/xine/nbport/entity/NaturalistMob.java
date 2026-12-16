@@ -12,6 +12,11 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -60,6 +65,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class NaturalistMob extends Animal implements GeoEntity {
     private static final Map<String, RawAnimation> ANIMATION_CACHE = new ConcurrentHashMap<>();
+    private static final EntityDataAccessor<Integer> JELLY_SIZE = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.INT);
 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final NaturalistMobDefinition definition;
@@ -72,6 +78,10 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         this.definition = GeneratedNaturalistEntities.definition(id);
         if (this.definition == null) {
             throw new IllegalStateException("Missing generated Naturalist mob definition for " + id);
+        }
+        if ("jelly".equals(this.definition.id())) {
+            int roll = level.random.nextInt(6);
+            setJellySize(roll < 2 ? 0 : roll < 5 ? 1 : 2);
         }
         this.foodItems = resolveFoodItems(this.definition.foodItems());
         if (this.definition.flying()) {
@@ -93,6 +103,62 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         return definitionData();
     }
 
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(JELLY_SIZE, 1);
+    }
+
+    public int getJellySize() {
+        return this.entityData.get(JELLY_SIZE);
+    }
+
+    public float getJellyScale() {
+        NaturalistMobDefinition current = definitionData();
+        if (current == null || !"jelly".equals(current.id())) {
+            return 1.0F;
+        }
+        return switch (getJellySize()) {
+            case 0 -> 0.5833333F;
+            case 2 -> 1.4166667F;
+            default -> 1.0F;
+        };
+    }
+
+    public void setJellySize(int size) {
+        NaturalistMobDefinition current = definitionData();
+        if (current == null || !"jelly".equals(current.id())) {
+            return;
+        }
+        int value = Math.max(0, Math.min(2, size));
+        this.entityData.set(JELLY_SIZE, value);
+        double health = value == 0 ? 1.0D : value == 2 ? 16.0D : 4.0D;
+        double speed = value == 0 ? 0.35D : value == 2 ? 0.25D : 0.30D;
+        double damage = value == 0 ? 0.0D : value == 2 ? 4.0D : 2.0D;
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage);
+        getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(value == 2 ? 1.0D : 0.0D);
+        setHealth((float)health);
+        refreshDimensions();
+    }
+
+    @Override
+    public EntityDimensions getDimensions(Pose pose) {
+        EntityDimensions dimensions = super.getDimensions(pose);
+        NaturalistMobDefinition current = definitionData();
+        return current != null && "jelly".equals(current.id())
+            ? dimensions.scale(getJellyScale())
+            : dimensions;
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        NaturalistSpeciesBehavior.tick(this);
+    }
+
     private static List<Item> resolveFoodItems(List<String> identifiers) {
         List<Item> result = new ArrayList<>();
         for (String identifier : identifiers) {
@@ -112,7 +178,8 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             .add(Attributes.MAX_HEALTH, definition.health())
             .add(Attributes.MOVEMENT_SPEED, definition.speed())
             .add(Attributes.ATTACK_DAMAGE, definition.attackDamage())
-            .add(Attributes.FOLLOW_RANGE, 32.0D);
+            .add(Attributes.FOLLOW_RANGE, 32.0D)
+            .add(Attributes.KNOCKBACK_RESISTANCE, 0.0D);
     }
 
     @Override
@@ -322,7 +389,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "movement", 5, state -> {
+        AnimationController<NaturalistMob> controller = new AnimationController<>(this, "movement", 5, state -> {
             String animation = selectAnimation(state.isMoving());
             if (animation == null) {
                 return PlayState.STOP;
@@ -333,7 +400,16 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             );
             state.setAnimation(raw);
             return PlayState.CONTINUE;
-        }).setSoundKeyframeHandler(event -> {
+        });
+        String id = this.definition.id();
+        if ("woodpecker".equals(id)) {
+            controller.triggerableAnim("perch", RawAnimation.begin().thenLoop("animation.sf_biomes.woodpecker.perch"));
+            controller.triggerableAnim("peck", RawAnimation.begin().thenPlay("animation.sf_biomes.woodpecker.peck"));
+        } else if ("wooly_rhino".equals(id)) {
+            controller.triggerableAnim("attack", RawAnimation.begin().thenPlay("animation.sf_biomes.wooly_rhino.attack"));
+            controller.triggerableAnim("stun", RawAnimation.begin().thenPlay("animation.sf_biomes.wooly_rhino.stunned"));
+        }
+        controller.setSoundKeyframeHandler(event -> {
             SoundEvent sound = soundFor(event.getKeyframeData().getSound());
             if (sound != null) {
                 this.level().playSound(
@@ -345,7 +421,8 @@ public final class NaturalistMob extends Animal implements GeoEntity {
                     1.0F
                 );
             }
-        }));
+        });
+        controllers.add(controller);
     }
 
     private String selectAnimation(boolean moving) {
