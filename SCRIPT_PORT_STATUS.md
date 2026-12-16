@@ -22,7 +22,7 @@ An automated source audit currently identifies approximately 348 named functions
 
 - A Forge server-side weighted mob spawner handles 19 source living-creature templates with source weights, herd bounds, density caps, addon biome selectors, allowed floor-block filters, height/light limits, aquatic placement and source blacklist data.
 - A GeckoLib-backed Forge runtime registers 19 standalone living creatures and 18 source spawn eggs. It uses selected source geometry, textures and animation files, maps source dimensions/health/movement/attack, retains entity family and target-family data, supports common AI goal families, breeding food, loot-table references, sound events and animation sound keyframes.
-- This is a baseline entity implementation. It does not imply that every Bedrock component group, event or species-specific script is complete.
+- Species-specific server behavior has first Forge implementations for rhino ram/stun/herd response; salamander tame/follow/sit/fuel/light; moth night-light orbit; woodpecker perch/peck/sappy-maple tapping; jelly size, split and bucket interactions; squid provoke/flee; crocodile hunt/cooldown; sea-lion/turtle water-land transitions; Silverside boids/predator avoidance and player flock effect; and tumbleweed damage/water shattering. These implementations are source-informed but still require in-game parity testing and refinement.
 
 ## Java replacement work still required
 

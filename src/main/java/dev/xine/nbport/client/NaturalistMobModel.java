@@ -10,15 +10,40 @@ public final class NaturalistMobModel extends GeoModel<NaturalistMob> {
     @Override
     public ResourceLocation getModelResource(NaturalistMob mob) {
         NaturalistMobDefinition definition = mob.getDefinition();
-        String path = mob.isBaby() && definition.babyModel() != null ? definition.babyModel() : definition.model();
+        String variant = jellyVariant(mob);
+        String path = variant == null ? null : definition.geometryVariants().get(variant);
+        if (path == null && mob.isBaby()) {
+            path = definition.babyModel();
+        }
+        if (path == null) {
+            path = definition.geometryVariants().getOrDefault("default", definition.model());
+        }
         return new ResourceLocation(NBPort.MOD_ID, path);
     }
 
     @Override
     public ResourceLocation getTextureResource(NaturalistMob mob) {
         NaturalistMobDefinition definition = mob.getDefinition();
-        String path = mob.isBaby() && definition.babyTexture() != null ? definition.babyTexture() : definition.texture();
+        String variant = jellyVariant(mob);
+        String path = variant == null ? null : definition.textureVariants().get(variant);
+        if (path == null && mob.isBaby()) {
+            path = definition.babyTexture();
+        }
+        if (path == null) {
+            path = definition.textureVariants().getOrDefault("default", definition.texture());
+        }
         return new ResourceLocation(NBPort.MOD_ID, "textures/" + path + ".png");
+    }
+
+    private static String jellyVariant(NaturalistMob mob) {
+        if (!"jelly".equals(mob.getDefinition().id())) {
+            return null;
+        }
+        return switch (mob.getJellySize()) {
+            case 0 -> "small";
+            case 2 -> "large";
+            default -> "medium";
+        };
     }
 
     @Override

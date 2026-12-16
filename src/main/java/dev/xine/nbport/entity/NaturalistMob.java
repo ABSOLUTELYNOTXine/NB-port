@@ -156,6 +156,9 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     @Override
     public void aiStep() {
         super.aiStep();
+        if ("jelly".equals(this.definition.id())) {
+            this.setNoGravity(this.isInWaterOrBubble());
+        }
         NaturalistSpeciesBehavior.tick(this);
     }
 
@@ -213,7 +216,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
                 false
             ));
         }
-        if (definition.swim()) {
+        if (definition.swim() && !"silverside".equals(definition.id())) {
             this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, Math.max(0.1D, definition.speed()), 40));
         }
         if (definition.flying()) {
@@ -246,6 +249,13 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     private boolean matchesTargetFamily(LivingEntity target) {
         NaturalistMobDefinition definition = definitionData();
         if (definition == null || target == this || !target.isAlive()) {
+            return false;
+        }
+        if ("crocodile".equals(definition.id()) && !NaturalistSpeciesBehavior.isCrocodileHunting(this)) {
+            return false;
+        }
+        if ("jelly".equals(definition.id()) && target instanceof Player
+            && this.level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
             return false;
         }
 
@@ -307,6 +317,9 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         NaturalistMobDefinition definition = definitionData();
         if (definition == null) {
             return new GroundPathNavigation(this, level);
+        }
+        if ("jelly".equals(definition.id())) {
+            return new AmphibiousPathNavigation(this, level);
         }
         if (definition.flying()) {
             return new FlyingPathNavigation(this, level);

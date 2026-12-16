@@ -9,6 +9,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -74,6 +76,9 @@ public final class NaturalistSpeciesBehavior {
             case "woodpecker" -> tickWoodpecker(mob);
             case "moth" -> tickMoth(mob);
             case "giant_squid" -> tickGiantSquid(mob);
+            case "crocodile" -> tickCrocodile(mob);
+            case "tumbleweed" -> tickTumbleweed(mob);
+            case "sea_lion", "leatherback_sea_turtle" -> tickAmphibianTransition(mob);
         }
     }
 
@@ -84,6 +89,11 @@ public final class NaturalistSpeciesBehavior {
             return;
         }
         String id = mob.getDefinition().id();
+        if ("tumbleweed".equals(id)) {
+            event.setCanceled(true);
+            shatterTumbleweed(mob, false, true);
+            return;
+        }
         if ("wooly_rhino".equals(id)) {
             angerRhinoHerd(mob, event.getSource().getEntity());
         } else if ("giant_squid".equals(id)) {
@@ -96,6 +106,10 @@ public final class NaturalistSpeciesBehavior {
 
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
+        Entity killer = event.getSource().getEntity();
+        if (killer instanceof NaturalistMob crocodile && "crocodile".equals(crocodile.getDefinition().id())) {
+            beginCrocodileCooldown(crocodile);
+        }
         if (!(event.getEntity() instanceof NaturalistMob mob)) {
             return;
         }
@@ -109,6 +123,10 @@ public final class NaturalistSpeciesBehavior {
             }
         } else if ("salamander".equals(id)) {
             removeOwnedLight(mob);
+        } else if ("tumbleweed".equals(id)) {
+            if (!mob.getPersistentData().getBoolean(DATA_PREFIX + "tumbleweed_shattered")) {
+                dropSticks(mob, true);
+            }
         } else if ("wooly_rhino".equals(id)) {
             mob.getPersistentData().remove(DATA_PREFIX + "rhino_ram_until");
         }
@@ -122,6 +140,31 @@ public final class NaturalistSpeciesBehavior {
         String id = mob.getDefinition().id();
         ItemStack held = event.getItemStack();
         if ("salamander".equals(id)) {
+            CompoundTag data = mob.getPersistentData();
+            Player player = event.getEntity();
+            if (held.is(Items.SPIDER_EYE) && !data.hasUUID(DATA_PREFIX + "salamander_owner")) {
+                data.putUUID(DATA_PREFIX + "salamander_owner", player.getUUID());
+                data.putBoolean(DATA_PREFIX + "salamander_sitting", false);
+                if (!player.getAbilities().instabuild) {
+                    held.shrink(1);
+                }
+                mob.level().broadcastEntityEvent(mob, (byte)7);
+                event.setCanceled(true);
+                player.swing(event.getHand());
+                return;
+            }
+            if (data.hasUUID(DATA_PREFIX + "salamander_owner")
+                && data.getUUID(DATA_PREFIX + "salamander_owner").equals(player.getUUID())
+                && held.isEmpty()) {
+                boolean sitting = !data.getBoolean(DATA_PREFIX + "salamander_sitting");
+                data.putBoolean(DATA_PREFIX + "salamander_sitting", sitting);
+                if (sitting) {
+                    mob.getNavigation().stop();
+                }
+                event.setCanceled(true);
+                player.swing(event.getHand());
+                return;
+            }
             int duration = switch (BuiltInRegistries.ITEM.getKey(held.getItem()).toString()) {
                 case "minecraft:charcoal" -> 2400;
                 case "minecraft:coal" -> 3600;
@@ -204,7 +247,7 @@ public final class NaturalistSpeciesBehavior {
     }
 
     private static void angerRhinoHerd(NaturalistMob hurtRhino, Entity attacker) {
-        if (!(attacker instanceof LivingEntity target) || target == hurtRhino) {
+        if (!(attacker instanceof Player target) || target == hurtRhino) {
             return;
         }
         AABB range = hurtRhino.getBoundingBox().inflate(15.0D);
@@ -319,6 +362,128 @@ public final class NaturalistSpeciesBehavior {
         }
     }
 
+
+
+    private static void tickAmphibianTransition(NaturalistMob mob) {
+        CompoundTag data = mob.getPersistentData();
+        long now = mob.level().getGameTime();
+        if (now < data.getLong(DATA_PREFIX + "amphibian_next_search") || !mob.getNavigation().isDone()) {
+            return;
+        }
+        data.putLong(DATA_PREFIX + "amphibian_next_search", now + 40);
+        boolean inWater = mob.isInWaterOrBubble();
+        BlockPos target = inWater ? findNearbyLand(mob) : findNearbyWater(mob);
+        if (target == null) {
+            return;
+        }
+        mob.getNavigation().moveTo(
+            target.getX() + 0.5D,
+            target.getY(),
+            target.getZ() + 0.5D,
+            inWater ? 0.8D : 1.0D
+        );
+    }
+
+    private static BlockPos findNearbyWater(NaturalistMob mob) {
+        BlockPos origin = mob.blockPosition();
+        BlockPos best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (int i = 0; i < 80; i++) {
+            BlockPos candidate = origin.offset(
+                mob.getRandom().nextInt(49) - 24,
+                mob.getRandom().nextInt(11) - 5,
+                mob.getRandom().nextInt(49) - 24
+            );
+            if (!mob.level().isLoaded(candidate)
+                || !mob.level().getFluidState(candidate).is(net.minecraft.tags.FluidTags.WATER)) {
+                continue;
+            }
+            double distance = candidate.distSqr(origin);
+            if (distance < bestDistance) {
+                best = candidate.immutable();
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    private static BlockPos findNearbyLand(NaturalistMob mob) {
+        BlockPos origin = mob.blockPosition();
+        BlockPos best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (int i = 0; i < 80; i++) {
+            BlockPos candidate = origin.offset(
+                mob.getRandom().nextInt(65) - 32,
+                mob.getRandom().nextInt(65) - 32,
+                mob.getRandom().nextInt(65) - 32
+            );
+            BlockPos feet = candidate.above();
+            if (!mob.level().isLoaded(feet) || !mob.level().isLoaded(feet.above())) {
+                continue;
+            }
+            if (mob.level().getFluidState(feet).is(net.minecraft.tags.FluidTags.WATER)
+                || !mob.level().getBlockState(candidate).isFaceSturdy(mob.level(), candidate, Direction.UP)
+                || !mob.level().getBlockState(feet).getCollisionShape(mob.level(), feet).isEmpty()
+                || !mob.level().getBlockState(feet.above()).getCollisionShape(mob.level(), feet.above()).isEmpty()) {
+                continue;
+            }
+            double distance = candidate.distSqr(origin);
+            if (distance < bestDistance) {
+                best = candidate.immutable();
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    private static void tickTumbleweed(NaturalistMob tumbleweed) {
+        if (tumbleweed.isInWaterOrBubble()) {
+            shatterTumbleweed(tumbleweed, true, false);
+            return;
+        }
+        AABB contactArea = tumbleweed.getBoundingBox().inflate(1.0D);
+        List<Player> players = tumbleweed.level().getEntitiesOfClass(Player.class, contactArea);
+        boolean scratched = false;
+        for (Player player : players) {
+            if (player.distanceToSqr(tumbleweed) <= 1.0D) {
+                player.hurt(tumbleweed.level().damageSources().generic(), 2.0F);
+                scratched = true;
+            }
+        }
+        if (scratched) {
+            shatterTumbleweed(tumbleweed, true, true);
+        }
+    }
+
+    private static void shatterTumbleweed(NaturalistMob tumbleweed, boolean withSound, boolean withDrops) {
+        CompoundTag data = tumbleweed.getPersistentData();
+        if (data.getBoolean(DATA_PREFIX + "tumbleweed_shattered")) {
+            return;
+        }
+        data.putBoolean(DATA_PREFIX + "tumbleweed_shattered", true);
+        if (withDrops) {
+            dropSticks(tumbleweed, true);
+        }
+        if (withSound) {
+            tumbleweed.level().playSound(
+                null,
+                tumbleweed.blockPosition(),
+                SoundEvents.GRASS_BREAK,
+                SoundSource.BLOCKS,
+                0.8F,
+                0.9F + tumbleweed.getRandom().nextFloat() * 0.2F
+            );
+        }
+        tumbleweed.discard();
+    }
+
+    private static void dropSticks(NaturalistMob tumbleweed, boolean randomAmount) {
+        int count = randomAmount ? 1 + tumbleweed.getRandom().nextInt(3) : 1;
+        for (int i = 0; i < count; i++) {
+            tumbleweed.spawnAtLocation(Items.STICK);
+        }
+    }
+
     private static void tickGiantSquid(NaturalistMob squid) {
         CompoundTag data = squid.getPersistentData();
         long until = data.getLong(DATA_PREFIX + "squid_flee_until");
@@ -343,8 +508,76 @@ public final class NaturalistSpeciesBehavior {
         squid.getNavigation().stop();
     }
 
+    public static boolean isCrocodileHunting(NaturalistMob crocodile) {
+        CompoundTag data = crocodile.getPersistentData();
+        return data.getLong(DATA_PREFIX + "crocodile_hunt_until") > crocodile.level().getGameTime()
+            && data.getLong(DATA_PREFIX + "crocodile_cooldown_until") <= crocodile.level().getGameTime();
+    }
+
+    private static void beginCrocodileCooldown(NaturalistMob crocodile) {
+        long now = crocodile.level().getGameTime();
+        crocodile.getPersistentData().remove(DATA_PREFIX + "crocodile_hunt_until");
+        crocodile.getPersistentData().putLong(
+            DATA_PREFIX + "crocodile_cooldown_until",
+            now + 900L + crocodile.getRandom().nextInt(901)
+        );
+        crocodile.setTarget(null);
+        crocodile.getNavigation().stop();
+    }
+
+    private static void tickCrocodile(NaturalistMob crocodile) {
+        CompoundTag data = crocodile.getPersistentData();
+        long now = crocodile.level().getGameTime();
+        long huntUntil = data.getLong(DATA_PREFIX + "crocodile_hunt_until");
+        long cooldownUntil = data.getLong(DATA_PREFIX + "crocodile_cooldown_until");
+        if (huntUntil == 0L && cooldownUntil == 0L) {
+            data.putLong(DATA_PREFIX + "crocodile_hunt_until", now + 600L + crocodile.getRandom().nextInt(601));
+            return;
+        }
+        if (huntUntil > 0L && now >= huntUntil) {
+            beginCrocodileCooldown(crocodile);
+            return;
+        }
+        if (cooldownUntil > now) {
+            crocodile.setTarget(null);
+            if (crocodile.getNavigation().isDone() && now % 40L == 0L) {
+                BlockPos land = findNearbyLand(crocodile);
+                if (land != null) {
+                    crocodile.getNavigation().moveTo(land.getX() + 0.5D, land.getY(), land.getZ() + 0.5D, 0.8D);
+                }
+            }
+            return;
+        }
+        if (cooldownUntil > 0L) {
+            data.remove(DATA_PREFIX + "crocodile_cooldown_until");
+            data.putLong(DATA_PREFIX + "crocodile_hunt_until", now + 600L + crocodile.getRandom().nextInt(601));
+            huntUntil = data.getLong(DATA_PREFIX + "crocodile_hunt_until");
+        }
+        if (huntUntil > now && crocodile.getNavigation().isDone() && now % 40L == 0L) {
+            BlockPos water = findNearbyWater(crocodile);
+            if (water != null) {
+                crocodile.getNavigation().moveTo(water.getX() + 0.5D, water.getY(), water.getZ() + 0.5D, 0.8D);
+            }
+        }
+    }
+
     private static void tickSalamander(NaturalistMob salamander) {
         CompoundTag data = salamander.getPersistentData();
+        if (data.hasUUID(DATA_PREFIX + "salamander_owner")) {
+            if (data.getBoolean(DATA_PREFIX + "salamander_sitting")) {
+                salamander.getNavigation().stop();
+            } else if (salamander.level() instanceof ServerLevel level) {
+                Entity owner = level.getEntity(data.getUUID(DATA_PREFIX + "salamander_owner"));
+                if (owner instanceof Player player && player.isAlive()) {
+                    double distance = salamander.distanceToSqr(player);
+                    if (distance > 100.0D && salamander.getNavigation().isDone()) {
+                        salamander.getNavigation().moveTo(player, 1.5D);
+                    } else if (distance < 9.0D) {
+                        salamander.getNavigation().stop();
+                    }
+                }
+            }
+        }
         if (!data.getBoolean(DATA_PREFIX + "salamander_fueled")) {
             removeOwnedLight(salamander);
             return;
@@ -356,15 +589,19 @@ public final class NaturalistSpeciesBehavior {
             return;
         }
         BlockPos previous = storedLightPos(data);
-        if (previous != null && salamander.level().getBlockState(previous).is(Blocks.LIGHT)) {
-            return;
-        }
         BlockPos candidate = findLightPosition(salamander.level(), salamander.blockPosition());
         if (candidate == null) {
             return;
         }
+        if (candidate.equals(previous) && salamander.level().getBlockState(candidate).is(Blocks.LIGHT)) {
+            return;
+        }
         BlockState light = Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 10);
         if (salamander.level().setBlock(candidate, light, 3)) {
+            if (previous != null && salamander.level().isLoaded(previous)
+                && salamander.level().getBlockState(previous).is(Blocks.LIGHT)) {
+                salamander.level().setBlock(previous, Blocks.AIR.defaultBlockState(), 3);
+            }
             data.putLong(DATA_PREFIX + "salamander_light_pos", candidate.asLong());
         }
     }
@@ -408,7 +645,7 @@ public final class NaturalistSpeciesBehavior {
             if (now < nextSeek || now % 20 != 0) {
                 return;
             }
-            BlockPos log = findNearestLog(bird.level(), bird.blockPosition(), 8);
+            BlockPos log = findNearestLog(bird.level(), bird.blockPosition(), 3);
             if (log == null) {
                 data.putLong(DATA_PREFIX + "woodpecker_next_seek", now + 40);
                 return;
@@ -567,7 +804,7 @@ public final class NaturalistSpeciesBehavior {
         long now = moth.level().getGameTime();
         if (!night) {
             clearMothOrbit(moth);
-            data.putLong(DATA_PREFIX + "moth_cooldown", now + 100);
+            data.putLong(DATA_PREFIX + "moth_cooldown", now + 100 + moth.getRandom().nextInt(101));
             return;
         }
         long orbitEnd = data.getLong(DATA_PREFIX + "moth_orbit_end");
@@ -575,7 +812,7 @@ public final class NaturalistSpeciesBehavior {
             BlockPos light = BlockPos.of(data.getLong(DATA_PREFIX + "moth_light_pos"));
             if (!isMothLight(moth.level(), light)) {
                 clearMothOrbit(moth);
-                data.putLong(DATA_PREFIX + "moth_cooldown", now + 100);
+                data.putLong(DATA_PREFIX + "moth_cooldown", now + 100 + moth.getRandom().nextInt(101));
                 return;
             }
             double cx = data.getDouble(DATA_PREFIX + "moth_orbit_x");
@@ -592,7 +829,7 @@ public final class NaturalistSpeciesBehavior {
         if (now < data.getLong(DATA_PREFIX + "moth_cooldown")) {
             return;
         }
-        BlockPos light = findNearbyMothLight(moth.level(), moth.blockPosition(), 8);
+        BlockPos light = findNearbyMothLight(moth.level(), moth.blockPosition(), 2);
         if (light == null) {
             return;
         }
@@ -648,10 +885,15 @@ public final class NaturalistSpeciesBehavior {
         if (!level.isLoaded(above) || !level.getBlockState(above).isAir()) {
             return false;
         }
-        for (Direction direction : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)) {
-            BlockPos side = above.relative(direction);
-            if (!level.isLoaded(side) || !level.getBlockState(side).isAir()) {
-                return false;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) {
+                    continue;
+                }
+                BlockPos side = above.offset(dx, 0, dz);
+                if (!level.isLoaded(side) || !level.getBlockState(side).isAir()) {
+                    return false;
+                }
             }
         }
         return true;

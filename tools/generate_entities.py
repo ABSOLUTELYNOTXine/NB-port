@@ -76,7 +76,10 @@ def resolve_model(reference, geometries, copied):
         return None
     source_path, source_document, geometry = entry
     relative = source_path.relative_to(RP / "models" / "entity")
-    output_path = GEO_OUT / relative
+    geometry_id = geometry.get("description", {}).get("identifier", "geometry")
+    geometry_name = geometry_id.split(".")[-1]
+    output_relative = relative.with_name(source_path.stem + "_" + geometry_name + ".geo.json")
+    output_path = GEO_OUT / output_relative
     if output_path not in copied:
         document = {
             "format_version": source_document.get("format_version", "1.12.0"),
@@ -84,7 +87,7 @@ def resolve_model(reference, geometries, copied):
         }
         write(output_path, document)
         copied.add(output_path)
-    return "geo/entity/" + relative.as_posix()
+    return "geo/entity/" + output_relative.as_posix()
 
 
 def build_entity(path, geometries, animations, copied_geometries, copied_animations):
@@ -137,6 +140,13 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
     baby_ref = geometry_refs.get("baby")
     adult_model = resolve_model(adult_ref, geometries, copied_geometries)
     baby_model = resolve_model(baby_ref, geometries, copied_geometries)
+    geometry_variants = {}
+    for variant, reference in geometry_refs.items():
+        if variant == "baby":
+            continue
+        variant_model = resolve_model(reference, geometries, copied_geometries)
+        if variant_model:
+            geometry_variants[variant] = variant_model
     if not adult_model:
         return None, "default geometry is missing from the resource pack"
 
@@ -170,6 +180,11 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         baby_texture = adult_texture
     adult_texture = normalized_texture(adult_texture)
     baby_texture = normalized_texture(baby_texture)
+    texture_variants = {
+        variant: normalized_texture(value)
+        for variant, value in texture_refs.items()
+        if normalized_texture(value)
+    }
     if not adult_texture:
         return None, "no usable client texture mapping"
 
@@ -377,6 +392,8 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         "baby_model": baby_model,
         "texture": adult_texture,
         "baby_texture": baby_texture,
+        "geometry_variants": geometry_variants,
+        "texture_variants": texture_variants,
         "animation": "animations/entity/" + name + ".animation.json",
         "animations": animations_map,
         "ambient_sound": ambient_sound,
@@ -403,6 +420,16 @@ def java_literal(value):
     if isinstance(value, str):
         return json.dumps(value, ensure_ascii=False)
     return str(value)
+
+
+def java_map_literal(value):
+    if not value:
+        return "Map.of()"
+    entries = [
+        "Map.entry(" + java_literal(key) + ", " + java_literal(item) + ")"
+        for key, item in sorted(value.items())
+    ]
+    return "Map.ofEntries(" + ", ".join(entries) + ")"
 
 
 def generate_java(entities):
@@ -471,6 +498,8 @@ def generate_java(entities):
             java_literal(entity.get("baby_model")),
             java_literal(entity.get("texture")),
             java_literal(entity.get("baby_texture")),
+            java_map_literal(entity.get("geometry_variants", {})),
+            java_map_literal(entity.get("texture_variants", {})),
             java_literal(entity.get("animation")),
             java_literal(animations.get("idle")),
             java_literal(animations.get("walk")),

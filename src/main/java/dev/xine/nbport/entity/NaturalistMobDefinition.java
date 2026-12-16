@@ -32,6 +32,8 @@ public record NaturalistMobDefinition(
     String babyModel,
     String texture,
     String babyTexture,
+    Map<String, String> geometryVariants,
+    Map<String, String> textureVariants,
     String animation,
     String idleAnimation,
     String walkAnimation,
@@ -46,6 +48,8 @@ public record NaturalistMobDefinition(
         families = List.copyOf(families);
         targetFamilies = List.copyOf(targetFamilies);
         targetBabyFamilies = List.copyOf(targetBabyFamilies);
+        geometryVariants = Map.copyOf(geometryVariants);
+        textureVariants = Map.copyOf(textureVariants);
         soundEffects = Map.copyOf(soundEffects);
     }
 }
