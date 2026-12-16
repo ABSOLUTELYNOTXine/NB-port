@@ -70,6 +70,7 @@ class FeatureConverter:
         self.skipped_features = {}
         self.skipped_rules = []
         self.feature_types = Counter()
+        self.feature_ids_by_type = {}
         self.feature_references = set()
         self.converted_rules = 0
         self.converted_placed = 0
@@ -99,6 +100,7 @@ class FeatureConverter:
                     if identifier:
                         self.documents[identifier] = (key, value, path)
                         self.feature_types[key] += 1
+                        self.feature_ids_by_type.setdefault(key, []).append(identifier)
                     break
 
     def load_biome_tags(self):
@@ -138,6 +140,53 @@ class FeatureConverter:
             return {"type":"minecraft:weighted_state_provider","entries":entries}
         state = block_state(source)
         return {"type":"minecraft:simple_state_provider","state":state} if state else None
+
+    def sequence_output_offset(self, identifier, active=None):
+        name = parse_id(identifier)
+        if not name or name not in self.documents:
+            return None, "sequence child has no source feature definition"
+
+        if active is None:
+            active = set()
+        if name in active:
+            return None, "cyclic sequence feature reference"
+
+        active = set(active)
+        active.add(name)
+        kind, source, _ = self.documents[name]
+
+        if kind == "minecraft:single_block_feature":
+            return (0, 0, 0), None
+
+        if kind == "minecraft:scatter_feature":
+            iterations = source.get("iterations", 1)
+            if not isinstance(iterations, int) or isinstance(iterations, bool) or iterations != 1:
+                return None, "sequence scatter output position is not a single deterministic placement"
+            coordinates = []
+            for coordinate in ("x", "y", "z"):
+                value = source.get(coordinate, 0)
+                if not isinstance(value, int) or isinstance(value, bool):
+                    return None, "sequence scatter output position requires fixed integer coordinates"
+                coordinates.append(value)
+            nested, error = self.sequence_output_offset(source.get("places_feature"), active)
+            if nested is None:
+                return None, error
+            return tuple(coordinates[index] + nested[index] for index in range(3)), None
+
+        if kind == "minecraft:sequence_feature":
+            total = [0, 0, 0]
+            children = source.get("features", [])
+            if not isinstance(children, list) or not children:
+                return None, "sequence feature has no child features"
+            for child in children:
+                offset, error = self.sequence_output_offset(child, active)
+                if offset is None:
+                    return None, error
+                for index in range(3):
+                    total[index] += offset[index]
+            return tuple(total), None
+
+        return None, "sequence child output position depends on runtime placement"
 
     def resolve(self, identifier, active=None):
         name = parse_id(identifier)
@@ -324,9 +373,32 @@ class FeatureConverter:
             provider = self.make_state_provider(source.get("places_block"))
             if provider is None:
                 return [], "unsupported or missing block state provider"
+
+            may_replace = source.get("may_replace", [])
+            if may_replace is None:
+                may_replace = []
+            if not isinstance(may_replace, list):
+                return [], "single_block_feature may_replace must be an array"
+            normalized_replace = []
+            for value in may_replace:
+                if not isinstance(value, str):
+                    return [], "single_block_feature may_replace contains a non-string block id"
+                namespace, block_name = value.split(":", 1) if ":" in value else ("minecraft", value)
+                if namespace == "sf_biomes":
+                    namespace = "nbport"
+                if not re.fullmatch(r"[a-z0-9_.-]+", namespace) or not ID.fullmatch(block_name):
+                    return [], "single_block_feature has invalid may_replace block id: " + value
+                normalized_replace.append(namespace + ":" + block_name)
+
             configured = {
-                "type":"minecraft:simple_block",
-                "config":{"to_place":provider}
+                "type": "nbport:single_block",
+                "config": {
+                    "to_place": provider,
+                    "may_replace": sorted(set(normalized_replace)),
+                    "enforce_placement_rules": bool(source.get("enforce_placement_rules", True)),
+                    "enforce_survivability_rules": bool(source.get("enforce_survivability_rules", True)),
+                    "randomize_rotation": bool(source.get("randomize_rotation", False))
+                }
             }
             feature_id = "nbport:" + name
             self.configured[feature_id] = configured
@@ -488,15 +560,39 @@ class FeatureConverter:
                 merged_results.append((feature, before + modifiers + after))
             return merged_results, None
         if kind == "minecraft:sequence_feature":
-            results = []
-            for target in source.get("features", []):
+            children = source.get("features", [])
+            if not isinstance(children, list) or not children:
+                return [], "sequence_feature has no child features"
+
+            sequence_steps = []
+            for target in children:
                 nested, error = self.resolve(target, active)
-                if not nested:
-                    return [], error or "sequence child unresolved"
-                if any(modifiers for _,modifiers in nested):
-                    return [], "sequence child feature requires placement modifiers"
-                results.extend(nested)
-            return [], "sequence_feature requires output-position propagation between child features"
+                if len(nested) != 1:
+                    return [], error or "sequence child must resolve to exactly one placed feature"
+
+                output_offset, offset_error = self.sequence_output_offset(target)
+                if output_offset is None:
+                    return [], offset_error or "sequence child output position is unsupported"
+
+                child_feature, child_modifiers = nested[0]
+                placement = [
+                    {key: value for key, value in modifier.items() if key != "_after_rule"}
+                    for modifier in child_modifiers
+                ]
+                sequence_steps.append({
+                    "feature": child_feature,
+                    "placement": placement,
+                    "output_offset": list(output_offset)
+                })
+
+            feature_id = "nbport:" + name
+            self.configured[feature_id] = {
+                "type": "nbport:sequence_feature",
+                "config": {"steps": sequence_steps}
+            }
+            result = [(feature_id, [])]
+            self.resolution_cache[name] = result
+            return result, None
 
         if kind == "minecraft:aggregate_feature":
             children = []
@@ -949,6 +1045,7 @@ class FeatureConverter:
         report = {
             "source_feature_definitions":len(self.documents),
             "source_feature_type_counts":dict(sorted(self.feature_types.items())),
+            "source_feature_ids_by_type":{key:sorted(values) for key,values in sorted(self.feature_ids_by_type.items())},
             "source_feature_references_from_rules":len(self.feature_references),
             "referenced_feature_definitions_missing":sorted(self.feature_references - set(self.documents)),
             "source_biomes_with_tags":len(self.biome_tags),
@@ -972,7 +1069,9 @@ class FeatureConverter:
             "limitations":[
                 "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
                 "Search features whose children require their own placement-modifier pipelines are reported as unsupported; direct configured-feature children use a native ordered search wrapper.",
-                "Aggregate and weighted-random features execute nested placed-feature pipelines through native Forge wrappers; sequence features remain unsupported because their source semantics require propagating each child's output position.",
+                "Aggregate and weighted-random features execute nested placed-feature pipelines through native Forge wrappers.",
+                "Sequence features support fixed one-placement single-block/scatter chains with deterministic offsets; chains requiring runtime-dependent output positions remain unsupported.",
+                "Single-block features preserve may_replace, randomized horizontal facing and survival enforcement; Bedrock-specific placement and attachment checks are approximated by Java state survival and still require parity testing.",
                 "Source vanilla-biome feature rules are emitted as Forge biome modifiers only for the verified plains, savanna and forest tag patterns; other vanilla tags remain unsupported.",
                 "Surface placement pass mapping is a best-effort mapping to Java generation steps and needs exact visual/worldgen validation."
             ]

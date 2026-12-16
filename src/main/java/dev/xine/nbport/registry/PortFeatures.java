@@ -5,6 +5,10 @@ import dev.xine.nbport.feature.PortAggregateConfiguration;
 import dev.xine.nbport.feature.PortAggregateFeature;
 import dev.xine.nbport.feature.PortSearchConfiguration;
 import dev.xine.nbport.feature.PortSearchFeature;
+import dev.xine.nbport.feature.PortSequenceConfiguration;
+import dev.xine.nbport.feature.PortSequenceFeature;
+import dev.xine.nbport.feature.PortSingleBlockConfiguration;
+import dev.xine.nbport.feature.PortSingleBlockFeature;
 import dev.xine.nbport.feature.PortWeightedRandomConfiguration;
 import dev.xine.nbport.feature.PortWeightedRandomFeature;
 import dev.xine.nbport.feature.StructureTemplateConfiguration;
@@ -30,6 +34,12 @@ public final class PortFeatures {
 
     public static final RegistryObject<Feature<PortWeightedRandomConfiguration>> WEIGHTED_RANDOM_FEATURE =
         FEATURES.register("weighted_random_feature", PortWeightedRandomFeature::new);
+
+    public static final RegistryObject<Feature<PortSingleBlockConfiguration>> SINGLE_BLOCK =
+        FEATURES.register("single_block", PortSingleBlockFeature::new);
+
+    public static final RegistryObject<Feature<PortSequenceConfiguration>> SEQUENCE_FEATURE =
+        FEATURES.register("sequence_feature", PortSequenceFeature::new);
 
     private PortFeatures() {
     }
