@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -251,6 +252,18 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
                 break
     if animation_document is None:
         animation_document = {"format_version": "1.8.0", "animations": {}}
+    merged_animations = dict(animation_document.get("animations", {}))
+    for reference in animation_refs.values():
+        if not isinstance(reference, str) or not reference.startswith("animation.") or reference in merged_animations:
+            continue
+        source_entry = animations.get(reference)
+        if source_entry is None:
+            continue
+        _, referenced_document = source_entry
+        animation_data = referenced_document.get("animations", {}).get(reference)
+        if animation_data is not None:
+            merged_animations[reference] = animation_data
+    animation_document["animations"] = merged_animations
     animation_path = ANIMATION_OUT / (name + ".animation.json")
     if animation_path not in copied_animations:
         write(animation_path, animation_document)
@@ -651,7 +664,21 @@ def generate_java(entities):
     ]
     (source_root / "GeneratedNaturalistEntities.java").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+def copy_entity_textures():
+    source_root = RP / "textures"
+    output_root = OUT / "assets" / "nbport" / "textures"
+    copied = 0
+    for source_path in sorted(source_root.rglob("*.png")):
+        relative = source_path.relative_to(source_root)
+        destination = output_root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source_path, destination)
+        copied += 1
+    return copied
+
+
 def main():
+    copied_texture_files = copy_entity_textures()
     geometries = geo_index()
     animations = animation_index()
     entities = []
@@ -686,6 +713,7 @@ def main():
         "converted_living_entities": len(entities),
         "entity_ids": [entry["id"] for entry in entities],
         "copied_geometry_models": len(copied_geometries),
+        "copied_texture_files": copied_texture_files,
         "copied_animation_files": len(copied_animations),
         "entities_with_spawn_eggs": sum(1 for entry in entities if entry["spawn_egg"]),
         "entities_with_breeding_items": sum(1 for entry in entities if entry["breed_items"]),

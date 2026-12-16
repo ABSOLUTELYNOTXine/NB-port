@@ -545,7 +545,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         for (String alias : List.of(
             "attack", "bite", "faint", "faint_loop", "stunned", "sleep",
             "perch", "peck", "dig", "grazing", "graze", "panic", "flap",
-            "idle_event", "idle_event2", "idle_event3", "baby_transform"
+            "idle_event", "idle_event2", "idle_event3", "baby_transform", "hide", "unhide"
         )) {
             String animation = this.definition.animationAliases().get(alias);
             if (animation != null) {
@@ -641,6 +641,11 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         return this.definition.idleAnimation() != null
             ? this.definition.idleAnimation()
             : this.definition.walkAnimation();
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return "lava_snail".equals(this.definition.id()) || super.fireImmune();
     }
 
     @Override

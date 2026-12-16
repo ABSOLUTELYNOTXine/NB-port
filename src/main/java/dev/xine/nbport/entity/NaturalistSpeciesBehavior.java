@@ -83,6 +83,7 @@ public final class NaturalistSpeciesBehavior {
             case "buffalo", "gazelle", "okapi" -> tickHerdAnimal(mob);
             case "dodo_bird" -> tickTimedIdle(mob, 160, 440, 32, "idle_event");
             case "sabertooth_tiger" -> tickSabertooth(mob);
+            case "lava_snail" -> tickLavaSnail(mob);
         }
     }
 
@@ -394,6 +395,27 @@ public final class NaturalistSpeciesBehavior {
 
 
 
+
+
+    private static void tickLavaSnail(NaturalistMob snail) {
+        CompoundTag data = snail.getPersistentData();
+        long now = snail.level().getGameTime();
+        long hiddenUntil = data.getLong(DATA_PREFIX + "snail_hidden_until");
+        if (hiddenUntil > now) {
+            return;
+        }
+        if (hiddenUntil != 0L) {
+            data.remove(DATA_PREFIX + "snail_hidden_until");
+            snail.triggerAnim("movement", "unhide");
+        }
+        long nextHide = data.getLong(DATA_PREFIX + "snail_next_hide");
+        if (now < nextHide) {
+            return;
+        }
+        data.putLong(DATA_PREFIX + "snail_next_hide", now + 20L + snail.getRandom().nextInt(31));
+        data.putLong(DATA_PREFIX + "snail_hidden_until", now + 80L + snail.getRandom().nextInt(61));
+        snail.triggerAnim("movement", "hide");
+    }
 
     private static void tickBillyGoat(NaturalistMob goat) {
         CompoundTag data = goat.getPersistentData();

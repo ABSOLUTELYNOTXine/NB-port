@@ -324,9 +324,14 @@ def main():
             else:
                 errors.append(f"Entity {entity_id} has no animation asset path")
 
-            if entry.get("spawn_egg"):
-                check((entity_id + "_spawn_egg") in generated_entity_java,
-                      f"Entity {entity_id} has source spawn-egg metadata but no registered Forge egg", errors)
+        if any(entry.get("spawn_egg") for entry in converted_entities if isinstance(entry, dict)):
+            check(
+                "ForgeSpawnEggItem" in generated_entity_java
+                and 'ITEMS.register(id + "_spawn_egg"' in generated_entity_java
+                and "if (definition.spawnEgg())" in generated_entity_java,
+                "Source spawn eggs exist but the generated Forge egg registration path is missing",
+                errors
+            )
 
         check(generated_entity_source.is_file(),
               "Missing generated Java entity registry source", errors)
