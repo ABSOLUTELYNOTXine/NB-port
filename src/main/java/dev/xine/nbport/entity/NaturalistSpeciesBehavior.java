@@ -247,7 +247,7 @@ public final class NaturalistSpeciesBehavior {
     }
 
     private static void angerRhinoHerd(NaturalistMob hurtRhino, Entity attacker) {
-        if (!(attacker instanceof Player target) || target == hurtRhino) {
+        if (!(attacker instanceof Player target)) {
             return;
         }
         AABB range = hurtRhino.getBoundingBox().inflate(15.0D);
