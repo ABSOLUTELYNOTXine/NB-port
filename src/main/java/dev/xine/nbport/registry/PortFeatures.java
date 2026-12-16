@@ -3,6 +3,7 @@ package dev.xine.nbport.registry;
 import dev.xine.nbport.NBPort;
 import dev.xine.nbport.feature.PortAggregateConfiguration;
 import dev.xine.nbport.feature.PortAggregateFeature;
+import dev.xine.nbport.feature.PortLargeOreFeature;
 import dev.xine.nbport.feature.PortSearchConfiguration;
 import dev.xine.nbport.feature.PortSearchFeature;
 import dev.xine.nbport.feature.PortSequenceConfiguration;
@@ -40,6 +41,9 @@ public final class PortFeatures {
 
     public static final RegistryObject<Feature<PortSequenceConfiguration>> SEQUENCE_FEATURE =
         FEATURES.register("sequence_feature", PortSequenceFeature::new);
+
+    public static final RegistryObject<Feature<PortLargeOreFeature.Configuration>> LARGE_ORE =
+        FEATURES.register("large_ore", PortLargeOreFeature::new);
 
     private PortFeatures() {
     }

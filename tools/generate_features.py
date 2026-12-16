@@ -169,53 +169,6 @@ class FeatureConverter:
         state = block_state(source)
         return {"type":"minecraft:simple_state_provider","state":state} if state else None
 
-    def sequence_output_offset(self, identifier, active=None):
-        name = parse_id(identifier)
-        if not name or name not in self.documents:
-            return None, "sequence child has no source feature definition"
-
-        if active is None:
-            active = set()
-        if name in active:
-            return None, "cyclic sequence feature reference"
-
-        active = set(active)
-        active.add(name)
-        kind, source, _ = self.documents[name]
-
-        if kind == "minecraft:single_block_feature":
-            return (0, 0, 0), None
-
-        if kind == "minecraft:scatter_feature":
-            iterations = source.get("iterations", 1)
-            if not isinstance(iterations, int) or isinstance(iterations, bool) or iterations != 1:
-                return None, "sequence scatter output position is not a single deterministic placement"
-            coordinates = []
-            for coordinate in ("x", "y", "z"):
-                value = source.get(coordinate, 0)
-                if not isinstance(value, int) or isinstance(value, bool):
-                    return None, "sequence scatter output position requires fixed integer coordinates"
-                coordinates.append(value)
-            nested, error = self.sequence_output_offset(source.get("places_feature"), active)
-            if nested is None:
-                return None, error
-            return tuple(coordinates[index] + nested[index] for index in range(3)), None
-
-        if kind == "minecraft:sequence_feature":
-            total = [0, 0, 0]
-            children = source.get("features", [])
-            if not isinstance(children, list) or not children:
-                return None, "sequence feature has no child features"
-            for child in children:
-                offset, error = self.sequence_output_offset(child, active)
-                if offset is None:
-                    return None, error
-                for index in range(3):
-                    total[index] += offset[index]
-            return tuple(total), None
-
-        return None, "sequence child output position depends on runtime placement"
-
     def resolve(self, identifier, active=None):
         name = parse_id(identifier)
         if isinstance(name, str):
@@ -353,8 +306,8 @@ class FeatureConverter:
             return result, None
         if kind == "minecraft:ore_feature":
             size = source.get("count")
-            if not isinstance(size, int) or size < 1 or size > 64:
-                return [], "ore_feature size is outside the vanilla Java OreConfiguration range (1-64)"
+            if not isinstance(size, int) or isinstance(size, bool) or size < 1 or size > 256:
+                return [], "ore_feature size must be an integer from 1 through 256"
             targets = []
             for rule in source.get("replace_rules", []):
                 if not isinstance(rule, dict):
@@ -384,8 +337,8 @@ class FeatureConverter:
             if not isinstance(discard_chance, (int,float)) or not 0.0 <= discard_chance <= 1.0:
                 return [], "invalid ore_feature discard_chance_on_air_exposure"
             configured = {
-                "type":"minecraft:ore",
-                "config":{
+                "type": "nbport:large_ore" if size > 64 else "minecraft:ore",
+                "config": {
                     "size":size,
                     "discard_chance_on_air_exposure":float(discard_chance),
                     "targets":targets
@@ -402,27 +355,58 @@ class FeatureConverter:
             if provider is None:
                 return [], "unsupported or missing block state provider"
 
+            def normalize_block_ids(values, label):
+                if not isinstance(values, list):
+                    raise ValueError(label + " must be an array")
+                normalized = []
+                for value in values:
+                    if not isinstance(value, str):
+                        raise ValueError(label + " contains a non-string block id")
+                    namespace, block_name = value.split(":", 1) if ":" in value else ("minecraft", value)
+                    if namespace == "sf_biomes":
+                        namespace = "nbport"
+                    if not re.fullmatch(r"[a-z0-9_.-]+", namespace) or not ID.fullmatch(block_name):
+                        raise ValueError(label + " has invalid block id: " + value)
+                    normalized.append(namespace + ":" + block_name)
+                return sorted(set(normalized))
+
             may_replace = source.get("may_replace", [])
             if may_replace is None:
                 may_replace = []
-            if not isinstance(may_replace, list):
-                return [], "single_block_feature may_replace must be an array"
-            normalized_replace = []
-            for value in may_replace:
-                if not isinstance(value, str):
-                    return [], "single_block_feature may_replace contains a non-string block id"
-                namespace, block_name = value.split(":", 1) if ":" in value else ("minecraft", value)
-                if namespace == "sf_biomes":
-                    namespace = "nbport"
-                if not re.fullmatch(r"[a-z0-9_.-]+", namespace) or not ID.fullmatch(block_name):
-                    return [], "single_block_feature has invalid may_replace block id: " + value
-                normalized_replace.append(namespace + ":" + block_name)
+            try:
+                normalized_replace = normalize_block_ids(may_replace, "single_block_feature may_replace")
+            except ValueError as error:
+                return [], str(error)
+
+            attachment = source.get("may_attach_to", {})
+            if attachment is None:
+                attachment = {}
+            if not isinstance(attachment, dict):
+                return [], "single_block_feature may_attach_to must be an object"
+            try:
+                minimum_sides = attachment.get("min_sides_must_attach", 0)
+                if not isinstance(minimum_sides, int) or isinstance(minimum_sides, bool) or not 0 <= minimum_sides <= 6:
+                    raise ValueError("single_block_feature min_sides_must_attach must be an integer from 0 through 6")
+                allowed_sides = {"top", "bottom", "north", "south", "east", "west"}
+                attach_to = {}
+                for side, values in attachment.items():
+                    if side == "min_sides_must_attach":
+                        continue
+                    if side not in allowed_sides:
+                        raise ValueError("single_block_feature has unsupported may_attach_to side: " + str(side))
+                    attach_to[side] = normalize_block_ids(values, "single_block_feature may_attach_to." + side)
+                if minimum_sides > 0 and not attach_to:
+                    raise ValueError("single_block_feature requires attachment sides but none were provided")
+            except ValueError as error:
+                return [], str(error)
 
             configured = {
                 "type": "nbport:single_block",
                 "config": {
                     "to_place": provider,
-                    "may_replace": sorted(set(normalized_replace)),
+                    "may_replace": normalized_replace,
+                    "may_attach_to": attach_to,
+                    "min_sides_must_attach": minimum_sides,
                     "enforce_placement_rules": bool(source.get("enforce_placement_rules", True)),
                     "enforce_survivability_rules": bool(source.get("enforce_survivability_rules", True)),
                     "randomize_rotation": bool(source.get("randomize_rotation", False))
@@ -586,12 +570,7 @@ class FeatureConverter:
             for target in children:
                 nested, error = self.resolve(target, active)
                 if len(nested) != 1:
-                    return [], error or "sequence child must resolve to exactly one placed feature"
-
-                output_offset, offset_error = self.sequence_output_offset(target)
-                if output_offset is None:
-                    return [], offset_error or "sequence child output position is unsupported"
-
+                    return [], error or "sequence child must resolve to exactly one configured feature"
                 child_feature, child_modifiers = nested[0]
                 placement = [
                     {key: value for key, value in modifier.items() if key != "_after_rule"}
@@ -599,8 +578,7 @@ class FeatureConverter:
                 ]
                 sequence_steps.append({
                     "feature": child_feature,
-                    "placement": placement,
-                    "output_offset": list(output_offset)
+                    "placement": placement
                 })
 
             feature_id = "nbport:" + name
@@ -690,9 +668,11 @@ class FeatureConverter:
         category_tags = {
             "plains": "#minecraft:is_plains",
             "savanna": "#minecraft:is_savanna",
-            "forest": "#minecraft:is_forest"
+            "forest": "#minecraft:is_forest",
+            "river": "#nbport:river_non_frozen",
+            "swamp": "#nbport:swamp"
         }
-        excluded_tags = {"taiga", "mega_taiga", "mega_taiga_hills"}
+        excluded_tags = {"taiga", "mega_taiga", "mega_taiga_hills", "frozen"}
 
         def flatten(node):
             if isinstance(node, list):
@@ -1106,6 +1086,12 @@ class FeatureConverter:
             "native_scatter_features_converted":self.native_scatter_features_converted,
             "native_molang_scatter_features_converted":self.native_molang_scatter_features_converted,
             "ore_features_converted":self.ore_features_converted,
+            "large_ore_features_converted":sum(
+                1 for value in self.configured.values() if value.get("type") == "nbport:large_ore"
+            ),
+            "sequence_features_converted":sum(
+                1 for value in self.configured.values() if value.get("type") == "nbport:sequence_feature"
+            ),
             "snap_surface_features_converted":self.snap_surface_features_converted,
             "search_features_converted":self.search_features_converted,
             "limitations":[
@@ -1133,6 +1119,14 @@ class FeatureConverter:
                 + (". " + details if details else "")
             )
         self.convert_rules()
+        write(RESOURCE / "data/nbport/tags/worldgen/biome/river_non_frozen.json", {
+            "replace": False,
+            "values": ["minecraft:river"]
+        })
+        write(RESOURCE / "data/nbport/tags/worldgen/biome/swamp.json", {
+            "replace": False,
+            "values": ["minecraft:swamp"]
+        })
         for feature_id, config in self.configured.items():
             name = feature_id.split(":",1)[1]
             write(FEATURE_ROOT / "configured_feature" / (name + ".json"), config)
