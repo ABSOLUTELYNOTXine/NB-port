@@ -98,7 +98,25 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
     if name.endswith("_spawner") or name == "asset_renderer":
         return None, "spawner or shared asset renderer, not a standalone living creature"
 
-    components = entity.get("components", {})
+    component_groups = entity.get("component_groups", {})
+    components = dict(entity.get("components", {}))
+    for property_name, property_data in description.get("properties", {}).items():
+        if not isinstance(property_data, dict):
+            continue
+        default_value = property_data.get("default")
+        if default_value is None:
+            continue
+        property_path = property_name.split(":")[-1]
+        default_group = property_path + "_" + str(default_value)
+        for group_name, group_data in component_groups.items():
+            if group_name.split(":")[-1] == default_group and isinstance(group_data, dict):
+                components.update(group_data)
+                break
+    for group_data in component_groups.values():
+        if isinstance(group_data, dict):
+            for component_name, component_value in group_data.items():
+                components.setdefault(component_name, component_value)
+
     health = components.get("minecraft:health")
     movement = components.get("minecraft:movement")
     collision = components.get("minecraft:collision_box")
@@ -174,38 +192,63 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
         if item not in food_items:
             food_items.append(item)
 
-    all_components = dict(components)
-    for group in entity.get("component_groups", {}).values():
-        if isinstance(group, dict):
-            for key, value in group.items():
-                all_components.setdefault(key, value)
+    def contains_player_family(value):
+        if isinstance(value, dict):
+            if value.get("test") == "is_family" and value.get("value") == "player":
+                return True
+            return any(contains_player_family(child) for child in value.values())
+        if isinstance(value, list):
+            return any(contains_player_family(child) for child in value)
+        return False
 
+    navigation = components.get("minecraft:navigation.generic", {})
+    if not isinstance(navigation, dict):
+        navigation = {}
+    breathable = components.get("minecraft:breathable", {})
+    if not isinstance(breathable, dict):
+        breathable = {}
+    group_components = list(component_groups.values())
+    all_group_keys = {
+        key for group in group_components if isinstance(group, dict) for key in group
+    }
+    nearest_target = components.get("minecraft:behavior.nearest_attackable_target", {})
     ai = {
-        "melee": "minecraft:behavior.melee_attack" in components,
-        "target_players": "minecraft:behavior.nearest_attackable_target" in components,
+        "melee": any(key in components or key in all_group_keys for key in (
+            "minecraft:behavior.melee_attack",
+            "minecraft:behavior.slime_attack",
+            "minecraft:behavior.melee_box_attack"
+        )),
+        "target_players": contains_player_family(nearest_target),
         "panic": "minecraft:behavior.panic" in components,
+        "hurt_by_target": "minecraft:behavior.hurt_by_target" in components,
         "breed": "minecraft:behavior.breed" in components and bool(breed_items),
         "tempt": "minecraft:behavior.tempt" in components and bool(tempt_items),
-        "follow_parent": any(
-            "minecraft:behavior.follow_parent" in group
-            for group in entity.get("component_groups", {}).values()
-            if isinstance(group, dict)
-        ),
+        "follow_parent": "minecraft:behavior.follow_parent" in all_group_keys,
         "random_stroll": "minecraft:behavior.random_stroll" in components,
         "look_at_player": "minecraft:behavior.look_at_player" in components,
         "random_look": "minecraft:behavior.random_look_around" in components,
+        "swim": any(key in components or key in all_group_keys for key in (
+            "minecraft:behavior.random_swim",
+            "minecraft:behavior.swim_wander",
+            "minecraft:behavior.swim_idle"
+        )),
         "aquatic": (
-            bool(components.get("minecraft:underwater_movement"))
-            or bool(components.get("minecraft:water_movement"))
-            or components.get("minecraft:breathable", {}).get("breathes_water") is True
-            or any(key in components for key in (
-                "minecraft:behavior.random_swim",
-                "minecraft:behavior.swim_wander",
-                "minecraft:behavior.swim_idle"
-            ))
+            navigation.get("can_swim") is True and navigation.get("can_walk") is False
+        ) or breathable.get("breathes_air") is False or any(
+            isinstance(group, dict)
+            and isinstance(group.get("minecraft:navigation.generic"), dict)
+            and group["minecraft:navigation.generic"].get("can_swim") is True
+            and group["minecraft:navigation.generic"].get("can_walk") is False
+            for group in group_components
         ),
-        "flying": any(key in components for key in (
-            "minecraft:can_fly", "minecraft:navigation.fly", "minecraft:movement.fly"
+        "amphibious": navigation.get("is_amphibious") is True or (
+            navigation.get("can_swim") is True and navigation.get("can_walk") is True
+        ),
+        "flying": any(key in components or key in all_group_keys for key in (
+            "minecraft:can_fly",
+            "minecraft:navigation.fly",
+            "minecraft:movement.fly",
+            "minecraft:behavior.random_hover"
         ))
     }
 
@@ -267,6 +310,121 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
     }, None
 
 
+
+def java_literal(value):
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    return str(value)
+
+
+def generate_java(entities):
+    source_root = ROOT / "build" / "generated" / "sources" / "port" / "java" / "dev" / "xine" / "nbport" / "registry"
+    source_root.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "package dev.xine.nbport.registry;",
+        "",
+        "import dev.xine.nbport.NBPort;",
+        "import dev.xine.nbport.entity.NaturalistMob;",
+        "import dev.xine.nbport.entity.NaturalistMobDefinition;",
+        "import net.minecraft.world.entity.MobCategory;",
+        "import net.minecraft.world.entity.EntityType;",
+        "import net.minecraft.world.item.Item;",
+        "import net.minecraftforge.common.ForgeSpawnEggItem;",
+        "import net.minecraftforge.eventbus.api.IEventBus;",
+        "import net.minecraftforge.registries.DeferredRegister;",
+        "import net.minecraftforge.registries.ForgeRegistries;",
+        "import net.minecraftforge.registries.RegistryObject;",
+        "import java.util.LinkedHashMap;",
+        "import java.util.List;",
+        "import java.util.Map;",
+        "",
+        "public final class GeneratedNaturalistEntities {",
+        "    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, NBPort.MOD_ID);",
+        "    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NBPort.MOD_ID);",
+        "    private static final Map<String, RegistryObject<EntityType<NaturalistMob>>> TYPES = new LinkedHashMap<>();",
+        "    private static final Map<String, NaturalistMobDefinition> DEFINITIONS = new LinkedHashMap<>();",
+        "",
+        "    static {"
+    ]
+    aquatic_ids = {"coelacanth", "giant_squid", "jelly", "silverside"}
+    ambient_ids = {"moth", "woodpecker"}
+    for entity in entities:
+        name = entity["id"]
+        ai = entity.get("ai", {})
+        food = entity.get("breed_items", [])
+        animations = entity.get("animations", {})
+        category = "WATER_CREATURE" if name in aquatic_ids else ("AMBIENT" if name in ambient_ids else "CREATURE")
+        fields = [
+            java_literal(name),
+            java_literal(float(entity.get("width", 0.6))),
+            java_literal(float(entity.get("height", 1.0))),
+            java_literal(float(entity.get("health", 10.0))),
+            java_literal(float(entity.get("speed", 0.2))),
+            java_literal(float(entity.get("attack_damage", 0.0))),
+            java_literal(bool(ai.get("aquatic"))),
+            java_literal(bool(ai.get("amphibious"))),
+            java_literal(bool(ai.get("flying"))),
+            java_literal(bool(ai.get("panic"))),
+            java_literal(bool(ai.get("hurt_by_target"))),
+            java_literal(bool(ai.get("melee"))),
+            java_literal(bool(ai.get("target_players"))),
+            java_literal(bool(ai.get("breed"))),
+            java_literal(bool(ai.get("tempt"))),
+            java_literal(bool(ai.get("random_stroll"))),
+            java_literal(bool(ai.get("look_at_player"))),
+            java_literal(bool(ai.get("random_look"))),
+            java_literal(bool(ai.get("swim"))),
+            "List.of(" + ", ".join(java_literal(v) for v in food) + ")",
+            java_literal(entity.get("model")),
+            java_literal(entity.get("baby_model")),
+            java_literal(entity.get("texture")),
+            java_literal(entity.get("baby_texture")),
+            java_literal(entity.get("animation")),
+            java_literal(animations.get("idle")),
+            java_literal(animations.get("walk")),
+            java_literal(animations.get("run")),
+            java_literal(animations.get("fly")),
+            java_literal(entity.get("loot_table")),
+            java_literal(bool(entity.get("spawn_egg")))
+        ]
+        lines.append("        register(new NaturalistMobDefinition(" + ", ".join(fields) + "), MobCategory." + category + ");")
+    lines += [
+        "    }",
+        "",
+        "    private static void register(NaturalistMobDefinition definition, MobCategory category) {",
+        "        String id = definition.id();",
+        "        DEFINITIONS.put(id, definition);",
+        "        RegistryObject<EntityType<NaturalistMob>> type = ENTITY_TYPES.register(id, () -> EntityType.Builder.<NaturalistMob>of(NaturalistMob::new, category)",
+        "            .sized((float)definition.width(), (float)definition.height())",
+        "            .clientTrackingRange(10)",
+        "            .updateInterval(3)",
+        "            .build(id));",
+        "        TYPES.put(id, type);",
+        "        if (definition.spawnEgg()) {",
+        "            int hash = id.hashCode();",
+        "            int primary = 0x505050 | (hash & 0xAFAFAF);",
+        "            int secondary = 0x303030 | ((Integer.rotateLeft(hash, 11)) & 0xCFCFCF);",
+        "            ITEMS.register(id + \"_spawn_egg\", () -> new ForgeSpawnEggItem(type, primary, secondary, new Item.Properties()));",
+        "        }",
+        "    }",
+        "",
+        "    public static void register(IEventBus modBus) {",
+        "        ENTITY_TYPES.register(modBus);",
+        "        ITEMS.register(modBus);",
+        "    }",
+        "",
+        "    public static Map<String, RegistryObject<EntityType<NaturalistMob>>> types() { return TYPES; }",
+        "    public static Map<String, NaturalistMobDefinition> definitions() { return DEFINITIONS; }",
+        "    public static NaturalistMobDefinition definition(String id) { return DEFINITIONS.get(id); }",
+        "    private GeneratedNaturalistEntities() {}",
+        "}"
+    ]
+    (source_root / "GeneratedNaturalistEntities.java").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
 def main():
     geometries = geo_index()
     animations = animation_index()
@@ -304,6 +462,7 @@ def main():
         ]
     }
     write(ENTITY_OUT / "nbport_entity_conversion_report.json", report)
+    generate_java(entities)
     print(
         f"Converted {len(entities)} living entities, "
         f"{len(copied_geometries)} geometries and {len(copied_animations)} animation files; "

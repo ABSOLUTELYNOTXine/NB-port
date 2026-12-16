@@ -30,3 +30,10 @@ mandatory=true
 versionRange="[3.0.0.167,)"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.nbport]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.8.6,)"
+ordering="AFTER"
+side="BOTH"
