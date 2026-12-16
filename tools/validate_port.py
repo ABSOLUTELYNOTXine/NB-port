@@ -324,6 +324,16 @@ def main():
             else:
                 errors.append(f"Entity {entity_id} has no animation asset path")
 
+        for entry in converted_entities:
+            if not isinstance(entry, dict):
+                continue
+            entity_id = entry.get("id", "<unknown>")
+            check(
+                f'new NaturalistMobDefinition("{entity_id}",' in generated_entity_java,
+                f"Entity {entity_id} has no generated Forge registration entry",
+                errors
+            )
+
         if any(entry.get("spawn_egg") for entry in converted_entities if isinstance(entry, dict)):
             check(
                 "ForgeSpawnEggItem" in generated_entity_java
@@ -332,6 +342,28 @@ def main():
                 "Source spawn eggs exist but the generated Forge egg registration path is missing",
                 errors
             )
+
+        required_bucket_items = (
+            "coelacanth_bucket",
+            "silverside_bucket",
+            "bucket_jelly",
+            "bucket_jelly_small",
+            "bucket_jelly_large"
+        )
+        for bucket_item in required_bucket_items:
+            check(
+                f'registerBucket("{bucket_item}"' in generated_entity_java,
+                f"Missing Naturalist entity bucket item registration: {bucket_item}",
+                errors
+            )
+
+        mob_runtime_path = ROOT / "src/main/java/dev/xine/nbport/entity/NaturalistMob.java"
+        mob_runtime = mob_runtime_path.read_text(encoding="utf-8") if mob_runtime_path.exists() else ""
+        check(
+            'if ("jelly".equals(this.definition.id()))' in mob_runtime and "causeFallDamage" in mob_runtime,
+            "Jelly's source fall-damage immunity is missing from the Forge mob runtime",
+            errors
+        )
 
         check(generated_entity_source.is_file(),
               "Missing generated Java entity registry source", errors)

@@ -484,6 +484,14 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     }
 
     @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+        if ("jelly".equals(this.definition.id())) {
+            return false;
+        }
+        return super.causeFallDamage(fallDistance, multiplier, source);
+    }
+
+    @Override
     protected ResourceLocation getDefaultLootTable() {
         if (this.definition.lootTable() != null) {
             return new ResourceLocation(NBPort.MOD_ID, this.definition.lootTable());
