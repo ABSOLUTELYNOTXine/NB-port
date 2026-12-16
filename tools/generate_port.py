@@ -144,6 +144,77 @@ def source_states(root, enum_types):
     return states
 
 
+def sapling_component(components):
+    source = components.get("sf_biomes:sapling")
+    if source is None:
+        return None
+    if not isinstance(source, dict):
+        raise ValueError("sf_biomes:sapling component must be an object")
+
+    grid_size = source.get("grid_size", [1, 1])
+    if (
+        not isinstance(grid_size, list) or len(grid_size) != 2
+        or not all(isinstance(value, int) and not isinstance(value, bool) and value > 0 for value in grid_size)
+    ):
+        raise ValueError("sf_biomes:sapling grid_size must be two positive integers")
+
+    raw_features = source.get("place_features", [])
+    if not isinstance(raw_features, list) or not raw_features:
+        raise ValueError("sf_biomes:sapling place_features must be a non-empty array")
+
+    variants = []
+    for index, raw_feature in enumerate(raw_features):
+        if not isinstance(raw_feature, str):
+            raise ValueError(f"sf_biomes:sapling place_features[{index}] must be a JSON string")
+        try:
+            feature = json.loads(raw_feature)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"sf_biomes:sapling place_features[{index}] is invalid JSON: {error}") from error
+
+        feature_id = feature.get("id")
+        structure_id = feature.get("structureId")
+        if not isinstance(feature_id, str) or not isinstance(structure_id, str):
+            raise ValueError(f"sf_biomes:sapling place_features[{index}] is missing id or structureId")
+
+        def normalize_source_id(value, label):
+            namespace, path = value.split(":", 1) if ":" in value else ("sf_biomes", value)
+            if namespace != "sf_biomes" or not VALID_ID.fullmatch(path):
+                raise ValueError(f"sf_biomes:sapling {label} has an unsupported identifier: {value}")
+            return path
+
+        feature_path = normalize_source_id(feature_id, "feature id")
+        structure_path = normalize_source_id(structure_id, "structure id")
+        offsets = []
+        for axis in ("offsetX", "offsetY", "offsetZ"):
+            value = feature.get(axis, 0)
+            if not isinstance(value, int) or isinstance(value, bool):
+                raise ValueError(f"sf_biomes:sapling {axis} must be an integer")
+            offsets.append(value)
+
+        variant_grid = feature.get("gridSize", grid_size)
+        if (
+            not isinstance(variant_grid, list) or len(variant_grid) != 2
+            or not all(isinstance(value, int) and not isinstance(value, bool) and value > 0 for value in variant_grid)
+        ):
+            raise ValueError(f"sf_biomes:sapling place_features[{index}] gridSize must be two positive integers")
+
+        variants.append({
+            "feature_id": feature_path,
+            "structure_id": structure_path,
+            "offset_x": offsets[0],
+            "offset_y": offsets[1],
+            "offset_z": offsets[2],
+            "grid_width": variant_grid[0],
+            "grid_depth": variant_grid[1]
+        })
+
+    return {
+        "grid_width": grid_size[0],
+        "grid_depth": grid_size[1],
+        "variants": variants
+    }
+
+
 def block_definition(path, enum_types):
     document = read_json(path)
     root = document.get("minecraft:block", {})
@@ -158,7 +229,8 @@ def block_definition(path, enum_types):
     friction = component_value(components, "minecraft:friction", "value", 0.6)
     speed = component_value(components, "minecraft:movement_modifier", "value", 1.0)
     jump = component_value(components, "minecraft:jump_modifier", "value", 1.0)
-    random_ticks = "minecraft:random_ticking" in components
+    sapling = sapling_component(components)
+    random_ticks = "minecraft:random_ticking" in components or sapling is not None
     light_dampening = components.get("minecraft:light_dampening")
     if not isinstance(light_dampening, (int, float)):
         light_dampening = None
@@ -215,7 +287,8 @@ def block_definition(path, enum_types):
         "no_occlusion": no_occlusion,
         "collision": block_shape(components, "minecraft:collision_box", True),
         "outline": block_shape(components, "minecraft:selection_box", True),
-        "states": states
+        "states": states,
+        "sapling": sapling
     }
 
 
@@ -289,6 +362,7 @@ def generate():
         "package dev.xine.nbport.registry;",
         "",
         "import java.util.LinkedHashMap;",
+        "import java.util.List;",
         "import java.util.Map;",
         "import java.util.function.Supplier;",
         "import net.minecraft.core.Direction;",
@@ -321,6 +395,7 @@ def generate():
         "import dev.xine.nbport.NBPort;",
         "import dev.xine.nbport.block.PortShapeBlock;",
         "import dev.xine.nbport.block.PortLeavesBlock;",
+        "import dev.xine.nbport.block.PortSaplingBlock;",
         "",
         "public final class GeneratedContent {",
         "    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, NBPort.MOD_ID);",
@@ -340,24 +415,51 @@ def generate():
 
     state_classes = {}
     for index, entry in enumerate(blocks_by_id.values()):
-        if not entry["states"] and not entry["leaves"]:
+        if not entry["states"] and not entry["leaves"] and not entry["sapling"]:
             continue
         class_name = f"GeneratedStateBlock_{index}"
-        property_fields = []
-        for state_index, expression in enumerate(entry["states"].values()):
+        property_fields = {}
+        for state_index, (state_name, expression) in enumerate(entry["states"].items()):
             field_name = f"STATE_{index}_{state_index}"
-            property_fields.append(field_name)
+            property_fields[state_name] = field_name
             lines.append(f"    private static final Property<?> {field_name} = {expression};")
-        base_class = "PortLeavesBlock" if entry["leaves"] else "PortShapeBlock"
+
+        if entry["sapling"]:
+            if "growth_stage" not in property_fields:
+                raise ValueError(f"Sapling {entry['id']} has no growth_stage block state")
+            base_class = "PortSaplingBlock"
+            sapling = entry["sapling"]
+            constructor = [
+                f"        private {class_name}(BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, int lightDampening, boolean breaksOnLiquid) {{",
+                f"            super(properties, collision, outline, flammability, fireSpreadSpeed, lightDampening, breaksOnLiquid, new ResourceLocation(NBPort.MOD_ID, {java_string(entry['id'])}), {sapling['grid_width']}, {sapling['grid_depth']}, List.of("
+            ]
+            for variant_index, variant in enumerate(sapling["variants"]):
+                suffix = "," if variant_index < len(sapling["variants"]) - 1 else ""
+                constructor.append(
+                    f"                new PortSaplingBlock.GrowthVariant(new ResourceLocation(NBPort.MOD_ID, {java_string(variant['feature_id'])}), "
+                    f"new ResourceLocation(NBPort.MOD_ID, {java_string(variant['structure_id'])}), "
+                    f"{variant['offset_x']}, {variant['offset_y']}, {variant['offset_z']}, "
+                    f"{variant['grid_width']}, {variant['grid_depth']}){suffix}"
+                )
+            constructor.extend([
+                f"            ), (IntegerProperty) {property_fields['growth_stage']});",
+                "        }"
+            ])
+        else:
+            base_class = "PortLeavesBlock" if entry["leaves"] else "PortShapeBlock"
+            constructor = [
+                f"        private {class_name}(BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, int lightDampening, boolean breaksOnLiquid) {{",
+                "            super(properties, collision, outline, flammability, fireSpreadSpeed, lightDampening, breaksOnLiquid);",
+                "        }"
+            ]
+
         state_definition = (
-            f"            builder.add({', '.join(property_fields)});"
+            f"            builder.add({', '.join(property_fields.values())});"
             if property_fields else ""
         )
         lines.extend([
             f"    private static final class {class_name} extends {base_class} {{",
-            f"        private {class_name}(BlockBehaviour.Properties properties, VoxelShape collision, VoxelShape outline, int flammability, int fireSpreadSpeed, int lightDampening, boolean breaksOnLiquid) {{",
-            "            super(properties, collision, outline, flammability, fireSpreadSpeed, lightDampening, breaksOnLiquid);",
-            "        }",
+            *constructor,
             "        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {",
             "            super.createBlockStateDefinition(builder);",
             state_definition,
@@ -365,7 +467,7 @@ def generate():
             "    }",
             ""
         ])
-        state_classes[index] = class_name
+        state_classes[index] = {"class_name": class_name, "property_fields": property_fields}
 
     lines.extend(["    static {"])
     for index, entry in enumerate(blocks_by_id.values()):
@@ -388,8 +490,8 @@ def generate():
         if entry["push_reaction"] is not None:
             lines.append(f"        {local}.pushReaction(PushReaction.{entry['push_reaction']});")
         block_item_stack = block_item_options.get(entry["id"], {}).get("stack", 64)
-        if entry["states"] or entry["leaves"]:
-            class_name = state_classes[index]
+        if entry["states"] or entry["leaves"] or entry["sapling"]:
+            class_name = state_classes[index]["class_name"]
             lines.append(
                 f"        registerStatefulBlock(\"{entry['id']}\", () -> new {class_name}({local},"
                 f" {entry['collision']}, {entry['outline']}, {entry['flammability']}, {entry['fire_spread_speed']}, {entry['light_dampening'] if entry['light_dampening'] is not None else 0}, {str(entry['breaks_on_liquid']).lower()}), {block_item_stack});"

@@ -87,6 +87,8 @@ class FeatureConverter:
         self.biome_load_errors = []
         self.vanilla_biome_modifiers = 0
         self.vanilla_biome_tag_counts = Counter()
+        self.sapling_feature_ids = set()
+        self.handled_sapling_growth_rules = []
 
     def load(self):
         for path in sorted((BP / "features").rglob("*.json")):
@@ -124,6 +126,31 @@ class FeatureConverter:
                 self.biome_tags[name] = tags
             except Exception as error:
                 self.biome_load_errors.append(f"{path.relative_to(BP).as_posix()}: {error}")
+
+    def load_sapling_feature_ids(self):
+        for path in sorted((BP / "blocks").rglob("*.block.json")):
+            try:
+                document = read(path)
+                block = document.get("minecraft:block", {})
+                components = block.get("components", {})
+                sapling = components.get("sf_biomes:sapling")
+                if not isinstance(sapling, dict):
+                    continue
+                raw_features = sapling.get("place_features", [])
+                if not isinstance(raw_features, list):
+                    continue
+                for raw_feature in raw_features:
+                    if not isinstance(raw_feature, str):
+                        continue
+                    try:
+                        feature = json.loads(raw_feature)
+                    except json.JSONDecodeError:
+                        continue
+                    feature_name = parse_id(feature.get("id"))
+                    if feature_name:
+                        self.sapling_feature_ids.add(feature_name)
+            except Exception:
+                continue
 
     def make_state_provider(self, source):
         if isinstance(source, list):
@@ -956,6 +983,27 @@ class FeatureConverter:
                     continue
                 description = source.get("description", {})
                 rule_name = parse_id(description.get("identifier"))
+                relative_source = path.relative_to(BP).as_posix()
+                if relative_source.startswith("feature_rules/sapling_grow/"):
+                    sapling_feature = parse_id(description.get("places_feature"))
+                    if sapling_feature not in self.sapling_feature_ids:
+                        self.skipped_rules.append({
+                            "source": relative_source,
+                            "reason": "sapling growth feature is not declared by a source sapling component"
+                        })
+                        continue
+                    nested, error = self.resolve(description.get("places_feature"))
+                    if len(nested) != 1:
+                        self.skipped_rules.append({
+                            "source": relative_source,
+                            "reason": error or "sapling structure feature could not be converted"
+                        })
+                        continue
+                    self.handled_sapling_growth_rules.append({
+                        "source": relative_source,
+                        "feature": description.get("places_feature")
+                    })
+                    continue
                 if not rule_name:
                     self.skipped_rules.append({"source":path.relative_to(BP).as_posix(),"reason":"invalid rule identifier"})
                     continue
@@ -1046,6 +1094,8 @@ class FeatureConverter:
             "generated_placed_features":self.converted_placed,
             "vanilla_biome_modifiers":self.vanilla_biome_modifiers,
             "vanilla_biome_tag_counts":dict(sorted(self.vanilla_biome_tag_counts.items())),
+            "sapling_growth_rules_handled_by_block_component":len(self.handled_sapling_growth_rules),
+            "sapling_growth_rules":self.handled_sapling_growth_rules,
             "skipped_source_features":self.skipped_features,
             "skipped_feature_rules":self.skipped_rules,
             "skipped_feature_rule_reason_counts":dict(Counter(entry.get("reason", "unknown") for entry in self.skipped_rules)),
@@ -1072,6 +1122,7 @@ class FeatureConverter:
 
     def run(self):
         self.load()
+        self.load_sapling_feature_ids()
         self.load_biome_tags()
         missing_biomes = sorted(BIOME_NAMES - set(self.biome_tags))
         if missing_biomes or self.biome_load_errors:
