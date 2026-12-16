@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -60,6 +62,23 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             throw new IllegalStateException("Missing generated Naturalist mob definition for " + id);
         }
         this.foodItems = resolveFoodItems(this.definition.foodItems());
+        if (this.definition.flying()) {
+            this.moveControl = new FlyingMoveControl(this, 20, true);
+            this.setNoGravity(true);
+        }
+        this.navigation = createNavigation(level);
+    }
+
+    private NaturalistMobDefinition definitionData() {
+        if (this.definition != null) {
+            return this.definition;
+        }
+        ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(this.getType());
+        return key == null ? null : GeneratedNaturalistEntities.definition(key.getPath());
+    }
+
+    public NaturalistMobDefinition getDefinition() {
+        return definitionData();
     }
 
     private static List<Item> resolveFoodItems(List<String> identifiers) {
@@ -69,13 +88,11 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             if (id == null) {
                 continue;
             }
-            BuiltInRegistries.ITEM.getOptional(id).filter(item -> item != Items.AIR).ifPresent(result::add);
+            BuiltInRegistries.ITEM.getOptional(id)
+                .filter(item -> item != Items.AIR)
+                .ifPresent(result::add);
         }
         return List.copyOf(result);
-    }
-
-    public NaturalistMobDefinition getDefinition() {
-        return this.definition;
     }
 
     public static AttributeSupplier.Builder createAttributes(NaturalistMobDefinition definition) {
@@ -88,51 +105,62 @@ public final class NaturalistMob extends Animal implements GeoEntity {
 
     @Override
     protected void registerGoals() {
+        NaturalistMobDefinition definition = definitionData();
+        if (definition == null) {
+            return;
+        }
+        List<Item> breedingFood = resolveFoodItems(definition.foodItems());
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        if (this.definition.panic()) {
+        if (definition.panic()) {
             this.goalSelector.addGoal(1, new PanicGoal(this, 1.45D));
         }
-        if (this.definition.melee()) {
+        if (definition.melee()) {
             this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, true));
         }
-        if (this.definition.breed() && !this.foodItems.isEmpty()) {
+        if (definition.breed() && !breedingFood.isEmpty()) {
             this.goalSelector.addGoal(3, new BreedGoal(this, 1.0D));
         }
-        if (this.definition.tempt() && !this.foodItems.isEmpty()) {
-            Item[] ingredientItems = this.foodItems.toArray(Item[]::new);
+        if (definition.tempt() && !breedingFood.isEmpty()) {
+            Item[] ingredientItems = breedingFood.toArray(Item[]::new);
             this.goalSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.TemptGoal(
                 this, 1.1D, net.minecraft.world.item.crafting.Ingredient.of(ingredientItems), false
             ));
         }
-        if (this.definition.swim()) {
-            this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, Math.max(0.1D, this.definition.speed()), 40));
+        if (definition.swim()) {
+            this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, Math.max(0.1D, definition.speed()), 40));
         }
-        if (this.definition.randomStroll()) {
+        if (definition.flying()) {
+            this.goalSelector.addGoal(6, new WaterAvoidingRandomFlyingGoal(this, 1.0D));
+        } else if (definition.randomStroll()) {
             this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         }
-        if (this.definition.lookAtPlayer()) {
+        if (definition.lookAtPlayer()) {
             this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
         }
-        if (this.definition.randomLook()) {
+        if (definition.randomLook()) {
             this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         }
-        if (this.definition.hurtByTarget()) {
+        if (definition.hurtByTarget()) {
             this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         }
-        if (this.definition.targetPlayers()) {
+        if (definition.targetPlayers()) {
             this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         }
     }
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        if (this.definition.flying()) {
+        NaturalistMobDefinition definition = definitionData();
+        if (definition == null) {
+            return new GroundPathNavigation(this, level);
+        }
+        if (definition.flying()) {
             return new FlyingPathNavigation(this, level);
         }
-        if (this.definition.aquatic() && !this.definition.amphibious()) {
+        if (definition.aquatic() && !definition.amphibious()) {
             return new WaterBoundPathNavigation(this, level);
         }
-        if (this.definition.amphibious()) {
+        if (definition.amphibious()) {
             return new AmphibiousPathNavigation(this, level);
         }
         return new GroundPathNavigation(this, level);
@@ -178,27 +206,31 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     }
 
     private String selectAnimation(boolean moving) {
+        NaturalistMobDefinition definition = getDefinition();
+        if (definition == null) {
+            return null;
+        }
         if (moving) {
-            if (this.isInWater() && this.definition.walkAnimation() != null) {
-                return this.definition.walkAnimation();
+            if (this.isInWater() && definition.walkAnimation() != null) {
+                return definition.walkAnimation();
             }
-            if (this.isSprinting() && this.definition.runAnimation() != null) {
-                return this.definition.runAnimation();
+            if (this.isSprinting() && definition.runAnimation() != null) {
+                return definition.runAnimation();
             }
-            if (this.definition.flying() && this.definition.flyAnimation() != null) {
-                return this.definition.flyAnimation();
+            if (definition.flying() && definition.flyAnimation() != null) {
+                return definition.flyAnimation();
             }
-            if (this.definition.walkAnimation() != null) {
-                return this.definition.walkAnimation();
+            if (definition.walkAnimation() != null) {
+                return definition.walkAnimation();
             }
-            if (this.definition.flyAnimation() != null) {
-                return this.definition.flyAnimation();
+            if (definition.flyAnimation() != null) {
+                return definition.flyAnimation();
             }
         }
-        if (this.definition.idleAnimation() != null) {
-            return this.definition.idleAnimation();
+        if (definition.idleAnimation() != null) {
+            return definition.idleAnimation();
         }
-        return this.definition.walkAnimation();
+        return definition.walkAnimation();
     }
 
     @Override
