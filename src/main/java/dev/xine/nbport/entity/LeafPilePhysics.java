@@ -203,7 +203,7 @@ public final class LeafPilePhysics {
         pileState = pileState.setValue(amountProperty, 1);
         Property<?> directionRaw = pileBlock.getStateDefinition().getProperty("cardinal_direction");
         if (directionRaw instanceof DirectionProperty directionProperty) {
-            pileState = pileState.setValue(directionProperty, directionFromIndex(entity.getDirection()));
+            pileState = pileState.setValue(directionProperty, directionFromIndex(entity.getFacingIndex()));
         }
         level.setBlock(position, pileState, 3);
         entity.discard();
