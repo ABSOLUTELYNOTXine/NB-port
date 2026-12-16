@@ -13,12 +13,26 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 public record PortSingleBlockConfiguration(
     BlockStateProvider toPlace,
     List<Block> mayReplace,
-    Map<String, List<Block>> mayAttachTo,
+    Map<String, List<AttachmentBlock>> mayAttachTo,
+    List<AttachmentBlock> sideBlocks,
+    boolean autoRotate,
     int minSidesMustAttach,
     boolean enforcePlacementRules,
     boolean enforceSurvivabilityRules,
     boolean randomizeRotation
 ) implements FeatureConfiguration {
+
+    public record AttachmentBlock(Block block, Map<String, String> states) {
+        public static final Codec<AttachmentBlock> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(AttachmentBlock::block),
+            Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("states", Map.of())
+                .forGetter(AttachmentBlock::states)
+        ).apply(instance, AttachmentBlock::new));
+
+        public AttachmentBlock {
+            states = Map.copyOf(states);
+        }
+    }
 
     public static final Codec<PortSingleBlockConfiguration> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         BlockStateProvider.CODEC.fieldOf("to_place").forGetter(PortSingleBlockConfiguration::toPlace),
@@ -26,8 +40,11 @@ public record PortSingleBlockConfiguration(
             .forGetter(PortSingleBlockConfiguration::mayReplace),
         Codec.unboundedMap(
             Codec.STRING,
-            BuiltInRegistries.BLOCK.byNameCodec().listOf()
+            AttachmentBlock.CODEC.listOf()
         ).optionalFieldOf("may_attach_to", Map.of()).forGetter(PortSingleBlockConfiguration::mayAttachTo),
+        AttachmentBlock.CODEC.listOf().optionalFieldOf("side_blocks", List.of())
+            .forGetter(PortSingleBlockConfiguration::sideBlocks),
+        Codec.BOOL.optionalFieldOf("auto_rotate", false).forGetter(PortSingleBlockConfiguration::autoRotate),
         Codec.intRange(0, 6).optionalFieldOf("min_sides_must_attach", 0)
             .forGetter(PortSingleBlockConfiguration::minSidesMustAttach),
         Codec.BOOL.optionalFieldOf("enforce_placement_rules", true)
@@ -46,5 +63,6 @@ public record PortSingleBlockConfiguration(
                 entry -> List.copyOf(entry.getValue())
             )
         );
+        sideBlocks = List.copyOf(sideBlocks);
     }
 }

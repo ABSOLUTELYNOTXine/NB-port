@@ -370,6 +370,45 @@ class FeatureConverter:
                     normalized.append(namespace + ":" + block_name)
                 return sorted(set(normalized))
 
+            def normalize_attachment_blocks(values, label):
+                if not isinstance(values, list):
+                    raise ValueError(label + " must be an array")
+                normalized = []
+                for value in values:
+                    if isinstance(value, str):
+                        block_name = value
+                        states = {}
+                    elif isinstance(value, dict):
+                        block_name = value.get("name")
+                        source_states = value.get("states", {})
+                        if not isinstance(source_states, dict):
+                            raise ValueError(label + " block states must be an object")
+                        states = {}
+                        for state_name, state_value in source_states.items():
+                            if not isinstance(state_name, str) or not isinstance(state_value, (str, int, float, bool)):
+                                raise ValueError(label + " contains an invalid block-state predicate")
+                            key = state_name.split(":")[-1]
+                            states[key] = str(state_value).lower() if isinstance(state_value, bool) else str(state_value)
+                    else:
+                        raise ValueError(label + " entries must be block ids or block-state objects")
+
+                    if not isinstance(block_name, str):
+                        raise ValueError(label + " object is missing its block name")
+                    namespace, block_path = block_name.split(":", 1) if ":" in block_name else ("minecraft", block_name)
+                    if namespace == "sf_biomes":
+                        namespace = "nbport"
+                    if not re.fullmatch(r"[a-z0-9_.-]+", namespace) or not ID.fullmatch(block_path):
+                        raise ValueError(label + " has invalid block id: " + block_name)
+                    normalized.append({
+                        "block": namespace + ":" + block_path,
+                        "states": dict(sorted(states.items()))
+                    })
+                unique = {
+                    json.dumps(entry, sort_keys=True, separators=(",", ":")): entry
+                    for entry in normalized
+                }
+                return [unique[key] for key in sorted(unique)]
+
             may_replace = source.get("may_replace", [])
             if may_replace is None:
                 may_replace = []
@@ -387,16 +426,28 @@ class FeatureConverter:
                 minimum_sides = attachment.get("min_sides_must_attach", 0)
                 if not isinstance(minimum_sides, int) or isinstance(minimum_sides, bool) or not 0 <= minimum_sides <= 6:
                     raise ValueError("single_block_feature min_sides_must_attach must be an integer from 0 through 6")
+                auto_rotate = attachment.get("auto_rotate", False)
+                if not isinstance(auto_rotate, bool):
+                    raise ValueError("single_block_feature auto_rotate must be a boolean")
+                side_blocks = normalize_attachment_blocks(
+                    attachment.get("sides", []),
+                    "single_block_feature may_attach_to.sides"
+                )
                 allowed_sides = {"top", "bottom", "north", "south", "east", "west"}
                 attach_to = {}
                 for side, values in attachment.items():
-                    if side == "min_sides_must_attach":
+                    if side in {"min_sides_must_attach", "auto_rotate", "sides"}:
                         continue
                     if side not in allowed_sides:
                         raise ValueError("single_block_feature has unsupported may_attach_to side: " + str(side))
-                    attach_to[side] = normalize_block_ids(values, "single_block_feature may_attach_to." + side)
-                if minimum_sides > 0 and not attach_to:
+                    attach_to[side] = normalize_attachment_blocks(
+                        values,
+                        "single_block_feature may_attach_to." + side
+                    )
+                if minimum_sides > 0 and not attach_to and not side_blocks:
                     raise ValueError("single_block_feature requires attachment sides but none were provided")
+                if auto_rotate and not side_blocks:
+                    raise ValueError("single_block_feature auto_rotate requires a sides block list")
             except ValueError as error:
                 return [], str(error)
 
@@ -406,6 +457,8 @@ class FeatureConverter:
                     "to_place": provider,
                     "may_replace": normalized_replace,
                     "may_attach_to": attach_to,
+                    "side_blocks": side_blocks,
+                    "auto_rotate": auto_rotate,
                     "min_sides_must_attach": minimum_sides,
                     "enforce_placement_rules": bool(source.get("enforce_placement_rules", True)),
                     "enforce_survivability_rules": bool(source.get("enforce_survivability_rules", True)),

@@ -1,8 +1,12 @@
 package dev.xine.nbport.feature;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -12,6 +16,9 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 public final class PortSingleBlockFeature extends Feature<PortSingleBlockConfiguration> {
+    private record AttachmentResult(boolean valid, Direction autoRotationFace) {
+    }
+
     public PortSingleBlockFeature() {
         super(PortSingleBlockConfiguration.CODEC);
     }
@@ -26,7 +33,9 @@ public final class PortSingleBlockFeature extends Feature<PortSingleBlockConfigu
             && !configuration.mayReplace().contains(existing.getBlock())) {
             return false;
         }
-        if (!hasRequiredAttachments(context, position, configuration)) {
+
+        AttachmentResult attachment = findAttachments(context, position, configuration);
+        if (!attachment.valid()) {
             return false;
         }
 
@@ -34,9 +43,17 @@ public final class PortSingleBlockFeature extends Feature<PortSingleBlockConfigu
         if (configuration.randomizeRotation()) {
             state = randomizeHorizontalDirection(state, context.random());
         }
+        if (configuration.autoRotate()) {
+            state = rotateToAttachmentFace(state, attachment.autoRotationFace());
+            if (state == null) {
+                return false;
+            }
+        }
 
         if (configuration.enforceSurvivabilityRules()
-            || (configuration.enforcePlacementRules() && configuration.mayAttachTo().isEmpty())) {
+            || (configuration.enforcePlacementRules()
+                && configuration.mayAttachTo().isEmpty()
+                && configuration.sideBlocks().isEmpty())) {
             if (!state.canSurvive(context.level(), position)) {
                 return false;
             }
@@ -49,28 +66,80 @@ public final class PortSingleBlockFeature extends Feature<PortSingleBlockConfigu
         return placed;
     }
 
-    private static boolean hasRequiredAttachments(
+    private static AttachmentResult findAttachments(
         FeaturePlaceContext<PortSingleBlockConfiguration> context,
         BlockPos position,
         PortSingleBlockConfiguration configuration
     ) {
-        if (configuration.mayAttachTo().isEmpty()) {
-            return configuration.minSidesMustAttach() == 0;
+        if (configuration.mayAttachTo().isEmpty() && configuration.sideBlocks().isEmpty()) {
+            return new AttachmentResult(configuration.minSidesMustAttach() == 0, null);
         }
 
-        int attachedSides = 0;
-        for (Map.Entry<String, List<net.minecraft.world.level.block.Block>> entry
+        Set<Direction> attachedDirections = EnumSet.noneOf(Direction.class);
+        for (Map.Entry<String, List<PortSingleBlockConfiguration.AttachmentBlock>> entry
             : configuration.mayAttachTo().entrySet()) {
             Direction direction = direction(entry.getKey());
             if (direction == null) {
-                return false;
+                return new AttachmentResult(false, null);
             }
             BlockState support = context.level().getBlockState(position.relative(direction));
-            if (entry.getValue().contains(support.getBlock())) {
-                attachedSides++;
+            if (matchesAny(support, entry.getValue())) {
+                attachedDirections.add(direction);
             }
         }
-        return attachedSides >= configuration.minSidesMustAttach();
+
+        if (!configuration.sideBlocks().isEmpty()) {
+            for (Direction direction : Direction.values()) {
+                BlockState support = context.level().getBlockState(position.relative(direction));
+                if (matchesAny(support, configuration.sideBlocks())) {
+                    attachedDirections.add(direction);
+                }
+            }
+        }
+
+        if (attachedDirections.size() < configuration.minSidesMustAttach()) {
+            return new AttachmentResult(false, null);
+        }
+
+        Direction rotationFace = attachedDirections.stream()
+            .filter(direction -> direction.getAxis().isHorizontal())
+            .sorted((left, right) -> Integer.compare(left.get3DDataValue(), right.get3DDataValue()))
+            .findFirst()
+            .orElse(null);
+
+        if (configuration.autoRotate() && rotationFace == null) {
+            return new AttachmentResult(false, null);
+        }
+        return new AttachmentResult(true, rotationFace);
+    }
+
+    private static boolean matchesAny(
+        BlockState state,
+        List<PortSingleBlockConfiguration.AttachmentBlock> allowedBlocks
+    ) {
+        for (PortSingleBlockConfiguration.AttachmentBlock allowed : allowedBlocks) {
+            if (!state.is(allowed.block())) {
+                continue;
+            }
+            boolean matchesStates = true;
+            for (Map.Entry<String, String> predicate : allowed.states().entrySet()) {
+                Property<?> property = state.getBlock().getStateDefinition().getProperty(predicate.getKey());
+                if (property == null || !matchesProperty(state, property, predicate.getValue())) {
+                    matchesStates = false;
+                    break;
+                }
+            }
+            if (matchesStates) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static boolean matchesProperty(BlockState state, Property property, String expectedValue) {
+        Optional<?> expected = property.getValue(expectedValue);
+        return expected.isPresent() && Objects.equals(state.getValue(property), expected.get());
     }
 
     private static Direction direction(String name) {
@@ -85,6 +154,23 @@ public final class PortSingleBlockFeature extends Feature<PortSingleBlockConfigu
         };
     }
 
+    private static BlockState rotateToAttachmentFace(BlockState state, Direction face) {
+        if (face == null) {
+            return null;
+        }
+        Property<?> property = state.getBlock().getStateDefinition().getProperty("block_face");
+        if (!(property instanceof DirectionProperty directionProperty)
+            || !directionProperty.getPossibleValues().contains(face)) {
+            return null;
+        }
+        return setDirection(state, directionProperty, face);
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static BlockState setDirection(BlockState state, DirectionProperty property, Direction direction) {
+        return state.setValue(property, direction);
+    }
+
     private static BlockState randomizeHorizontalDirection(BlockState state, net.minecraft.util.RandomSource random) {
         for (Property<?> property : state.getProperties()) {
             if (property instanceof DirectionProperty directionProperty) {
@@ -96,7 +182,7 @@ public final class PortSingleBlockFeature extends Feature<PortSingleBlockConfigu
                 }
                 if (!validDirections.isEmpty()) {
                     Direction selected = validDirections.get(random.nextInt(validDirections.size()));
-                    return state.setValue(directionProperty, selected);
+                    return setDirection(state, directionProperty, selected);
                 }
             }
         }
