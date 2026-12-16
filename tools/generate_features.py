@@ -81,6 +81,7 @@ class FeatureConverter:
         self.native_scatter_features_converted = 0
         self.native_molang_scatter_features_converted = 0
         self.ore_features_converted = 0
+        self.snap_surface_features_converted = 0
         self.biome_features = {name: [[] for _ in range(11)] for name in BIOME_NAMES}
         self.biome_tags = {}
         self.biome_load_errors = []
@@ -514,44 +515,34 @@ class FeatureConverter:
                     return [], "invalid snap_to_surface vertical_search_range"
                 if not 1 <= max_steps <= 256:
                     return [], "snap_to_surface vertical_search_range must be between 1 and 256"
+
                 allowed_blocks = source.get("allowed_surface_blocks", [])
-                if not isinstance(allowed_blocks, list) or not allowed_blocks:
-                    return [], "snap_to_surface has no allowed_surface_blocks"
+                if allowed_blocks is None:
+                    allowed_blocks = []
+                if not isinstance(allowed_blocks, list):
+                    return [], "snap_to_surface allowed_surface_blocks must be an array"
                 normalized_blocks = []
                 for block in allowed_blocks:
-                    if not isinstance(block, str) or ":" not in block:
+                    if not isinstance(block, str):
                         return [], "invalid snap_to_surface allowed surface block"
-                    namespace, block_path = block.split(":", 1)
+                    namespace, block_path = block.split(":", 1) if ":" in block else ("minecraft", block)
                     if namespace == "sf_biomes":
                         namespace = "nbport"
+                    if not re.fullmatch(r"[a-z0-9_.-]+", namespace) or not ID.fullmatch(block_path):
+                        return [], "invalid snap_to_surface allowed surface block: " + block
                     normalized_blocks.append(namespace + ":" + block_path)
 
                 direction = "down" if surface == "floor" else "up"
-                vertical_offset = 1 if surface == "floor" else -1
-                modifiers.extend([
-                    {
-                        "_after_rule": True,
-                        "type":"nbport:environment_scan" if max_steps > 32 else "minecraft:environment_scan",
-                        "direction_of_search":direction,
-                        "max_steps":max_steps,
-                        "target_blocks":normalized_blocks
-                    } if max_steps > 32 else {
-                        "_after_rule": True,
-                        "type":"minecraft:environment_scan",
-                        "direction_of_search":direction,
-                        "max_steps":max_steps,
-                        "target_condition":{
-                            "type":"minecraft:matching_blocks",
-                            "blocks":normalized_blocks
-                        }
-                    },
-                    {
-                        "_after_rule": True,
-                        "type":"minecraft:random_offset",
-                        "xz_spread":{"type":"minecraft:constant","value":0},
-                        "y_spread":{"type":"minecraft:constant","value":vertical_offset}
-                    }
-                ])
+                modifiers.append({
+                    "_after_rule": True,
+                    "type": "nbport:environment_scan",
+                    "direction_of_search": direction,
+                    "max_steps": max_steps,
+                    "target_blocks": sorted(set(normalized_blocks)),
+                    "allow_underwater_placement": bool(source.get("allow_underwater_placement", False)),
+                    "allow_air_placement": bool(source.get("allow_air_placement", True))
+                })
+                self.snap_surface_features_converted += 1
 
             merged_results = []
             for feature, local_modifiers in result:
@@ -1065,6 +1056,7 @@ class FeatureConverter:
             "native_scatter_features_converted":self.native_scatter_features_converted,
             "native_molang_scatter_features_converted":self.native_molang_scatter_features_converted,
             "ore_features_converted":self.ore_features_converted,
+            "snap_surface_features_converted":self.snap_surface_features_converted,
             "search_features_converted":self.search_features_converted,
             "limitations":[
                 "Structure-template features now use converted Java NBT templates and a native Forge placement feature.",
