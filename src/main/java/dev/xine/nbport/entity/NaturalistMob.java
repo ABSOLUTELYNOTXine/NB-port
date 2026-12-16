@@ -27,11 +27,10 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemLike;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.PathType;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -50,7 +49,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final NaturalistMobDefinition definition;
-    private final List<ItemLike> foodItems;
+    private final List<Item> foodItems;
 
     public NaturalistMob(EntityType<? extends NaturalistMob> type, Level level) {
         super(type, level);
@@ -61,12 +60,10 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             throw new IllegalStateException("Missing generated Naturalist mob definition for " + id);
         }
         this.foodItems = resolveFoodItems(this.definition.foodItems());
-        this.setPathfindingMalus(PathType.WATER, this.definition.aquatic() || this.definition.amphibious() ? 0.0F : 8.0F);
-        this.setPathfindingMalus(PathType.LAVA, 8.0F);
     }
 
-    private static List<ItemLike> resolveFoodItems(List<String> identifiers) {
-        List<ItemLike> result = new ArrayList<>();
+    private static List<Item> resolveFoodItems(List<String> identifiers) {
+        List<Item> result = new ArrayList<>();
         for (String identifier : identifiers) {
             ResourceLocation id = ResourceLocation.tryParse(identifier);
             if (id == null) {
@@ -102,7 +99,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
             this.goalSelector.addGoal(3, new BreedGoal(this, 1.0D));
         }
         if (this.definition.tempt() && !this.foodItems.isEmpty()) {
-            ItemLike[] ingredientItems = this.foodItems.toArray(ItemLike[]::new);
+            Item[] ingredientItems = this.foodItems.toArray(Item[]::new);
             this.goalSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.TemptGoal(
                 this, 1.1D, net.minecraft.world.item.crafting.Ingredient.of(ingredientItems), false
             ));

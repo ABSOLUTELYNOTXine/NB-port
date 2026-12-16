@@ -62,7 +62,8 @@ def sourceTools = [
     "generateStructuresPort": ["tools/generate_structures.py", "nb_extracted/Naturalist Biomes Add-On BP/structures", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/features"],
     "generateTagsPort": ["tools/generate_tags.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks"],
     "auditScriptPort": ["tools/audit_bedrock_script.py", "nb_extracted/Naturalist Biomes Add-On BP/scripts"],
-    "generateEntitiesPort": ["tools/generate_entities.py", "nb_extracted/Naturalist Biomes Add-On BP/entities", "nb_extracted/Naturalist Biomes Add-On RP/models/entity", "nb_extracted/Naturalist Biomes Add-On RP/animations/entity", "nb_extracted/Naturalist Biomes Add-On RP/entity"]
+    "generateEntitiesPort": ["tools/generate_entities.py", "nb_extracted/Naturalist Biomes Add-On BP/entities", "nb_extracted/Naturalist Biomes Add-On RP/models/entity", "nb_extracted/Naturalist Biomes Add-On RP/animations/entity", "nb_extracted/Naturalist Biomes Add-On RP/entity"],
+    "generateSpawnsPort": ["tools/generate_spawns.py", "nb_extracted/Naturalist Biomes Add-On BP/scripts", "nb_extracted/Naturalist Biomes Add-On BP/entities"]
 ]
 
 sourceTools.each { taskName, inputPaths ->
@@ -78,16 +79,20 @@ sourceTools.each { taskName, inputPaths ->
     }
 }
 
+tasks.named("generateSpawnsPort").configure {
+    dependsOn "generateEntitiesPort"
+}
+
 tasks.named("generateFeaturesPort").configure {
     dependsOn "generateBiomePort", "generateStructuresPort"
 }
 
 tasks.named("compileJava").configure {
-    dependsOn "generatePortRegistry", "generateBiomePort", "generateAssetsPort", "generateEntitiesPort"
+    dependsOn "generatePortRegistry", "generateBiomePort", "generateAssetsPort", "generateEntitiesPort", "generateSpawnsPort"
 }
 
 tasks.named("processResources").configure {
-    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort", "auditScriptPort", "generateEntitiesPort"
+    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort", "auditScriptPort", "generateEntitiesPort", "generateSpawnsPort"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
