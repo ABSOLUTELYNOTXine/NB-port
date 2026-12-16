@@ -18,12 +18,6 @@ An automated source audit currently identifies approximately 348 named functions
 - Entity lifecycle, damage/death, entity triggers and per-species behavior hooks.
 - Custom commands, item-bound commands, script-event routing and profiling/debug utilities.
 
-## Completed Java runtime slice: leaf-pile physics
-
-The nine leaf-pile/petal variants now have a dedicated Forge entity implementation. Nearby pile blocks are unpacked every five ticks into up to four independently simulated falling entities, with the source direction and rotation ordering preserved. Entities use block collision and gravity, remain as entities near a player, and reconstruct the matching pile block when no player remains within 12 blocks. Matching segments merge up to four; obstructed or overfilled entities fade over 40 ticks and drop their matching block item. Client rendering reuses the original 16x2048 fading texture atlases.
-
-This is a completed runtime slice, not a claim that the other script behavior clusters below are ported. Light-ray and underwater/forest volumetric-light effects remain excluded by scope.
-
 ## Java replacement work still required
 
 This file is Bedrock Script API code and cannot run on Forge. It must be rewritten into Java classes with:

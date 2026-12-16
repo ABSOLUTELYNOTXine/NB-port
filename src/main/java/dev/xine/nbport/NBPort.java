@@ -1,7 +1,6 @@
 package dev.xine.nbport;
 
 import dev.xine.nbport.registry.GeneratedContent;
-import dev.xine.nbport.entity.PortEntities;
 import dev.xine.nbport.registry.PortFeatures;
 import dev.xine.nbport.placement.PortPlacementModifiers;
 import dev.xine.nbport.worldgen.NaturalistRegion;
@@ -21,7 +20,6 @@ public final class NBPort {
     public NBPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         GeneratedContent.register(modBus);
-        PortEntities.register(modBus);
         PortFeatures.register(modBus);
         PortPlacementModifiers.register();
         modBus.addListener(this::commonSetup);
