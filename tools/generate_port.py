@@ -405,7 +405,10 @@ def generate():
         "    private static final RegistryObject<CreativeModeTab> CONTENT_TAB = TABS.register(\"content\", () -> CreativeModeTab.builder()",
         "        .title(Component.translatable(\"itemGroup.nbport\"))",
         "        .icon(() -> new ItemStack(Items.APPLE))",
-        "        .displayItems((parameters, output) -> ITEMS.getEntries().forEach(entry -> output.accept(entry.get())))",
+        "        .displayItems((parameters, output) -> {",
+        "            ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));",
+        "            GeneratedNaturalistEntities.ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));",
+        "        })",
         "        .build());",
         ""
     ]

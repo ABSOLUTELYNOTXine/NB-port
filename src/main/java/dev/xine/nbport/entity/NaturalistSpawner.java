@@ -5,6 +5,7 @@ import dev.xine.nbport.registry.GeneratedNaturalistEntities;
 import dev.xine.nbport.registry.GeneratedNaturalistSpawns;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +29,18 @@ public final class NaturalistSpawner {
     private static final int MAX_DROP = 12;
     private static final int MAX_RADIUS = 48;
     private static final int MIN_RADIUS = 24;
+    private static final int COVER_SCAN_HEIGHT = 64;
+    private static final java.util.Set<String> PASSABLE_BLOCKS = java.util.Set.of(
+        "minecraft:snow_layer",
+        "minecraft:short_grass",
+        "minecraft:tall_grass",
+        "minecraft:short_dry_grass",
+        "minecraft:tall_dry_grass",
+        "minecraft:fern",
+        "minecraft:large_fern",
+        "minecraft:deadbush"
+    );
+    private static final List<String> LOG_SUFFIXES = List.of("_log", "_wood", "_stem", "_hyphae");
     private static final java.util.Set<String> CANOPY_SPAWNERS = java.util.Set.of("moth", "woodpecker");
 
     @SubscribeEvent
@@ -55,11 +68,12 @@ public final class NaturalistSpawner {
             return;
         }
 
-        ResourceLocation biomeKey = BuiltInRegistries.BIOME.getKey(level.getBiome(origin).value());
-        if (biomeKey == null) {
+        String biomeId = level.getBiome(origin).unwrapKey()
+            .map(key -> key.location().toString())
+            .orElse("");
+        if (biomeId.isEmpty()) {
             return;
         }
-        String biomeId = biomeKey.toString();
         List<GeneratedNaturalistSpawns.Rule> eligible = new ArrayList<>();
         for (GeneratedNaturalistSpawns.Rule rule : GeneratedNaturalistSpawns.RULES) {
             if (rule.allowedBiomes().isEmpty() || rule.allowedBiomes().contains(biomeId)) {
@@ -186,7 +200,7 @@ public final class NaturalistSpawner {
             return seabed == null || !blockDenied(rule, blockId(level, seabed));
         }
 
-        boolean underground = !level.canSeeSky(position);
+        boolean underground = isUnderground(level, position);
         if (GeneratedNaturalistSpawns.ENFORCE_BRIGHTNESS_FILTER) {
             int light = level.getMaxLocalRawBrightness(position);
             if (light < rule.minLight() || light > rule.maxLight()) {
@@ -221,6 +235,17 @@ public final class NaturalistSpawner {
         if (blockId == null) {
             return false;
         }
+        if (GeneratedNaturalistSpawns.MOB_ALLOWLIST
+            .getOrDefault(rule.id(), java.util.Set.of()).contains(blockId)) {
+            return false;
+        }
+        if (GeneratedNaturalistSpawns.MOB_BLACKLIST
+            .getOrDefault(rule.id(), java.util.Set.of()).contains(blockId)) {
+            return true;
+        }
+        if (!rule.allowedBlocks().isEmpty()) {
+            return false;
+        }
         if (GeneratedNaturalistSpawns.CATEGORY_ALLOWLIST
             .getOrDefault(rule.category(), java.util.Set.of()).contains(blockId)) {
             return false;
@@ -236,6 +261,33 @@ public final class NaturalistSpawner {
         };
         return GeneratedNaturalistSpawns.ENVIRONMENT_BLACKLIST
             .getOrDefault(environment, java.util.Set.of()).contains(blockId);
+    }
+
+    private static boolean isUnderground(ServerLevel level, BlockPos position) {
+        int topmost = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, position.getX(), position.getZ()) - 1;
+        if (topmost <= position.getY()) {
+            return false;
+        }
+        int cap = Math.min(topmost, position.getY() + COVER_SCAN_HEIGHT);
+        for (int y = position.getY() + 2; y <= cap; y++) {
+            BlockPos above = new BlockPos(position.getX(), y, position.getZ());
+            if (!level.hasChunkAt(above)) {
+                continue;
+            }
+            if (isPassable(level, above) || isWater(level, above) || isCanopy(level, above)) {
+                continue;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean isCanopy(ServerLevel level, BlockPos position) {
+        if (isLeaves(level, position)) {
+            return true;
+        }
+        String id = blockId(level, position);
+        return id != null && LOG_SUFFIXES.stream().anyMatch(id::endsWith);
     }
 
     private static BlockPos findSeabed(ServerLevel level, BlockPos position) {
@@ -257,7 +309,8 @@ public final class NaturalistSpawner {
             return false;
         }
         BlockState state = level.getBlockState(position);
-        return state.isAir() || (state.getFluidState().isEmpty() && state.getCollisionShape(level, position).isEmpty());
+        String id = blockId(level, position);
+        return state.isAir() || PASSABLE_BLOCKS.contains(id);
     }
 
     private static boolean isSolid(ServerLevel level, BlockPos position) {
@@ -265,8 +318,7 @@ public final class NaturalistSpawner {
             return false;
         }
         BlockState state = level.getBlockState(position);
-        return !state.isAir() && !state.getFluidState().is(FluidTags.WATER)
-            && !state.getCollisionShape(level, position).isEmpty();
+        return !state.isAir() && !isWater(level, position) && !isPassable(level, position);
     }
 
     private static boolean isLeaves(ServerLevel level, BlockPos position) {

@@ -445,6 +445,16 @@ def main():
 
     ENTITY_OUT.mkdir(parents=True, exist_ok=True)
     write(ENTITY_OUT / "port_entities.json", {"entities": entities})
+
+    language_path = OUT / "assets/nbport/lang/en_us.json"
+    language_path.parent.mkdir(parents=True, exist_ok=True)
+    language = read(language_path) if language_path.exists() else {}
+    for entity in entities:
+        display_name = entity["id"].replace("_", " ").title()
+        language["entity.nbport." + entity["id"]] = display_name
+        if entity["spawn_egg"]:
+            language["item.nbport." + entity["id"] + "_spawn_egg"] = display_name + " Spawn Egg"
+    write(language_path, language)
     report = {
         "source_behavior_entity_files": len(list((BP / "entities").rglob("*.behavior.json"))),
         "converted_living_entities": len(entities),

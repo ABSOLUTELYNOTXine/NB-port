@@ -126,7 +126,19 @@ def main():
             "placement": template.get("placement", "surface")
         })
 
+    mob_blacklists = {
+        name: [normalize_id(value) for value in config.get("blockBlacklist", [])]
+        for name, config in mob_config.items()
+        if config.get("blockBlacklist")
+    }
+    mob_allowlists = {
+        name: [normalize_id(value) for value in config.get("blockAllowlist", [])]
+        for name, config in mob_config.items()
+        if config.get("blockAllowlist")
+    }
     report = {
+        "mob_blacklists": mob_blacklists,
+        "mob_allowlists": mob_allowlists,
         "source_template_count": len(templates),
         "converted_spawn_rules": len(rules),
         "managed_entity_ids": [rule["id"] for rule in rules],
@@ -181,6 +193,8 @@ def main():
         lines.append("        new Rule(" + ", ".join(values) + ")" + suffix)
     lines += [
         "    );",
+        "    public static final Map<String, Set<String>> MOB_BLACKLIST = " + java_map_of_sets({name: values for name, values in mob_blacklists.items()}) + ";",
+        "    public static final Map<String, Set<String>> MOB_ALLOWLIST = " + java_map_of_sets({name: values for name, values in mob_allowlists.items()}) + ";",
         "    public static final Map<String, Set<String>> ENVIRONMENT_BLACKLIST = " + java_map_of_sets({
             name: data.get("blockBlacklist", []) for name, data in environments.items()
         }) + ";",
