@@ -306,12 +306,16 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder createAttributes(NaturalistMobDefinition definition) {
-        return Animal.createMobAttributes()
+        AttributeSupplier.Builder attributes = Animal.createMobAttributes()
             .add(Attributes.MAX_HEALTH, definition.health())
             .add(Attributes.MOVEMENT_SPEED, definition.speed())
             .add(Attributes.ATTACK_DAMAGE, definition.attackDamage())
             .add(Attributes.FOLLOW_RANGE, 32.0D)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.0D);
+        if (definition.flying()) {
+            attributes.add(Attributes.FLYING_SPEED, definition.speed());
+        }
+        return attributes;
     }
 
     @Override
