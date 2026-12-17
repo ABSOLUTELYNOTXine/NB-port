@@ -296,6 +296,8 @@ def validate_loot_table(path, registered_custom_items):
                     fail(entry_context + " has an invalid item resource location: " + str(item_name))
                 elif namespace == "nbport" and "nbport:" + item_path not in registered_custom_items:
                     fail(entry_context + " references an unregistered custom item: " + str(item_name))
+                elif namespace == "minecraft" and item_path == "wool":
+                    fail(entry_context + " uses the legacy Bedrock item ID minecraft:wool; convert its data value to a Java 1.20.1 colored wool item")
             elif entry_type != "minecraft:empty":
                 fail(entry_context + " uses unsupported Minecraft 1.20.1 loot entry type " + str(entry_type))
             for condition_index, item in enumerate(entry.get("conditions", [])):
