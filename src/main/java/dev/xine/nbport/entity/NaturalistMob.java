@@ -346,7 +346,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
                 false
             ));
         }
-        if (definition.swim() && !"silverside".equals(definition.id())) {
+        if (definition.swim() || "silverside".equals(definition.id())) {
             this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, Math.max(0.1D, definition.speed()), 40));
         }
         if (definition.flying()) {
