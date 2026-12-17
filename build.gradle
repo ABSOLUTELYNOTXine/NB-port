@@ -91,7 +91,7 @@ tasks.register("compileMolangValidation", JavaCompile) {
     source fileTree("tools/java") {
         include "MolangValidation.java"
     }
-    classpath = sourceSets.main.compileClasspath
+    classpath = sourceSets.main.runtimeClasspath
     destinationDirectory = layout.buildDirectory.dir("classes/java/molangValidation")
     options.release = 17
 }
