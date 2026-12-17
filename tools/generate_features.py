@@ -1,3 +1,4 @@
+import copy
 import json, re
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,50 @@ BIOME_NAMES = {
     "temperate_rainforest","tropical_rainforest","volcanoes","wetland","whirring_tundra"
 }
 ID = re.compile(r"^[a-z0-9_./-]+$")
+
+VANILLA_INLINE_CONFIGURED_FEATURES = {
+    "minecraft:oak_tree_feature": {
+        "type": "minecraft:tree",
+        "config": {
+            "decorators": [],
+            "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:dirt"}},
+            "foliage_placer": {"type": "minecraft:blob_foliage_placer", "height": 3, "offset": 0, "radius": 2},
+            "foliage_provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {"Name": "minecraft:oak_leaves", "Properties": {"distance": "7", "persistent": "false", "waterlogged": "false"}}
+            },
+            "force_dirt": False,
+            "ignore_vines": True,
+            "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1},
+            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 4, "height_rand_a": 2, "height_rand_b": 0},
+            "trunk_provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {"Name": "minecraft:oak_log", "Properties": {"axis": "y"}}
+            }
+        }
+    },
+    "minecraft:birch_tree_feature": {
+        "type": "minecraft:tree",
+        "config": {
+            "decorators": [],
+            "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:dirt"}},
+            "foliage_placer": {"type": "minecraft:blob_foliage_placer", "height": 3, "offset": 0, "radius": 2},
+            "foliage_provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {"Name": "minecraft:birch_leaves", "Properties": {"distance": "7", "persistent": "false", "waterlogged": "false"}}
+            },
+            "force_dirt": False,
+            "ignore_vines": True,
+            "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1},
+            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 5, "height_rand_a": 2, "height_rand_b": 0},
+            "trunk_provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {"Name": "minecraft:birch_log", "Properties": {"axis": "y"}}
+            }
+        }
+    }
+}
+
 
 
 def read(path):
@@ -168,6 +213,44 @@ class FeatureConverter:
             return {"type":"minecraft:weighted_state_provider","entries":entries}
         state = block_state(source)
         return {"type":"minecraft:simple_state_provider","state":state} if state else None
+
+    def inline_configured_feature(self, feature_id, active=None):
+        if feature_id in VANILLA_INLINE_CONFIGURED_FEATURES:
+            return copy.deepcopy(VANILLA_INLINE_CONFIGURED_FEATURES[feature_id])
+        if not isinstance(feature_id, str) or feature_id not in self.configured:
+            raise ValueError("Nested configured feature is unresolved: " + str(feature_id))
+
+        active = set(active or ())
+        if feature_id in active:
+            raise ValueError("Cyclic nested configured feature: " + feature_id)
+        active.add(feature_id)
+
+        configured = copy.deepcopy(self.configured[feature_id])
+        feature_type = configured.get("type")
+        configuration = configured.get("config", {})
+
+        if feature_type == "nbport:search_feature":
+            configuration["feature"] = self.inline_configured_feature(configuration.get("feature"), active)
+        elif feature_type in {"nbport:aggregate_feature", "nbport:sequence_feature"}:
+            child_key = "features" if feature_type == "nbport:aggregate_feature" else "steps"
+            for child in configuration.get(child_key, []):
+                placed_feature = child.get("feature")
+                if not isinstance(placed_feature, dict) or "feature" not in placed_feature:
+                    raise ValueError("Nested PlacedFeature wrapper is missing in " + feature_id)
+                placed_feature["feature"] = self.inline_configured_feature(placed_feature["feature"], active)
+                if not isinstance(placed_feature.get("placement"), list):
+                    raise ValueError("Nested PlacedFeature placement must be an array in " + feature_id)
+        elif feature_type == "nbport:weighted_random_feature":
+            for child in configuration.get("features", []):
+                placed_feature = child.get("feature")
+                if not isinstance(placed_feature, dict) or "feature" not in placed_feature:
+                    raise ValueError("Weighted-random PlacedFeature wrapper is missing in " + feature_id)
+                placed_feature["feature"] = self.inline_configured_feature(placed_feature["feature"], active)
+                if not isinstance(placed_feature.get("placement"), list):
+                    raise ValueError("Weighted-random PlacedFeature placement must be an array in " + feature_id)
+
+        configured["config"] = configuration
+        return configured
 
     def resolve(self, identifier, active=None):
         name = parse_id(identifier)
@@ -1182,8 +1265,9 @@ class FeatureConverter:
             "replace": False,
             "values": ["minecraft:swamp"]
         })
-        for feature_id, config in self.configured.items():
+        for feature_id in sorted(self.configured):
             name = feature_id.split(":",1)[1]
+            config = self.inline_configured_feature(feature_id)
             write(FEATURE_ROOT / "configured_feature" / (name + ".json"), config)
         self.write_biome_features()
         self.write_report()

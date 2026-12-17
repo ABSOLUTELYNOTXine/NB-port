@@ -1,4 +1,4 @@
-import json, re
+import json, math, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -593,11 +593,29 @@ def write_sounds():
             if file not in available:
                 missing.append(key + " -> " + file)
                 continue
-            ref = {"name": "nbport:" + file}
-            for attr in ("volume", "pitch", "weight", "stream"):
-                if attr in data:
-                    ref[attr] = data[attr]
-            sounds.append(ref)
+
+            pitch_value = data.get("pitch")
+            if isinstance(pitch_value, list):
+                pitch_variants = pitch_value
+                if not pitch_variants or any(
+                    isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(float(value)) or float(value) <= 0
+                    for value in pitch_variants
+                ):
+                    missing.append(key + " -> invalid pitch array")
+                    continue
+            else:
+                pitch_variants = [pitch_value]
+
+            for pitch in pitch_variants:
+                ref = {"name": "nbport:" + file}
+                for attr in ("volume", "weight", "stream"):
+                    if attr in data:
+                        ref[attr] = data[attr]
+                selected_pitch = pitch if isinstance(pitch_value, list) else pitch_value
+                if selected_pitch is not None:
+                    ref["pitch"] = selected_pitch
+                sounds.append(ref)
         if sounds:
             category = definition.get("category", "neutral")
             category = {"ui":"master", "block":"block", "player":"player"}.get(category, category)
