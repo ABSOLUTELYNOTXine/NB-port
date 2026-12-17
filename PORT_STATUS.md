@@ -10,6 +10,32 @@ The binocular/camera discovery system, guide book, ink blaster, rift/player util
 
 All biome and mob effects remain in scope except leaf physics and the forest/underwater ray effects (godrays, downrays, and underwater_rays). The original source inventory below describes the addon; it does not mean every source asset is packaged.
 
+## Development priorities
+
+Work is prioritized by the user's explicit requirements. Do not spend the main implementation budget polishing lower-priority species while a higher-priority entry remains incomplete.
+
+### Tier 1 — mandatory full-fidelity priority
+
+1. Woolly Rhino
+2. Leatherback Sea Turtle
+3. Sabertooth Tiger
+4. Dodo Bird
+5. Coelacanth
+
+These five species must receive source-driven implementations rather than placeholder behavior or shortcut substitutes. Preserve their defining state machines, movement and navigation, interactions, combat/defense where applicable, breeding and age behavior, variants, animations, sounds, and relevant particles/events. Test their actual in-game behavior; compilation and dedicated-server startup alone are not parity evidence.
+
+### Tier 2 — important, immediately following Tier 1
+
+- Salamander: retain and complete its distinctive taming, owner-follow/sit, fuel, light placement/removal, sounds, and related state lifecycle.
+- Woodpecker: retain and complete tree seeking, natural approach/perching, pecking, and sappy-maple interaction. Do not treat teleporting into perch position as the finished movement implementation.
+- Redwood Forest biome: prioritize the full biome package and its connected world-generation/environment content, including its associated vegetation, blocks, features/structures, ambient effects, particles, and sounds. Keep all in-scope effects; the previously excluded leaf physics and forest/underwater ray effects remain excluded.
+
+Tier 2 is not disposable or optional. It may follow the five Tier 1 species, but must not be silently dropped or reduced to empty registrations.
+
+### Tier 3 — remaining species
+
+The remaining mobs may use pragmatic, simplified implementations where exact Bedrock parity would consume disproportionate time. Simplification must remain functional and stable: no crash-prone placeholders, fake entities, broken spawning, missing essential animations/sounds, or behavior that contradicts the species' basic identity. Record material deviations so they are visible instead of claiming full parity.
+
 ## Source inventory
 
 Behavior pack: 26 biomes, 615 block definitions, 40 entity definitions, 477 feature rules, 2,904 features, 500 item definitions, 587 loot tables, 2,236 recipes, 7 spawn-rule definitions and 967 Bedrock \`.mcstructure\` assets.
