@@ -1,7 +1,6 @@
 package dev.xine.nbport.entity;
 
 import dev.xine.nbport.NBPort;
-import dev.xine.nbport.registry.GeneratedNaturalistEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,7 +11,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -28,7 +26,6 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -37,34 +34,11 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 @Mod.EventBusSubscriber(modid = NBPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class NaturalistSpeciesBehavior {
     private static final String DATA_PREFIX = "nbport_species_";
-    private static final Set<String> MOTHLIGHTS = Set.of(
-        "minecraft:torch",
-        "minecraft:soul_torch",
-        "minecraft:redstone_torch",
-        "minecraft:lantern",
-        "minecraft:soul_lantern",
-        "minecraft:glowstone",
-        "minecraft:sea_lantern",
-        "minecraft:lit_redstone_lamp",
-        "minecraft:lit_pumpkin",
-        "minecraft:shroomlight",
-        "minecraft:end_rod",
-        "minecraft:ochre_froglight",
-        "minecraft:verdant_froglight",
-        "minecraft:pearlescent_froglight"
-    );
-    private static final Map<ServerLevel, List<PendingJellySplit>> JELLY_SPLITS = new HashMap<>();
-
-    private NaturalistSpeciesBehavior() {}
 
     public static void tick(NaturalistMob mob) {
         if (mob.level().isClientSide || mob.tickCount % 2 != 0) {
@@ -74,17 +48,9 @@ public final class NaturalistSpeciesBehavior {
             case "wooly_rhino" -> tickRhino(mob);
             case "salamander" -> tickSalamander(mob);
             case "woodpecker" -> tickWoodpecker(mob);
-            case "moth" -> tickMoth(mob);
-            case "jelly" -> tickJelly(mob);
-            case "giant_squid" -> tickGiantSquid(mob);
-            case "crocodile" -> tickCrocodile(mob);
-            case "tumbleweed" -> tickTumbleweed(mob);
-            case "sea_lion", "leatherback_sea_turtle" -> tickAmphibianTransition(mob);
-            case "billy_goat" -> tickBillyGoat(mob);
-            case "buffalo", "gazelle", "okapi" -> tickHerdAnimal(mob);
+            case "leatherback_sea_turtle" -> tickAmphibianTransition(mob);
             case "dodo_bird" -> tickTimedIdle(mob, 160, 440, 32, "idle_event");
             case "sabertooth_tiger" -> tickSabertooth(mob);
-            case "lava_snail" -> tickLavaSnail(mob);
         }
     }
 
@@ -94,21 +60,7 @@ public final class NaturalistSpeciesBehavior {
         if (!(event.getEntity() instanceof NaturalistMob mob)) {
             return;
         }
-        String id = mob.getDefinition().id();
-        if ("tumbleweed".equals(id)) {
-            event.setCanceled(true);
-            shatterTumbleweed(mob, false, true);
-            return;
-        }
-        if ("billy_goat".equals(id)) {
-            startGoatFaint(mob);
-        } else if ("buffalo".equals(id) || "gazelle".equals(id) || "okapi".equals(id)) {
-            startHerdPanic(mob);
-        } else if ("wooly_rhino".equals(id)) {
-            angerRhinoHerd(mob, event.getSource().getEntity());
-        } else if ("giant_squid".equals(id)) {
-            provokeGiantSquid(mob, event);
-        } else if ("woodpecker".equals(id)
+        if ("woodpecker".equals(mob.getDefinition().id())
             && mob.getPersistentData().getBoolean(DATA_PREFIX + "woodpecker_perching")) {
             clearPerch(mob, 160);
         }
@@ -116,27 +68,12 @@ public final class NaturalistSpeciesBehavior {
 
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
-        Entity killer = event.getSource().getEntity();
-        if (killer instanceof NaturalistMob crocodile && "crocodile".equals(crocodile.getDefinition().id())) {
-            beginCrocodileCooldown(crocodile);
-        }
         if (!(event.getEntity() instanceof NaturalistMob mob)) {
             return;
         }
         String id = mob.getDefinition().id();
-        if ("jelly".equals(id) && mob.level() instanceof ServerLevel level) {
-            int size = mob.getJellySize();
-            if (size > 0) {
-                JELLY_SPLITS.computeIfAbsent(level, ignored -> new ArrayList<>()).add(
-                    new PendingJellySplit(level.getGameTime() + 20, mob.blockPosition(), size - 1)
-                );
-            }
-        } else if ("salamander".equals(id)) {
+        if ("salamander".equals(id)) {
             removeOwnedLight(mob);
-        } else if ("tumbleweed".equals(id)) {
-            if (!mob.getPersistentData().getBoolean(DATA_PREFIX + "tumbleweed_shattered")) {
-                dropSticks(mob, true);
-            }
         } else if ("wooly_rhino".equals(id)) {
             mob.getPersistentData().remove(DATA_PREFIX + "rhino_ram_until");
         }
@@ -199,8 +136,8 @@ public final class NaturalistSpeciesBehavior {
             event.getEntity().swing(event.getHand());
             return;
         }
-        if (("coelacanth".equals(id) || "silverside".equals(id)) && held.is(Items.WATER_BUCKET)) {
-            String bucketId = "coelacanth".equals(id) ? "coelacanth_bucket" : "silverside_bucket";
+        if ("coelacanth".equals(id) && held.is(Items.WATER_BUCKET)) {
+            String bucketId = "coelacanth_bucket";
             Item bucket = BuiltInRegistries.ITEM.get(new ResourceLocation(NBPort.MOD_ID, bucketId));
             if (bucket == Items.AIR) {
                 return;
@@ -220,67 +157,10 @@ public final class NaturalistSpeciesBehavior {
             player.swing(event.getHand());
             return;
         }
-        if ("jelly".equals(id) && held.is(Items.WATER_BUCKET)) {
-            String bucketName = switch (mob.getJellySize()) {
-                case 0 -> "bucket_jelly_small";
-                case 2 -> "bucket_jelly_large";
-                default -> "bucket_jelly";
-            };
-            Item bucket = BuiltInRegistries.ITEM.get(new ResourceLocation(NBPort.MOD_ID, bucketName));
-            if (bucket == Items.AIR) {
-                return;
-            }
-            ItemStack bucketStack = new ItemStack(bucket);
-            Player player = event.getEntity();
-            if (player.getAbilities().instabuild) {
-                if (!player.getInventory().add(bucketStack)) {
-                    player.drop(bucketStack, false);
-                }
-            } else {
-                player.setItemInHand(event.getHand(), bucketStack);
-            }
-            mob.discard();
-            event.setCanceled(true);
-            player.swing(event.getHand());
-        }
     }
 
     @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) {
-            return;
-        }
-        List<PendingJellySplit> pending = JELLY_SPLITS.get(level);
-        if (pending == null || pending.isEmpty()) {
-            return;
-        }
-        Iterator<PendingJellySplit> iterator = pending.iterator();
-        while (iterator.hasNext()) {
-            PendingJellySplit split = iterator.next();
-            if (level.getGameTime() < split.dueTick()) {
-                continue;
-            }
-            iterator.remove();
-            int count = 2 + level.random.nextInt(3);
-            for (int i = 0; i < count; i++) {
-                spawnJelly(level, split.position(), split.childSize());
-            }
-        }
-        if (pending.isEmpty()) {
-            JELLY_SPLITS.remove(level);
-        }
-    }
 
-    private static void spawnJelly(ServerLevel level, BlockPos position, int size) {
-        EntityType<NaturalistMob> type = GeneratedNaturalistEntities.types().get("jelly").get();
-        NaturalistMob jelly = type.create(level);
-        if (jelly == null) {
-            return;
-        }
-        jelly.setJellySize(size);
-        jelly.moveTo(position.getX() + 0.5D, position.getY(), position.getZ() + 0.5D, level.random.nextFloat() * 360.0F, 0.0F);
-        level.addFreshEntity(jelly);
-    }
 
     private static void angerRhinoHerd(NaturalistMob hurtRhino, Entity attacker) {
         if (!(attacker instanceof Player target)) {
@@ -381,196 +261,18 @@ public final class NaturalistSpeciesBehavior {
         rhino.triggerAnim("movement", "attack");
     }
 
-    private static void provokeGiantSquid(NaturalistMob squid, LivingHurtEvent event) {
-        double remainingHealth = squid.getHealth() - event.getAmount();
-        double threshold = squid.getMaxHealth() / 3.0D;
-        Entity attacker = event.getSource().getEntity();
-        if (remainingHealth <= threshold) {
-            squid.getPersistentData().putLong(DATA_PREFIX + "squid_flee_until", squid.level().getGameTime() + 120);
-            if (attacker != null) {
-                squid.getPersistentData().putDouble(DATA_PREFIX + "squid_flee_x", attacker.getX());
-                squid.getPersistentData().putDouble(DATA_PREFIX + "squid_flee_z", attacker.getZ());
-            }
-            squid.setTarget(null);
-            squid.getNavigation().stop();
-        } else if (attacker instanceof LivingEntity living) {
-            squid.setTarget(living);
-        }
-    }
 
 
 
 
 
 
-    private static void tickJelly(NaturalistMob jelly) {
-        if (jelly.isInWaterOrBubble() || !jelly.onGround()) {
-            return;
-        }
-        CompoundTag data = jelly.getPersistentData();
-        long now = jelly.level().getGameTime();
-        long nextJump = data.getLong(DATA_PREFIX + "jelly_next_jump");
-        if (now < nextJump) {
-            return;
-        }
 
-        LivingEntity target = jelly.getTarget();
-        boolean aggressive = target != null && target.isAlive();
-        int delay = aggressive
-            ? 3 + jelly.getRandom().nextInt(8)
-            : 10 + jelly.getRandom().nextInt(21);
-        data.putLong(DATA_PREFIX + "jelly_next_jump", now + delay);
 
-        double jumpPower = switch (jelly.getJellySize()) {
-            case 0 -> 0.42D;
-            case 2 -> 0.62D;
-            default -> 0.50D;
-        };
-        Vec3 horizontal;
-        if (aggressive) {
-            horizontal = new Vec3(target.getX() - jelly.getX(), 0.0D, target.getZ() - jelly.getZ());
-            if (horizontal.lengthSqr() > 1.0E-5D) {
-                horizontal = horizontal.normalize().scale(0.14D + jelly.getJellySize() * 0.035D);
-            }
-        } else {
-            horizontal = new Vec3(
-                jelly.getRandom().nextDouble() - 0.5D,
-                0.0D,
-                jelly.getRandom().nextDouble() - 0.5D
-            ).normalize().scale(0.08D + jelly.getJellySize() * 0.025D);
-        }
-        Vec3 current = jelly.getDeltaMovement();
-        jelly.setDeltaMovement(horizontal.x, Math.max(current.y, jumpPower), horizontal.z);
-        jelly.hasImpulse = true;
-    }
 
-    private static void tickLavaSnail(NaturalistMob snail) {
-        CompoundTag data = snail.getPersistentData();
-        long now = snail.level().getGameTime();
-        long hiddenUntil = data.getLong(DATA_PREFIX + "snail_hidden_until");
-        if (hiddenUntil > now) {
-            return;
-        }
-        if (hiddenUntil != 0L) {
-            data.remove(DATA_PREFIX + "snail_hidden_until");
-            snail.triggerAnim("movement", "unhide");
-        }
-        long nextHide = data.getLong(DATA_PREFIX + "snail_next_hide");
-        if (now < nextHide) {
-            return;
-        }
-        data.putLong(DATA_PREFIX + "snail_next_hide", now + 20L + snail.getRandom().nextInt(31));
-        data.putLong(DATA_PREFIX + "snail_hidden_until", now + 80L + snail.getRandom().nextInt(61));
-        snail.triggerAnim("movement", "hide");
-    }
 
-    private static void tickBillyGoat(NaturalistMob goat) {
-        CompoundTag data = goat.getPersistentData();
-        long now = goat.level().getGameTime();
-        String eligibleKey = DATA_PREFIX + "goat_faint_eligible";
-        if (!data.contains(eligibleKey)) {
-            data.putBoolean(eligibleKey, goat.getRandom().nextFloat() < 0.05F);
-        }
-        long faintUntil = data.getLong(DATA_PREFIX + "goat_faint_until");
-        if (faintUntil > now) {
-            goat.getNavigation().stop();
-            goat.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
-            if (now + 20 >= faintUntil) {
-                goat.triggerAnim("movement", "faint_loop");
-            }
-            return;
-        }
-        if (faintUntil != 0L) {
-            data.remove(DATA_PREFIX + "goat_faint_until");
-            data.putBoolean(eligibleKey, true);
-            goat.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
-                .setBaseValue(goat.getDefinition().speed());
-            goat.stopTriggeredAnimation("movement", null);
-        }
-        tickTimedIdle(goat, 240, 600, 80, "grazing");
-    }
 
-    private static void startGoatFaint(NaturalistMob goat) {
-        CompoundTag data = goat.getPersistentData();
-        String eligibleKey = DATA_PREFIX + "goat_faint_eligible";
-        if (!data.getBoolean(eligibleKey) || data.getLong(DATA_PREFIX + "goat_faint_until") > goat.level().getGameTime()) {
-            return;
-        }
-        data.putBoolean(eligibleKey, false);
-        data.putLong(DATA_PREFIX + "goat_faint_until", goat.level().getGameTime() + 100L);
-        goat.getNavigation().stop();
-        goat.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
-        goat.triggerAnim("movement", "faint");
-    }
 
-    private static void startHerdPanic(NaturalistMob animal) {
-        animal.getPersistentData().putLong(DATA_PREFIX + "herd_panic_until", animal.level().getGameTime() + 100L);
-        animal.triggerAnim("movement", "panic");
-    }
-
-    private static void tickHerdAnimal(NaturalistMob animal) {
-        CompoundTag data = animal.getPersistentData();
-        long now = animal.level().getGameTime();
-        long panicUntil = data.getLong(DATA_PREFIX + "herd_panic_until");
-        if (panicUntil > now) {
-            double radius = "gazelle".equals(animal.getDefinition().id()) ? 10.0D : 16.0D;
-            AABB area = animal.getBoundingBox().inflate(radius);
-            List<LivingEntity> threats = animal.level().getEntitiesOfClass(
-                LivingEntity.class,
-                area,
-                candidate -> isHerdThreat(animal, candidate)
-            );
-            if (!threats.isEmpty()) {
-                LivingEntity threat = threats.stream()
-                    .min(Comparator.comparingDouble(animal::distanceToSqr))
-                    .orElse(null);
-                if (threat != null) {
-                    Vec3 away = animal.position().subtract(threat.position());
-                    away = new Vec3(away.x, 0.0D, away.z);
-                    if (away.lengthSqr() > 1.0E-5D) {
-                        away = away.normalize().scale(animal.getDefinition().speed() * 1.4D);
-                        Vec3 current = animal.getDeltaMovement();
-                        animal.setDeltaMovement(away.x, current.y, away.z);
-                        animal.hasImpulse = true;
-                    }
-                }
-            }
-        } else if (panicUntil != 0L) {
-            data.remove(DATA_PREFIX + "herd_panic_until");
-            animal.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
-                .setBaseValue(animal.getDefinition().speed());
-            animal.stopTriggeredAnimation("movement", "panic");
-        }
-        long minCooldown = "buffalo".equals(animal.getDefinition().id()) ? 300L
-            : "gazelle".equals(animal.getDefinition().id()) ? 240L : 300L;
-        long maxCooldown = "buffalo".equals(animal.getDefinition().id()) ? 700L
-            : "gazelle".equals(animal.getDefinition().id()) ? 600L : 700L;
-        tickTimedIdle(animal, (int)minCooldown, (int)maxCooldown, 54, "idle_event");
-        if (now % 100L == 0L && animal.getTarget() == null) {
-            if (animal.getRandom().nextFloat() < 0.08F) {
-                animal.triggerAnim("movement", "grazing");
-            }
-        }
-    }
-
-    private static boolean isHerdThreat(NaturalistMob animal, LivingEntity candidate) {
-        if (candidate == animal || !candidate.isAlive()) {
-            return false;
-        }
-        String id = animal.getDefinition().id();
-        if ("buffalo".equals(id) || "okapi".equals(id)) {
-            return candidate instanceof NaturalistMob other
-                && id.equals(other.getDefinition().id());
-        }
-        if (candidate instanceof Player) {
-            return true;
-        }
-        if (candidate instanceof NaturalistMob other) {
-            return other.getDefinition().families().contains("predator")
-                || "crocodile".equals(other.getDefinition().id());
-        }
-        return candidate instanceof net.minecraft.world.entity.animal.Wolf;
-    }
 
     private static void tickSabertooth(NaturalistMob tiger) {
         CompoundTag data = tiger.getPersistentData();
@@ -702,130 +404,12 @@ public final class NaturalistSpeciesBehavior {
         return best;
     }
 
-    private static void tickTumbleweed(NaturalistMob tumbleweed) {
-        if (tumbleweed.isInWaterOrBubble()) {
-            shatterTumbleweed(tumbleweed, true, false);
-            return;
-        }
-        AABB contactArea = tumbleweed.getBoundingBox().inflate(1.0D);
-        List<Player> players = tumbleweed.level().getEntitiesOfClass(Player.class, contactArea);
-        boolean scratched = false;
-        for (Player player : players) {
-            if (player.distanceToSqr(tumbleweed) <= 1.0D) {
-                player.hurt(tumbleweed.level().damageSources().generic(), 2.0F);
-                scratched = true;
-            }
-        }
-        if (scratched) {
-            shatterTumbleweed(tumbleweed, true, true);
-        }
-    }
 
-    private static void shatterTumbleweed(NaturalistMob tumbleweed, boolean withSound, boolean withDrops) {
-        CompoundTag data = tumbleweed.getPersistentData();
-        if (data.getBoolean(DATA_PREFIX + "tumbleweed_shattered")) {
-            return;
-        }
-        data.putBoolean(DATA_PREFIX + "tumbleweed_shattered", true);
-        if (withDrops) {
-            dropSticks(tumbleweed, true);
-        }
-        if (withSound) {
-            tumbleweed.level().playSound(
-                null,
-                tumbleweed.blockPosition(),
-                SoundEvents.GRASS_BREAK,
-                SoundSource.BLOCKS,
-                0.8F,
-                0.9F + tumbleweed.getRandom().nextFloat() * 0.2F
-            );
-        }
-        tumbleweed.discard();
-    }
 
-    private static void dropSticks(NaturalistMob tumbleweed, boolean randomAmount) {
-        int count = randomAmount ? 1 + tumbleweed.getRandom().nextInt(3) : 1;
-        for (int i = 0; i < count; i++) {
-            tumbleweed.spawnAtLocation(Items.STICK);
-        }
-    }
 
-    private static void tickGiantSquid(NaturalistMob squid) {
-        CompoundTag data = squid.getPersistentData();
-        long until = data.getLong(DATA_PREFIX + "squid_flee_until");
-        if (until <= squid.level().getGameTime()) {
-            if (until != 0) {
-                data.remove(DATA_PREFIX + "squid_flee_until");
-                data.remove(DATA_PREFIX + "squid_flee_x");
-                data.remove(DATA_PREFIX + "squid_flee_z");
-            }
-            return;
-        }
-        double dx = squid.getX() - data.getDouble(DATA_PREFIX + "squid_flee_x");
-        double dz = squid.getZ() - data.getDouble(DATA_PREFIX + "squid_flee_z");
-        Vec3 away = new Vec3(dx, 0, dz);
-        if (away.lengthSqr() < 1.0E-4D) {
-            away = new Vec3(squid.getRandom().nextDouble() - 0.5D, 0, squid.getRandom().nextDouble() - 0.5D);
-        }
-        away = away.normalize().scale(0.28D);
-        Vec3 velocity = squid.getDeltaMovement();
-        squid.setDeltaMovement(away.x, velocity.y, away.z);
-        squid.hasImpulse = true;
-        squid.getNavigation().stop();
-    }
 
-    public static boolean isCrocodileHunting(NaturalistMob crocodile) {
-        CompoundTag data = crocodile.getPersistentData();
-        return data.getLong(DATA_PREFIX + "crocodile_hunt_until") > crocodile.level().getGameTime()
-            && data.getLong(DATA_PREFIX + "crocodile_cooldown_until") <= crocodile.level().getGameTime();
-    }
 
-    private static void beginCrocodileCooldown(NaturalistMob crocodile) {
-        long now = crocodile.level().getGameTime();
-        crocodile.getPersistentData().remove(DATA_PREFIX + "crocodile_hunt_until");
-        crocodile.getPersistentData().putLong(
-            DATA_PREFIX + "crocodile_cooldown_until",
-            now + 900L + crocodile.getRandom().nextInt(901)
-        );
-        crocodile.setTarget(null);
-        crocodile.getNavigation().stop();
-    }
 
-    private static void tickCrocodile(NaturalistMob crocodile) {
-        CompoundTag data = crocodile.getPersistentData();
-        long now = crocodile.level().getGameTime();
-        long huntUntil = data.getLong(DATA_PREFIX + "crocodile_hunt_until");
-        long cooldownUntil = data.getLong(DATA_PREFIX + "crocodile_cooldown_until");
-        if (huntUntil == 0L && cooldownUntil == 0L) {
-            data.putLong(DATA_PREFIX + "crocodile_hunt_until", now + 600L + crocodile.getRandom().nextInt(601));
-            return;
-        }
-        if (huntUntil > 0L && now >= huntUntil) {
-            beginCrocodileCooldown(crocodile);
-            return;
-        }
-        if (cooldownUntil > now) {
-            crocodile.setTarget(null);
-            if (crocodile.getNavigation().isDone() && now % 40L == 0L) {
-                BlockPos land = findNearbyLand(crocodile);
-                if (land != null) {
-                    crocodile.getNavigation().moveTo(land.getX() + 0.5D, land.getY(), land.getZ() + 0.5D, 0.8D);
-                }
-            }
-            return;
-        }
-        if (cooldownUntil > 0L) {
-            data.remove(DATA_PREFIX + "crocodile_cooldown_until");
-            data.putLong(DATA_PREFIX + "crocodile_hunt_until", now + 600L + crocodile.getRandom().nextInt(601));
-            huntUntil = data.getLong(DATA_PREFIX + "crocodile_hunt_until");
-        }
-        if (huntUntil > now && crocodile.getNavigation().isDone() && now % 40L == 0L) {
-            BlockPos water = findNearbyWater(crocodile);
-            if (water != null) {
-                crocodile.getNavigation().moveTo(water.getX() + 0.5D, water.getY(), water.getZ() + 0.5D, 0.8D);
-            }
-        }
-    }
 
     private static void tickSalamander(NaturalistMob salamander) {
         CompoundTag data = salamander.getPersistentData();
@@ -1088,135 +672,15 @@ public final class NaturalistSpeciesBehavior {
         return true;
     }
 
-    private static void tickMoth(NaturalistMob moth) {
-        CompoundTag data = moth.getPersistentData();
-        long dayTime = moth.level().getDayTime() % 24000L;
-        boolean night = dayTime >= 13000L && dayTime < 23000L;
-        long now = moth.level().getGameTime();
-        if (!night) {
-            clearMothOrbit(moth);
-            data.remove(DATA_PREFIX + "moth_next_search");
-            data.putLong(DATA_PREFIX + "moth_cooldown", now + 100 + moth.getRandom().nextInt(101));
-            return;
-        }
-        long orbitEnd = data.getLong(DATA_PREFIX + "moth_orbit_end");
-        if (orbitEnd > now) {
-            BlockPos light = BlockPos.of(data.getLong(DATA_PREFIX + "moth_light_pos"));
-            if (!isMothLight(moth.level(), light)) {
-                clearMothOrbit(moth);
-                data.putLong(DATA_PREFIX + "moth_cooldown", now + 100 + moth.getRandom().nextInt(101));
-                return;
-            }
-            double cx = data.getDouble(DATA_PREFIX + "moth_orbit_x");
-            double cy = data.getDouble(DATA_PREFIX + "moth_orbit_y");
-            double cz = data.getDouble(DATA_PREFIX + "moth_orbit_z");
-            double radius = data.getDouble(DATA_PREFIX + "moth_orbit_radius");
-            double angle = data.getDouble(DATA_PREFIX + "moth_orbit_angle") + Math.PI * 4.0D / 80.0D;
-            data.putDouble(DATA_PREFIX + "moth_orbit_angle", angle);
-            moth.teleportTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle * 2.0D) * 0.1D, cz + Math.sin(angle) * radius);
-            moth.setYRot((float)(angle * 180.0D / Math.PI));
-            moth.setDeltaMovement(Vec3.ZERO);
-            return;
-        }
-        if (now < data.getLong(DATA_PREFIX + "moth_cooldown")
-            || now < data.getLong(DATA_PREFIX + "moth_next_search")) {
-            return;
-        }
-        data.putLong(DATA_PREFIX + "moth_next_search", now + 20L);
-        if (moth.getRandom().nextFloat() >= 0.5F) {
-            return;
-        }
-        BlockPos light = findNearbyMothLight(moth.level(), moth.blockPosition(), 12, 6);
-        if (light == null) {
-            return;
-        }
-        double x = light.getX() + 0.5D;
-        double y = light.getY() + 1.5D;
-        double z = light.getZ() + 0.5D;
-        if (moth.distanceToSqr(x, y, z) > 2.25D) {
-            moth.getNavigation().moveTo(x, y, z, 1.0D);
-            return;
-        }
-        if (!hasMothHoverSpace(moth.level(), light)) {
-            data.putLong(DATA_PREFIX + "moth_cooldown", now + 100 + moth.getRandom().nextInt(101));
-            return;
-        }
-        double radius = hasMothOrbitSpace(moth.level(), light) ? 0.85D : 0.0D;
-        data.putLong(DATA_PREFIX + "moth_light_pos", light.asLong());
-        data.putLong(DATA_PREFIX + "moth_orbit_end", now + 160 + moth.getRandom().nextInt(161));
-        data.putDouble(DATA_PREFIX + "moth_orbit_x", x);
-        data.putDouble(DATA_PREFIX + "moth_orbit_y", y);
-        data.putDouble(DATA_PREFIX + "moth_orbit_z", z);
-        data.putDouble(DATA_PREFIX + "moth_orbit_radius", radius);
-        data.putDouble(DATA_PREFIX + "moth_orbit_angle", moth.getRandom().nextDouble() * Math.PI * 2.0D);
-        moth.getNavigation().stop();
-    }
 
-    private static BlockPos findNearbyMothLight(Level level, BlockPos origin, int radius, int verticalRadius) {
-        BlockPos best = null;
-        double bestDistance = Double.MAX_VALUE;
-        for (int dy = -verticalRadius; dy <= verticalRadius; dy++) {
-            for (int dx = -radius; dx <= radius; dx++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    BlockPos pos = origin.offset(dx, dy, dz);
-                    if (!isMothLight(level, pos)) {
-                        continue;
-                    }
-                    double distance = pos.distSqr(origin);
-                    if (distance < bestDistance) {
-                        bestDistance = distance;
-                        best = pos;
-                    }
-                }
-            }
-        }
-        return best;
-    }
 
-    private static boolean isMothLight(Level level, BlockPos pos) {
-        if (!level.isLoaded(pos)) {
-            return false;
-        }
-        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
-        return id != null && MOTHLIGHTS.contains(id.toString());
-    }
 
-    private static boolean hasMothHoverSpace(Level level, BlockPos light) {
-        BlockPos above = light.above();
-        return level.isLoaded(above) && level.getBlockState(above).isAir();
-    }
 
-    private static boolean hasMothOrbitSpace(Level level, BlockPos light) {
-        BlockPos above = light.above();
-        if (!hasMothHoverSpace(level, light)) {
-            return false;
-        }
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                if (dx == 0 && dz == 0) {
-                    continue;
-                }
-                BlockPos side = above.offset(dx, 0, dz);
-                if (!level.isLoaded(side) || !level.getBlockState(side).isAir()) {
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
 
-    private static void clearMothOrbit(NaturalistMob moth) {
-        CompoundTag data = moth.getPersistentData();
-        for (String key : List.of("orbit_end", "orbit_x", "orbit_y", "orbit_z", "orbit_radius", "orbit_angle", "light_pos")) {
-            data.remove(DATA_PREFIX + "moth_" + key);
-        }
-        moth.getNavigation().stop();
-    }
 
     private static SoundEvent sound(String path) {
         ResourceLocation id = new ResourceLocation(NBPort.MOD_ID, path);
         return BuiltInRegistries.SOUND_EVENT.getOptional(id).orElse(null);
     }
 
-    private record PendingJellySplit(long dueTick, BlockPos position, int childSize) {}
 }
