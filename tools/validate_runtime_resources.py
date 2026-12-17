@@ -113,6 +113,65 @@ def collect_blockstate_models(value, source):
             collect_blockstate_models(child, source)
 
 
+def validate_int_provider(value, context):
+    if isinstance(value, int) and not isinstance(value, bool):
+        return
+    if not isinstance(value, dict) or value.get("type") != "minecraft:uniform":
+        fail(context + " must be an integer or a supported IntProvider object")
+        return
+    bounds = value.get("value")
+    if not isinstance(bounds, dict):
+        fail(context + ".value must be an object with min_inclusive and max_inclusive")
+        return
+    minimum = bounds.get("min_inclusive")
+    maximum = bounds.get("max_inclusive")
+    if (
+        isinstance(minimum, bool) or not isinstance(minimum, int)
+        or isinstance(maximum, bool) or not isinstance(maximum, int)
+        or minimum > maximum
+    ):
+        fail(context + ".value has invalid uniform integer bounds")
+
+
+def validate_placement_modifiers(placement, context):
+    if not isinstance(placement, list):
+        fail(context + " must be an array")
+        return
+    for index, modifier in enumerate(placement):
+        modifier_context = context + "[" + str(index) + "]"
+        if not isinstance(modifier, dict):
+            fail(modifier_context + " must be an object")
+            continue
+        modifier_type = modifier.get("type")
+        if modifier_type == "minecraft:count":
+            validate_int_provider(modifier.get("count"), modifier_context + ".count")
+        elif modifier_type == "minecraft:random_offset":
+            validate_int_provider(modifier.get("xz_spread"), modifier_context + ".xz_spread")
+            validate_int_provider(modifier.get("y_spread"), modifier_context + ".y_spread")
+        elif modifier_type == "nbport:bedrock_scatter":
+            validate_int_provider(modifier.get("iterations"), modifier_context + ".iterations")
+            if modifier.get("coordinate_eval_order") not in {"xyz", "xzy", "yxz", "yzx", "zxy", "zyx"}:
+                fail(modifier_context + " has an invalid coordinate_eval_order")
+            for axis_name in ("x", "y", "z"):
+                axis = modifier.get(axis_name)
+                if not isinstance(axis, dict):
+                    fail(modifier_context + "." + axis_name + " must be an object")
+                    continue
+                if axis.get("distribution") not in {
+                    "fixed", "uniform", "uniform_inclusive", "gaussian",
+                    "inverse_gaussian", "triangle", "fixed_grid",
+                    "jittered_grid", "heightmap"
+                }:
+                    fail(modifier_context + "." + axis_name + " has an unsupported distribution")
+                minimum = axis.get("min")
+                maximum = axis.get("max")
+                if (
+                    isinstance(minimum, bool) or not isinstance(minimum, int)
+                    or isinstance(maximum, bool) or not isinstance(maximum, int)
+                    or minimum > maximum
+                ):
+                    fail(modifier_context + "." + axis_name + " has invalid coordinate bounds")
+
 def validate_inline_feature(feature, context):
     if not isinstance(feature, dict):
         fail(f"{context} must contain an inline configured-feature object, not a registry-name string")
@@ -136,8 +195,10 @@ def validate_inline_feature(feature, context):
                 fail(f"{context}.config.{child_key}[{index}] must be a PlacedFeature object")
                 continue
             validate_inline_feature(child.get("feature"), f"{context}.config.{child_key}[{index}].feature")
-            if not isinstance(child.get("placement"), list):
-                fail(f"{context}.config.{child_key}[{index}].placement must be an array")
+            validate_placement_modifiers(
+                child.get("placement"),
+                context + ".config." + child_key + "[" + str(index) + "].placement"
+            )
     elif feature_type == "nbport:weighted_random_feature":
         children = configuration.get("features")
         if not isinstance(children, list) or not children:
@@ -152,8 +213,10 @@ def validate_inline_feature(feature, context):
                 fail(f"{context}.config.features[{index}].feature must be a PlacedFeature object")
                 continue
             validate_inline_feature(placed.get("feature"), f"{context}.config.features[{index}].feature.feature")
-            if not isinstance(placed.get("placement"), list):
-                fail(f"{context}.config.features[{index}].feature.placement must be an array")
+            validate_placement_modifiers(
+                placed.get("placement"),
+                context + ".config.features[" + str(index) + "].feature.placement"
+            )
             weight = child.get("weight")
             if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight) or weight <= 0:
                 fail(f"{context}.config.features[{index}] has an invalid weight")
@@ -293,8 +356,7 @@ def main():
                 namespace, feature_name = location(feature)
                 if namespace == "nbport" and not (configured_dir / (feature_name + ".json")).is_file():
                     fail(f"Placed feature {path.name} references missing configured feature {feature}")
-            if not isinstance(placed.get("placement"), list):
-                fail(f"Placed feature {path.name} must contain a placement array")
+            validate_placement_modifiers(placed.get("placement"), "Placed feature " + path.name + ".placement")
         except Exception as error:
             fail(f"Invalid placed feature {path.relative_to(RES)}: {error}")
 
