@@ -75,6 +75,58 @@ jobs:
             build/generated/resources/port/data/nbport/nbport_entity_conversion_report.json
       - name: Build Forge mod
         run: gradle build --no-daemon
+      - name: Verify dedicated server startup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $runDirectory = Join-Path $env:GITHUB_WORKSPACE "run"
+          New-Item -ItemType Directory -Force $runDirectory | Out-Null
+          Set-Content -Path (Join-Path $runDirectory "eula.txt") -Value "eula=true" -Encoding ascii
+          Set-Content -Path (Join-Path $runDirectory "server.properties") -Value @(
+            "online-mode=false",
+            "server-port=25566",
+            "level-name=nbport_ci_smoke",
+            "view-distance=2",
+            "simulation-distance=2",
+            "spawn-protection=0"
+          ) -Encoding ascii
+          $logPath = Join-Path $runDirectory "logs/latest.log"
+          if (Test-Path $logPath) { Remove-Item $logPath -Force }
+          $stdout = Join-Path $runDirectory "ci-server-stdout.log"
+          $stderr = Join-Path $runDirectory "ci-server-stderr.log"
+          $server = Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", "gradle runServer --no-daemon") -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden
+          $deadline = (Get-Date).AddMinutes(4)
+          $ready = $false
+          try {
+            while ((Get-Date) -lt $deadline) {
+              $log = if (Test-Path $logPath) { Get-Content $logPath -Raw } else { "" }
+              if ($log.Contains("Done (")) {
+                $ready = $true
+                break
+              }
+              if ($log -match "Mod Loading has failed|Registry is already frozen|Exception in server thread|Failed to load registries") {
+                throw ("Dedicated server startup reported a loading failure:" + [Environment]::NewLine + $log)
+              }
+              if ($server.HasExited) {
+                $exitCode = $server.ExitCode
+                $outText = if (Test-Path $stdout) { Get-Content $stdout -Raw } else { "" }
+                $errText = if (Test-Path $stderr) { Get-Content $stderr -Raw } else { "" }
+                throw ("Dedicated server exited before reaching readiness (exit " + $exitCode + ")." + [Environment]::NewLine + $outText + [Environment]::NewLine + $errText + [Environment]::NewLine + $log)
+              }
+              Start-Sleep -Seconds 2
+            }
+            if (-not $ready) {
+              $log = if (Test-Path $logPath) { Get-Content $logPath -Raw } else { "" }
+              throw ("Dedicated server did not reach the ready state within four minutes." + [Environment]::NewLine + $log)
+            }
+            Write-Host "Dedicated server reached Done: mod loading and registry bootstrap completed."
+          }
+          finally {
+            if (-not $server.HasExited) {
+              & taskkill.exe /PID $server.Id /T /F | Out-Null
+              Wait-Process -Id $server.Id -Timeout 20 -ErrorAction SilentlyContinue
+            }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: naturalist-biomes-forge-1.20.1
