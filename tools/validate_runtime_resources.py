@@ -172,6 +172,153 @@ def validate_placement_modifiers(placement, context):
                 ):
                     fail(modifier_context + "." + axis_name + " has invalid coordinate bounds")
 
+LOOT_FUNCTIONS_1201 = {
+    "minecraft:set_count",
+    "minecraft:looting_enchant",
+    "minecraft:furnace_smelt"
+}
+LOOT_CONDITIONS_1201 = {
+    "minecraft:random_chance",
+    "minecraft:killed_by_player",
+    "minecraft:entity_properties"
+}
+
+
+def collect_registered_custom_items():
+    source_bp = ROOT / "nb_extracted/Naturalist Biomes Add-On BP"
+    registered = set()
+    for folder, pattern, root_key in (
+        ("blocks", "*.block.json", "minecraft:block"),
+        ("items", "*.item.json", "minecraft:item")
+    ):
+        for path in sorted((source_bp / folder).rglob(pattern)):
+            try:
+                document = load(path)
+                identifier = document.get(root_key, {}).get("description", {}).get("identifier")
+                if not isinstance(identifier, str) or ":" not in identifier:
+                    continue
+                namespace, item_path = identifier.split(":", 1)
+                if namespace != "sf_biomes":
+                    continue
+                if folder == "items" and is_excluded_non_mob_item(item_path):
+                    continue
+                registered.add("nbport:" + item_path)
+            except Exception as error:
+                fail("Could not inspect source custom item " + str(path.relative_to(ROOT)) + ": " + str(error))
+
+    registered.update({
+        "nbport:coelacanth_bucket",
+        "nbport:silverside_bucket",
+        "nbport:bucket_jelly",
+        "nbport:bucket_jelly_small",
+        "nbport:bucket_jelly_large"
+    })
+    entities_path = DATA / "port_entities.json"
+    if entities_path.is_file():
+        try:
+            entity_data = load(entities_path)
+            for entity in entity_data.get("entities", []):
+                if isinstance(entity, dict) and entity.get("spawn_egg") is True and isinstance(entity.get("id"), str):
+                    registered.add("nbport:" + entity["id"] + "_spawn_egg")
+        except Exception as error:
+            fail("Could not inspect generated entity items: " + str(error))
+    return registered
+
+
+def validate_loot_number_provider(value, context):
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+        return
+    if not isinstance(value, dict) or value.get("type") != "minecraft:uniform":
+        fail(context + " is not a supported Minecraft 1.20.1 loot number provider")
+        return
+    minimum = value.get("min")
+    maximum = value.get("max")
+    if (
+        isinstance(minimum, bool) or not isinstance(minimum, (int, float))
+        or isinstance(maximum, bool) or not isinstance(maximum, (int, float))
+        or not math.isfinite(minimum) or not math.isfinite(maximum)
+        or minimum > maximum
+    ):
+        fail(context + " has invalid uniform bounds")
+
+
+def validate_loot_condition(condition, context):
+    if not isinstance(condition, dict):
+        fail(context + " must be an object")
+        return
+    kind = condition.get("condition")
+    if kind not in LOOT_CONDITIONS_1201:
+        fail(context + " uses unsupported Minecraft 1.20.1 loot condition " + str(kind))
+    elif kind == "minecraft:random_chance":
+        chance = condition.get("chance")
+        if isinstance(chance, bool) or not isinstance(chance, (int, float)) or not math.isfinite(chance) or not 0 <= chance <= 1:
+            fail(context + " has an invalid random chance")
+    elif kind == "minecraft:entity_properties":
+        if condition.get("entity") != "this":
+            fail(context + " has an unsupported entity target")
+
+
+def validate_loot_table(path, registered_custom_items):
+    try:
+        table = load(path)
+    except Exception as error:
+        fail("Invalid loot table JSON " + str(path.relative_to(RES)) + ": " + str(error))
+        return
+    if not isinstance(table, dict) or table.get("type") not in {"minecraft:block", "minecraft:entity", "minecraft:generic"}:
+        fail("Loot table has an invalid type: " + str(path.relative_to(RES)))
+        return
+    pools = table.get("pools")
+    if not isinstance(pools, list) or not pools:
+        fail("Loot table has no pools: " + str(path.relative_to(RES)))
+        return
+    for pool_index, pool in enumerate(pools):
+        pool_context = str(path.relative_to(RES)) + ".pools[" + str(pool_index) + "]"
+        if not isinstance(pool, dict):
+            fail(pool_context + " must be an object")
+            continue
+        validate_loot_number_provider(pool.get("rolls", 1), pool_context + ".rolls")
+        for condition_index, item in enumerate(pool.get("conditions", [])):
+            validate_loot_condition(item, pool_context + ".conditions[" + str(condition_index) + "]")
+        entries = pool.get("entries")
+        if not isinstance(entries, list) or not entries:
+            fail(pool_context + " has no entries")
+            continue
+        for entry_index, entry in enumerate(entries):
+            entry_context = pool_context + ".entries[" + str(entry_index) + "]"
+            if not isinstance(entry, dict):
+                fail(entry_context + " must be an object")
+                continue
+            entry_type = entry.get("type")
+            if entry_type == "minecraft:item":
+                item_name = entry.get("name")
+                namespace, item_path = location(item_name, "minecraft")
+                if namespace is None:
+                    fail(entry_context + " has an invalid item resource location: " + str(item_name))
+                elif namespace == "nbport" and "nbport:" + item_path not in registered_custom_items:
+                    fail(entry_context + " references an unregistered custom item: " + str(item_name))
+            elif entry_type != "minecraft:empty":
+                fail(entry_context + " uses unsupported Minecraft 1.20.1 loot entry type " + str(entry_type))
+            for condition_index, item in enumerate(entry.get("conditions", [])):
+                validate_loot_condition(item, entry_context + ".conditions[" + str(condition_index) + "]")
+            for function_index, function in enumerate(entry.get("functions", [])):
+                function_context = entry_context + ".functions[" + str(function_index) + "]"
+                if not isinstance(function, dict):
+                    fail(function_context + " must be an object")
+                    continue
+                kind = function.get("function")
+                if kind not in LOOT_FUNCTIONS_1201:
+                    fail(function_context + " uses unsupported Minecraft 1.20.1 loot function " + str(kind))
+                    continue
+                if kind in {"minecraft:set_count", "minecraft:looting_enchant"}:
+                    validate_loot_number_provider(function.get("count", 1), function_context + ".count")
+                if kind == "minecraft:looting_enchant":
+                    limit = function.get("limit", 0)
+                    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 0:
+                        fail(function_context + " has an invalid looting limit")
+                for condition_index, item in enumerate(function.get("conditions", [])):
+                    validate_loot_condition(item, function_context + ".conditions[" + str(condition_index) + "]")
+
+
 def validate_inline_feature(feature, context):
     if not isinstance(feature, dict):
         fail(f"{context} must contain an inline configured-feature object, not a registry-name string")
@@ -359,6 +506,13 @@ def main():
             validate_placement_modifiers(placed.get("placement"), "Placed feature " + path.name + ".placement")
         except Exception as error:
             fail(f"Invalid placed feature {path.relative_to(RES)}: {error}")
+
+    loot_dir = DATA / "loot_tables"
+    loot_files = sorted(loot_dir.rglob("*.json")) if loot_dir.is_dir() else []
+    counts["loot_tables"] = len(loot_files)
+    registered_custom_items = collect_registered_custom_items()
+    for loot_path in loot_files:
+        validate_loot_table(loot_path, registered_custom_items)
 
     biome_dir = DATA / "worldgen/biome"
     biome_files = sorted(biome_dir.glob("*.json"))
