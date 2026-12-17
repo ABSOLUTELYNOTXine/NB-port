@@ -153,9 +153,9 @@ def extract_compound_return(expression):
             pairs.append((opening, index))
     for opening, closing in sorted(pairs):
         statements = split_molang_statements(expression[opening + 1:closing])
-        if len(statements) < 2 or not re.match(r"^return\\b", statements[-1], re.IGNORECASE):
+        if len(statements) < 2 or not re.match(r"^return\b", statements[-1], re.IGNORECASE):
             continue
-        returned = re.sub(r"^return\\s+", "", statements[-1], count=1, flags=re.IGNORECASE).strip()
+        returned = re.sub(r"^return\s+", "", statements[-1], count=1, flags=re.IGNORECASE).strip()
         if not returned:
             continue
         replacement = "(" + returned + ")"
@@ -242,7 +242,7 @@ def normalize_molang_expression(expression):
     changes = 0
 
     nullish_pattern = re.compile(
-        r"\\b((?:v|q|t|c)\\.[A-Za-z_][A-Za-z0-9_.]*)\\s*\\?\\?\\s*(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))"
+        r"\b((?:v|q|t|c)\.[A-Za-z_][A-Za-z0-9_.]*)\s*\?\?\s*(-?(?:\d+(?:\.\d*)?|\.\d+))"
     )
 
     def replace_nullish(match):
