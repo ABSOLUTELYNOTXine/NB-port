@@ -131,7 +131,7 @@ tasks.named("processResources").configure {
         "sticky_hand", "sticky_hand_green", "sticky_hand_orange", "sticky_hand_purple",
         "sticky_hand_red", "sticky_tendril"
     ].each { itemId ->
-        exclude "assets/nbport/textures/sf/biomes/items/\u0024{itemId}.png"
+        exclude "assets/nbport/textures/sf/biomes/items/" + itemId + ".png"
     }
     exclude "assets/nbport/sounds/sf/biomes/binoculars/**"
     exclude "assets/nbport/sounds/sf/biomes/ink_blaster/**"
