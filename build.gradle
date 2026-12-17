@@ -120,7 +120,11 @@ tasks.named("compileJava").configure {
 }
 
 tasks.named("processResources").configure {
-    dependsOn "generateBiomePort", "generateAssetsPort", "generateRecipesPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort", "auditScriptPort", "generateEntitiesPort", "generateSpawnsPort"
+    dependsOn "generateBiomePort", "generateAssetsPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort", "generateEntitiesPort", "generateSpawnsPort"
+    exclude "assets/nbport/textures/sf/biomes/0_book/**"
+    exclude "assets/nbport/textures/sf/biomes/items/**"
+    exclude "assets/nbport/textures/sf/biomes/entity/attachable/**"
+    exclude "assets/nbport/textures/sf/biomes/particle/godrays.png"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
