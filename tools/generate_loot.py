@@ -4,6 +4,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BP = ROOT / "nb_extracted/Naturalist Biomes Add-On BP"
 OUT = ROOT / "build/generated/resources/port/data/nbport/loot_tables"
+JAVA_ITEM_ALIASES = {
+    "minecraft:muttonRaw": "minecraft:mutton"
+}
 
 
 def read(path):
@@ -17,7 +20,8 @@ def item_id(value):
     if ":" not in value:
         return value
     ns, path = value.split(":", 1)
-    return "nbport:" + path if ns == "sf_biomes" else value
+    normalized = "nbport:" + path if ns == "sf_biomes" else value
+    return JAVA_ITEM_ALIASES.get(normalized, normalized)
 
 
 def number_provider(value):
@@ -48,12 +52,22 @@ def function(value):
         return None
     kind = value.get("function")
     if kind == "set_count":
-        return {"function":"minecraft:set_count","count":number_provider(value.get("count",1))}
-    if kind == "looting_enchant":
-        return {"function":"minecraft:enchanted_count_increase","amount":number_provider(value.get("count",1)),"limit":0}
-    if kind == "furnace_smelt":
-        return {"function":"minecraft:furnace_smelt"}
-    return None
+        result = {"function":"minecraft:set_count","count":number_provider(value.get("count",1))}
+    elif kind == "looting_enchant":
+        result = {
+            "function":"minecraft:looting_enchant",
+            "count":number_provider(value.get("count",1)),
+            "limit":value.get("limit",0)
+        }
+    elif kind == "furnace_smelt":
+        result = {"function":"minecraft:furnace_smelt"}
+    else:
+        return None
+
+    conditions = [c for c in (condition(x) for x in value.get("conditions",[])) if c]
+    if conditions:
+        result["conditions"] = conditions
+    return result
 
 
 def entry(value):
@@ -118,8 +132,6 @@ def java_table_path(source_path, is_referenced):
     if rel.startswith("sf/biomes/"):
         rel = rel[len("sf/biomes/"):]
     rel = rel.removesuffix(".loot.json").removesuffix(".json")
-    if not is_referenced:
-        rel = "legacy/" + rel
     return rel + ".json"
 
 
@@ -127,8 +139,17 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     referenced = collect_referenced_tables()
     converted, skipped, written = 0, [], {}
-    for path in sorted((BP / "loot_tables").rglob("*.json")):
+    source_paths = sorted((BP / "loot_tables").rglob("*.json"))
+    for path in source_paths:
         try:
+            source_relative = path.relative_to(BP / "loot_tables").as_posix()
+            if source_relative not in referenced:
+                skipped.append({
+                    "source":path.relative_to(BP).as_posix(),
+                    "reason":"unreferenced source table; retained in the original Behavior Pack archive and excluded from the runtime datapack"
+                })
+                continue
+
             source = read(path)
             pools = []
             for pool in source.get("pools", []):
@@ -143,9 +164,7 @@ def main():
             if not pools:
                 skipped.append({"source":path.relative_to(BP).as_posix(),"reason":"no supported loot entries"})
                 continue
-            source_relative = path.relative_to(BP / "loot_tables").as_posix()
-            is_referenced = source_relative in referenced
-            rel = java_table_path(path, is_referenced)
+            rel = java_table_path(path, True)
             if rel.startswith("blocks/"):
                 table_type = "minecraft:block"
             elif rel.startswith("entities/"):
@@ -162,7 +181,19 @@ def main():
             converted += 1
         except Exception as error:
             skipped.append({"source":path.relative_to(BP).as_posix(),"reason":str(error)})
-    report = {"converted":converted,"referenced_source_tables":len(referenced),"legacy_tables_preserved":sum(1 for source in written.values() if (BP/"loot_tables"/source).exists() and source not in referenced),"skipped_count":len(skipped),"skipped":skipped}
+    unreferenced_count = sum(
+        1 for path in source_paths
+        if path.relative_to(BP / "loot_tables").as_posix() not in referenced
+    )
+    report = {
+        "source_tables":len(source_paths),
+        "referenced_source_tables":len(referenced),
+        "converted_runtime_tables":converted,
+        "unreferenced_tables_excluded_from_runtime":unreferenced_count,
+        "legacy_tables_preserved_in_source_archive":unreferenced_count,
+        "skipped_count":len(skipped),
+        "skipped":skipped
+    }
     report_path = ROOT / "build/generated/resources/port/nbport_loot_conversion_report.json"
     report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(f"Loot tables converted: {converted}; manual translation required: {len(skipped)}")
