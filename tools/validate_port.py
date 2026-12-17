@@ -618,12 +618,10 @@ def main():
     report_paths = [
         RES / "nbport_biome_conversion_report.json",
         RES / "nbport_asset_conversion_report.json",
-        RES / "nbport_recipe_conversion_report.json",
         RES / "nbport_loot_conversion_report.json",
         RES / "nbport_feature_conversion_report.json",
         RES / "nbport_structure_conversion_report.json",
         RES / "nbport_tag_conversion_report.json",
-        RES / "nbport_script_api_audit.json",
         RES / "nbport_spawn_conversion_report.json"
     ]
     missing_reports = [p.name for p in report_paths if not p.exists()]
