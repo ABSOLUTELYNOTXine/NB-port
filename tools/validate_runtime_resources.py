@@ -3,6 +3,8 @@ import math
 import re
 from pathlib import Path
 
+from port_scope import is_excluded_non_mob_item, is_excluded_texture_path
+
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "build/generated/resources/port"
 ASSETS = RES / "assets/nbport"
@@ -163,6 +165,19 @@ def main():
     for path in model_files:
         validate_model_file(path)
     counts["models"] = len(model_files)
+
+    item_model_root = ASSETS / "models/item"
+    if item_model_root.is_dir():
+        for path in item_model_root.rglob("*.json"):
+            item_id = path.relative_to(item_model_root).as_posix().removesuffix(".json")
+            if is_excluded_non_mob_item(item_id):
+                fail(f"Out-of-scope utility item model was generated: {item_id}")
+
+    texture_root = ASSETS / "textures"
+    if texture_root.is_dir():
+        for path in texture_root.rglob("*.png"):
+            if is_excluded_texture_path(path.relative_to(texture_root)):
+                fail(f"Out-of-scope utility or excluded effect texture was copied: {path.relative_to(texture_root)}")
     counts["blockstates"] = len(blockstate_files)
 
     for path in blockstate_files:
@@ -202,6 +217,8 @@ def main():
         for event, definition in sound_data.items():
             if ":" in event:
                 fail(f"Sound event key must not include a namespace inside sounds.json: {event}")
+            if not re.fullmatch(r"[a-z0-9_./-]+", event):
+                fail(f"Invalid SoundEvent resource location path: {event}")
             entries = definition.get("sounds", []) if isinstance(definition, dict) else []
             if not isinstance(entries, list) or not entries:
                 fail(f"Sound event has no sound entries: {event}")
@@ -238,6 +255,13 @@ def main():
                         or (numeric == "weight" and value <= 0)
                     ):
                         fail(f"Sound event {event} has invalid {numeric}: {value}")
+
+    sound_registry_java = ROOT / "build/generated/sources/port/java/dev/xine/nbport/registry/GeneratedNaturalistSounds.java"
+    if sound_registry_java.is_file():
+        java_source = sound_registry_java.read_text(encoding="utf-8")
+        for event_path in re.findall(r'SOUND_EVENTS\.register\("([^"]+)"', java_source):
+            if not re.fullmatch(r"[a-z0-9_./-]+", event_path):
+                fail(f"Generated SoundEvent registry contains an invalid ID: {event_path}")
 
     configured_dir = DATA / "worldgen/configured_feature"
     placed_dir = DATA / "worldgen/placed_feature"
