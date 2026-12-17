@@ -52,7 +52,7 @@ def is_excluded_texture_path(relative_path):
     if "items" in parts and relative_path.stem.lower() in EXCLUDED_NON_MOB_ITEMS:
         return True
     if "particle" in parts and relative_path.name.lower() in {
-        "godrays.png", "downrays.png", "underwater_rays.png"
+        "godrays.png", "downrays.png", "underwater_rays.png", "shooting_star opaque.png"
     }:
         return True
     return False

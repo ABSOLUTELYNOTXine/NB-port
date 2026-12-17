@@ -426,7 +426,8 @@ def rotation_variant(rotation):
 
 
 def write_texture_atlas():
-    write(OUT / "assets/nbport/atlases/blocks.json", {
+    atlas_root = OUT / "assets/minecraft/atlases"
+    write(atlas_root / "blocks.json", {
         "sources": [
             {
                 "type": "minecraft:directory",
@@ -440,6 +441,23 @@ def write_texture_atlas():
             }
         ]
     })
+    write(atlas_root / "particles.json", {
+        "sources": [
+            {
+                "type": "minecraft:directory",
+                "source": "sf/biomes/particle",
+                "prefix": "sf/biomes/particle/"
+            }
+        ]
+    })
+
+    legacy_atlas = OUT / "assets/nbport/atlases/blocks.json"
+    if legacy_atlas.is_file():
+        legacy_atlas.unlink()
+    try:
+        legacy_atlas.parent.rmdir()
+    except OSError:
+        pass
 
 
 def write_block_and_item_models(table, geometry_index):

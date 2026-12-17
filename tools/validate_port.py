@@ -1,6 +1,7 @@
 import gzip
 import json
 import math
+import re
 import struct
 from pathlib import Path
 
@@ -545,23 +546,49 @@ def main():
     if missing_sounds:
         errors.append(f"{len(missing_sounds)} generated sound references do not resolve to copied OGG assets")
 
-    atlas_path = RES / "assets/nbport/atlases/blocks.json"
-    check(atlas_path.is_file(), "Missing custom block atlas source registry assets/nbport/atlases/blocks.json", errors)
-    if atlas_path.is_file():
-        atlas = load(atlas_path)
-        atlas_sources = atlas.get("sources", [])
-        required_atlas_sources = {
+    atlas_root = RES / "assets/minecraft/atlases"
+    atlas_texture_root = RES / "assets/nbport/textures"
+    required_atlas_sources = {
+        "blocks": {
             ("sf/biomes/blocks", "sf/biomes/blocks/"),
             ("sf/biomes/items", "sf/biomes/items/")
+        },
+        "particles": {
+            ("sf/biomes/particle", "sf/biomes/particle/")
         }
+    }
+    for atlas_name, required_sources in required_atlas_sources.items():
+        atlas_path = atlas_root / (atlas_name + ".json")
+        check(atlas_path.is_file(),
+              f"Missing vanilla {atlas_name} atlas extension at assets/minecraft/atlases/{atlas_name}.json",
+              errors)
+        if not atlas_path.is_file():
+            continue
+        atlas = load(atlas_path)
+        atlas_sources = atlas.get("sources", [])
         actual_atlas_sources = {
             (source.get("source"), source.get("prefix"))
             for source in atlas_sources
             if isinstance(source, dict) and source.get("type") == "minecraft:directory"
         }
-        for source, prefix in required_atlas_sources:
+        for source, prefix in required_sources:
             check((source, prefix) in actual_atlas_sources,
-                  f"Custom block atlas is missing directory source {source} with prefix {prefix}", errors)
+                  f"Vanilla {atlas_name} atlas is missing directory source {source} with prefix {prefix}",
+                  errors)
+            source_dir = atlas_texture_root / source
+            source_textures = list(source_dir.rglob("*.png")) if source_dir.is_dir() else []
+            check(bool(source_textures),
+                  f"Vanilla {atlas_name} atlas source {source} contains no copied PNG files", errors)
+            for texture_path in source_textures:
+                sprite_path = texture_path.relative_to(atlas_texture_root).as_posix().removesuffix(".png")
+                check(bool(re.fullmatch(r"[a-z0-9_./-]+", sprite_path)),
+                      f"Atlas source {source} contains a texture path that is not a valid ResourceLocation: {sprite_path}",
+                      errors)
+
+    legacy_atlas = RES / "assets/nbport/atlases/blocks.json"
+    check(not legacy_atlas.exists(),
+          "The mod-namespaced blocks atlas is ignored by Minecraft's vanilla blocks atlas; remove it",
+          errors)
 
     model_root = RES / "assets/nbport/models"
     texture_root = RES / "assets/nbport/textures"
@@ -580,6 +607,9 @@ def main():
                     texture_file = texture_root / (texture_path + ".png")
                     check(texture_file.is_file(),
                           f"Model {model_path.relative_to(RES)} references missing texture {texture_id}", errors)
+                    check(texture_path.startswith(("sf/biomes/blocks/", "sf/biomes/items/")),
+                          f"Model {model_path.relative_to(RES)} references {texture_id} outside the configured vanilla blocks atlas sources",
+                          errors)
         parent = model.get("parent") if isinstance(model, dict) else None
         if isinstance(parent, str) and parent.startswith("nbport:"):
             parent_path = parent.split(":", 1)[1]
