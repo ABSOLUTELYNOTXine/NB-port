@@ -122,9 +122,19 @@ tasks.named("compileJava").configure {
 tasks.named("processResources").configure {
     dependsOn "generateBiomePort", "generateAssetsPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort", "generateEntitiesPort", "generateSpawnsPort"
     exclude "assets/nbport/textures/sf/biomes/0_book/**"
-    exclude "assets/nbport/textures/sf/biomes/items/**"
     exclude "assets/nbport/textures/sf/biomes/entity/attachable/**"
     exclude "assets/nbport/textures/sf/biomes/particle/godrays.png"
+    exclude "assets/nbport/textures/sf/biomes/particle/downrays.png"
+    exclude "assets/nbport/textures/sf/biomes/particle/underwater_rays.png"
+    [
+        "binoculars", "guide_book", "ink_blaster", "machete", "saber_tooth_dagger",
+        "sticky_hand", "sticky_hand_green", "sticky_hand_orange", "sticky_hand_purple",
+        "sticky_hand_red", "sticky_tendril"
+    ].each { itemId ->
+        exclude "assets/nbport/textures/sf/biomes/items/\u0024{itemId}.png"
+    }
+    exclude "assets/nbport/sounds/sf/biomes/binoculars/**"
+    exclude "assets/nbport/sounds/sf/biomes/ink_blaster/**"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 

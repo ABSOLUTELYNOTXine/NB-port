@@ -47,7 +47,9 @@ def is_excluded_sound_event(identifier):
 
 def is_excluded_texture_path(relative_path):
     parts = tuple(str(part).lower() for part in relative_path.parts)
-    if "0_book" in parts or "items" in parts or "attachable" in parts:
+    if "0_book" in parts or "attachable" in parts:
+        return True
+    if "items" in parts and relative_path.stem.lower() in EXCLUDED_NON_MOB_ITEMS:
         return True
     if "particle" in parts and relative_path.name.lower() in {
         "godrays.png", "downrays.png", "underwater_rays.png"

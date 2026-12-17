@@ -432,9 +432,15 @@ def write_texture_atlas():
                 "type": "minecraft:directory",
                 "source": "sf/biomes/blocks",
                 "prefix": "sf/biomes/blocks/"
+            },
+            {
+                "type": "minecraft:directory",
+                "source": "sf/biomes/items",
+                "prefix": "sf/biomes/items/"
             }
         ]
     })
+
 
 def write_block_and_item_models(table, geometry_index):
     blocks = block_docs()
@@ -687,7 +693,7 @@ def main():
     lang = write_language()
     report = {
         "block_models": blocks, "standalone_item_models": items,
-        "texture_atlas_sources": ["sf/biomes/blocks"],
+        "texture_atlas_sources": ["sf/biomes/blocks", "sf/biomes/items"],
         "sound_events": sounds, "registered_sound_events": registered_sounds, "sound_references": refs,
         "missing_sound_references": missing, "language_entries": lang,
         "render_layers": {k: len(v) for k, v in layers.items()},
