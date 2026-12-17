@@ -3,6 +3,8 @@ import re
 import shutil
 from pathlib import Path
 
+from port_scope import is_excluded_texture_path
+
 ROOT = Path(__file__).resolve().parents[1]
 BP = ROOT / "nb_extracted" / "Naturalist Biomes Add-On BP"
 RP = ROOT / "nb_extracted" / "Naturalist Biomes Add-On RP"
