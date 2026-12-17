@@ -932,6 +932,8 @@ def copy_entity_textures():
     copied = 0
     for source_path in sorted(source_root.rglob("*.png")):
         relative = source_path.relative_to(source_root)
+        if is_excluded_texture_path(relative):
+            continue
         destination = output_root / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_path, destination)
