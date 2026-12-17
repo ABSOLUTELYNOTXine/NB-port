@@ -557,6 +557,11 @@ def main():
             ("sf/biomes/particle", "sf/biomes/particle/")
         }
     }
+    required_single_sources = {
+        "blocks": {
+            ("nbport:sf/biomes/blank", "nbport:sf/biomes/blank")
+        }
+    }
     for atlas_name, required_sources in required_atlas_sources.items():
         atlas_path = atlas_root / (atlas_name + ".json")
         check(atlas_path.is_file(),
@@ -585,6 +590,19 @@ def main():
                       f"Atlas source {source} contains a texture path that is not a valid ResourceLocation: {sprite_path}",
                       errors)
 
+        actual_single_sources = {
+            (source.get("resource"), source.get("sprite"))
+            for source in atlas_sources
+            if isinstance(source, dict) and source.get("type") == "minecraft:single"
+        }
+        for resource, sprite in required_single_sources.get(atlas_name, set()):
+            check((resource, sprite) in actual_single_sources,
+                  f"Vanilla {atlas_name} atlas is missing single texture source {resource}", errors)
+            resource_path = resource.split(":", 1)[-1]
+            check((atlas_texture_root / (resource_path + ".png")).is_file(),
+                  f"Vanilla {atlas_name} atlas single texture source {resource} does not resolve to a copied PNG",
+                  errors)
+
     legacy_atlas = RES / "assets/nbport/atlases/blocks.json"
     check(not legacy_atlas.exists(),
           "The mod-namespaced blocks atlas is ignored by Minecraft's vanilla blocks atlas; remove it",
@@ -607,9 +625,12 @@ def main():
                     texture_file = texture_root / (texture_path + ".png")
                     check(texture_file.is_file(),
                           f"Model {model_path.relative_to(RES)} references missing texture {texture_id}", errors)
-                    check(texture_path.startswith(("sf/biomes/blocks/", "sf/biomes/items/")),
-                          f"Model {model_path.relative_to(RES)} references {texture_id} outside the configured vanilla blocks atlas sources",
-                          errors)
+                    check(
+                        texture_path.startswith(("sf/biomes/blocks/", "sf/biomes/items/"))
+                        or texture_path == "sf/biomes/blank",
+                        f"Model {model_path.relative_to(RES)} references {texture_id} outside the configured vanilla blocks atlas sources",
+                        errors
+                    )
         parent = model.get("parent") if isinstance(model, dict) else None
         if isinstance(parent, str) and parent.startswith("nbport:"):
             parent_path = parent.split(":", 1)[1]

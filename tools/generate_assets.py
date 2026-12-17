@@ -438,6 +438,11 @@ def write_texture_atlas():
                 "type": "minecraft:directory",
                 "source": "sf/biomes/items",
                 "prefix": "sf/biomes/items/"
+            },
+            {
+                "type": "minecraft:single",
+                "resource": "nbport:sf/biomes/blank",
+                "sprite": "nbport:sf/biomes/blank"
             }
         ]
     })
