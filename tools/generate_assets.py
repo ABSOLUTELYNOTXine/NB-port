@@ -432,13 +432,9 @@ def write_texture_atlas():
                 "type": "minecraft:directory",
                 "source": "sf/biomes/blocks",
                 "prefix": "sf/biomes/blocks/"
-            },
-            {
-                "type": "minecraft:directory",
-                "source": "sf/biomes/items",
+            }
         ]
     })
-
 
 def write_block_and_item_models(table, geometry_index):
     blocks = block_docs()
