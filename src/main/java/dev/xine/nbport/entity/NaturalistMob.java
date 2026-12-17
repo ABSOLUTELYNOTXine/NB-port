@@ -381,9 +381,6 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if (definition == null || target == this || !target.isAlive()) {
             return false;
         }
-        if ("crocodile".equals(definition.id()) && !NaturalistSpeciesBehavior.isCrocodileHunting(this)) {
-            return false;
-        }
         if ("jelly".equals(definition.id()) && target instanceof Player
             && this.level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
             return false;
