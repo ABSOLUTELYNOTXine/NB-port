@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+from port_scope import is_excluded_non_mob_item
+
 ROOT = Path(__file__).resolve().parents[1]
 BP = ROOT / "nb_extracted" / "Naturalist Biomes Add-On BP"
 OUTPUT = ROOT / "build/generated/sources/port/java/dev/xine/nbport/registry/GeneratedContent.java"
