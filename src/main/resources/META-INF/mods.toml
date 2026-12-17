@@ -5,9 +5,9 @@ license="All Rights Reserved"
 [[mods]]
 modId="nbport"
 version="0.1.0"
-displayName="Naturalist Biomes"
+displayName="Dodo Bird"
 description='''
-A Java Edition port of Naturalist Biomes for Minecraft 1.20.1 Forge.
+A standalone Dodo Bird port for Minecraft 1.20.1.
 '''
 
 [[dependencies.nbport]]
@@ -22,13 +22,6 @@ modId="minecraft"
 mandatory=true
 versionRange="[1.20.1,1.20.2)"
 ordering="NONE"
-side="BOTH"
-
-[[dependencies.nbport]]
-modId="terrablender"
-mandatory=true
-versionRange="[3.0.1.11,)"
-ordering="AFTER"
 side="BOTH"
 
 [[dependencies.nbport]]

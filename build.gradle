@@ -6,7 +6,7 @@ group = "dev.xine.nbport"
 version = "0.1.0"
 
 base {
-    archivesName = "naturalist-biomes"
+    archivesName = "dodo-bird"
 }
 
 java {
@@ -17,7 +17,6 @@ java {
 
 minecraft {
     mappings channel: "official", version: "1.20.1"
-
     runs {
         configureEach {
             workingDirectory project.file("run")
@@ -39,19 +38,8 @@ minecraft {
     }
 }
 
-sourceSets.main.java.srcDir layout.buildDirectory.dir("generated/sources/port/java")
-sourceSets.main.resources.srcDir layout.buildDirectory.dir("generated/resources/port")
-
 repositories {
     maven { url = "https://maven.minecraftforge.net" }
-    maven { url = "https://jitpack.io" }
-    maven {
-        name = "Modrinth"
-        url = "https://api.modrinth.com/maven"
-        content {
-            includeGroup "maven.modrinth"
-        }
-    }
     maven {
         name = "GeckoLib"
         url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
@@ -64,87 +52,27 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:1.20.1-47.4.28"
-    implementation fg.deobf("maven.modrinth:kkmrDlKT:IfcgopfA")
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6")
-    implementation("com.eliotlash.mclib:mclib:20")
+    implementation "com.eliotlash.mclib:mclib:20"
 }
 
-def sourceTools = [
-    "generatePortRegistry": ["tools/generate_port.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/items"],
-    "generateBiomePort": ["tools/generate_biomes.py", "nb_extracted/Naturalist Biomes Add-On BP/biomes", "nb_extracted/Naturalist Biomes Add-On RP/biomes"],
-    "generateAssetsPort": ["tools/generate_assets.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/items", "nb_extracted/Naturalist Biomes Add-On RP/textures", "nb_extracted/Naturalist Biomes Add-On RP/models", "nb_extracted/Naturalist Biomes Add-On RP/sounds"],
-    "generateRecipesPort": ["tools/generate_recipes.py", "nb_extracted/Naturalist Biomes Add-On BP/recipes"],
-    "generateLootPort": ["tools/generate_loot.py", "nb_extracted/Naturalist Biomes Add-On BP/loot_tables"],
-    "generateFeaturesPort": ["tools/generate_features.py", "nb_extracted/Naturalist Biomes Add-On BP/features", "nb_extracted/Naturalist Biomes Add-On BP/feature_rules"],
-    "generateStructuresPort": ["tools/generate_structures.py", "nb_extracted/Naturalist Biomes Add-On BP/structures", "nb_extracted/Naturalist Biomes Add-On BP/blocks", "nb_extracted/Naturalist Biomes Add-On BP/features"],
-    "generateTagsPort": ["tools/generate_tags.py", "nb_extracted/Naturalist Biomes Add-On BP/blocks"],
-    "auditScriptPort": ["tools/audit_bedrock_script.py", "nb_extracted/Naturalist Biomes Add-On BP/scripts"],
-    "generateEntitiesPort": ["tools/generate_entities.py", "nb_extracted/Naturalist Biomes Add-On BP/entities", "nb_extracted/Naturalist Biomes Add-On RP/models/entity", "nb_extracted/Naturalist Biomes Add-On RP/animations/entity", "nb_extracted/Naturalist Biomes Add-On RP/entity"],
-    "generateSpawnsPort": ["tools/generate_spawns.py", "nb_extracted/Naturalist Biomes Add-On BP/scripts", "nb_extracted/Naturalist Biomes Add-On BP/entities"]
-]
+def generatedDodoResources = layout.buildDirectory.dir("generated/resources/dodo")
+sourceSets.main.resources.srcDir(generatedDodoResources)
 
-sourceTools.each { taskName, inputPaths ->
-    tasks.register(taskName, Exec) {
-        inputPaths.each { inputPath ->
-            if (inputPath.startsWith("tools/")) {
-                inputs.file(inputPath)
-            } else {
-                inputs.dir(inputPath)
-            }
-        }
-        commandLine "python", inputPaths[0]
+tasks.register("prepareDodoAnimation", Exec) {
+    inputs.file("tools/source/dodo_bird.rp_anim.json")
+    outputs.file(generatedDodoResources.map { it.file("assets/nbport/animations/entity/dodo_bird.animation.json") })
+    doFirst {
+        def output = generatedDodoResources.get().file("assets/nbport/animations/entity/dodo_bird.animation.json").asFile
+        output.parentFile.mkdirs()
+        commandLine "python", "tools/normalize_dodo_animation.py",
+            "tools/source/dodo_bird.rp_anim.json",
+            output.absolutePath
     }
-}
-
-tasks.named("generateSpawnsPort").configure {
-    dependsOn "generateEntitiesPort"
-}
-
-tasks.named("generateFeaturesPort").configure {
-    dependsOn "generateBiomePort", "generateStructuresPort"
-}
-
-tasks.register("compileMolangValidation", JavaCompile) {
-    source fileTree("tools/java") {
-        include "MolangValidation.java"
-    }
-    classpath = sourceSets.main.runtimeClasspath
-    destinationDirectory = layout.buildDirectory.dir("classes/java/molangValidation")
-    options.release = 17
-}
-
-tasks.register("validateMolang", JavaExec) {
-    dependsOn "compileMolangValidation", "generateEntitiesPort"
-    classpath = files(layout.buildDirectory.dir("classes/java/molangValidation")) + sourceSets.main.runtimeClasspath
-    mainClass = "dev.xine.nbport.validation.MolangValidation"
-    args layout.buildDirectory.dir("generated/resources/port/assets/nbport/animations/entity").get().asFile.absolutePath
-}
-
-tasks.named("check").configure {
-    dependsOn "validateMolang"
-}
-
-tasks.named("compileJava").configure {
-    dependsOn "generatePortRegistry", "generateBiomePort", "generateAssetsPort", "generateEntitiesPort", "generateSpawnsPort"
 }
 
 tasks.named("processResources").configure {
-    dependsOn "generateBiomePort", "generateAssetsPort", "generateLootPort", "generateFeaturesPort", "generateTagsPort", "generateEntitiesPort", "generateSpawnsPort"
-    exclude "assets/nbport/textures/sf/biomes/0_book/**"
-    exclude "assets/nbport/textures/sf/biomes/entity/attachable/**"
-    exclude "assets/nbport/textures/sf/biomes/particle/godrays.png"
-    exclude "assets/nbport/textures/sf/biomes/particle/downrays.png"
-    exclude "assets/nbport/textures/sf/biomes/particle/underwater_rays.png"
-    [
-        "binoculars", "guide_book", "ink_blaster", "machete", "saber_tooth_dagger",
-        "sticky_hand", "sticky_hand_green", "sticky_hand_orange", "sticky_hand_purple",
-        "sticky_hand_red", "sticky_tendril"
-    ].each { itemId ->
-        exclude "assets/nbport/textures/sf/biomes/items/" + itemId + ".png"
-    }
-    exclude "assets/nbport/sounds/sf/biomes/binoculars/**"
-    exclude "assets/nbport/sounds/sf/biomes/ink_blaster/**"
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    dependsOn "prepareDodoAnimation"
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -154,7 +82,7 @@ tasks.withType(JavaCompile).configureEach {
 jar {
     manifest {
         attributes([
-            "Specification-Title": "Naturalist Biomes",
+            "Specification-Title": "Dodo Bird",
             "Specification-Vendor": "Xine",
             "Specification-Version": "1",
             "Implementation-Title": project.name,

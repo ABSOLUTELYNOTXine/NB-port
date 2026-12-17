@@ -1,9 +1,0 @@
-{
-  "format_version": "1.8.0",
-  "animations": {
-    "animation.sf_biomes.player.molang_fixups": {
-      "loop": true,
-      "anim_time_update": "variable.first_person_item_rotation_factor = (variable.first_person_item_rotation_factor ?? 1.0); variable.melee_spear_equipped = (variable.melee_spear_equipped ?? 0.0); return query.anim_time + query.delta_time;"
-    }
-  }
-}

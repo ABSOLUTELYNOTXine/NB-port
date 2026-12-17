@@ -1,4 +1,4 @@
-name: Forge 1.20.1 Build
+name: Dodo Bird Forge 1.20.1 Build
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -7,11 +7,9 @@ concurrency:
 on:
   push:
     branches:
-      - main
       - port/forge-1.20.1
   pull_request:
     branches:
-      - main
       - port/forge-1.20.1
   workflow_dispatch:
 
@@ -33,130 +31,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.8"
-      - name: Generate source conversions
+      - name: Build Dodo Bird
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          python tools/generate_port.py
+          gradle build --no-daemon
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_biomes.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_assets.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_loot.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_structures.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_features.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_tags.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_entities.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/generate_spawns.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/validate_port.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/validate_runtime_resources.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Upload port conversion reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: naturalist-biomes-port-reports
-          if-no-files-found: warn
-          path: |
-            build/generated/resources/port/nbport_*_report.json
-            build/generated/resources/port/data/nbport/port_entities.json
-            build/generated/resources/port/data/nbport/nbport_entity_conversion_report.json
-      - name: Build Forge mod
-        run: gradle build --no-daemon
-      - name: Verify dedicated server startup
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          $runDirectory = Join-Path $env:GITHUB_WORKSPACE "run"
-          New-Item -ItemType Directory -Force $runDirectory | Out-Null
-          Set-Content -Path (Join-Path $runDirectory "eula.txt") -Value "eula=true" -Encoding ascii
-          Set-Content -Path (Join-Path $runDirectory "server.properties") -Value @(
-            "online-mode=false",
-            "server-port=25566",
-            "level-name=nbport_ci_smoke",
-            "view-distance=2",
-            "simulation-distance=2",
-            "spawn-protection=0"
-          ) -Encoding ascii
-          $logPath = Join-Path $runDirectory "logs/latest.log"
-          if (Test-Path $logPath) { Remove-Item $logPath -Force }
-          $stdout = Join-Path $runDirectory "ci-server-stdout.log"
-          $stderr = Join-Path $runDirectory "ci-server-stderr.log"
-          $diagnosticPath = Join-Path $runDirectory "ci-server-diagnostic.txt"
-          $server = $null
-          function Get-LogTail([string]$path, [int]$lineCount) {
-            if (Test-Path -LiteralPath $path) {
-              $tail = Get-Content -LiteralPath $path -Tail $lineCount -ErrorAction SilentlyContinue
-              if ($null -ne $tail) { return ($tail -join [Environment]::NewLine) }
-            }
-            return ""
-          }
-          function Save-SmokeDiagnostics {
-            $sections = @(
-              "=== latest.log: last 500 lines ===",
-              (Get-LogTail $logPath 500),
-              "=== stdout: last 100 lines ===",
-              (Get-LogTail $stdout 100),
-              "=== stderr: last 100 lines ===",
-              (Get-LogTail $stderr 100)
-            )
-            Set-Content -LiteralPath $diagnosticPath -Value ($sections -join [Environment]::NewLine) -Encoding utf8
-          }
-          try {
-            $server = Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", "gradle runServer --no-daemon") -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden
-            $deadline = (Get-Date).AddMinutes(8)
-            $ready = $false
-            while ((Get-Date) -lt $deadline) {
-              $tail = Get-LogTail $logPath 1500
-              if ($tail -match "/ERROR\]|\[ERROR\]") {
-                Save-SmokeDiagnostics
-                throw ("Dedicated server logged resource or runtime errors during startup." + [Environment]::NewLine + (Get-LogTail $logPath 160))
-              }
-              if ($tail -match "Mod Loading has failed|Registry is already frozen|Exception in server thread|Failed to load registries|ExceptionInInitializerError") {
-                Save-SmokeDiagnostics
-                throw ("Dedicated server startup reported a loading failure." + [Environment]::NewLine + (Get-LogTail $logPath 120))
-              }
-              if ($tail.Contains("Done (")) {
-                $ready = $true
-                break
-              }
-              if ($server.HasExited) {
-                $exitCode = $server.ExitCode
-                Save-SmokeDiagnostics
-                throw ("Dedicated server exited before reaching readiness (exit " + $exitCode + "). Last log lines:" + [Environment]::NewLine + (Get-LogTail $logPath 120) + [Environment]::NewLine + "STDERR:" + [Environment]::NewLine + (Get-LogTail $stderr 80))
-              }
-              Start-Sleep -Seconds 2
-            }
-            if (-not $ready) {
-              Save-SmokeDiagnostics
-              throw ("Dedicated server did not reach readiness within eight minutes. Last log lines:" + [Environment]::NewLine + (Get-LogTail $logPath 150) + [Environment]::NewLine + "STDERR:" + [Environment]::NewLine + (Get-LogTail $stderr 80))
-            }
-            Write-Host "Dedicated server reached Done: mod loading and registry bootstrap completed."
-            Save-SmokeDiagnostics
-          }
-          finally {
-            if ($null -ne $server -and -not $server.HasExited) {
-              & taskkill.exe /PID $server.Id /T /F | Out-Null
-              Wait-Process -Id $server.Id -Timeout 20 -ErrorAction SilentlyContinue
-            }
-          }
-      - name: Upload dedicated server smoke diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: naturalist-biomes-server-smoke-diagnostics
-          path: run/ci-server-diagnostic.txt
-          if-no-files-found: ignore
-          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
-          name: naturalist-biomes-forge-1.20.1
+          name: dodo-bird-forge-1.20.1
           path: build/libs/*.jar
+          if-no-files-found: error
