@@ -116,13 +116,17 @@ jobs:
             $ready = $false
             while ((Get-Date) -lt $deadline) {
               $tail = Get-LogTail $logPath 1500
-              if ($tail.Contains("Done (")) {
-                $ready = $true
-                break
+              if ($tail -match "/ERROR\]|\[ERROR\]") {
+                Save-SmokeDiagnostics
+                throw ("Dedicated server logged resource or runtime errors during startup." + [Environment]::NewLine + (Get-LogTail $logPath 160))
               }
               if ($tail -match "Mod Loading has failed|Registry is already frozen|Exception in server thread|Failed to load registries|ExceptionInInitializerError") {
                 Save-SmokeDiagnostics
                 throw ("Dedicated server startup reported a loading failure." + [Environment]::NewLine + (Get-LogTail $logPath 120))
+              }
+              if ($tail.Contains("Done (")) {
+                $ready = $true
+                break
               }
               if ($server.HasExited) {
                 $exitCode = $server.ExitCode
