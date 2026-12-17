@@ -25,7 +25,7 @@ public final class NBPort {
         GeneratedNaturalistEntities.register(modBus);
         GeneratedNaturalistSounds.register(modBus);
         PortFeatures.register(modBus);
-        PortPlacementModifiers.register();
+        PortPlacementModifiers.register(modBus);
         modBus.addListener(this::commonSetup);
     }
 

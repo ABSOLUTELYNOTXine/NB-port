@@ -109,6 +109,6 @@ public final class PortEnvironmentScanPlacement extends PlacementModifier {
 
     @Override
     public PlacementModifierType<?> type() {
-        return PortPlacementModifiers.ENVIRONMENT_SCAN;
+        return PortPlacementModifiers.ENVIRONMENT_SCAN.get();
     }
 }

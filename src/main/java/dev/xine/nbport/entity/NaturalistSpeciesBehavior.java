@@ -577,10 +577,12 @@ public final class NaturalistSpeciesBehavior {
         long now = tiger.level().getGameTime();
         long sleepUntil = data.getLong(DATA_PREFIX + "tiger_sleep_until");
         if (sleepUntil > now) {
+            tiger.setSourceSleeping(true);
             tiger.getNavigation().stop();
             tiger.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
             return;
         }
+        tiger.setSourceSleeping(false);
         if (sleepUntil != 0L) {
             data.remove(DATA_PREFIX + "tiger_sleep_until");
             tiger.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
@@ -592,6 +594,7 @@ public final class NaturalistSpeciesBehavior {
             int duration = 240 + tiger.getRandom().nextInt(241);
             data.putLong(DATA_PREFIX + "tiger_sleep_next", now + cooldown);
             data.putLong(DATA_PREFIX + "tiger_sleep_until", now + duration);
+            tiger.setSourceSleeping(true);
             tiger.getNavigation().stop();
             tiger.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0.0D);
             tiger.triggerAnim("movement", "sleep");

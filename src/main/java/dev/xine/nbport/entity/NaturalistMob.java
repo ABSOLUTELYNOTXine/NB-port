@@ -70,6 +70,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
     private static final EntityDataAccessor<String> HORN_VARIANT = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> TEMPERATE_VARIANT = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> SALAMANDER_FUELED = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> SOURCE_SLEEPING = SynchedEntityData.defineId(NaturalistMob.class, EntityDataSerializers.BOOLEAN);
 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final NaturalistMobDefinition definition;
@@ -121,6 +122,7 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         this.entityData.define(HORN_VARIANT, "straight");
         this.entityData.define(TEMPERATE_VARIANT, 0);
         this.entityData.define(SALAMANDER_FUELED, false);
+        this.entityData.define(SOURCE_SLEEPING, false);
     }
 
     public int getJellySize() {
@@ -168,6 +170,14 @@ public final class NaturalistMob extends Animal implements GeoEntity {
         if ("salamander".equals(this.definition.id())) {
             this.entityData.set(SALAMANDER_FUELED, fueled);
         }
+    }
+
+    public boolean isSourceSleeping() {
+        return this.entityData.get(SOURCE_SLEEPING);
+    }
+
+    public void setSourceSleeping(boolean sleeping) {
+        this.entityData.set(SOURCE_SLEEPING, sleeping);
     }
 
     public String getSourceTextureVariant() {

@@ -31,6 +31,6 @@ public final class PortRandomChancePlacement extends PlacementModifier {
 
     @Override
     public PlacementModifierType<?> type() {
-        return PortPlacementModifiers.RANDOM_CHANCE;
+        return PortPlacementModifiers.RANDOM_CHANCE.get();
     }
 }

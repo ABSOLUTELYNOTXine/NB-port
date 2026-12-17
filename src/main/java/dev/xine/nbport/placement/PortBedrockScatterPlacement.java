@@ -227,6 +227,6 @@ public final class PortBedrockScatterPlacement extends PlacementModifier {
 
     @Override
     public PlacementModifierType<?> type() {
-        return PortPlacementModifiers.BEDROCK_SCATTER;
+        return PortPlacementModifiers.BEDROCK_SCATTER.get();
     }
 }

@@ -241,6 +241,12 @@ def normalize_molang_expression(expression):
     rewritten = expression
     changes = 0
 
+    sleeping_property_pattern = re.compile(
+        r"\bquery\.property\(\s*(['\"])sf_biomes:sleeping\1\s*\)"
+    )
+    rewritten, property_changes = sleeping_property_pattern.subn("query.nbport_sleeping", rewritten)
+    changes += property_changes
+
     nullish_pattern = re.compile(
         r"\b((?:v|q|t|c)\.[A-Za-z_][A-Za-z0-9_.]*)\s*\?\?\s*(-?(?:\d+(?:\.\d*)?|\.\d+))"
     )
@@ -249,7 +255,10 @@ def normalize_molang_expression(expression):
         variable, default = match.group(1), match.group(2)
         if float(default) == 0:
             return variable
-        return "(" + variable + " == 0 ? " + default + " : " + variable + ")"
+        return (
+            "math.lerp(" + variable + ", " + default
+            + ", math.clamp(1 - math.abs(" + variable + ") * 1000000000000, 0, 1))"
+        )
 
     rewritten, nullish_changes = nullish_pattern.subn(replace_nullish, rewritten)
     changes += nullish_changes

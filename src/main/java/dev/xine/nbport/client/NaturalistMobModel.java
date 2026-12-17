@@ -5,6 +5,7 @@ import dev.xine.nbport.entity.NaturalistMob;
 import dev.xine.nbport.entity.NaturalistMobDefinition;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.core.molang.MolangParser;
 
 public final class NaturalistMobModel extends GeoModel<NaturalistMob> {
     @Override
@@ -54,5 +55,14 @@ public final class NaturalistMobModel extends GeoModel<NaturalistMob> {
     @Override
     public ResourceLocation getAnimationResource(NaturalistMob mob) {
         return new ResourceLocation(NBPort.MOD_ID, mob.getDefinition().animation());
+    }
+
+    @Override
+    public void applyMolangQueries(NaturalistMob mob, double animTime) {
+        super.applyMolangQueries(mob, animTime);
+        MolangParser.INSTANCE.setValue(
+            "query.nbport_sleeping",
+            () -> mob.isSourceSleeping() ? 1.0D : 0.0D
+        );
     }
 }
