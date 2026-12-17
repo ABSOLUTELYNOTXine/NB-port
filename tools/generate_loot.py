@@ -105,7 +105,7 @@ def entry(value):
                 0
             )
             if isinstance(metadata, bool) or not isinstance(metadata, int) or not 0 <= metadata < len(BEDROCK_WOOL_COLORS):
-                return None
+                raise ValueError("Unsupported legacy Bedrock wool data value: " + repr(metadata))
             name = "minecraft:" + BEDROCK_WOOL_COLORS[metadata] + "_wool"
         if not name:
             return None
