@@ -187,12 +187,17 @@ def main():
                 counts["spawn_egg_models"] += 1
 
     sounds_path = ASSETS / "sounds.json"
+    source_assets = ROOT / "src/main/resources/assets/nbport"
+    sound_roots = [ASSETS / "sounds", source_assets / "sounds"]
     if not sounds_path.is_file():
         fail("Missing generated assets/nbport/sounds.json")
     else:
         sound_data = load(sounds_path)
-        sound_files = {path.relative_to(ASSETS / "sounds").as_posix().removesuffix(".ogg")
-                       for path in (ASSETS / "sounds").rglob("*.ogg")}
+        sound_files = {
+            path.relative_to(sound_root).as_posix().removesuffix(".ogg")
+            for sound_root in sound_roots if sound_root.is_dir()
+            for path in sound_root.rglob("*.ogg")
+        }
         counts["sound_events"] = len(sound_data)
         for event, definition in sound_data.items():
             if ":" in event:
@@ -207,8 +212,12 @@ def main():
                     continue
                 namespace, sound_name = location(entry.get("name"))
                 if namespace == "nbport":
-                    sound_path = ASSETS / "sounds" / (sound_name + ".ogg")
-                    if sound_name not in sound_files or not sound_path.is_file():
+                    sound_path = next(
+                        (root / (sound_name + ".ogg") for root in sound_roots
+                         if (root / (sound_name + ".ogg")).is_file()),
+                        None
+                    )
+                    if sound_name not in sound_files or sound_path is None:
                         fail(f"Sound event {event} references missing OGG: {sound_name}")
                     else:
                         counts["sound_files"] += 1
@@ -216,9 +225,9 @@ def main():
                             with sound_path.open("rb") as stream:
                                 signature = stream.read(4)
                             if signature != b"OggS":
-                                fail(f"Sound file is not a valid OGG stream: {sound_path.relative_to(RES)}")
+                                fail(f"Sound file is not a valid OGG stream: {sound_path}")
                         except OSError as error:
-                            fail(f"Could not read sound file {sound_path.relative_to(RES)}: {error}")
+                            fail(f"Could not read sound file {sound_path}: {error}")
                 elif namespace is None:
                     fail(f"Sound event {event} has invalid sound location: {entry.get('name')}")
                 for numeric in ("volume", "pitch", "weight"):
