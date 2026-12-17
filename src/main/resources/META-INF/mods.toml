@@ -27,7 +27,7 @@ side="BOTH"
 [[dependencies.nbport]]
 modId="terrablender"
 mandatory=true
-versionRange="[3.0.0.167,)"
+versionRange="[3.0.1.11,)"
 ordering="AFTER"
 side="BOTH"
 
