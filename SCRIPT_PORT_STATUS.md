@@ -6,17 +6,12 @@ An automated source audit currently identifies approximately 348 named functions
 
 ## Behavior clusters identified in the original script
 
-- Rift portal lifecycle, charging, transitions, player locking/fades, safe landing and cleanup.
-- Guide book UI, navigation, animal and biome discovery records, progress, and redacted pages.
-- Binocular focusing, discovery progress and discovery effects.
-- Spawn configuration screens and custom spawn diagnostics/weighted herd spawning.
-- Ink blaster sessions, spraying, recoloring and held-item behavior.
 - Wisteria/leaf state transitions, tree variant inference, flowering and leaf drop rules.
 - Plant support/placement/break behavior, silk-touch/shears conditions and custom drops.
 - Woodpecker movement, perching, pecking and tree interactions.
 - Ambient systems: wind, rain, blizzard effects, fireflies/light blocks, geysers, hot springs, fountains and environmental sounds.
 - Entity lifecycle, damage/death, entity triggers and per-species behavior hooks.
-- Custom commands, item-bound commands, script-event routing and profiling/debug utilities.
+- Remaining mob and biome behavior hooks, including custom commands/events only where they directly implement an in-scope mob or biome effect.
 
 ## Java behavior already replaced
 
@@ -28,9 +23,7 @@ An automated source audit currently identifies approximately 348 named functions
 
 - Mob-specific state machines and interactions: rhino charge/stun/herd anger, salamander fuel/light-block lifecycle and taming, moth light seeking/orbiting, woodpecker perching/pecking, jelly size and land/water/hostility/bucket states, crocodile hunting/cooldown and amphibious transitions.
 - Exact baby/adult timing, all event-driven component-group transitions, variant changes, conditional damage, breeding details and custom target selectors.
-- Rift portal lifecycle, guide book screens/progress, binocular discovery state, spawn configuration UI and remaining custom item-use flows.
 - Forge event-bus subscribers for player, entity, block, weather and world lifecycle events; server tick scheduling for periodic behavior and timeouts.
-- Java screens/menus or interaction flows for Bedrock UI forms.
 - Server/client state synchronization for discovery progress, player camera/fade behavior and animations.
 - Complete render-controller and animation-controller behavior, Molang scripts, particles and per-species client effects.
 - Custom commands, item-bound commands, script-event routing and profiling/debug utilities.
