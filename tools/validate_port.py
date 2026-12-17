@@ -1,5 +1,6 @@
 import gzip
 import json
+import math
 import struct
 from pathlib import Path
 
@@ -184,6 +185,95 @@ def validate_java_structure(path):
     return {"size": size, "palette_size": palette_size, "block_count": block_count}
 
 
+def contains_null(value):
+    if value is None:
+        return True
+    if isinstance(value, dict):
+        return any(contains_null(child) for child in value.values())
+    if isinstance(value, list):
+        return any(contains_null(child) for child in value)
+    return False
+
+
+def validate_placed_feature(value, label, configured_dir, errors):
+    check(isinstance(value, dict), f"{label} must be a PlacedFeature object", errors)
+    if not isinstance(value, dict):
+        return
+    feature = value.get("feature")
+    check(isinstance(feature, str) and bool(feature),
+          f"{label} must contain a configured feature identifier", errors)
+    if isinstance(feature, str) and feature.startswith("nbport:"):
+        name = feature.split(":", 1)[1]
+        check((configured_dir / (name + ".json")).is_file(),
+              f"{label} refers to missing configured feature {feature}", errors)
+    placement = value.get("placement")
+    check(isinstance(placement, list), f"{label}.placement must be an array", errors)
+    if isinstance(placement, list):
+        for index, modifier in enumerate(placement):
+            modifier_label = f"{label}.placement[{index}]"
+            check(isinstance(modifier, dict), f"{modifier_label} must be an object", errors)
+            if isinstance(modifier, dict):
+                check(isinstance(modifier.get("type"), str) and bool(modifier.get("type")),
+                      f"{modifier_label} has no placement modifier type", errors)
+                check(not contains_null(modifier),
+                      f"{modifier_label} contains a null value that cannot be decoded", errors)
+
+
+def validate_configured_feature(path, configured_dir, errors):
+    data = load(path)
+    label = path.name
+    check(isinstance(data, dict), f"Configured feature {label} must be an object", errors)
+    if not isinstance(data, dict):
+        return
+    feature_type = data.get("type")
+    config = data.get("config")
+    check(isinstance(feature_type, str) and bool(feature_type),
+          f"Configured feature {label} has no feature type", errors)
+    check(isinstance(config, dict),
+          f"Configured feature {label} config must be an object", errors)
+    check(not contains_null(data),
+          f"Configured feature {label} contains a null value that cannot be decoded", errors)
+    if not isinstance(config, dict):
+        return
+
+    if feature_type in {"nbport:aggregate_feature", "nbport:sequence_feature"}:
+        field = "features" if feature_type == "nbport:aggregate_feature" else "steps"
+        entries = config.get(field)
+        check(isinstance(entries, list) and bool(entries),
+              f"Configured feature {label} must contain a non-empty {field} array", errors)
+        if isinstance(entries, list):
+            for index, entry in enumerate(entries):
+                validate_placed_feature(entry, f"Configured feature {label}.{field}[{index}]", configured_dir, errors)
+
+    elif feature_type == "nbport:weighted_random_feature":
+        entries = config.get("features")
+        check(isinstance(entries, list) and bool(entries),
+              f"Configured feature {label} must contain a non-empty weighted features array", errors)
+        if isinstance(entries, list):
+            for index, entry in enumerate(entries):
+                entry_label = f"Configured feature {label}.features[{index}]"
+                check(isinstance(entry, dict), f"{entry_label} must be an object", errors)
+                if not isinstance(entry, dict):
+                    continue
+                validate_placed_feature(entry.get("feature"), entry_label + ".feature", configured_dir, errors)
+                weight = entry.get("weight")
+                check(
+                    isinstance(weight, (int, float)) and not isinstance(weight, bool)
+                    and math.isfinite(weight) and weight > 0,
+                    f"{entry_label}.weight must be a finite positive number",
+                    errors
+                )
+
+    elif feature_type == "nbport:search_feature":
+        child = config.get("feature")
+        check(isinstance(child, str) and bool(child),
+              f"Configured feature {label}.config.feature must be a configured feature identifier", errors)
+        if isinstance(child, str) and child.startswith("nbport:"):
+            name = child.split(":", 1)[1]
+            check((configured_dir / (name + ".json")).is_file(),
+                  f"Configured feature {label} refers to missing configured child {child}", errors)
+
+
 def main():
     errors, warnings = [], []
     generated_json = list(RES.rglob("*.json"))
@@ -342,6 +432,17 @@ def main():
                 "Source spawn eggs exist but the generated Forge egg registration path is missing",
                 errors
             )
+        for entry in converted_entities:
+            if not isinstance(entry, dict) or entry.get("spawn_egg") is not True:
+                continue
+            egg_id = entry.get("id", "<unknown>") + "_spawn_egg"
+            egg_model_path = RES / "assets/nbport/models/item" / (egg_id + ".json")
+            check(egg_model_path.is_file(),
+                  f"Spawn egg {egg_id} has no generated item model", errors)
+            if egg_model_path.is_file():
+                egg_model = load(egg_model_path)
+                check(egg_model.get("parent") == "minecraft:item/template_spawn_egg",
+                      f"Spawn egg {egg_id} has an invalid item model parent", errors)
 
         required_bucket_items = (
             "coelacanth_bucket",
@@ -402,20 +503,74 @@ def main():
                     missing_sounds.append(f"{event} -> {name}")
     else:
         errors.append("Missing generated assets/nbport/sounds.json")
+    if sounds_json.exists():
+        for event, definition in sound_data.items():
+            check(isinstance(event, str) and ":" not in event,
+                  f"Sound event key {event!r} must be relative to the nbport namespace", errors)
+            check(isinstance(definition, dict) and isinstance(definition.get("sounds"), list)
+                  and bool(definition.get("sounds")),
+                  f"Sound event {event!r} has an invalid or empty sound definition", errors)
     if missing_sounds:
-        warnings.append(f"{len(missing_sounds)} generated sound references do not resolve to copied OGG assets")
+        errors.append(f"{len(missing_sounds)} generated sound references do not resolve to copied OGG assets")
+
+    atlas_path = RES / "assets/nbport/atlases/blocks.json"
+    check(atlas_path.is_file(), "Missing custom block atlas source registry assets/nbport/atlases/blocks.json", errors)
+    if atlas_path.is_file():
+        atlas = load(atlas_path)
+        atlas_sources = atlas.get("sources", [])
+        required_atlas_sources = {
+            ("sf/biomes/blocks", "sf/biomes/blocks/"),
+            ("sf/biomes/items", "sf/biomes/items/")
+        }
+        actual_atlas_sources = {
+            (source.get("source"), source.get("prefix"))
+            for source in atlas_sources
+            if isinstance(source, dict) and source.get("type") == "minecraft:directory"
+        }
+        for source, prefix in required_atlas_sources:
+            check((source, prefix) in actual_atlas_sources,
+                  f"Custom block atlas is missing directory source {source} with prefix {prefix}", errors)
+
+    model_root = RES / "assets/nbport/models"
+    texture_root = RES / "assets/nbport/textures"
+    for model_path in model_root.rglob("*.json"):
+        try:
+            model = load(model_path)
+        except Exception:
+            continue
+        textures_map = model.get("textures", {}) if isinstance(model, dict) else {}
+        if isinstance(textures_map, dict):
+            for texture_name, texture_id in textures_map.items():
+                if not isinstance(texture_id, str) or texture_id.startswith("#"):
+                    continue
+                namespace, texture_path = texture_id.split(":", 1) if ":" in texture_id else ("minecraft", texture_id)
+                if namespace == "nbport":
+                    texture_file = texture_root / (texture_path + ".png")
+                    check(texture_file.is_file(),
+                          f"Model {model_path.relative_to(RES)} references missing texture {texture_id}", errors)
+        parent = model.get("parent") if isinstance(model, dict) else None
+        if isinstance(parent, str) and parent.startswith("nbport:"):
+            parent_path = parent.split(":", 1)[1]
+            parent_file = model_root / (parent_path + ".json")
+            check(parent_file.is_file(),
+                  f"Model {model_path.relative_to(RES)} references missing parent model {parent}", errors)
 
     configured_dir = RES / "data/nbport/worldgen/configured_feature"
     placed_dir = RES / "data/nbport/worldgen/placed_feature"
     configured = list(configured_dir.glob("*.json")) if configured_dir.exists() else []
     placed = list(placed_dir.glob("*.json")) if placed_dir.exists() else []
+    for path in configured:
+        try:
+            validate_configured_feature(path, configured_dir, errors)
+        except Exception as error:
+            errors.append(f"Could not validate configured feature {path.name}: {error}")
+
     for path in placed:
-        data = load(path)
-        feature = data.get("feature", "")
-        if feature.startswith("nbport:"):
-            name = feature.split(":", 1)[1]
-            check((configured_dir / (name + ".json")).exists(),
-                  f"Placed feature {path.name} refers to missing configured feature {feature}", errors)
+        try:
+            data = load(path)
+            validate_placed_feature(data, f"Placed feature {path.name}", configured_dir, errors)
+        except Exception as error:
+            errors.append(f"Could not validate placed feature {path.name}: {error}")
 
     for path in (RES / "data/nbport/worldgen/biome").glob("*.json"):
         biome = load(path)

@@ -49,7 +49,10 @@ def aliases():
 
 def texture(alias, table):
     if alias in table:
-        return "nbport:" + table[alias]
+        path = table[alias]
+        if path == "blocks/mushroom_block_inside":
+            return "minecraft:block/mushroom_stem"
+        return "nbport:" + path
     if isinstance(alias, str) and alias.startswith("textures/"):
         return "nbport:" + alias.removeprefix("textures/").removesuffix(".png")
     return "minecraft:block/stone"
@@ -404,6 +407,23 @@ def rotation_variant(rotation):
     return {"x": x, "y": y, "uvlock": True} if x or y else {}
 
 
+def write_texture_atlas():
+    write(OUT / "assets/nbport/atlases/blocks.json", {
+        "sources": [
+            {
+                "type": "minecraft:directory",
+                "source": "sf/biomes/blocks",
+                "prefix": "sf/biomes/blocks/"
+            },
+            {
+                "type": "minecraft:directory",
+                "source": "sf/biomes/items",
+                "prefix": "sf/biomes/items/"
+            }
+        ]
+    })
+
+
 def write_block_and_item_models(table, geometry_index):
     blocks = block_docs()
     items = item_docs(blocks)
@@ -582,7 +602,12 @@ def write_sounds():
             category = definition.get("category", "neutral")
             category = {"ui":"master", "block":"block", "player":"player"}.get(category, category)
             result[namespace + ":" + path] = {"category": category, "sounds": sounds}
-    write(OUT / "assets/nbport/sounds.json", result)
+    sound_json = {
+        event.split(":", 1)[1]: definition
+        for event, definition in result.items()
+        if event.startswith("nbport:")
+    }
+    write(OUT / "assets/nbport/sounds.json", sound_json)
     registered_sounds = write_sound_registry(result)
     return len(result), sum(len(v["sounds"]) for v in result.values()), missing, registered_sounds
 
@@ -618,11 +643,13 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     geometry_index = build_geometry_index()
     blocks, items, layers, geometry, permutations = write_block_and_item_models(aliases(), geometry_index)
+    write_texture_atlas()
     write_render_layers(layers)
     sounds, refs, missing, registered_sounds = write_sounds()
     lang = write_language()
     report = {
         "block_models": blocks, "standalone_item_models": items,
+        "texture_atlas_sources": ["sf/biomes/blocks", "sf/biomes/items"],
         "sound_events": sounds, "registered_sound_events": registered_sounds, "sound_references": refs,
         "missing_sound_references": missing, "language_entries": lang,
         "render_layers": {k: len(v) for k, v in layers.items()},

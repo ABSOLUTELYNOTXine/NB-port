@@ -492,8 +492,10 @@ class FeatureConverter:
                     for modifier in child_modifiers
                 ]
                 choices.append({
-                    "feature": child_feature,
-                    "placement": placement,
+                    "feature": {
+                        "feature": child_feature,
+                        "placement": placement
+                    },
                     "weight": weight
                 })
             if not choices:

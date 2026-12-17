@@ -674,6 +674,18 @@ def generate_java(entities):
     ]
     (source_root / "GeneratedNaturalistEntities.java").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+def write_spawn_egg_models(entities):
+    model_root = OUT / "assets/nbport/models/item"
+    generated = 0
+    for entity in entities:
+        if entity.get("spawn_egg") is True:
+            write(model_root / (entity["id"] + "_spawn_egg.json"), {
+                "parent": "minecraft:item/template_spawn_egg"
+            })
+            generated += 1
+    return generated
+
+
 def copy_entity_textures():
     source_root = RP / "textures"
     output_root = OUT / "assets" / "nbport" / "textures"
@@ -708,6 +720,7 @@ def main():
 
     ENTITY_OUT.mkdir(parents=True, exist_ok=True)
     write(ENTITY_OUT / "port_entities.json", {"entities": entities})
+    generated_spawn_egg_models = write_spawn_egg_models(entities)
 
     language_path = OUT / "assets/nbport/lang/en_us.json"
     language_path.parent.mkdir(parents=True, exist_ok=True)
@@ -734,6 +747,7 @@ def main():
         "copied_texture_files": copied_texture_files,
         "copied_animation_files": len(copied_animations),
         "entities_with_spawn_eggs": sum(1 for entry in entities if entry["spawn_egg"]),
+        "generated_spawn_egg_models": generated_spawn_egg_models,
         "entities_with_breeding_items": sum(1 for entry in entities if entry["breed_items"]),
         "entities_with_attack_ai": sum(1 for entry in entities if entry["ai"]["melee"]),
         "entities_with_loot_tables": sum(1 for entry in entities if entry["loot_table"]),
