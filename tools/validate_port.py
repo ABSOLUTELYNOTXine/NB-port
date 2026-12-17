@@ -219,20 +219,35 @@ def validate_placed_feature(value, label, configured_dir, errors):
                       f"{modifier_label} contains a null value that cannot be decoded", errors)
 
 
-def validate_configured_feature(path, configured_dir, errors):
-    data = load(path)
-    label = path.name
-    check(isinstance(data, dict), f"Configured feature {label} must be an object", errors)
+def validate_inline_placed_feature(value, label, errors):
+    check(isinstance(value, dict), f"{label} must be a PlacedFeature object", errors)
+    if not isinstance(value, dict):
+        return
+    feature = value.get("feature")
+    validate_inline_configured_feature(feature, label + ".feature", errors)
+    placement = value.get("placement")
+    check(isinstance(placement, list), f"{label}.placement must be an array", errors)
+    if isinstance(placement, list):
+        for index, modifier in enumerate(placement):
+            modifier_label = f"{label}.placement[{index}]"
+            check(isinstance(modifier, dict), f"{modifier_label} must be an object", errors)
+            if isinstance(modifier, dict):
+                check(isinstance(modifier.get("type"), str) and bool(modifier.get("type")),
+                      f"{modifier_label} has no placement modifier type", errors)
+                check(not contains_null(modifier),
+                      f"{modifier_label} contains a null value that cannot be decoded", errors)
+
+
+def validate_inline_configured_feature(data, label, errors):
+    check(isinstance(data, dict), f"{label} must be an inline ConfiguredFeature object", errors)
     if not isinstance(data, dict):
         return
     feature_type = data.get("type")
     config = data.get("config")
     check(isinstance(feature_type, str) and bool(feature_type),
-          f"Configured feature {label} has no feature type", errors)
-    check(isinstance(config, dict),
-          f"Configured feature {label} config must be an object", errors)
-    check(not contains_null(data),
-          f"Configured feature {label} contains a null value that cannot be decoded", errors)
+          f"{label} has no feature type", errors)
+    check(isinstance(config, dict), f"{label}.config must be an object", errors)
+    check(not contains_null(data), f"{label} contains a null value that cannot be decoded", errors)
     if not isinstance(config, dict):
         return
 
@@ -240,22 +255,22 @@ def validate_configured_feature(path, configured_dir, errors):
         field = "features" if feature_type == "nbport:aggregate_feature" else "steps"
         entries = config.get(field)
         check(isinstance(entries, list) and bool(entries),
-              f"Configured feature {label} must contain a non-empty {field} array", errors)
+              f"{label} must contain a non-empty {field} array", errors)
         if isinstance(entries, list):
             for index, entry in enumerate(entries):
-                validate_placed_feature(entry, f"Configured feature {label}.{field}[{index}]", configured_dir, errors)
+                validate_inline_placed_feature(entry, f"{label}.{field}[{index}]", errors)
 
     elif feature_type == "nbport:weighted_random_feature":
         entries = config.get("features")
         check(isinstance(entries, list) and bool(entries),
-              f"Configured feature {label} must contain a non-empty weighted features array", errors)
+              f"{label} must contain a non-empty weighted features array", errors)
         if isinstance(entries, list):
             for index, entry in enumerate(entries):
-                entry_label = f"Configured feature {label}.features[{index}]"
+                entry_label = f"{label}.features[{index}]"
                 check(isinstance(entry, dict), f"{entry_label} must be an object", errors)
                 if not isinstance(entry, dict):
                     continue
-                validate_placed_feature(entry.get("feature"), entry_label + ".feature", configured_dir, errors)
+                validate_inline_placed_feature(entry.get("feature"), entry_label + ".feature", errors)
                 weight = entry.get("weight")
                 check(
                     isinstance(weight, (int, float)) and not isinstance(weight, bool)
@@ -265,13 +280,30 @@ def validate_configured_feature(path, configured_dir, errors):
                 )
 
     elif feature_type == "nbport:search_feature":
-        child = config.get("feature")
-        check(isinstance(child, str) and bool(child),
-              f"Configured feature {label}.config.feature must be a configured feature identifier", errors)
-        if isinstance(child, str) and child.startswith("nbport:"):
-            name = child.split(":", 1)[1]
-            check((configured_dir / (name + ".json")).is_file(),
-                  f"Configured feature {label} refers to missing configured child {child}", errors)
+        validate_inline_configured_feature(config.get("feature"), label + ".config.feature", errors)
+
+
+def validate_configured_feature(path, configured_dir, errors):
+    data = load(path)
+    label = path.name
+    check(isinstance(data, dict), f"Configured feature {label} must be an object", errors)
+    if not isinstance(data, dict):
+        return
+    feature_type = data.get("type")
+    check(isinstance(feature_type, str) and bool(feature_type),
+          f"Configured feature {label} has no feature type", errors)
+    check(isinstance(data.get("config"), dict),
+          f"Configured feature {label} config must be an object", errors)
+    check(not contains_null(data),
+          f"Configured feature {label} contains a null value that cannot be decoded", errors)
+
+    if feature_type in {
+        "nbport:aggregate_feature",
+        "nbport:sequence_feature",
+        "nbport:weighted_random_feature",
+        "nbport:search_feature"
+    }:
+        validate_inline_configured_feature(data, "Configured feature " + label, errors)
 
 
 def main():
