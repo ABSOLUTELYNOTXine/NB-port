@@ -82,6 +82,10 @@ All 967 source \`.mcstructure\` files remain in scope. The structure converter r
 
 The conversion report records unresolved references, duplicate IDs, unmapped palette entries, block-entity payloads and unsupported co-located secondary layers. Passing conversion does not by itself establish exact in-world parity; actual generation and placement behavior still require verification.
 
+## Latest validation finding
+
+The dedicated-server smoke test for build #173 reached Forge mod construction but failed because a stray `@SubscribeEvent` annotation had been left above the private `angerRhinoHerd` helper during Tier 3 code removal. The annotation was removed in commit `c8042657ff5f6008f761736bbb9094f5f63fff30`. The remaining event annotations in `NaturalistSpeciesBehavior` are attached only to the public event handlers. Re-run generation, compilation, and dedicated-server startup against the corrected branch head before treating this fix as verified.
+
 ## Not yet at source parity
 
 - Full block permutation conditions and state-dependent component changes, including dynamic geometry/texture/loot, multipart structures, redstone and door/slab/trapdoor behavior.
