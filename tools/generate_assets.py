@@ -1,6 +1,8 @@
 import json, math, re
 from pathlib import Path
 
+from port_scope import is_excluded_non_mob_item, is_excluded_sound_event, is_excluded_texture_path
+
 ROOT = Path(__file__).resolve().parents[1]
 BP = ROOT / "nb_extracted" / "Naturalist Biomes Add-On BP"
 RP = ROOT / "nb_extracted" / "Naturalist Biomes Add-On RP"
@@ -25,6 +27,22 @@ def rid(value):
     namespace = "nbport" if namespace == "sf_biomes" else namespace
     if not re.fullmatch(r"[a-z0-9_.-]+", namespace) or not re.fullmatch(r"[a-z0-9_./-]+", path):
         return None
+    return namespace + ":" + path
+
+
+def normalize_sound_event_id(value):
+    if not isinstance(value, str) or not value:
+        raise ValueError("Sound event identifier must be a non-empty string")
+    namespace, separator, path = value.partition(":")
+    if not separator:
+        namespace, path = "nbport", namespace
+    if namespace == "sf_biomes":
+        namespace = "nbport"
+    path = path.lower()
+    if not re.fullmatch(r"[a-z0-9_.-]+", namespace):
+        raise ValueError("Invalid sound event namespace: " + value)
+    if not re.fullmatch(r"[a-z0-9_./-]+", path):
+        raise ValueError("Invalid sound event path: " + value)
     return namespace + ":" + path
 
 
@@ -75,7 +93,7 @@ def item_docs(blocks):
         key = rid(doc.get("description", {}).get("identifier"))
         if key and key.startswith("nbport:"):
             name = key.split(":", 1)[1]
-            if name not in blocks:
+            if name not in blocks and not is_excluded_non_mob_item(name):
                 result.setdefault(name, doc)
     return result
 
@@ -418,8 +436,6 @@ def write_texture_atlas():
             {
                 "type": "minecraft:directory",
                 "source": "sf/biomes/items",
-                "prefix": "sf/biomes/items/"
-            }
         ]
     })
 
@@ -552,6 +568,7 @@ def write_sound_registry(definitions):
         "import net.minecraftforge.registries.RegistryObject;",
         "import java.util.LinkedHashMap;",
         "import java.util.Map;",
+        "import java.util.Locale;",
         "",
         "public final class GeneratedNaturalistSounds {",
         "    private static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, NBPort.MOD_ID);",
@@ -571,7 +588,7 @@ def write_sound_registry(definitions):
         "    }",
         "",
         "    public static void register(IEventBus modBus) { SOUND_EVENTS.register(modBus); }",
-        "    public static RegistryObject<SoundEvent> get(String id) { return EVENTS.get(id); }",
+        "    public static RegistryObject<SoundEvent> get(String id) { return id == null ? null : EVENTS.get(id.toLowerCase(Locale.ROOT)); }",
         "    private GeneratedNaturalistSounds() {}",
         "}"
     ]
@@ -584,8 +601,10 @@ def write_sounds():
     available = {p.relative_to(RP / "sounds").as_posix().removesuffix(".ogg") for p in (RP / "sounds").rglob("*.ogg")}
     result, missing = {}, []
     for key, definition in definitions.items():
-        namespace, path = key.split(":", 1) if ":" in key else ("nbport", key)
-        namespace = "nbport" if namespace == "sf_biomes" else namespace
+        if is_excluded_sound_event(key):
+            continue
+        normalized_key = normalize_sound_event_id(key)
+        namespace, path = normalized_key.split(":", 1)
         sounds = []
         for entry in definition.get("sounds", []):
             data = entry if isinstance(entry, dict) else {"name": entry}
@@ -619,7 +638,10 @@ def write_sounds():
         if sounds:
             category = definition.get("category", "neutral")
             category = {"ui":"master", "block":"block", "player":"player"}.get(category, category)
-            result[namespace + ":" + path] = {"category": category, "sounds": sounds}
+            event_key = namespace + ":" + path
+            if event_key in result:
+                raise ValueError("Duplicate sound event after resource ID normalization: " + event_key)
+            result[event_key] = {"category": category, "sounds": sounds}
     sound_json = {
         event.split(":", 1)[1]: definition
         for event, definition in result.items()
@@ -650,6 +672,8 @@ def write_language():
                 key = "biome.nbport." + key[len("biome.sf_biomes."):]
             elif key.startswith("block.sf_biomes:"):
                 key = "block.nbport." + key[len("block.sf_biomes:"):]
+            if key.startswith("item.nbport.") and is_excluded_non_mob_item(key[len("item.nbport."):]):
+                continue
             if not key.startswith("itemGroup.name."):
                 result[key] = value.strip()
     result["itemGroup.nbport"] = "Naturalist Biomes"
@@ -667,7 +691,7 @@ def main():
     lang = write_language()
     report = {
         "block_models": blocks, "standalone_item_models": items,
-        "texture_atlas_sources": ["sf/biomes/blocks", "sf/biomes/items"],
+        "texture_atlas_sources": ["sf/biomes/blocks"],
         "sound_events": sounds, "registered_sound_events": registered_sounds, "sound_references": refs,
         "missing_sound_references": missing, "language_entries": lang,
         "render_layers": {k: len(v) for k, v in layers.items()},
