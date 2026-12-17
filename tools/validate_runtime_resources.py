@@ -207,10 +207,18 @@ def main():
                     continue
                 namespace, sound_name = location(entry.get("name"))
                 if namespace == "nbport":
-                    if sound_name not in sound_files:
+                    sound_path = ASSETS / "sounds" / (sound_name + ".ogg")
+                    if sound_name not in sound_files or not sound_path.is_file():
                         fail(f"Sound event {event} references missing OGG: {sound_name}")
                     else:
                         counts["sound_files"] += 1
+                        try:
+                            with sound_path.open("rb") as stream:
+                                signature = stream.read(4)
+                            if signature != b"OggS":
+                                fail(f"Sound file is not a valid OGG stream: {sound_path.relative_to(RES)}")
+                        except OSError as error:
+                            fail(f"Could not read sound file {sound_path.relative_to(RES)}: {error}")
                 elif namespace is None:
                     fail(f"Sound event {event} has invalid sound location: {entry.get('name')}")
                 for numeric in ("volume", "pitch", "weight"):

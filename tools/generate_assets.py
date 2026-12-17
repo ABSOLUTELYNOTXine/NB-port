@@ -1,4 +1,4 @@
-import json, math, re
+import json, math, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -532,6 +532,19 @@ def write_render_layers(layers):
 
 
 
+def copy_sound_files():
+    source_root = RP / "sounds"
+    output_root = OUT / "assets/nbport/sounds"
+    copied = 0
+    for source_path in sorted(source_root.rglob("*.ogg")):
+        relative = source_path.relative_to(source_root)
+        destination = output_root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source_path, destination)
+        copied += 1
+    return copied
+
+
 def write_sound_registry(definitions):
     event_ids = sorted(
         key.split(":", 1)[1]
@@ -659,6 +672,7 @@ def write_language():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    copied_sound_files = copy_sound_files()
     geometry_index = build_geometry_index()
     blocks, items, layers, geometry, permutations = write_block_and_item_models(aliases(), geometry_index)
     write_texture_atlas()
@@ -669,6 +683,7 @@ def main():
         "block_models": blocks, "standalone_item_models": items,
         "texture_atlas_sources": ["sf/biomes/blocks", "sf/biomes/items"],
         "sound_events": sounds, "registered_sound_events": registered_sounds, "sound_references": refs,
+        "copied_sound_files": copied_sound_files,
         "missing_sound_references": missing, "language_entries": lang,
         "render_layers": {k: len(v) for k, v in layers.items()},
         "geometry_fallbacks": geometry,
@@ -676,7 +691,7 @@ def main():
         "note": "First pass. Unsupported Bedrock geometry features are explicitly listed; they require Java-native implementation."
     }
     write(OUT / "nbport_asset_conversion_report.json", report)
-    print(f"Generated {blocks} block models, {items} item models, {sounds} sound events ({registered_sounds} registered), {lang} language entries.")
+    print(f"Generated {blocks} block models, {items} item models, {sounds} sound events ({registered_sounds} registered), copied {copied_sound_files} OGG files, {lang} language entries.")
     print(f"Custom geometry fallbacks: {len(geometry)}; missing sound references: {len(missing)}.")
 
 
