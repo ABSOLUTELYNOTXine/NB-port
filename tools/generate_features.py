@@ -234,12 +234,11 @@ class FeatureConverter:
         elif feature_type in {"nbport:aggregate_feature", "nbport:sequence_feature"}:
             child_key = "features" if feature_type == "nbport:aggregate_feature" else "steps"
             for child in configuration.get(child_key, []):
-                placed_feature = child.get("feature")
-                if not isinstance(placed_feature, dict) or "feature" not in placed_feature:
-                    raise ValueError("Nested PlacedFeature wrapper is missing in " + feature_id)
-                placed_feature["feature"] = self.inline_configured_feature(placed_feature["feature"], active)
-                if not isinstance(placed_feature.get("placement"), list):
-                    raise ValueError("Nested PlacedFeature placement must be an array in " + feature_id)
+                if not isinstance(child, dict) or "feature" not in child:
+                    raise ValueError("PlacedFeature entry is missing its feature field in " + feature_id)
+                child["feature"] = self.inline_configured_feature(child["feature"], active)
+                if not isinstance(child.get("placement"), list):
+                    raise ValueError("PlacedFeature placement must be an array in " + feature_id)
         elif feature_type == "nbport:weighted_random_feature":
             for child in configuration.get("features", []):
                 placed_feature = child.get("feature")
