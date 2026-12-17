@@ -60,7 +60,10 @@ public final class NaturalistSpeciesBehavior {
         if (!(event.getEntity() instanceof NaturalistMob mob)) {
             return;
         }
-        if ("woodpecker".equals(mob.getDefinition().id())
+        String id = mob.getDefinition().id();
+        if ("wooly_rhino".equals(id)) {
+            angerRhinoHerd(mob, event.getSource().getEntity());
+        } else if ("woodpecker".equals(id)
             && mob.getPersistentData().getBoolean(DATA_PREFIX + "woodpecker_perching")) {
             clearPerch(mob, 160);
         }
