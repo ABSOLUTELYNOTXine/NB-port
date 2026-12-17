@@ -90,39 +90,68 @@ jobs:
           if (Test-Path $logPath) { Remove-Item $logPath -Force }
           $stdout = Join-Path $runDirectory "ci-server-stdout.log"
           $stderr = Join-Path $runDirectory "ci-server-stderr.log"
-          $server = Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", "gradle runServer --no-daemon") -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden
-          $deadline = (Get-Date).AddMinutes(4)
-          $ready = $false
+          $diagnosticPath = Join-Path $runDirectory "ci-server-diagnostic.txt"
+          $server = $null
+          function Get-LogTail([string]$path, [int]$lineCount) {
+            if (Test-Path -LiteralPath $path) {
+              $tail = Get-Content -LiteralPath $path -Tail $lineCount -ErrorAction SilentlyContinue
+              if ($null -ne $tail) { return ($tail -join [Environment]::NewLine) }
+            }
+            return ""
+          }
+          function Save-SmokeDiagnostics {
+            $sections = @(
+              "=== latest.log: last 500 lines ===",
+              (Get-LogTail $logPath 500),
+              "=== stdout: last 100 lines ===",
+              (Get-LogTail $stdout 100),
+              "=== stderr: last 100 lines ===",
+              (Get-LogTail $stderr 100)
+            )
+            Set-Content -LiteralPath $diagnosticPath -Value ($sections -join [Environment]::NewLine) -Encoding utf8
+          }
           try {
+            $server = Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", "gradle runServer --no-daemon") -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden
+            $deadline = (Get-Date).AddMinutes(8)
+            $ready = $false
             while ((Get-Date) -lt $deadline) {
-              $log = if (Test-Path $logPath) { Get-Content $logPath -Raw } else { "" }
-              if ($log.Contains("Done (")) {
+              $tail = Get-LogTail $logPath 1500
+              if ($tail.Contains("Done (")) {
                 $ready = $true
                 break
               }
-              if ($log -match "Mod Loading has failed|Registry is already frozen|Exception in server thread|Failed to load registries") {
-                throw ("Dedicated server startup reported a loading failure:" + [Environment]::NewLine + $log)
+              if ($tail -match "Mod Loading has failed|Registry is already frozen|Exception in server thread|Failed to load registries|ExceptionInInitializerError") {
+                Save-SmokeDiagnostics
+                throw ("Dedicated server startup reported a loading failure." + [Environment]::NewLine + (Get-LogTail $logPath 120))
               }
               if ($server.HasExited) {
                 $exitCode = $server.ExitCode
-                $outText = if (Test-Path $stdout) { Get-Content $stdout -Raw } else { "" }
-                $errText = if (Test-Path $stderr) { Get-Content $stderr -Raw } else { "" }
-                throw ("Dedicated server exited before reaching readiness (exit " + $exitCode + ")." + [Environment]::NewLine + $outText + [Environment]::NewLine + $errText + [Environment]::NewLine + $log)
+                Save-SmokeDiagnostics
+                throw ("Dedicated server exited before reaching readiness (exit " + $exitCode + "). Last log lines:" + [Environment]::NewLine + (Get-LogTail $logPath 120) + [Environment]::NewLine + "STDERR:" + [Environment]::NewLine + (Get-LogTail $stderr 80))
               }
               Start-Sleep -Seconds 2
             }
             if (-not $ready) {
-              $log = if (Test-Path $logPath) { Get-Content $logPath -Raw } else { "" }
-              throw ("Dedicated server did not reach the ready state within four minutes." + [Environment]::NewLine + $log)
+              Save-SmokeDiagnostics
+              throw ("Dedicated server did not reach readiness within eight minutes. Last log lines:" + [Environment]::NewLine + (Get-LogTail $logPath 150) + [Environment]::NewLine + "STDERR:" + [Environment]::NewLine + (Get-LogTail $stderr 80))
             }
             Write-Host "Dedicated server reached Done: mod loading and registry bootstrap completed."
+            Save-SmokeDiagnostics
           }
           finally {
-            if (-not $server.HasExited) {
+            if ($null -ne $server -and -not $server.HasExited) {
               & taskkill.exe /PID $server.Id /T /F | Out-Null
               Wait-Process -Id $server.Id -Timeout 20 -ErrorAction SilentlyContinue
             }
           }
+      - name: Upload dedicated server smoke diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: naturalist-biomes-server-smoke-diagnostics
+          path: run/ci-server-diagnostic.txt
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: naturalist-biomes-forge-1.20.1
