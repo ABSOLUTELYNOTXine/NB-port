@@ -87,6 +87,26 @@ tasks.named("generateFeaturesPort").configure {
     dependsOn "generateBiomePort", "generateStructuresPort"
 }
 
+tasks.register("compileMolangValidation", JavaCompile) {
+    source fileTree("tools/java") {
+        include "MolangValidation.java"
+    }
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir("classes/java/molangValidation")
+    options.release = 17
+}
+
+tasks.register("validateMolang", JavaExec) {
+    dependsOn "compileMolangValidation", "generateEntitiesPort"
+    classpath = files(layout.buildDirectory.dir("classes/java/molangValidation")) + sourceSets.main.runtimeClasspath
+    mainClass = "dev.xine.nbport.validation.MolangValidation"
+    args layout.buildDirectory.dir("generated/resources/port/assets/nbport/animations/entity").get().asFile.absolutePath
+}
+
+tasks.named("check").configure {
+    dependsOn "validateMolang"
+}
+
 tasks.named("compileJava").configure {
     dependsOn "generatePortRegistry", "generateBiomePort", "generateAssetsPort", "generateEntitiesPort", "generateSpawnsPort"
 }

@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -67,6 +68,232 @@ def choose_animation(animations, aliases):
         if isinstance(value, str) and value.startswith("animation."):
             return value
     return None
+
+
+MOLANG_REWRITE_COUNT = 0
+
+
+def split_molang_statements(expression):
+    statements = []
+    start = 0
+    depth = 0
+    quote = None
+    escaped = False
+    for index, character in enumerate(expression):
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == quote:
+                quote = None
+            continue
+        if character in ("'", '"'):
+            quote = character
+        elif character == "(":
+            depth += 1
+        elif character == ")":
+            depth = max(0, depth - 1)
+        elif character == ";" and depth == 0:
+            part = expression[start:index].strip()
+            if part:
+                statements.append(part)
+            start = index + 1
+    tail = expression[start:].strip()
+    if tail:
+        statements.append(tail)
+    return statements
+
+
+def matching_parenthesis(expression, opening):
+    depth = 0
+    quote = None
+    escaped = False
+    for index in range(opening, len(expression)):
+        character = expression[index]
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == quote:
+                quote = None
+            continue
+        if character in ("'", '"'):
+            quote = character
+        elif character == "(":
+            depth += 1
+        elif character == ")":
+            depth -= 1
+            if depth == 0:
+                return index
+    return None
+
+
+def extract_compound_return(expression):
+    pairs = []
+    stack = []
+    quote = None
+    escaped = False
+    for index, character in enumerate(expression):
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == quote:
+                quote = None
+            continue
+        if character in ("'", '"'):
+            quote = character
+        elif character == "(":
+            stack.append(index)
+        elif character == ")" and stack:
+            opening = stack.pop()
+            pairs.append((opening, index))
+    for opening, closing in sorted(pairs):
+        statements = split_molang_statements(expression[opening + 1:closing])
+        if len(statements) < 2 or not re.match(r"^return\\b", statements[-1], re.IGNORECASE):
+            continue
+        returned = re.sub(r"^return\\s+", "", statements[-1], count=1, flags=re.IGNORECASE).strip()
+        if not returned:
+            continue
+        replacement = "(" + returned + ")"
+        rewritten = expression[:opening] + replacement + expression[closing + 1:]
+        return statements[:-1], rewritten
+    return None
+
+
+def rewrite_negative_function_calls(expression):
+    rewritten = []
+    index = 0
+    changes = 0
+    quote = None
+    escaped = False
+    while index < len(expression):
+        character = expression[index]
+        if quote is not None:
+            rewritten.append(character)
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == quote:
+                quote = None
+            index += 1
+            continue
+        if character in ("'", '"'):
+            quote = character
+            rewritten.append(character)
+            index += 1
+            continue
+        if character != "-":
+            rewritten.append(character)
+            index += 1
+            continue
+
+        previous = next((value for value in reversed(expression[:index]) if not value.isspace()), "")
+        if previous and previous not in "(,+-*/?=:^":
+            rewritten.append(character)
+            index += 1
+            continue
+
+        operand_start = index + 1
+        while operand_start < len(expression) and expression[operand_start].isspace():
+            operand_start += 1
+        if operand_start >= len(expression):
+            rewritten.append(character)
+            index += 1
+            continue
+
+        if expression[operand_start] == "(":
+            closing = matching_parenthesis(expression, operand_start)
+            if closing is None:
+                rewritten.append(character)
+                index += 1
+                continue
+            operand_end = closing + 1
+        else:
+            match = re.match(r"[A-Za-z_][A-Za-z0-9_.]*", expression[operand_start:])
+            if not match:
+                rewritten.append(character)
+                index += 1
+                continue
+            name_end = operand_start + match.end()
+            if name_end < len(expression) and expression[name_end] == "(":
+                closing = matching_parenthesis(expression, name_end)
+                if closing is None:
+                    rewritten.append(character)
+                    index += 1
+                    continue
+                operand_end = closing + 1
+            else:
+                operand_end = name_end
+
+        operand = expression[operand_start:operand_end]
+        rewritten.append("(0 - " + operand + ")")
+        index = operand_end
+        changes += 1
+    return "".join(rewritten), changes
+
+
+def normalize_molang_expression(expression):
+    rewritten = expression
+    changes = 0
+
+    nullish_pattern = re.compile(
+        r"\\b((?:v|q|t|c)\\.[A-Za-z_][A-Za-z0-9_.]*)\\s*\\?\\?\\s*(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))"
+    )
+
+    def replace_nullish(match):
+        variable, default = match.group(1), match.group(2)
+        if float(default) == 0:
+            return variable
+        return "(" + variable + " == 0 ? " + default + " : " + variable + ")"
+
+    rewritten, nullish_changes = nullish_pattern.subn(replace_nullish, rewritten)
+    changes += nullish_changes
+
+    statements = split_molang_statements(rewritten)
+    flattened = []
+    for statement in statements:
+        current = statement
+        while True:
+            extracted = extract_compound_return(current)
+            if extracted is None:
+                break
+            assignments, current = extracted
+            flattened.extend(assignments)
+            changes += len(assignments) + 1
+        flattened.append(current)
+
+    if flattened:
+        rewritten = "; ".join(flattened)
+
+    rewritten, negative_changes = rewrite_negative_function_calls(rewritten)
+    changes += negative_changes
+    return rewritten, changes
+
+
+def normalize_animation_document(document):
+    rewritten = 0
+
+    def visit(value):
+        nonlocal rewritten
+        if isinstance(value, dict):
+            for key, child in list(value.items()):
+                value[key] = visit(child)
+            return value
+        if isinstance(value, list):
+            return [visit(child) for child in value]
+        if isinstance(value, str):
+            result, changes = normalize_molang_expression(value)
+            rewritten += changes
+            return result
+        return value
+
+    visit(document.get("animations", {}))
+    return rewritten
 
 
 def resolve_model(reference, geometries, copied):
@@ -266,6 +493,8 @@ def build_entity(path, geometries, animations, copied_geometries, copied_animati
     animation_document["animations"] = merged_animations
     animation_path = ANIMATION_OUT / (name + ".animation.json")
     if animation_path not in copied_animations:
+        global MOLANG_REWRITE_COUNT
+        MOLANG_REWRITE_COUNT += normalize_animation_document(animation_document)
         write(animation_path, animation_document)
         copied_animations.add(animation_path)
 
@@ -700,6 +929,8 @@ def copy_entity_textures():
 
 
 def main():
+    global MOLANG_REWRITE_COUNT
+    MOLANG_REWRITE_COUNT = 0
     copied_texture_files = copy_entity_textures()
     geometries = geo_index()
     animations = animation_index()
@@ -746,6 +977,7 @@ def main():
         "copied_geometry_models": len(copied_geometries),
         "copied_texture_files": copied_texture_files,
         "copied_animation_files": len(copied_animations),
+        "molang_compatibility_rewrites": MOLANG_REWRITE_COUNT,
         "entities_with_spawn_eggs": sum(1 for entry in entities if entry["spawn_egg"]),
         "generated_spawn_egg_models": generated_spawn_egg_models,
         "entities_with_breeding_items": sum(1 for entry in entities if entry["breed_items"]),
