@@ -357,7 +357,7 @@ def generate():
             continue
         if entry["id"] in blocks_by_id:
             block_item_options.setdefault(entry["id"], entry)
-        else:
+        elif not is_excluded_non_mob_item(entry["id"]):
             standalone_items.setdefault(entry["id"], entry)
 
     lines = [
