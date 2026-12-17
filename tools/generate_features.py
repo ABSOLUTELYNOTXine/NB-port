@@ -879,7 +879,7 @@ class FeatureConverter:
                 return ({"type":"minecraft:count","count":minimum} if minimum > 1 else None), None
             return {
                 "type":"minecraft:count",
-                "count":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}
+                "count":{"type":"minecraft:uniform","value":{"min_inclusive":minimum,"max_inclusive":maximum}}
             }, None
         return None, "unsupported iteration value"
 
@@ -1049,7 +1049,7 @@ class FeatureConverter:
                 if minimum != 0 or maximum != 0:
                     modifiers.append({
                         "type":"minecraft:random_offset",
-                        "xz_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum},
+                        "xz_spread":{"type":"minecraft:uniform","value":{"min_inclusive":minimum,"max_inclusive":maximum}},
                         "y_spread":0
                     })
             else:
@@ -1075,7 +1075,7 @@ class FeatureConverter:
             modifiers.append({
                 "type":"minecraft:random_offset",
                 "xz_spread":0,
-                "y_spread":{"type":"minecraft:uniform","min_inclusive":minimum,"max_inclusive":maximum}
+                "y_spread":{"type":"minecraft:uniform","value":{"min_inclusive":minimum,"max_inclusive":maximum}}
             })
         elif y not in (None, 0):
             return None, "feature-rule y expression needs a Java heightmap/offset translation"
