@@ -162,9 +162,6 @@ public final class NaturalistSpeciesBehavior {
         }
     }
 
-    @SubscribeEvent
-
-
     private static void angerRhinoHerd(NaturalistMob hurtRhino, Entity attacker) {
         if (!(attacker instanceof Player target)) {
             return;
