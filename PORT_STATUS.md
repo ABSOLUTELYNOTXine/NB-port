@@ -2,6 +2,14 @@
 
 Target: Minecraft 1.20.1, Forge 47.4.28, Java 17, TerraBlender 3.0.0.167, GeckoLib 4.8.6.
 
+## Explicit port scope
+
+This port is limited to Naturalist mobs, Naturalist biomes, the biome world-generation content they require, and their visual, audio and environmental effects.
+
+The binocular/camera discovery system, guide book, ink blaster, rift/player utility systems, unrelated standalone tools, and general recipe/crafting conversion are deliberately excluded. Their absence is intentional, not unfinished port work.
+
+All biome and mob effects remain in scope except leaf physics and the forest/underwater ray effects (godrays, downrays, and underwater_rays). The original source inventory below describes the addon; it does not mean every source asset is packaged.
+
 ## Source inventory
 
 Behavior pack: 26 biomes, 615 block definitions, 40 entity definitions, 477 feature rules, 2,904 features, 500 item definitions, 587 loot tables, 2,236 recipes, 7 spawn-rule definitions and 967 Bedrock \`.mcstructure\` assets.
@@ -11,15 +19,14 @@ Resource pack: 1,465 PNG textures, 1,162 OGG sounds, 115 geometry models, 24 ani
 ## Current Java conversion layers
 
 - Forge 1.20.1 / Java 17 project, TerraBlender region registration and Windows build workflow.
-- Generated block and standalone item registrations, all exposed through a dedicated Creative Mode tab.
+- Generated biome block registrations and mob-related items only; out-of-scope standalone utility items are filtered before registration.
 - Block-tag conversion for vanilla mining/log/leaf tags and preserved custom/external namespaces.
 - Generated Boolean, Integer and enum-backed state properties from Bedrock block descriptions, including placement-direction and placement-position traits.
 - Source collision and selection boxes converted to Java VoxelShapes.
 - Basic mining/explosion resistance, light emission, friction, movement/jump factors, random ticking, tool requirements, redstone conduction, piston reaction and Forge flammability/fire-spread values.
 - 26 Java biome definitions with source-derived climate and client visual colors, plus the seven vanilla-animal spawn-rule definitions resolved through source biome tags and retaining weights/herd sizes.
-- 1,465 original PNG textures and 1,162 OGG sounds copied into Java resource paths. Converted sound definitions receive Forge SoundEvent registrations for mob sounds and GeckoLib animation keyframes.
-- First-pass block/item models, sound events, render layers and English language entries; UI-category source sounds are mapped to Java master category.
-- First-pass shaped, shapeless, stonecutter and furnace recipes; alternate ingredient options are preserved in Java ingredient arrays.
+- Only in-scope biome/mob textures and sound events are packaged. Utility-item textures, attachables and UI-only sound events are filtered out. Converted mob sound definitions receive Forge SoundEvent registrations for entity sounds and GeckoLib animation keyframes.
+- First-pass biome-block and mob-item models, sound events, render layers and English language entries.
 - First-pass basic loot pools, item/empty entries and common loot functions.
 
 ## Naturalist mob runtime
@@ -37,7 +44,7 @@ The server-side Naturalist spawner converts the source weighted templates for th
 
 The remaining behavior JSON definitions are not all independent living animals. Spawner helpers, shared asset renderers, large doors, projectiles, falling/ambient objects, the guide book and rift utility entities remain separate work rather than being registered as animals.
 
-This is a first playable entity runtime, not full Bedrock entity-behavior parity. CI compile and conversion validation do not prove the entities have been visually/gameplay tested in a live client.
+This is a first playable entity runtime, not full Bedrock entity-behavior parity. CI compile, resource validation and server startup checks do not prove the entities have been visually/gameplay tested in a live client.
 
 ## Structure preservation
 
@@ -52,8 +59,8 @@ The conversion report records unresolved references, duplicate IDs, unmapped pal
 - First species-specific server implementations are now present for woolly-rhino herd anger/ram/stun, salamander taming/following/fuel/light, moth night-light seeking/orbiting, woodpecker perching/pecking/sappy-maple tapping, jelly size/splitting/bucket interaction, giant-squid provocation/fleeing, crocodile hunt/cooldown, sea-lion/turtle land-water transitions, Silverside schooling/predator avoidance, and tumbleweed contact/water/damage shattering. These are source-informed first ports and still need in-game parity testing.
 - Exact baby/adult event timing, every conditional component-group transition, remaining species variants/idle states, complete tame/sit/owner edge cases and exact specialized navigation still need parity work. Jelly's collision dimensions and resource variants are mapped, while its Bedrock layered render controllers are not yet fully reproduced.
 - Complete geometry conversion for rotated/hierarchical bones and exact UV transforms; render controllers, layered/variant rendering and all Molang controller behavior.
-- Particle systems and particle event hooks.
+- Remaining in-scope biome and mob particle systems and their event hooks; leaf physics and the excluded forest/underwater ray effects are intentionally out of scope.
 - Bedrock Script API behavior remains a major outstanding area. The automated audit identifies approximately 348 named functions, 108 event subscriptions and scheduled tick/timeout/job operations. The mob runtime replaces common baseline behavior only; it does not port every script system.
-- Remaining recipe variants, loot conditions/functions, block loot links and item-use behaviors remain lower-priority parity work.
+- Exact mob loot conditions/functions and remaining mob item-use interactions still need parity work. General recipe/crafting conversion is excluded.
 
 Conversion reports expose unsupported content instead of silently treating it as complete. A passing build proves the source conversion scripts and Forge project compile; it does not prove every mob or feature behaves identically in-game.
