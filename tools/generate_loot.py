@@ -7,6 +7,24 @@ OUT = ROOT / "build/generated/resources/port/data/nbport/loot_tables"
 JAVA_ITEM_ALIASES = {
     "minecraft:muttonRaw": "minecraft:mutton"
 }
+BEDROCK_WOOL_COLORS = (
+    "white",
+    "orange",
+    "magenta",
+    "light_blue",
+    "yellow",
+    "lime",
+    "pink",
+    "gray",
+    "light_gray",
+    "cyan",
+    "purple",
+    "blue",
+    "brown",
+    "green",
+    "red",
+    "black"
+)
 
 
 def read(path):
@@ -75,7 +93,20 @@ def entry(value):
         return None
     kind = value.get("type","item")
     if kind == "item":
-        name = item_id(value.get("name"))
+        source_name = value.get("name")
+        name = item_id(source_name)
+        if source_name == "minecraft:wool":
+            metadata = next(
+                (
+                    component.get("data")
+                    for component in value.get("functions", [])
+                    if isinstance(component, dict) and component.get("function") == "set_data"
+                ),
+                0
+            )
+            if isinstance(metadata, bool) or not isinstance(metadata, int) or not 0 <= metadata < len(BEDROCK_WOOL_COLORS):
+                return None
+            name = "minecraft:" + BEDROCK_WOOL_COLORS[metadata] + "_wool"
         if not name:
             return None
         result = {"type":"minecraft:item","name":name}
