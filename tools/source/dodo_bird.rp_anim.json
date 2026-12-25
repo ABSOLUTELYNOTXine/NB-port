@@ -1,0 +1,391 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sf_biomes.dodo_bird.walk": {
+      "loop": true,
+      "anim_time_update": "q.anim_time + q.delta_time * v.anim_speed_multiplier * Math.min( 1, q.modified_move_speed / Math.max( 0.001, v.anim_speed_movement_max ) )",
+      "bones": {
+        "root": {
+          "position": [
+            "-( v.freq = 2; v.mag = 0.15; v.balloon = 4; v.offset = 0; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag + v.offset; );",
+            0,
+            0
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "10 - Math.cos(( q.anim_time - 0.0 ) * 360 ) * -40",
+            0,
+            0
+          ],
+          "position": [
+            0,
+            "0.1 + Math.max( 0, Math.sin(( q.anim_time + 0.0 ) * 360 ) ) * 1.5",
+            "-1+Math.cos(( q.anim_time - 0.0 ) * 360 ) * 1"
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "10 - Math.cos(( q.anim_time - 0.0 ) * 360 ) * 40",
+            0,
+            0
+          ],
+          "position": [
+            0,
+            "0.1 + Math.max( 0, Math.sin(( q.anim_time + 0.5 ) * 360 ) ) * 1.5",
+            "-1+Math.cos(( q.anim_time - 0.0 ) * 360 ) * -1"
+          ]
+        },
+        "body": {
+          "rotation": ["-Math.sin(( q.anim_time - 0.3 ) * 720 ) * 2", 0, 0],
+          "position": [
+            0,
+            "v.freq = 4; v.mag = 0.3; v.balloon = 2; v.offset = 0.2; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "Math.sin(( q.anim_time - 0.2 ) * 720 ) * 0.35"
+          ]
+        },
+        "leftWing": {
+          "rotation": [
+            "0.2489-Math.sin(( q.anim_time - 0.3 ) * 720 ) * 2",
+            0.7241,
+            "45.9941+Math.sin(( q.anim_time - 0.3 ) * 720 ) * 10"
+          ]
+        },
+        "rightWing": {
+          "rotation": [
+            "0.359-Math.sin(( q.anim_time - 0.3 ) * 720 ) * 2",
+            -0.8457,
+            "-45.9941-Math.sin(( q.anim_time - 0.3 ) * 720 ) * 10"
+          ]
+        },
+        "skull": {
+          "rotation": ["-Math.sin(( q.anim_time - 0.3 ) * 720 ) * 2", 0, 0],
+          "position": [
+            0,
+            "v.freq = 4; v.mag = 0.1; v.balloon = 2; v.offset = 0.3; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "0.1 + Math.sin(( q.anim_time - 0.2 ) * 720 ) * 0.15"
+          ]
+        },
+        "tail": {
+          "rotation": ["-Math.sin(( q.anim_time - 0.2 ) * 720 ) *4", 0, 0],
+          "position": [
+            0,
+            "v.freq = 4; v.mag = 0.1; v.balloon = 2; v.offset = 0.3; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "0.1 + Math.sin(( q.anim_time - 0.2 ) * 720 ) * 0.15"
+          ]
+        }
+      }
+    },
+    "animation.sf_biomes.dodo_bird.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [0, "Math.cos(( q.anim_time - 0.0 ) * 90 ) * 0.2", 0]
+        },
+        "leftWing": {
+          "rotation": [0, 0, "78-Math.sin(( q.anim_time + 0.2 ) * 90 ) * 5"]
+        },
+        "rightWing": {
+          "rotation": [0, 0, "-78+Math.sin(( q.anim_time + 0.3 ) * 90 ) * 5"]
+        },
+        "skull": {
+          "rotation": [
+            "-Math.sin( -50 + ( q.anim_time - 0.0 ) * 90 ) * -1",
+            "-Math.cos(( q.anim_time - 0.0 ) * 45 ) * 1",
+            0
+          ],
+          "position": [0, "Math.sin(( q.anim_time + 0.1 ) * 90 ) * 0.15", 0]
+        },
+        "tail": {
+          "rotation": [
+            "-Math.sin( -50 + ( q.anim_time - 0.0 ) * 90 ) * -3",
+            "-Math.cos(( q.anim_time - 0.0 ) * 45 ) * 1",
+            0
+          ],
+          "position": [0, "Math.sin(( q.anim_time + 0.1 ) * 90 ) * 0.15", 0]
+        }
+      }
+    },
+    "animation.sf_biomes.dodo_bird.run": {
+      "loop": true,
+      "anim_time_update": "q.anim_time + q.delta_time * 1.5 * v.anim_speed_multiplier * Math.min( 1, q.modified_move_speed / Math.max( 0.001, v.anim_speed_movement_max ) )",
+      "bones": {
+        "root": {
+          "position": [
+            "-( v.freq = 3.45; v.mag = 0.25; v.balloon = 3; v.offset = 0; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag + v.offset; );",
+            "-0.1 + Math.max( 0, Math.sin(( q.anim_time - 0.0 ) * 1240 ) ) * 0.4",
+            0
+          ],
+          "scale": [
+            "1 + Math.sin(( q.anim_time + 0.3 ) * 720 ) * 0.01",
+            "1 + Math.sin(( q.anim_time + 0.3 ) * 720 ) * -0.02",
+            "1 + Math.sin(( q.anim_time + 0.3 ) * 720 ) * 0.01"
+          ]
+        },
+        "rightLeg": {
+          "rotation": [
+            "20 - Math.cos(( q.anim_time - 0.0 ) * 620 ) * -40",
+            0,
+            0
+          ],
+          "position": [
+            0,
+            "v.freq = 3.45; v.mag = -1.3; v.balloon = 3; v.offset = -1.2; v.time_offset = 0.35; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "-2+Math.cos(( q.anim_time - 0.0 ) * 620 ) * 1"
+          ],
+          "scale": [
+            1,
+            "0.9 + Math.max( 0, Math.sin(-70+q.anim_time * 620 ) ) * -0.35",
+            1
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "20 - Math.cos(( q.anim_time - 0.0 ) * 620 ) * 40",
+            0,
+            0
+          ],
+          "position": [
+            0,
+            "v.freq = 3.45; v.mag = 1.3; v.balloon = 3; v.offset = -1.2; v.time_offset = 0.35; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "-2+Math.cos(( q.anim_time - 0.0 ) * 620 ) * -1"
+          ],
+          "scale": [
+            1,
+            "0.9 + Math.max( 0, Math.sin(( q.anim_time - 0.4 ) * 620 ) ) * -0.35",
+            1
+          ]
+        },
+        "body": {
+          "rotation": ["5 - Math.sin(( q.anim_time - 0.3 ) * 1240 ) * 4", 0, 0],
+          "position": [
+            0,
+            "v.freq = 6.9; v.mag = 0.3; v.balloon = 2; v.offset = 0.2; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "Math.sin(( q.anim_time - 0.2 ) * 1240 ) * 0.35"
+          ]
+        },
+        "leftWing": {
+          "rotation": [
+            "30 - Math.sin(( q.anim_time - 0.3 ) * 1240 ) * 4",
+            0,
+            "Math.sin(( q.anim_time - 0.3 ) * 1240 ) * -15"
+          ]
+        },
+        "rightWing": {
+          "rotation": [
+            "30 - Math.sin(( q.anim_time - 0.3 ) * 1240 ) * 4",
+            0,
+            "Math.sin(( q.anim_time - 0.3 ) * 1240 ) * 15"
+          ]
+        },
+        "skull": {
+          "rotation": ["-Math.sin(( q.anim_time - 0.35 ) * 1240 ) * -2", 0, 0],
+          "position": [
+            "-Math.cos(( q.anim_time + 0.4 ) * 1240 ) * 0.1",
+            "v.freq = 6.9; v.mag = 0.15; v.balloon = 2; v.offset = 0.1; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "0.1 + Math.sin(( q.anim_time - 0.2 ) * 1240 ) * 0.15"
+          ]
+        },
+        "tail": {
+          "rotation": ["-Math.sin(( q.anim_time - 0.2 ) * 1240) *4", 0, 0],
+          "position": [
+            0,
+            "v.freq = 8; v.mag = 0.1; v.balloon = 2; v.offset = 0.3; v.time_offset = 1.15; return Math.atan( v.balloon * Math.sin(( q.anim_time + v.time_offset ) * 180 * v.freq ) ) / Math.atan( v.balloon ) * v.mag - v.offset;",
+            "0.1 + Math.sin(( q.anim_time - 0.2 ) * 1240) * 0.15"
+          ]
+        }
+      }
+    },
+    "animation.sf_biomes.dodo_bird.flap": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": ["-22-math.cos(q.anim_time*2000)*2", 0, 0]
+        },
+        "leftWing": {
+          "rotation": [0, 0, "math.cos(30+q.anim_time*2000)*-45"]
+        },
+        "rightWing": {
+          "rotation": [0, 0, "math.cos(30+q.anim_time*2000)*45"]
+        },
+        "skull": {
+          "rotation": ["34-math.cos(-40+q.anim_time*2000)*2", 0, 0],
+          "position": [0, 0.4, 0]
+        },
+        "tail": {
+          "rotation": ["-math.cos(-40+q.anim_time*2000)*-7", 0, 0],
+          "position": [0, 0.4, 0]
+        }
+      }
+    },
+    "animation.sf_biomes.dodo_bird.idle_event": {
+      "animation_length": 1.5833,
+      "bones": {
+        "root": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.2083": [0, 10.2, 0],
+            "0.375": [0, 0, 0]
+          },
+          "position": [0, 0, 0],
+          "scale": {
+            "0.3333": [1, 1, 1],
+            "0.4583": [0.95, 1.1, 0.95],
+            "0.5417": [1.05, 0.9, 1.05],
+            "0.625": [0.9833, 1.0333, 0.9833],
+            "0.6667": [1, 1, 1]
+          }
+        },
+        "rightLeg": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.2083": [0, 0, 0],
+            "0.5": [102.5, 0, 0],
+            "0.8333": [96.0501, 0.9141, 2.5124],
+            "1.0": [81.7358, 0.3918, 1.0767],
+            "1.125": [61.5, 0, 0],
+            "1.3333": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.2083": [0, 0, 0],
+            "0.5": [0, 0.9, 1],
+            "0.625": [0, 0, 1],
+            "0.8333": [0, -1.6, 1],
+            "1.125": [0, 0, 1],
+            "1.2917": [0, 1, 0.25],
+            "1.3333": [0, 0, 0]
+          }
+        },
+        "leftLeg": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.2083": [0, 0, -26],
+            "0.3333": [0, 0, 0],
+            "0.375": [0, 0, -3.6],
+            "0.4583": [102.5, 0, 0],
+            "0.5": [106.5, 0, 0],
+            "0.7083": [102.5, 0, 0],
+            "1.0417": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.2083": [0, 0.9, 0],
+            "0.3333": [0, 0, 0],
+            "0.375": [0, 0.9, 0],
+            "0.4583": [0, 0, 1],
+            "0.5": [0, 0.3, 1],
+            "0.7083": [0, -0.7, 1],
+            "0.9167": [0, 0.34, -0.42],
+            "1.0417": [0, 0, 0]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.3333": [-14.14, 0.02, 0.45],
+            "0.4167": [-9.17, -0.02, -0.35],
+            "0.5": [0.38, -0.01, -0.12],
+            "0.5417": [3.33, 0, 0],
+            "0.625": [3.24, 0, 0],
+            "0.75": [0.11, 0, 0],
+            "1.0417": [0, 0, 0],
+            "1.0833": [2.55, 0, 0],
+            "1.1667": [11.34, 0, 0],
+            "1.2083": [14.86, 0, 0],
+            "1.25": [16, 0, 0],
+            "1.2917": [12.74, 0, 0],
+            "1.375": [-0.71, 0, 0],
+            "1.4167": [-5, 0, 0],
+            "1.4583": [-3.75, 0.05, -0.47],
+            "1.5": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.1667": [0, -0.2, 0.25],
+            "0.2917": [0, 0, 0],
+            "0.375": [0, -0.35, -0.8],
+            "0.4167": [0, -0.32, -1.2],
+            "0.4583": [0, -1.9, -1.6],
+            "0.5": [0, -4.03, -1.62],
+            "0.75": [0, -4.02, -1.7],
+            "1.0417": [0, -3.4, -1.6],
+            "1.2917": [0, -0.31, -0.33],
+            "1.375": [0, -0.05, -0.04],
+            "1.5": [0, 0, 0]
+          }
+        },
+        "leftWing": {
+          "rotation": {
+            "0.0": [0, 0, 78],
+            "0.2917": [0, 0, 63],
+            "0.4583": [0, 0, -27],
+            "0.625": [0, 0, 75.5],
+            "0.7917": [0, 0, 40.5],
+            "1.0833": [0, 0, 63],
+            "1.3333": [0, 0, 75.5],
+            "1.5": [0, 0, 53],
+            "1.5833": [0, 0, 78]
+          }
+        },
+        "rightWing": {
+          "rotation": {
+            "0.0": [0, 0, -78],
+            "0.25": [0, 0, -55.5],
+            "0.4167": [0, 0, 22],
+            "0.5833": [0, 0, -58],
+            "0.75": [0, 0, -40],
+            "1.0417": [0, 0, -60],
+            "1.2917": [0, 0, -75],
+            "1.4583": [0, 0, -62.5],
+            "1.5833": [0, 0, -78]
+          }
+        },
+        "skull": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.2083": [-13, 0, 0],
+            "0.3333": [9, 0, 0],
+            "0.4583": [-13, 0, 0],
+            "0.5": [-13, 0, 0],
+            "0.625": [18.9034, -1.9502, 5.6752],
+            "0.8333": [3.08, 0, 0],
+            "1.125": [17.8125, -1.9434, -3.771],
+            "1.25": [52.7215, 3.974, -8.0177],
+            "1.5": [-3.9994, 0.0698, 0.9976],
+            "1.5833": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "0.2083": [0, 0.1, 0],
+            "0.3333": [0, -0.3, 0],
+            "0.4583": [0, 0.1, 0],
+            "0.5": [0, 0.1, 0],
+            "0.625": [0, -0.5, 0],
+            "0.7083": [0, -1.02, 0],
+            "0.9167": [0, -1.51, 0],
+            "1.125": [0, 0, 0]
+          }
+        },
+        "tail": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.1667": [-12.5, 0, 0],
+            "0.5417": [30, 0, 0],
+            "0.625": [1.87, 0, 0],
+            "0.75": [19.69, 0, 0],
+            "0.875": [-2.5, 0, 0],
+            "1.1667": [-15, 0, 0],
+            "1.3333": [25, 0, 0],
+            "1.5": [-5, 0, 0],
+            "1.5833": [0, 0, 0]
+          },
+          "position": {
+            "0.0": [0, 0, 0],
+            "1.5833": [0, 0, 0]
+          }
+        }
+      }
+    }
+  }
+}
