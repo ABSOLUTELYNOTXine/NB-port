@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "nbport:raw_dodo"
+  },
+  "result": "nbport:cooked_dodo",
+  "experience": 0.1,
+  "cookingtime": 100
+}

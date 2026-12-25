@@ -1,6 +1,8 @@
 {
   "entity.nbport.dodo_bird": "Dodo Bird",
   "item.nbport.dodo_bird_spawn_egg": "Dodo Bird Spawn Egg",
+  "item.nbport.raw_dodo": "Raw Dodo",
+  "item.nbport.cooked_dodo": "Cooked Dodo",
   "entity.nbport.leatherback_sea_turtle": "Leatherback Sea Turtle",
   "item.nbport.leatherback_sea_turtle_spawn_egg": "Leatherback Sea Turtle Spawn Egg",
   "item.nbport.leatherback_sea_turtle_egg": "Leatherback Sea Turtle Egg"

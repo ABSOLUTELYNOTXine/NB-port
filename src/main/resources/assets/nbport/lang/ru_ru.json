@@ -1,0 +1,9 @@
+{
+  "entity.nbport.dodo_bird": "Додо",
+  "item.nbport.dodo_bird_spawn_egg": "Яйцо призыва додо",
+  "item.nbport.raw_dodo": "Сырая тушка додо",
+  "item.nbport.cooked_dodo": "Жареная тушка додо",
+  "entity.nbport.leatherback_sea_turtle": "Кожистая морская черепаха",
+  "item.nbport.leatherback_sea_turtle_spawn_egg": "Яйцо призыва кожистой черепахи",
+  "item.nbport.leatherback_sea_turtle_egg": "Яйцо кожистой черепахи"
+}

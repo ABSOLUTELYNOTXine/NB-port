@@ -3,6 +3,7 @@ package dev.xine.nbport.registry;
 import dev.xine.nbport.NBPort;
 import dev.xine.nbport.entity.DodoBirdEntity;
 import dev.xine.nbport.entity.LeatherbackSeaTurtleEntity;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
@@ -28,6 +29,24 @@ public final class DodoBirdRegistry {
     public static final RegistryObject<Item> DODO_BIRD_SPAWN_EGG =
         ITEMS.register("dodo_bird_spawn_egg", () -> new ForgeSpawnEggItem(
             DODO_BIRD, 0x6B4C36, 0xD8B46A, new Item.Properties()));
+
+    public static final RegistryObject<Item> RAW_DODO =
+        ITEMS.register("raw_dodo", () -> new Item(new Item.Properties().food(
+            new FoodProperties.Builder()
+                .nutrition(2)
+                .saturationMod(0.3F)
+                .meat()
+                .build()
+        )));
+
+    public static final RegistryObject<Item> COOKED_DODO =
+        ITEMS.register("cooked_dodo", () -> new Item(new Item.Properties().food(
+            new FoodProperties.Builder()
+                .nutrition(8)
+                .saturationMod(0.8F)
+                .meat()
+                .build()
+        )));
 
     public static final RegistryObject<EntityType<LeatherbackSeaTurtleEntity>> LEATHERBACK_SEA_TURTLE =
         ENTITY_TYPES.register("leatherback_sea_turtle", () -> EntityType.Builder
