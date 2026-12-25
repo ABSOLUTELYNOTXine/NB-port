@@ -1,20 +1,12 @@
-# Dodo Bird Port
+# Dodo Bird + Leatherback Sea Turtle
 
-A standalone Forge 1.20.1 port of the Naturalist Biomes Dodo Bird.
+A focused Forge 1.20.1 port containing only two Naturalist Biomes creatures: Dodo Bird and Leatherback Sea Turtle.
 
-Only the Dodo Bird is included: Forge entity registration, source-driven basic AI, adult and baby geometry, textures, GeckoLib animations, sounds, a spawn egg, and a feather loot table. All other mobs, biomes, blocks, world-generation systems, books, tools, and unrelated resources are removed.
+Both mobs include their source geometry, textures, GeckoLib animation assets, sounds, entity registration, and spawn eggs. The turtle also has its own inventory egg item. Dodo drops feathers; the turtle uses its source seagrass/bone loot table.
 
-## Environment
+The turtle's current Java AI is a first-pass port of the original behavior data: amphibious navigation, seeking water while on land, seeking dry ground while swimming, swimming, wandering, panic, and occasional player-looking. The original Jelly hunting target is not active because the Jelly mob is intentionally not part of this project. The original behavior file does not define turtle breeding, egg laying, or hatching; the turtle egg is currently an inventory item only.
 
-- Minecraft 1.20.1
-- Forge 47.4.28
-- Java 17
-- GeckoLib 4.8.6
+Natural spawning is not registered. The original spawn rule belongs to the removed Naturalist Biomes world/biome setup, so the mobs are currently obtained through their spawn eggs or /summon.
 
-## Build
-
-```powershell
-gradle build --no-daemon
-```
-
-The build normalizes the original Dodo animation file for GeckoLib before packaging.
+Minecraft 1.20.1; Forge 47.4.28; Java 17; GeckoLib 4.8.6.
+Build with gradle build --no-daemon.

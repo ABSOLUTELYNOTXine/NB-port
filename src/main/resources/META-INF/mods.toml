@@ -5,9 +5,9 @@ license="All Rights Reserved"
 [[mods]]
 modId="nbport"
 version="0.1.0"
-displayName="Dodo Bird"
+displayName="Dodo Bird + Leatherback Sea Turtle"
 description='''
-A standalone Dodo Bird port for Minecraft 1.20.1.
+A focused Naturalist Biomes creature port for Minecraft 1.20.1 containing the Dodo Bird and Leatherback Sea Turtle.
 '''
 
 [[dependencies.nbport]]
@@ -28,5 +28,5 @@ side="BOTH"
 modId="geckolib"
 mandatory=true
 versionRange="[4.8.6,)"
-ordering="AFTER"
+ordering="NONE"
 side="BOTH"

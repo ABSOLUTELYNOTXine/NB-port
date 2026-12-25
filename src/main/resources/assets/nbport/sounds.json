@@ -1,26 +1,9 @@
 {
-  "mob.dodo_bird.idle": {
-    "category": "neutral",
-    "sounds": [
-      "nbport:sf/biomes/mob/dodo_bird/idle1",
-      "nbport:sf/biomes/mob/dodo_bird/idle2",
-      "nbport:sf/biomes/mob/dodo_bird/idle3"
-    ]
-  },
-  "mob.dodo_bird.hurt": {
-    "category": "neutral",
-    "sounds": [
-      "nbport:sf/biomes/mob/dodo_bird/hurt1",
-      "nbport:sf/biomes/mob/dodo_bird/hurt2",
-      "nbport:sf/biomes/mob/dodo_bird/hurt3"
-    ]
-  },
-  "mob.dodo_bird.death": {
-    "category": "neutral",
-    "sounds": [
-      "nbport:sf/biomes/mob/dodo_bird/death1",
-      "nbport:sf/biomes/mob/dodo_bird/death2",
-      "nbport:sf/biomes/mob/dodo_bird/death3"
-    ]
-  }
+  "mob.dodo_bird.idle": {"category":"neutral","sounds":["nbport:sf/biomes/mob/dodo_bird/idle1","nbport:sf/biomes/mob/dodo_bird/idle2","nbport:sf/biomes/mob/dodo_bird/idle3"]},
+  "mob.dodo_bird.hurt": {"category":"neutral","sounds":["nbport:sf/biomes/mob/dodo_bird/hurt1","nbport:sf/biomes/mob/dodo_bird/hurt2","nbport:sf/biomes/mob/dodo_bird/hurt3"]},
+  "mob.dodo_bird.death": {"category":"neutral","sounds":["nbport:sf/biomes/mob/dodo_bird/death1","nbport:sf/biomes/mob/dodo_bird/death2","nbport:sf/biomes/mob/dodo_bird/death3"]},
+  "mob.leatherback_sea_turtle.idle": {"category":"neutral","sounds":["nbport:sf/biomes/mob/leatherback_sea_turtle/idle1","nbport:sf/biomes/mob/leatherback_sea_turtle/idle2","nbport:sf/biomes/mob/leatherback_sea_turtle/idle3","nbport:sf/biomes/mob/leatherback_sea_turtle/idle4"]},
+  "mob.leatherback_sea_turtle.hurt": {"category":"neutral","sounds":["nbport:sf/biomes/mob/leatherback_sea_turtle/hurt1","nbport:sf/biomes/mob/leatherback_sea_turtle/hurt2","nbport:sf/biomes/mob/leatherback_sea_turtle/hurt3"]},
+  "mob.leatherback_sea_turtle.death": {"category":"neutral","sounds":["nbport:sf/biomes/mob/leatherback_sea_turtle/death1","nbport:sf/biomes/mob/leatherback_sea_turtle/death2","nbport:sf/biomes/mob/leatherback_sea_turtle/death3"]},
+  "mob.leatherback_sea_turtle.walk": {"category":"neutral","sounds":["nbport:sf/biomes/mob/leatherback_sea_turtle/walk1","nbport:sf/biomes/mob/leatherback_sea_turtle/walk2","nbport:sf/biomes/mob/leatherback_sea_turtle/walk3","nbport:sf/biomes/mob/leatherback_sea_turtle/walk4"]}
 }

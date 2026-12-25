@@ -1,20 +1,10 @@
 plugins {
     id "net.minecraftforge.gradle" version "[6.0,6.2)"
 }
-
 group = "dev.xine.nbport"
 version = "0.1.0"
-
-base {
-    archivesName = "dodo-bird"
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
-}
-
+base { archivesName = "dodo-and-leatherback-turtle" }
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
 minecraft {
     mappings channel: "official", version: "1.20.1"
     runs {
@@ -23,21 +13,13 @@ minecraft {
             property "mixin.env.remapRefMap", "true"
             property "mixin.env.refMapRemappingFile", "${buildDir}/createSrgToMcp/output.srg"
             property "forge.logging.console.level", "info"
-            mods {
-                nbport {
-                    source sourceSets.main
-                }
-            }
+            mods { nbport { source sourceSets.main } }
         }
         client { property "forge.enabledGameTestNamespaces", "nbport" }
-        server {
-            property "forge.enabledGameTestNamespaces", "nbport"
-            args "--nogui"
-        }
+        server { property "forge.enabledGameTestNamespaces", "nbport"; args "--nogui" }
         gameTestServer { property "forge.enabledGameTestNamespaces", "nbport" }
     }
 }
-
 repositories {
     maven { url = "https://maven.minecraftforge.net" }
     maven {
@@ -49,40 +31,43 @@ repositories {
         }
     }
 }
-
 dependencies {
     minecraft "net.minecraftforge:forge:1.20.1-47.4.28"
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6")
     implementation "com.eliotlash.mclib:mclib:20"
 }
-
 def generatedDodoResources = layout.buildDirectory.dir("generated/resources/dodo")
+def generatedTurtleResources = layout.buildDirectory.dir("generated/resources/turtle")
 sourceSets.main.resources.srcDir(generatedDodoResources)
-
+sourceSets.main.resources.srcDir(generatedTurtleResources)
 tasks.register("prepareDodoAnimation", Exec) {
     inputs.file("tools/source/dodo_bird.rp_anim.json")
     outputs.file(generatedDodoResources.map { it.file("assets/nbport/animations/entity/dodo_bird.animation.json") })
     doFirst {
         def output = generatedDodoResources.get().file("assets/nbport/animations/entity/dodo_bird.animation.json").asFile
         output.parentFile.mkdirs()
-        commandLine "python", "tools/normalize_dodo_animation.py",
-            "tools/source/dodo_bird.rp_anim.json",
-            output.absolutePath
+        commandLine "python", "tools/normalize_dodo_animation.py", "tools/source/dodo_bird.rp_anim.json", output.absolutePath
     }
 }
-
+tasks.register("prepareLeatherbackSeaTurtleAnimation", Exec) {
+    inputs.file("tools/source/leatherback_sea_turtle.rp_anim.json")
+    inputs.file("tools/normalize_turtle_animation.py")
+    outputs.file(generatedTurtleResources.map { it.file("assets/nbport/animations/entity/leatherback_sea_turtle.animation.json") })
+    doFirst {
+        def output = generatedTurtleResources.get().file("assets/nbport/animations/entity/leatherback_sea_turtle.animation.json").asFile
+        output.parentFile.mkdirs()
+        commandLine "python", "tools/normalize_turtle_animation.py", "tools/source/leatherback_sea_turtle.rp_anim.json", output.absolutePath
+    }
+}
 tasks.named("processResources").configure {
     dependsOn "prepareDodoAnimation"
+    dependsOn "prepareLeatherbackSeaTurtleAnimation"
 }
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = "UTF-8"
-}
-
+tasks.withType(JavaCompile).configureEach { options.encoding = "UTF-8" }
 jar {
     manifest {
         attributes([
-            "Specification-Title": "Dodo Bird",
+            "Specification-Title": "Dodo Bird and Leatherback Sea Turtle",
             "Specification-Vendor": "Xine",
             "Specification-Version": "1",
             "Implementation-Title": project.name,
@@ -91,7 +76,4 @@ jar {
         ])
     }
 }
-
-tasks.withType(Jar).configureEach {
-    finalizedBy "reobfJar"
-}
+tasks.withType(Jar).configureEach { finalizedBy "reobfJar" }
